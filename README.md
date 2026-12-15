@@ -4,7 +4,7 @@
 
 [Report](project2_report.pdf) · [Run guide](Archive/README.md) · [Results](result/README.md) · [Notebook index](Archive/checklist.md#group-notebooks-and-direct-predecessors) · [Assignment](project2.pdf) · [GitHub](https://github.com/NYU-DL-Projects/project2_Result.git)
 
-We adapted `Qwen2.5-0.5B-Instruct` to solve integer arithmetic problems with **964,608 trainable LoRA parameters**. On 300 validation questions, the frozen model solved 139, the starter GRPO model solved 142, and both final models solved **298**.
+We adapted `Qwen2.5-0.5B-Instruct` to solve some integer arithmetic problems with **964,608 trainable LoRA parameters**. On 300 validation questions, the frozen model solved 139, the starter GRPO model solved 142, and both final models solved **298**.
 
 ## Final submissions
 
