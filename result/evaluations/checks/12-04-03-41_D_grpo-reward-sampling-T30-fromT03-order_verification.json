@@ -1,0 +1,389 @@
+{
+  "run_id": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+  "task": "T30",
+  "change": "order",
+  "source_run": "12-03-23-22_C_sft-grpo-T03-fromT00-sft2-grpo150",
+  "seed": 42,
+  "helper_revision": "6ca34074f9060ebf6f75073e88596e722007202d",
+  "validation": {
+    "all": {
+      "rows": 300,
+      "correct": 157,
+      "accuracy": 0.5233333333333333,
+      "invalid": 2,
+      "valid_wrong": 141,
+      "wrong_42": 0
+    },
+    "easy": {
+      "rows": 100,
+      "correct": 97,
+      "accuracy": 0.97,
+      "invalid": 2,
+      "valid_wrong": 1,
+      "wrong_42": 0
+    },
+    "medium": {
+      "rows": 100,
+      "correct": 57,
+      "accuracy": 0.57,
+      "invalid": 0,
+      "valid_wrong": 43,
+      "wrong_42": 0
+    },
+    "hard": {
+      "rows": 100,
+      "correct": 3,
+      "accuracy": 0.03,
+      "invalid": 0,
+      "valid_wrong": 97,
+      "wrong_42": 0
+    },
+    "templates": {
+      "DD + DD": {
+        "rows": 50,
+        "correct": 49,
+        "accuracy": 0.98,
+        "invalid": 0,
+        "valid_wrong": 1,
+        "wrong_42": 0
+      },
+      "DD - DD": {
+        "rows": 50,
+        "correct": 48,
+        "accuracy": 0.96,
+        "invalid": 2,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD * D": {
+        "rows": 50,
+        "correct": 48,
+        "accuracy": 0.96,
+        "invalid": 0,
+        "valid_wrong": 2,
+        "wrong_42": 0
+      },
+      "DD + D * D": {
+        "rows": 50,
+        "correct": 9,
+        "accuracy": 0.18,
+        "invalid": 0,
+        "valid_wrong": 41,
+        "wrong_42": 0
+      },
+      "(DD - DD) * D": {
+        "rows": 50,
+        "correct": 3,
+        "accuracy": 0.06,
+        "invalid": 0,
+        "valid_wrong": 47,
+        "wrong_42": 0
+      },
+      "DD * DD - DD": {
+        "rows": 50,
+        "correct": 0,
+        "accuracy": 0.0,
+        "invalid": 0,
+        "valid_wrong": 50,
+        "wrong_42": 0
+      }
+    }
+  },
+  "one_operation_correct": 145,
+  "two_operation_correct": 12,
+  "paired": {
+    "12-04-03-31_D_grpo-reward-sampling-Q09-fromT03-step-pilot": {
+      "corrected": 81,
+      "newly_missed": 1,
+      "mcnemar_p_value": 3.432799542095065e-23
+    },
+    "12-04-03-36_D_grpo-reward-sampling-T30-fromT03-exact": {
+      "corrected": 2,
+      "newly_missed": 5,
+      "mcnemar_p_value": 0.453125
+    }
+  },
+  "training_pool": 150,
+  "supplied_label_coverage": 29,
+  "stages": {
+    "stage": "grpo",
+    "task": "T30",
+    "steps": 150,
+    "seed": 42,
+    "trainable_parameters": 540672,
+    "gpu": "NVIDIA L4",
+    "seconds": 261.1619216219988,
+    "peak_allocated_gib": 1.1788396835327148,
+    "prompt": "one_step_per_line",
+    "pool_size": 150,
+    "learning_rate": 2e-05,
+    "prompt_groups": 150,
+    "distinct_training_ids": 150,
+    "groups_by_difficulty": {
+      "hard": 100,
+      "medium": 50
+    },
+    "mixed_reward_groups": 91,
+    "mixed_reward_fraction": 0.6066666666666667,
+    "groups_with_correct_answer": 54,
+    "sampled_completions": 1200,
+    "generated_tokens": 10080
+  },
+  "drive_adapter_metadata": {
+    "adapter": {
+      "folder_id": "1n49g8Lr_dmKlZRESbXso86XWC7VqZpx7",
+      "files": [
+        {
+          "id": "1tgj9FPm6of6gieTJ34ROY87ydOAvG6aa",
+          "name": "adapter_config.json",
+          "bytes": 780,
+          "drive_reported_sha256": "95e8da28e7149e15fe956f9a0a26fe6a7255522a7c9a90273af3df10c2e299fd"
+        },
+        {
+          "id": "1mNNZ8JszN4sZPXZHZjVzl5wGDT87JUXM",
+          "name": "adapter_model.safetensors",
+          "bytes": 2175168,
+          "drive_reported_sha256": "9afce5b8c43f9a8c3f01dce73643995466e9b45bae8782d16c0127d5b0a43ffa"
+        }
+      ]
+    }
+  },
+  "non_weight_artifacts": [
+    {
+      "id": "17oC6MTqN4fg7As_QTBsXb6dJCZ3L28Fb",
+      "path": "result/configs/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/baseline.py",
+      "folder_id": "11aNmrODbqSixWDCi-v_J2urz7htpFhiW",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "a2c29325d8790dc055e6b4c9f8eba487816b46cc3073794dec1ffdea1bcc1284",
+      "bytes": 5573,
+      "url": "https://drive.google.com/file/d/17oC6MTqN4fg7As_QTBsXb6dJCZ3L28Fb/view?usp=drivesdk"
+    },
+    {
+      "id": "1qwMeNahzOce4IbxS-bO3ZoVZBQeysh4d",
+      "path": "result/configs/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/commands.jsonl",
+      "folder_id": "11aNmrODbqSixWDCi-v_J2urz7htpFhiW",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "7b3a56ade3f2e111b9475ccdc97d722cb2f2e747d063c6185a5e5a742f55b2c8",
+      "bytes": 1249,
+      "url": "https://drive.google.com/file/d/1qwMeNahzOce4IbxS-bO3ZoVZBQeysh4d/view?usp=drivesdk"
+    },
+    {
+      "id": "1k7tPNaVvzBztYWVq3ZnfBGJeFi8m_aus",
+      "path": "result/configs/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/D_grpo-reward-sampling-T30-fromT03.ipynb",
+      "folder_id": "11aNmrODbqSixWDCi-v_J2urz7htpFhiW",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "8c8d67b18156fd713d9560478064fd791aa63e351e64413956163930f1ecbcf4",
+      "bytes": 132825,
+      "url": "https://drive.google.com/file/d/1k7tPNaVvzBztYWVq3ZnfBGJeFi8m_aus/view?usp=drivesdk"
+    },
+    {
+      "id": "1QQ0ELDMPvCIt67uNIDtOkUM1TyYDSjAo",
+      "path": "result/configs/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/group_model.py",
+      "folder_id": "11aNmrODbqSixWDCi-v_J2urz7htpFhiW",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "44255111669fc00d70e248a98f1d5888f593056f137aa5efec528e5062e51725",
+      "bytes": 31039,
+      "url": "https://drive.google.com/file/d/1QQ0ELDMPvCIt67uNIDtOkUM1TyYDSjAo/view?usp=drivesdk"
+    },
+    {
+      "id": "1gBQ-XtrRx-84jI_sq31Sncj1WuSq2CoE",
+      "path": "result/configs/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/group_recipes.py",
+      "folder_id": "11aNmrODbqSixWDCi-v_J2urz7htpFhiW",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "158e268c9eb57c060337874342b71efa3aac9e559048fc5c8f7d971ce5647591",
+      "bytes": 30181,
+      "url": "https://drive.google.com/file/d/1gBQ-XtrRx-84jI_sq31Sncj1WuSq2CoE/view?usp=drivesdk"
+    },
+    {
+      "id": "1iryWia5IdqKj0gQL0W4E-dnmoTlxFfpC",
+      "path": "result/configs/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/group_workflow.py",
+      "folder_id": "11aNmrODbqSixWDCi-v_J2urz7htpFhiW",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "f114994d87486a139723d11a6a7a073e304d1375603b045bde3a6d4c08af7997",
+      "bytes": 50380,
+      "url": "https://drive.google.com/file/d/1iryWia5IdqKj0gQL0W4E-dnmoTlxFfpC/view?usp=drivesdk"
+    },
+    {
+      "id": "1-uBlNIOZ5NyRLFKD6lY6E7It6odwPVS_",
+      "path": "result/configs/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/requirements.txt",
+      "folder_id": "11aNmrODbqSixWDCi-v_J2urz7htpFhiW",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "20d0643050fe6ed5b33c2bd7cc4187245ab1df8c3c05faacbac313843bd73df9",
+      "bytes": 80,
+      "url": "https://drive.google.com/file/d/1-uBlNIOZ5NyRLFKD6lY6E7It6odwPVS_/view?usp=drivesdk"
+    },
+    {
+      "id": "1GzASuNLJlSlH7n-Y0uHMb7KB2KR1q9ZX",
+      "path": "result/configs/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/reward.py",
+      "folder_id": "11aNmrODbqSixWDCi-v_J2urz7htpFhiW",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db",
+      "bytes": 1425,
+      "url": "https://drive.google.com/file/d/1GzASuNLJlSlH7n-Y0uHMb7KB2KR1q9ZX/view?usp=drivesdk"
+    },
+    {
+      "id": "1wT15JO51wh8emj0Wh_xZaB-YC0pwzmUS",
+      "path": "result/configs/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/run.json",
+      "folder_id": "11aNmrODbqSixWDCi-v_J2urz7htpFhiW",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "10671d33c7b460fb39e1d54bb099a3a16260204a51494e758c28b468079010d1",
+      "bytes": 1905,
+      "url": "https://drive.google.com/file/d/1wT15JO51wh8emj0Wh_xZaB-YC0pwzmUS/view?usp=drivesdk"
+    },
+    {
+      "id": "1X9ZvRmLlroNE26WtArRn39Cw1taaaJfg",
+      "path": "result/configs/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/training-ids.json",
+      "folder_id": "11aNmrODbqSixWDCi-v_J2urz7htpFhiW",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "e13b126d7a981e27d3ddb65fc05d70f5231dc617f312b9feec0103e68dba1376",
+      "bytes": 2403,
+      "url": "https://drive.google.com/file/d/1X9ZvRmLlroNE26WtArRn39Cw1taaaJfg/view?usp=drivesdk"
+    },
+    {
+      "id": "153bP2XPDs4eTjOid9e9Nlie0PVA_uyJA",
+      "path": "result/evaluations/validation/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/controls/12-04-03-31_D_grpo-reward-sampling-Q09-fromT03-step-pilot/training-effect.json",
+      "folder_id": "1yHJrDbzOtRVSr9f-0ajEg7ooJLOy3FhM",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "31c5c6f81ad1fa0309a9a1adbe69695edf63d8a1765d28a250eee57bebf8884b",
+      "bytes": 2384,
+      "url": "https://drive.google.com/file/d/153bP2XPDs4eTjOid9e9Nlie0PVA_uyJA/view?usp=drivesdk"
+    },
+    {
+      "id": "1sCzfns5gZLnvACq6e6OpjLyy2OwJJqEh",
+      "path": "result/evaluations/validation/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/controls/12-04-03-36_D_grpo-reward-sampling-T30-fromT03-exact/training-effect.json",
+      "folder_id": "1FXWjh_tKmBc5sHePvxkickYgR9k3ldXE",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "dd7042fd5a25d1f0f9334a53a3f192d35727aedb4092b04a7d762c7f1889e973",
+      "bytes": 626,
+      "url": "https://drive.google.com/file/d/1sCzfns5gZLnvACq6e6OpjLyy2OwJJqEh/view?usp=drivesdk"
+    },
+    {
+      "id": "1smvvwqULZFAmGXDMkkgRCxPjUO1uvRqe",
+      "path": "result/evaluations/validation/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/predictions.csv",
+      "folder_id": "1tCpURtev-WOwQ4Lo81IfjKy-YYkGJdJW",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "fbe65ff1ae41d17a1b1639b85d3e47635b333e088039941366d891dc502bffd7",
+      "bytes": 6224,
+      "url": "https://drive.google.com/file/d/1smvvwqULZFAmGXDMkkgRCxPjUO1uvRqe/view?usp=drivesdk"
+    },
+    {
+      "id": "10cp5DSiHuGaCtcz9c2FG5UPQTbdAtse-",
+      "path": "result/evaluations/validation/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/predictions.jsonl",
+      "folder_id": "1tCpURtev-WOwQ4Lo81IfjKy-YYkGJdJW",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "8a7f895298c203fee08934305981a67c5563da7d631ed61e38b34afab8a31bf3",
+      "bytes": 31078,
+      "url": "https://drive.google.com/file/d/10cp5DSiHuGaCtcz9c2FG5UPQTbdAtse-/view?usp=drivesdk"
+    },
+    {
+      "id": "1Dla3HVN0fuNjCFUVtz6ouTfWCgazmTlh",
+      "path": "result/evaluations/validation/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/predictions.metrics.json",
+      "folder_id": "1tCpURtev-WOwQ4Lo81IfjKy-YYkGJdJW",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "9918eea886ccfeaa80a5d8145630ed2394deae21771d6ab5c004c041fec6ba4b",
+      "bytes": 1493,
+      "url": "https://drive.google.com/file/d/1Dla3HVN0fuNjCFUVtz6ouTfWCgazmTlh/view?usp=drivesdk"
+    },
+    {
+      "id": "1_iNsGqIeR9GjouPeDTUSqqReROAmsJhH",
+      "path": "result/logs/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/console.log",
+      "folder_id": "1xm3fE9jwbMa6t7RcYetWOfs4-XeLJ5mn",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "87fa52ee251b8605e83f9f02b7357cb0ad5d1bdd2cd1c0ec246bcb5141499c08",
+      "bytes": 44010,
+      "url": "https://drive.google.com/file/d/1_iNsGqIeR9GjouPeDTUSqqReROAmsJhH/view?usp=drivesdk"
+    },
+    {
+      "id": "1kM_Kxs8IVeNtD9ahG4T1mAsrBChvh5yh",
+      "path": "result/logs/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/grpo/groups.jsonl",
+      "folder_id": "1kWG84kWKWcyXDiSFV1Wu0Pip8_xJcnFn",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "166fdd921826ec9cb1a96fc59afc9d5fab02919208eb63b19ff8c7ea29a6486b",
+      "bytes": 176821,
+      "url": "https://drive.google.com/file/d/1kM_Kxs8IVeNtD9ahG4T1mAsrBChvh5yh/view?usp=drivesdk"
+    },
+    {
+      "id": "1wD2081mLHMH5rNrC5lEwfs6lTqmdGSMU",
+      "path": "result/logs/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/grpo/history.json",
+      "folder_id": "1kWG84kWKWcyXDiSFV1Wu0Pip8_xJcnFn",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "198ed8e10d021c3086421d3477f172491db905942296b3054779527b33d26e89",
+      "bytes": 25983,
+      "url": "https://drive.google.com/file/d/1wD2081mLHMH5rNrC5lEwfs6lTqmdGSMU/view?usp=drivesdk"
+    },
+    {
+      "id": "11gNEWYHy9Jl66zc9dWmXAB6aUYZsqBBo",
+      "path": "result/logs/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/grpo/history.jsonl",
+      "folder_id": "1kWG84kWKWcyXDiSFV1Wu0Pip8_xJcnFn",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "48369ed73f3a715e4652bde73d43ff3563ab394be4a4c23966a9464ab3f3a7c1",
+      "bytes": 22855,
+      "url": "https://drive.google.com/file/d/11gNEWYHy9Jl66zc9dWmXAB6aUYZsqBBo/view?usp=drivesdk"
+    },
+    {
+      "id": "1KqrwNgz0orEXE9gb2eJ0gvixpSUnLdf1",
+      "path": "result/logs/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/grpo/stats.json",
+      "folder_id": "1kWG84kWKWcyXDiSFV1Wu0Pip8_xJcnFn",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "80784364d77c6807b42061f6661152eccfef4d7ed01723188a573ba426e336b9",
+      "bytes": 575,
+      "url": "https://drive.google.com/file/d/1KqrwNgz0orEXE9gb2eJ0gvixpSUnLdf1/view?usp=drivesdk"
+    },
+    {
+      "id": "1UFgTwRhpTPMi1-BNxDvN4A2vuFGrFNqd",
+      "path": "result/logs/12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order/reward.png",
+      "folder_id": "1xm3fE9jwbMa6t7RcYetWOfs4-XeLJ5mn",
+      "run": "12-04-03-41_D_grpo-reward-sampling-T30-fromT03-order",
+      "sha256": "24b66bc897099771a6dd4cea962d69825fa88c77c1f801f53021521bfbfc9660",
+      "bytes": 89521,
+      "url": "https://drive.google.com/file/d/1UFgTwRhpTPMi1-BNxDvN4A2vuFGrFNqd/view?usp=drivesdk"
+    }
+  ],
+  "reward_events": {
+    "groups": 150,
+    "correct_draws": 120,
+    "order_draws": 13,
+    "value_draws": 3,
+    "bonus_draws": 6,
+    "bonus_groups": 5,
+    "mixed": 91,
+    "new_mixed": 4,
+    "extra_continuations": 0
+  },
+  "reward_events_by_template": {
+    "DD * DD - DD": {
+      "groups": 50,
+      "correct_draws": 7,
+      "order_draws": 9,
+      "value_draws": 0,
+      "bonus_draws": 6,
+      "bonus_groups": 5,
+      "mixed": 28,
+      "new_mixed": 4,
+      "extra_continuations": 0
+    },
+    "DD + D * D": {
+      "groups": 50,
+      "correct_draws": 63,
+      "order_draws": 0,
+      "value_draws": 0,
+      "bonus_draws": 0,
+      "bonus_groups": 0,
+      "mixed": 36,
+      "new_mixed": 0,
+      "extra_continuations": 0
+    },
+    "(DD - DD) * D": {
+      "groups": 50,
+      "correct_draws": 50,
+      "order_draws": 4,
+      "value_draws": 3,
+      "bonus_draws": 0,
+      "bonus_groups": 0,
+      "mixed": 27,
+      "new_mixed": 0,
+      "extra_continuations": 0
+    }
+  },
+  "ordered_training_ids_sha256": "7a48a88e0ec3b0fe6989a9917f26cfca9264c60313c1881cc23034498182e03c"
+}

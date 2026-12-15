@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "run_id": "12-12-05-19_F_prompt-generation-Q32-fromT131-sampled-validation",
+  "kind": "evaluation",
+  "group": "F",
+  "task": "Q32",
+  "started_at": "2026-12-12T05:19:01.226869-05:00",
+  "from_task": "T131",
+  "seed": 42,
+  "source_run": "12-11-23-57_C_sft-grpo-T131-fromT00-script-traces",
+  "controls": [],
+  "control_seeds": {},
+  "pending_control_tasks": [],
+  "notebook_feature": "",
+  "change": "sampled-validation",
+  "parameter_overrides": {},
+  "settings": null,
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "sampled_validation": {
+    "samples": 16,
+    "temperature": 1.0,
+    "repetition_penalty": 1.0,
+    "sampling_seed": 42,
+    "max_new_tokens": 128,
+    "prompt": "one_step_per_line",
+    "gpu": "NVIDIA L4",
+    "precision": "bf16",
+    "adapters": {
+      "sft": {
+        "adapter": "checkpoints/12-11-23-57_C_sft-grpo-T131-fromT00-script-traces/sft-adapter",
+        "adapter_sha256": "81a224cc9f732103a30cccc0a7e033d741017f82d5f6914e4b88ced6336594ba",
+        "pass_rate": 0.9895833333333334,
+        "standard_error": 0.004285173704205428,
+        "all_correct": 289,
+        "below_half": 1,
+        "invalid": 2,
+        "finished": 0.9995833333333334,
+        "templates": {
+          "DD + DD": 0.9925,
+          "DD - DD": 1.0,
+          "DD * D": 0.99875,
+          "DD + D * D": 1.0,
+          "(DD - DD) * D": 0.99375,
+          "DD * DD - DD": 0.9525
+        }
+      },
+      "grpo-step-0060": {
+        "adapter": "checkpoints/12-11-23-57_C_sft-grpo-T131-fromT00-script-traces/grpo/step-0060",
+        "adapter_sha256": "d5fbcdf682714460e565112719e16ea6d04316ae319643644351f91eeaff6a29",
+        "pass_rate": 0.9735416666666666,
+        "standard_error": 0.007867142151489027,
+        "all_correct": 278,
+        "below_half": 6,
+        "invalid": 1,
+        "finished": 0.9997916666666666,
+        "templates": {
+          "DD + DD": 0.97375,
+          "DD - DD": 1.0,
+          "DD * D": 0.97125,
+          "DD + D * D": 0.9775,
+          "(DD - DD) * D": 0.99375,
+          "DD * DD - DD": 0.925
+        }
+      },
+      "grpo-step-0120": {
+        "adapter": "checkpoints/12-11-23-57_C_sft-grpo-T131-fromT00-script-traces/grpo/step-0120",
+        "adapter_sha256": "f857a9192bd257d8a9c41fed59cc6a60c65f0cb01f80c25b733387ea5cc97ed1",
+        "pass_rate": 0.9822916666666667,
+        "standard_error": 0.006373899650740579,
+        "all_correct": 286,
+        "below_half": 5,
+        "invalid": 2,
+        "finished": 1.0,
+        "templates": {
+          "DD + DD": 0.98125,
+          "DD - DD": 1.0,
+          "DD * D": 0.97625,
+          "DD + D * D": 1.0,
+          "(DD - DD) * D": 0.99625,
+          "DD * DD - DD": 0.94
+        }
+      },
+      "grpo-step-0180": {
+        "adapter": "checkpoints/12-11-23-57_C_sft-grpo-T131-fromT00-script-traces/grpo/step-0180",
+        "adapter_sha256": "2f3a8f6ab3a5ea6011587bc3635f09e5ff48e0427331f99712b849142f81493d",
+        "pass_rate": 0.9752083333333333,
+        "standard_error": 0.007807576951285306,
+        "all_correct": 285,
+        "below_half": 7,
+        "invalid": 2,
+        "finished": 0.9997916666666666,
+        "templates": {
+          "DD + DD": 0.98625,
+          "DD - DD": 1.0,
+          "DD * D": 0.99125,
+          "DD + D * D": 0.9975,
+          "(DD - DD) * D": 0.98125,
+          "DD * DD - DD": 0.895
+        }
+      },
+      "grpo-step-0240": {
+        "adapter": "checkpoints/12-11-23-57_C_sft-grpo-T131-fromT00-script-traces/grpo/step-0240",
+        "adapter_sha256": "a1ebc2b77153cc2aa79fa9be8d967131e9595973cf285b9f7228667511338007",
+        "pass_rate": 0.99,
+        "standard_error": 0.004859724015084299,
+        "all_correct": 292,
+        "below_half": 3,
+        "invalid": 2,
+        "finished": 1.0,
+        "templates": {
+          "DD + DD": 0.9825,
+          "DD - DD": 1.0,
+          "DD * D": 0.99875,
+          "DD + D * D": 0.9925,
+          "(DD - DD) * D": 0.99875,
+          "DD * DD - DD": 0.9675
+        }
+      },
+      "final": {
+        "same_as": "grpo-step-0240",
+        "adapter_sha256": "a1ebc2b77153cc2aa79fa9be8d967131e9595973cf285b9f7228667511338007"
+      }
+    }
+  },
+  "predictions": null
+}

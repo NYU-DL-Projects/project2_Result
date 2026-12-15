@@ -1,0 +1,198 @@
+{
+  "run_id": "12-05-18-53_F_prompt-generation-Q19-fromT56-products-g32-hot",
+  "checkpoint": "step-0100",
+  "parent": "12-05-17-30_C_sft-grpo-T56-fromT48-equations",
+  "source_hashes": {
+    "adapter_config.json": "0da756273f6767829fd3b776a8071722eb6e0c11c758862269539c8e65bf0b25",
+    "adapter_model.safetensors": "7bed763c9bb06d2cdbbf7daa5986933be02c5c331636ab20e2757980fcbe227f"
+  },
+  "gpu": "NVIDIA L4",
+  "threshold": 50,
+  "expressions": 250,
+  "split": "training only",
+  "split_sha256": "92bbf4ee9c7d9d25244faaa66736b13ef5ae4ca75ed1d79d22101e744e4ad791",
+  "ids": "Training split membership only; removed before generation.",
+  "verified_at": "2026-12-05T19:19:25.461956-05:00",
+  "metrics": {
+    "temp1": {
+      "8": {
+        "draws": 2000,
+        "draw_counts": {
+          "correct": 1320,
+          "both": 0,
+          "joint": 0,
+          "capped": 0,
+          "strict": 1993
+        },
+        "distinct": {
+          "correct": 186,
+          "both": 0,
+          "joint": 0
+        },
+        "distinct_texts_per_question": 1.976,
+        "distinct_parsed_finals_per_question": 1.976
+      },
+      "16": {
+        "draws": 4000,
+        "draw_counts": {
+          "correct": 2663,
+          "both": 1,
+          "joint": 0,
+          "capped": 0,
+          "strict": 3985
+        },
+        "distinct": {
+          "correct": 195,
+          "both": 1,
+          "joint": 0
+        },
+        "distinct_texts_per_question": 2.596,
+        "distinct_parsed_finals_per_question": 2.564
+      },
+      "32": {
+        "draws": 8000,
+        "draw_counts": {
+          "correct": 5317,
+          "both": 1,
+          "joint": 0,
+          "capped": 0,
+          "strict": 7957
+        },
+        "distinct": {
+          "correct": 205,
+          "both": 1,
+          "joint": 0
+        },
+        "distinct_texts_per_question": 3.488,
+        "distinct_parsed_finals_per_question": 3.388
+      }
+    },
+    "temp1p4": {
+      "8": {
+        "draws": 2000,
+        "draw_counts": {
+          "correct": 1203,
+          "both": 0,
+          "joint": 0,
+          "capped": 40,
+          "strict": 1867
+        },
+        "distinct": {
+          "correct": 193,
+          "both": 0,
+          "joint": 0
+        },
+        "distinct_texts_per_question": 2.928,
+        "distinct_parsed_finals_per_question": 2.764
+      },
+      "16": {
+        "draws": 4000,
+        "draw_counts": {
+          "correct": 2424,
+          "both": 0,
+          "joint": 0,
+          "capped": 72,
+          "strict": 3758
+        },
+        "distinct": {
+          "correct": 208,
+          "both": 0,
+          "joint": 0
+        },
+        "distinct_texts_per_question": 4.344,
+        "distinct_parsed_finals_per_question": 3.976
+      },
+      "32": {
+        "draws": 8000,
+        "draw_counts": {
+          "correct": 4861,
+          "both": 1,
+          "joint": 0,
+          "capped": 139,
+          "strict": 7554
+        },
+        "distinct": {
+          "correct": 215,
+          "both": 1,
+          "joint": 0
+        },
+        "distinct_texts_per_question": 6.432,
+        "distinct_parsed_finals_per_question": 5.6
+      }
+    }
+  },
+  "payload_sha256": {
+    "configs/12-05-18-53_F_prompt-generation-Q19-fromT56-products-g32-hot/run.json": "765ca384c110833bef784a13bc99977be6db681aa4b2f456ed5859826e370a87",
+    "evaluations/train/12-05-18-53_F_prompt-generation-Q19-fromT56-products-g32-hot/temp1.jsonl": "a58d1079960d68dfcd19d351aa219ad29f4dd365621edbacd1e5d91bd1ea2380",
+    "evaluations/train/12-05-18-53_F_prompt-generation-Q19-fromT56-products-g32-hot/temp1p4.jsonl": "bf87f2f3fea6a32b97062974ecf3a11042a4d63537ee321dfa55899c24c67e8d"
+  },
+  "notebook_sha256": "5c6ee54440165ecd139ca437a454a95afe65cece71b0c67258b97e8b82e27d06",
+  "worker_sha256": "e1b86118779ac00edc3b4145d3670ec92dcfe90564bf88b185840373664baaaf",
+  "evaluation": "Factor pairs in generated work only. No arithmetic scoring of intermediate values. Correct final uses the supplied course label and parser.",
+  "descriptive": {
+    "temp1": {
+      "expression_count_with_observed_split": 2,
+      "observed_split_and_correct": 1,
+      "additional_worded_both": 0,
+      "additional_worded_both_and_correct": 0,
+      "examples": {
+        "explicit_split": [
+          {
+            "expression": "97 * 99 - 19",
+            "completion": "99 = 90 + 9\n97 * 99 = 97 * (90 + 9) = 97 * 90 + 97 * 9 = 8730 + 873 = 9603\nFINAL: 9603",
+            "correct": false
+          },
+          {
+            "expression": "98 * 99 - 58",
+            "completion": "99 = 90 + 9\n98 * 99 = 9702\n9702 - 58 = 9644\nFINAL: 9644",
+            "correct": true
+          }
+        ],
+        "both_written_in_words": [],
+        "joint": [],
+        "both_wrong_final": [
+          {
+            "expression": "97 * 99 - 19",
+            "completion": "99 = 90 + 9\n97 * 99 = 97 * (90 + 9) = 97 * 90 + 97 * 9 = 8730 + 873 = 9603\nFINAL: 9603"
+          }
+        ]
+      }
+    },
+    "temp1p4": {
+      "expression_count_with_observed_split": 1,
+      "observed_split_and_correct": 0,
+      "additional_worded_both": 0,
+      "additional_worded_both_and_correct": 0,
+      "examples": {
+        "explicit_split": [
+          {
+            "expression": "97 * 99 - 19",
+            "completion": "99 = 90 + 9\n97 * 99 = 9403\n9403 - 19 = 9400\nFINAL: 9400",
+            "correct": false
+          },
+          {
+            "expression": "97 * 99 - 19",
+            "completion": "99 = 90 + 9\n97 * 99 = 9333\n9333 - 19 = 9314\nFINAL: 9314",
+            "correct": false
+          }
+        ],
+        "both_written_in_words": [],
+        "joint": [],
+        "both_wrong_final": [
+          {
+            "expression": "97 * 99 - 19",
+            "completion": "99 = 9 + 9\n97 * 99 = 97 * (9 + 9)\n= 97 * 9 + 97 * 9\n= 873 + 8\n= 881\n881 - 19 = 862\nFINAL: 862"
+          }
+        ]
+      }
+    }
+  },
+  "qualifying": 0,
+  "gate_passed": false,
+  "identical_first_8_to_original": 2000,
+  "scoring_recovery": {
+    "previous_error": "TypeError(\"object of type 'generator' has no len()\")",
+    "reused": "temp1.jsonl",
+    "sha256": "a58d1079960d68dfcd19d351aa219ad29f4dd365621edbacd1e5d91bd1ea2380"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "split": "validation",
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-12-06-13_C_sft-grpo-T133-fromT00-stable-grpo/predictions.csv",
+  "total": 300,
+  "errors": 2,
+  "by_template": {
+    "DD + DD": 0,
+    "DD - DD": 0,
+    "DD * D": 2,
+    "DD + D * D": 0,
+    "(DD - DD) * D": 0,
+    "DD * DD - DD": 0
+  },
+  "examples": [
+    {
+      "id": "validation_0057",
+      "template": "DD * D",
+      "difficulty": "medium",
+      "expression": "28 * 7",
+      "gold": 196,
+      "prediction": 296,
+      "invalid": false,
+      "tokens": 27,
+      "finished": true,
+      "completion": "28 * 7 = 140 + 56 = 296\nFINAL: 296"
+    },
+    {
+      "id": "validation_0205",
+      "template": "DD * D",
+      "difficulty": "medium",
+      "expression": "81 * 3",
+      "gold": 243,
+      "prediction": 267,
+      "invalid": false,
+      "tokens": 27,
+      "finished": true,
+      "completion": "81 * 3 = 240 + 27 = 267\nFINAL: 267"
+    }
+  ]
+}

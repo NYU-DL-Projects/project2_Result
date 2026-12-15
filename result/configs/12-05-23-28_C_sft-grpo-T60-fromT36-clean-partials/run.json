@@ -1,0 +1,546 @@
+{
+  "schema": 1,
+  "run_id": "12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials",
+  "kind": "training",
+  "group": "C",
+  "task": "T60",
+  "started_at": "2026-12-05T23:28:44.961686-05:00",
+  "from_task": "T36",
+  "seed": 42,
+  "source_run": "12-04-07-52_D_grpo-reward-sampling-T36-fromT21-provided-label",
+  "controls": [
+    "12-04-12-42_C_sft-grpo-T40-fromT39-partials"
+  ],
+  "control_seeds": {
+    "12-04-12-42_C_sft-grpo-T40-fromT39-partials": 42
+  },
+  "pending_control_tasks": [],
+  "notebook_feature": "",
+  "change": "clean-partials",
+  "parameter_overrides": {},
+  "settings": {
+    "sft_epochs": 1,
+    "steps": 374,
+    "rank": 1,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 3e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 16,
+    "accumulation": 4,
+    "group_size": 8,
+    "temperature": 1.0,
+    "beta": 0.0,
+    "training_tokens": 128,
+    "reward": "starter",
+    "sampling": "shuffled",
+    "prompt": "one_step_per_line",
+    "greedy_tokens": 128,
+    "max_prompt_length": 256,
+    "loss_type": "bnpo",
+    "epsilon_high": 0.28,
+    "scale_rewards": true,
+    "mask_truncated": false,
+    "pool": "outside_holdout",
+    "passes": 2,
+    "save_every": 25,
+    "mlp_rank": null
+  },
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "sft_run": "12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials",
+  "sft_settings": {
+    "epochs": 1,
+    "optimizer": "adamw_torch",
+    "lr": 2.5e-05,
+    "scheduler": "linear",
+    "warmup_steps": 0,
+    "microbatch": 8,
+    "accumulation": 1,
+    "effective_batch": 8,
+    "targets": "T39's uniform selection of verbatim T36 training rollouts without its arithmetic check, each DD * DD - DD trace replaced by a verbatim T36 partial-product draw (Q11 prompts and schedule); kept by final answer and surface structure only",
+    "updates": 60,
+    "examples": 480
+  },
+  "holdout": {
+    "file": "holdout.json",
+    "seed": 2026,
+    "per_template": 50,
+    "size": 300
+  },
+  "collection": {
+    "hard_questions": 68,
+    "q11_draws": 3120,
+    "q11_covered": 67,
+    "to_collect": [
+      "train_0565"
+    ],
+    "new_draws": {
+      "teacher": "12-04-07-52_D_grpo-reward-sampling-T36-fromT21-provided-label",
+      "teacher_sha256": "3357f4f78e74423d96cce71311c2d887cddb2c5b42e87f828666c0aec1fc1266",
+      "required": 1,
+      "covered": 0,
+      "missing": [
+        "train_0565"
+      ],
+      "rounds": [
+        {
+          "round": 1,
+          "mode": "generic",
+          "seed": 4200,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 2,
+          "mode": "operand-hint",
+          "seed": 4201,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 3,
+          "mode": "operand-hint",
+          "seed": 4202,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 4,
+          "mode": "operand-hint",
+          "seed": 4203,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 5,
+          "mode": "left-skeleton",
+          "seed": 4300,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 6,
+          "mode": "right-skeleton",
+          "seed": 4301,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 7,
+          "mode": "left-skeleton",
+          "seed": 4302,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 8,
+          "mode": "right-skeleton",
+          "seed": 4303,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 9,
+          "mode": "left-skeleton",
+          "seed": 4304,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 10,
+          "mode": "right-skeleton",
+          "seed": 4305,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 11,
+          "mode": "left-skeleton",
+          "seed": 4306,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 12,
+          "mode": "right-skeleton",
+          "seed": 4307,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 13,
+          "mode": "left-skeleton",
+          "seed": 4308,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 14,
+          "mode": "right-skeleton",
+          "seed": 4309,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 15,
+          "mode": "left-skeleton",
+          "seed": 4310,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 16,
+          "mode": "right-skeleton",
+          "seed": 4311,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 17,
+          "mode": "left-skeleton",
+          "seed": 4312,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 18,
+          "mode": "right-skeleton",
+          "seed": 4313,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 19,
+          "mode": "left-skeleton",
+          "seed": 4314,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 20,
+          "mode": "right-skeleton",
+          "seed": 4315,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 21,
+          "mode": "left-units",
+          "seed": 4400,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 22,
+          "mode": "right-units",
+          "seed": 4401,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 23,
+          "mode": "left-units",
+          "seed": 4402,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 24,
+          "mode": "right-units",
+          "seed": 4403,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 25,
+          "mode": "left-units",
+          "seed": 4404,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 26,
+          "mode": "right-units",
+          "seed": 4405,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 27,
+          "mode": "left-units",
+          "seed": 4406,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 28,
+          "mode": "right-units",
+          "seed": 4407,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 29,
+          "mode": "left-units",
+          "seed": 4408,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 30,
+          "mode": "right-units",
+          "seed": 4409,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 31,
+          "mode": "left-units",
+          "seed": 4410,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 32,
+          "mode": "right-units",
+          "seed": 4411,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 33,
+          "mode": "left-units",
+          "seed": 4412,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 34,
+          "mode": "right-units",
+          "seed": 4413,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 35,
+          "mode": "left-units",
+          "seed": 4414,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 36,
+          "mode": "right-units",
+          "seed": 4415,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 37,
+          "mode": "left-units",
+          "seed": 4416,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 38,
+          "mode": "right-units",
+          "seed": 4417,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 39,
+          "mode": "left-units",
+          "seed": 4418,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 40,
+          "mode": "right-units",
+          "seed": 4419,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 41,
+          "mode": "left-units",
+          "seed": 4420,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 42,
+          "mode": "right-units",
+          "seed": 4421,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 43,
+          "mode": "left-units",
+          "seed": 4422,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 44,
+          "mode": "right-units",
+          "seed": 4423,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 45,
+          "mode": "left-units",
+          "seed": 4424,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 46,
+          "mode": "right-units",
+          "seed": 4425,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 47,
+          "mode": "left-units",
+          "seed": 4426,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 48,
+          "mode": "right-units",
+          "seed": 4427,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 49,
+          "mode": "left-units",
+          "seed": 4428,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 50,
+          "mode": "right-units",
+          "seed": 4429,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 51,
+          "mode": "left-units",
+          "seed": 4430,
+          "questions": 1,
+          "covered": 0
+        },
+        {
+          "round": 52,
+          "mode": "right-units",
+          "seed": 4431,
+          "questions": 1,
+          "covered": 0
+        }
+      ],
+      "gate_passed": false
+    }
+  },
+  "sft_corpus": {
+    "rollouts": "12-04-07-52_D_grpo-reward-sampling-T36-fromT21-provided-label",
+    "selection": {
+      "arm": "uniform",
+      "eligible_rows": 1449,
+      "eligible_multiply_subtract": 199,
+      "unique_rows": 480,
+      "by_shape": {
+        "DD + D * D": 90,
+        "DD * D": 79,
+        "DD * DD - DD": 68,
+        "DD - DD": 90,
+        "(DD - DD) * D": 77,
+        "DD + DD": 76
+      },
+      "cap_per_question": 1,
+      "overlap_with_holdout": 0
+    },
+    "arithmetic_check": false,
+    "partial_products": 67,
+    "dropped_without_partial_product": [
+      "train_0565"
+    ],
+    "examples": 479,
+    "by_template": {
+      "DD + DD": 76,
+      "DD - DD": 90,
+      "DD * D": 79,
+      "DD + D * D": 90,
+      "(DD - DD) * D": 77,
+      "DD * DD - DD": 67
+    }
+  },
+  "reward_arm": "reference",
+  "predict_scripts": {
+    "evaluations/validation/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/sft/predictions.csv": "configs/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/group_model.py",
+    "evaluations/holdout/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/sft/predictions.csv": "configs/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/group_model.py",
+    "evaluations/holdout/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/grpo/step-0025/predictions.csv": "configs/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/group_model.py",
+    "evaluations/holdout/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/grpo/step-0050/predictions.csv": "configs/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/group_model.py",
+    "evaluations/holdout/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/grpo/step-0075/predictions.csv": "configs/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/group_model.py",
+    "evaluations/holdout/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/grpo/step-0100/predictions.csv": "configs/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/group_model.py",
+    "evaluations/holdout/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/grpo/step-0125/predictions.csv": "configs/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/group_model.py",
+    "evaluations/holdout/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/grpo/step-0150/predictions.csv": "configs/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/group_model.py",
+    "evaluations/holdout/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/grpo/step-0175/predictions.csv": "configs/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/group_model.py",
+    "evaluations/holdout/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/grpo/step-0200/predictions.csv": "configs/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/group_model.py",
+    "evaluations/holdout/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/grpo/step-0225/predictions.csv": "configs/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/group_model.py",
+    "evaluations/holdout/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/grpo/step-0250/predictions.csv": "configs/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/group_model.py",
+    "evaluations/holdout/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/grpo/step-0275/predictions.csv": "configs/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/group_model.py",
+    "evaluations/holdout/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/grpo/step-0300/predictions.csv": "configs/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/group_model.py",
+    "evaluations/holdout/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/grpo/step-0325/predictions.csv": "configs/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/group_model.py",
+    "evaluations/holdout/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/grpo/step-0350/predictions.csv": "configs/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/group_model.py",
+    "evaluations/holdout/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/grpo/step-0374/predictions.csv": "configs/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/group_model.py",
+    "evaluations/validation/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/predictions.csv": "configs/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/group_model.py"
+  },
+  "stages": [
+    {
+      "stage": "grpo",
+      "pool": {
+        "pool": 1500
+      },
+      "planned_steps": 374,
+      "steps": 374,
+      "prompt_groups": 2992,
+      "mixed_reward_groups": 166,
+      "mixed_reward_fraction": 0.05548128342245989,
+      "groups_with_correct_answer": 2943
+    }
+  ],
+  "selected_checkpoint": {
+    "stage": "grpo",
+    "checkpoint": "step-0250",
+    "path": "/content/drive/MyDrive/DL_Project2/result/checkpoints/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/grpo/step-0250",
+    "all": 0.9833333333333333,
+    "easy": 1.0,
+    "medium": 1.0,
+    "hard": 0.95,
+    "correct": 295,
+    "invalid": 0
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/predictions.csv",
+  "error_traces": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-05-23-28_C_sft-grpo-T60-fromT36-clean-partials/predictions.errors.json"
+}

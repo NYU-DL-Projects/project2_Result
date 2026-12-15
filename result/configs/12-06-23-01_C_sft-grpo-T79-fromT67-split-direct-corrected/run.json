@@ -1,0 +1,153 @@
+{
+  "run_id": "12-06-23-01_C_sft-grpo-T79-fromT67-split-direct-corrected",
+  "parent": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "data_run": "12-06-21-59_D_grpo-reward-sampling-Q24-fromT67-first-suffix-relaxed-q21",
+  "pairs_sha256": "3f72eb7088e4f6a70ea316e311a724440dbfba6fa22be903a296972118c10a61",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "lr": 1.5e-05,
+  "batch": 8,
+  "epochs": 2,
+  "seed": 42,
+  "train": 16,
+  "holdout_questions": 300,
+  "prompt": [
+    {
+      "role": "user",
+      "content": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line."
+    }
+  ],
+  "fit": {
+    "direct": {
+      "steps": 4,
+      "parameters": 549888,
+      "hashes": {
+        "adapter_config.json": "047a7d2ba3bbae33ee338259e146c24e3ffe0644d66498a312ce6d2ab5391a07",
+        "adapter_model.safetensors": "de07755e9d208916ad5c8b0bade0973a5f875ad581a2f9aae856082c4f3138fe"
+      }
+    },
+    "split": {
+      "steps": 4,
+      "parameters": 549888,
+      "hashes": {
+        "adapter_config.json": "047a7d2ba3bbae33ee338259e146c24e3ffe0644d66498a312ce6d2ab5391a07",
+        "adapter_model.safetensors": "f99881c9a64e1a9aaa621ec84a013522a4a3f234658ed2eab2f49fe2b6b6bad8"
+      }
+    }
+  },
+  "holdout": {
+    "direct": {
+      "(DD - DD) * D": {
+        "exact": 48,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 0,
+        "capped": 0
+      },
+      "DD * D": {
+        "exact": 21,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 2,
+        "capped": 0
+      },
+      "DD * DD - DD": {
+        "exact": 29,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 0,
+        "capped": 0
+      },
+      "DD + D * D": {
+        "exact": 20,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 0,
+        "capped": 0
+      },
+      "DD + DD": {
+        "exact": 0,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 1,
+        "capped": 0
+      },
+      "DD - DD": {
+        "exact": 4,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 0,
+        "capped": 0
+      }
+    },
+    "split": {
+      "(DD - DD) * D": {
+        "exact": 22,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "DD * D": {
+        "exact": 1,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 8,
+        "capped": 0
+      },
+      "DD * DD - DD": {
+        "exact": 29,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 1,
+        "capped": 0
+      },
+      "DD + D * D": {
+        "exact": 16,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 8,
+        "capped": 0
+      },
+      "DD + DD": {
+        "exact": 7,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 0,
+        "capped": 0
+      },
+      "DD - DD": {
+        "exact": 8,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 0,
+        "capped": 0
+      }
+    }
+  },
+  "frozen_baseline": "12-06-22-13_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-q21",
+  "parent_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line. To multiply two two-digit numbers, split the second number into tens and ones, multiply by each part, then add the partial products.",
+  "original_pair_gate_waived": true,
+  "do_sample": false,
+  "num_beams": 1,
+  "max_new_tokens": 128,
+  "stage": "complete",
+  "updated_at": "2026-12-07T04:08:19.317748+00:00"
+}

@@ -1,0 +1,328 @@
+{
+  "run_id": "12-07-03-13_D_grpo-reward-sampling-T89-fromT87-mixed-opening",
+  "parent": "12-07-02-47_D_grpo-reward-sampling-T87-fromT86-opening-credit",
+  "source": "first-choice/step-0030",
+  "source_hashes": {
+    "adapter_config.json": "7423000fd04d671c89c5a3c4434c01b6506cc7edfc7a89b5953e5cbdfb5a191b",
+    "adapter_model.safetensors": "c5a65429773645dc47e4853ae41cac339ae5efb9e6b0a5d150833c81957fe3ca"
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "parent_training_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "question_seed": 8801,
+  "train_seed": 223,
+  "counts": {
+    "DD + DD": 12,
+    "DD - DD": 12,
+    "DD * D": 12,
+    "DD + D * D": 12,
+    "(DD - DD) * D": 12,
+    "DD * DD - DD": 60
+  },
+  "arms": [
+    "control",
+    "tens-place"
+  ],
+  "steps": 30,
+  "group_size": 8,
+  "temperature": 1,
+  "beta": 0,
+  "learning_rate": 1e-05,
+  "max_prompt_length": 512,
+  "longest_prompt": 269,
+  "max_new_tokens": 128,
+  "train_guidance": "4 guided and 4 native first-zero choices per G8, common guided punctuation",
+  "decoding": "unconstrained single-pass greedy",
+  "protocol": "Use the original T88 panel, source and seed. In each G8 group the first four draws use T87 opening guidance. The other four use native odds for the first zero. Both use the same punctuation guidance, no token is forced, and shuffled GRPO replay uses the recorded policy for each draw. Both arms retain the 16-fold opening gradient and 2.00 correct-linked reward. Only the treatment adds the T88 penalty of -0.75 on wrong finals with a written unscaled tens/ones pair. Start updates only if four of 16 fresh groups materially demote an offending draw by at least 0.10 scaled advantage, at least one preference changes, every correct final outranks wrong finals, and 12 of 16 groups retain a correct linked split. Compare all 300 unconstrained greedy development outputs, missing-zero failures and correct nontrivial linked splits. Recheck both endpoints using the original guided sampler on 16 reference questions excluded from updates. Confirm the best development endpoint once on official validation if it exceeds 282/300. Break ties by correct linked finals, hard accuracy and then control.",
+  "fit": {
+    "control": {
+      "seconds": 211.84028010800102,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "6a684e113a5757e73716eea7e22a68cca818c44623991bf7df5984274b7f1c38",
+        "adapter_model.safetensors": "af0ca29c4c1bce53b45fc0310bd9abd11303af3b90d584d57c7eb47e15f89a3c"
+      },
+      "branch_sampling": {
+        "zero_guided": {
+          "events": 221,
+          "sum_native_probability": 211.12076085805893,
+          "sum_sampling_probability": 212.5570073723793
+        },
+        "zero_native": {
+          "events": 222,
+          "sum_native_probability": 212.63122153282166,
+          "sum_sampling_probability": 212.63122153282166
+        },
+        "equals": {
+          "events": 423,
+          "sum_native_probability": 245.0131883174181,
+          "sum_sampling_probability": 392.4253621697426
+        },
+        "space": {
+          "events": 395,
+          "sum_native_probability": 394.99857676029205,
+          "sum_sampling_probability": 388.88081139326096
+        },
+        "replayed_zero_events": {
+          "native": 222,
+          "guided": 221
+        },
+        "first_choice_gradient": {
+          "backward_calls": 56,
+          "positions": 443
+        }
+      }
+    },
+    "tens-place": {
+      "seconds": 210.29891266200138,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "6a684e113a5757e73716eea7e22a68cca818c44623991bf7df5984274b7f1c38",
+        "adapter_model.safetensors": "bcc362df8bc8fca46baef0bebf486c30399782ea62115e21716eb4f7c23f13c7"
+      },
+      "branch_sampling": {
+        "zero_guided": {
+          "events": 220,
+          "sum_native_probability": 207.97657752037048,
+          "sum_sampling_probability": 211.22102785110474
+        },
+        "zero_native": {
+          "events": 221,
+          "sum_native_probability": 209.39417070150375,
+          "sum_sampling_probability": 209.39417070150375
+        },
+        "equals": {
+          "events": 423,
+          "sum_native_probability": 248.32427859306335,
+          "sum_sampling_probability": 392.73866206407547
+        },
+        "space": {
+          "events": 395,
+          "sum_native_probability": 394.9984129667282,
+          "sum_sampling_probability": 388.8400514125824
+        },
+        "replayed_zero_events": {
+          "native": 221,
+          "guided": 220
+        },
+        "first_choice_gradient": {
+          "backward_calls": 56,
+          "positions": 441
+        }
+      }
+    }
+  },
+  "metrics": {
+    "control": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 49,
+        "invalid": 1,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 49,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 48,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 43,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 43
+      }
+    },
+    "tens-place": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 44,
+        "invalid": 1,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 49,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 47,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 43,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 43
+      }
+    }
+  },
+  "target": {
+    "control": {
+      "questions": 50,
+      "correct": 43,
+      "correct_linked": 43,
+      "linked": 50,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 47,
+      "both": 47,
+      "summed": 47
+    },
+    "tens-place": {
+      "questions": 50,
+      "correct": 43,
+      "correct_linked": 43,
+      "linked": 50,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 47,
+      "both": 47,
+      "summed": 47
+    }
+  },
+  "retention_run": "12-07-02-26_D_grpo-reward-sampling-T85-fromT84-branch-odds",
+  "retention": {
+    "control": {
+      "groups": 16,
+      "draws": 128,
+      "changed_draws": 3,
+      "changed_preference_groups": 1,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "seed": 8513,
+      "branch_sampling": {
+        "zero": {
+          "events": 127,
+          "sum_native_probability": 126.93243479728699,
+          "sum_sampling_probability": 123.49737852811813
+        },
+        "equals": {
+          "events": 120,
+          "sum_native_probability": 103.0895202755928,
+          "sum_sampling_probability": 112.85857659578323
+        },
+        "space": {
+          "events": 113,
+          "sum_native_probability": 112.99991703033447,
+          "sum_sampling_probability": 111.48183959722519
+        }
+      }
+    },
+    "tens-place": {
+      "groups": 16,
+      "draws": 128,
+      "changed_draws": 3,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "seed": 8513,
+      "branch_sampling": {
+        "zero": {
+          "events": 128,
+          "sum_native_probability": 127.92317867279053,
+          "sum_sampling_probability": 124.41830492019653
+        },
+        "equals": {
+          "events": 122,
+          "sum_native_probability": 111.23390173912048,
+          "sum_sampling_probability": 115.12843698263168
+        },
+        "space": {
+          "events": 113,
+          "sum_native_probability": 112.99992072582245,
+          "sum_sampling_probability": 111.4956322312355
+        }
+      }
+    }
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-07T08:26:53.955145+00:00",
+  "reward_screen": {
+    "groups": 16,
+    "draws": 128,
+    "changed_draws": 22,
+    "changed_preference_groups": 7,
+    "meaningful_groups": 0,
+    "exact_priority_violations": 0,
+    "seed": 8513,
+    "branch_sampling": {
+      "zero_guided": {
+        "events": 63,
+        "sum_native_probability": 39.773654103279114,
+        "sum_sampling_probability": 58.4719455242157
+      },
+      "zero_native": {
+        "events": 63,
+        "sum_native_probability": 40.096882939338684,
+        "sum_sampling_probability": 40.096882939338684
+      },
+      "equals": {
+        "events": 101,
+        "sum_native_probability": 34.79832507669926,
+        "sum_sampling_probability": 92.70396763086319
+      },
+      "space": {
+        "events": 90,
+        "sum_native_probability": 89.99881517887115,
+        "sum_sampling_probability": 88.27909678220749
+      }
+    },
+    "passed": true,
+    "demotion_groups": 8,
+    "correct_linked_questions": 16
+  },
+  "groups_generated": 120
+}

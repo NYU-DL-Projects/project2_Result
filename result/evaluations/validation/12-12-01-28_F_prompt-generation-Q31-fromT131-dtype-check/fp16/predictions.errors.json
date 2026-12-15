@@ -1,0 +1,40 @@
+{
+  "split": "validation",
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-12-01-28_F_prompt-generation-Q31-fromT131-dtype-check/fp16/predictions.csv",
+  "total": 300,
+  "errors": 2,
+  "by_template": {
+    "DD + DD": 0,
+    "DD - DD": 0,
+    "DD * D": 0,
+    "DD + D * D": 1,
+    "(DD - DD) * D": 0,
+    "DD * DD - DD": 1
+  },
+  "examples": [
+    {
+      "id": "validation_0183",
+      "template": "DD + D * D",
+      "difficulty": "medium",
+      "expression": "57 + 4 * 8",
+      "gold": 89,
+      "prediction": 99,
+      "invalid": false,
+      "tokens": 26,
+      "finished": true,
+      "completion": "4 * 8 = 32\n57 + 32 = 99\nFINAL: 99"
+    },
+    {
+      "id": "validation_0268",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "27 * 71 - 58",
+      "gold": 1859,
+      "prediction": 1459,
+      "invalid": false,
+      "tokens": 107,
+      "finished": true,
+      "completion": "27 * 70 = 1400 + 490 = 1490\n27 * 1 = 20 + 7 = 27\n1490 + 27 = 1517\n1517 = 1400 + 117\n117 - 58 = 59\n1400 + 59 = 1459\nFINAL: 1459"
+    }
+  ]
+}

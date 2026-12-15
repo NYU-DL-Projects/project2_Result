@@ -1,0 +1,23 @@
+{
+  "source": "12-04-12-42_C_sft-grpo-T40-fromT39-partials",
+  "checkpoint": "step-0275",
+  "adapter_sha256": "a4b714832ca3518f6bd73ecb83ddbbd8750193b8d487def54e09f63ee120fd6e",
+  "base": "Qwen/Qwen2.5-0.5B-Instruct",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "base_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+  "device": "mps",
+  "dtype": "bf16",
+  "torch": "2.7.1",
+  "transformers": "4.52.4",
+  "peft": "0.15.2",
+  "batch": 8,
+  "max_new_tokens": 128,
+  "do_sample": false,
+  "num_beams": 1,
+  "prompts": [
+    "one_step_per_line",
+    "split_multiplication",
+    "finish_operations"
+  ],
+  "rule": "A candidate must gain at least two correct holdout answers, solve at least as many multiply\u2013subtract questions and produce no additional invalid answers. Pick the highest eligible overall score. Ties follow the listed prompt order. Otherwise keep the control."
+}

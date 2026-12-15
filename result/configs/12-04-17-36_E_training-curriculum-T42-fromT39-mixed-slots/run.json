@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "run_id": "12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots",
+  "kind": "training",
+  "group": "E",
+  "task": "T42",
+  "started_at": "2026-12-04T17:36:29.215546-05:00",
+  "from_task": "T39",
+  "seed": 42,
+  "source_run": "12-04-10-15_C_sft-grpo-T38-fromT36-uniform",
+  "controls": [
+    "12-04-10-15_C_sft-grpo-T38-fromT36-uniform"
+  ],
+  "control_seeds": {
+    "12-04-10-15_C_sft-grpo-T38-fromT36-uniform": 42
+  },
+  "pending_control_tasks": [],
+  "notebook_feature": "",
+  "change": "mixed-slots",
+  "parameter_overrides": {},
+  "settings": {
+    "sft_epochs": 1,
+    "steps": 374,
+    "rank": 1,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 3e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 16,
+    "accumulation": 4,
+    "group_size": 8,
+    "temperature": 1.0,
+    "beta": 0.0,
+    "training_tokens": 128,
+    "reward": "starter",
+    "sampling": "shuffled",
+    "prompt": "one_step_per_line",
+    "greedy_tokens": 128,
+    "max_prompt_length": 256,
+    "loss_type": "bnpo",
+    "epsilon_high": 0.28,
+    "scale_rewards": true,
+    "mask_truncated": false,
+    "pool": "outside_holdout",
+    "passes": 2,
+    "save_every": 25,
+    "mlp_rank": null
+  },
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "sft_run": "12-04-10-15_C_sft-grpo-T38-fromT36-uniform",
+  "initial_sft_run": "12-04-10-15_C_sft-grpo-T38-fromT36-uniform",
+  "reward_arm": "reference",
+  "prompt_order_seed": 42,
+  "sft_adapter_file_sha256": "94e029aa571ddd6676fb76f43e6c031b9989a3120f17ceabed08de74313d4965",
+  "holdout": {
+    "file": "holdout.json",
+    "seed": 2026,
+    "per_template": 50,
+    "size": 300
+  },
+  "sampling_design": {
+    "mixed_ids": 118,
+    "reserved_per_update": 2,
+    "source": "12-04-10-15_C_sft-grpo-T38-fromT36-uniform",
+    "updates": 374
+  },
+  "stages": [
+    {
+      "stage": "grpo",
+      "pool": {
+        "pool": 1500
+      },
+      "planned_steps": 374,
+      "steps": 374,
+      "prompt_groups": 2992,
+      "mixed_reward_groups": 367,
+      "mixed_reward_fraction": 0.12266042780748664,
+      "groups_with_correct_answer": 2792
+    }
+  ],
+  "predict_scripts": {
+    "evaluations/holdout/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/grpo/step-0025/predictions.csv": "configs/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/group_model.py",
+    "evaluations/holdout/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/grpo/step-0050/predictions.csv": "configs/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/group_model.py",
+    "evaluations/holdout/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/grpo/step-0075/predictions.csv": "configs/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/group_model.py",
+    "evaluations/holdout/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/grpo/step-0100/predictions.csv": "configs/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/group_model.py",
+    "evaluations/holdout/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/grpo/step-0125/predictions.csv": "configs/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/group_model.py",
+    "evaluations/holdout/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/grpo/step-0150/predictions.csv": "configs/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/group_model.py",
+    "evaluations/holdout/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/grpo/step-0175/predictions.csv": "configs/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/group_model.py",
+    "evaluations/holdout/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/grpo/step-0200/predictions.csv": "configs/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/group_model.py",
+    "evaluations/holdout/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/grpo/step-0225/predictions.csv": "configs/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/group_model.py",
+    "evaluations/holdout/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/grpo/step-0250/predictions.csv": "configs/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/group_model.py",
+    "evaluations/holdout/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/grpo/step-0275/predictions.csv": "configs/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/group_model.py",
+    "evaluations/holdout/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/grpo/step-0300/predictions.csv": "configs/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/group_model.py",
+    "evaluations/holdout/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/grpo/step-0325/predictions.csv": "configs/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/group_model.py",
+    "evaluations/holdout/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/grpo/step-0350/predictions.csv": "configs/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/group_model.py",
+    "evaluations/holdout/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/grpo/step-0374/predictions.csv": "configs/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/group_model.py",
+    "evaluations/validation/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/predictions.csv": "configs/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/group_model.py"
+  },
+  "selected_checkpoint": {
+    "stage": "grpo",
+    "checkpoint": "step-0100",
+    "path": "/content/drive/MyDrive/DL_Project2/result/checkpoints/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/grpo/step-0100",
+    "all": 0.9333333333333333,
+    "easy": 1.0,
+    "medium": 0.98,
+    "hard": 0.82,
+    "correct": 280,
+    "invalid": 0
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/predictions.csv",
+  "error_traces": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-04-17-36_E_training-curriculum-T42-fromT39-mixed-slots/predictions.errors.json"
+}

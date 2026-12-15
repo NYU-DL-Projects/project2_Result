@@ -1,0 +1,225 @@
+{
+  "run_id": "12-06-20-09_C_sft-grpo-T79-fromT67-split-direct",
+  "gpu": "NVIDIA L4",
+  "source": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups/distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "training_data": "12-06-19-57_D_grpo-reward-sampling-Q24-fromT67-first-suffix",
+  "pair_manifest_sha256": "8c43166fda7aac17e7848f90243554f8c61334a1849aaac0218d13ab6caeb200",
+  "training_questions": 49,
+  "matched_steps": 14,
+  "identical_order_both_epochs": true,
+  "greedy_holdout_questions": 50,
+  "holdout": {
+    "parent": {
+      "exact": 3,
+      "linked": 0,
+      "linked_correct": 0,
+      "both": 0,
+      "invalid": 44,
+      "capped": 40
+    },
+    "direct": {
+      "exact": 15,
+      "linked": 0,
+      "linked_correct": 0,
+      "both": 0,
+      "invalid": 6,
+      "capped": 0
+    },
+    "split": {
+      "exact": 0,
+      "linked": 0,
+      "linked_correct": 0,
+      "both": 0,
+      "invalid": 30,
+      "capped": 31
+    }
+  },
+  "failure_profile": {
+    "parent": {
+      "missing_or_invalid_final": 44,
+      "parsed_wrong_final": 3,
+      "all_misses": 47
+    },
+    "direct": {
+      "missing_or_invalid_final": 6,
+      "parsed_wrong_final": 29,
+      "all_misses": 35
+    },
+    "split": {
+      "missing_or_invalid_final": 30,
+      "parsed_wrong_final": 20,
+      "all_misses": 50
+    }
+  },
+  "paired": {
+    "parent_to_direct": {
+      "gained": 13,
+      "lost": 1,
+      "both_correct": 2,
+      "both_wrong": 34
+    },
+    "parent_to_split": {
+      "gained": 0,
+      "lost": 3,
+      "both_correct": 0,
+      "both_wrong": 47
+    },
+    "direct_to_split": {
+      "gained": 0,
+      "lost": 15,
+      "both_correct": 0,
+      "both_wrong": 35
+    }
+  },
+  "fit": {
+    "direct": {
+      "steps": 14,
+      "parameters": 549888,
+      "hashes": {
+        "adapter_config.json": "f6ab03ee7125637e777941b3a55c73d274f9f861bd28724a59c5ab5c1a3ccb91",
+        "adapter_model.safetensors": "01ce9525c62944108ba92a4da12deb5c0149f8740694675f72477e2aad10ee9b"
+      }
+    },
+    "split": {
+      "steps": 14,
+      "parameters": 549888,
+      "hashes": {
+        "adapter_config.json": "f6ab03ee7125637e777941b3a55c73d274f9f861bd28724a59c5ab5c1a3ccb91",
+        "adapter_model.safetensors": "52e972375cc0b63c7068e369b78c59708d10bd424331325a6e0cb9b60edf9709"
+      }
+    }
+  },
+  "numeric_checks": "Only supplied final labels",
+  "noncheckpoint_artifacts": {
+    "configs/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/run.json": {
+      "sha256": "3ce6ab0da5963e6854909d6dde30246ef89c5f6c965feb100ce41eebe0378796",
+      "size": 2546
+    },
+    "configs/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/questions.json": {
+      "sha256": "55936986f54f5b32fadbbe8598b48e14bc97c9c2cd353f857ea63cd44e2423e7",
+      "size": 1821
+    },
+    "logs/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/direct.jsonl": {
+      "sha256": "a8341c02ea8e6705c18c0e61d6e14343070e9f5bf9de03065abbf981def9fc1c",
+      "size": 2621
+    },
+    "logs/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/split.jsonl": {
+      "sha256": "ff7c4248f5e48a5d3795f1572b4631b349a91c979c9061a5b157931810a58dbd",
+      "size": 2631
+    },
+    "evaluations/holdout/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/parent/predictions.csv": {
+      "sha256": "d7c66e0b1ecd17e8d98bae8e4be908af0bb42bfbdef2717bee97df2050cbce16",
+      "size": 991
+    },
+    "evaluations/holdout/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/parent/predictions.jsonl": {
+      "sha256": "2478a40821d2acf9500f12cb0d64b2ffa5aee24cae7ab4323088e3f683569338",
+      "size": 21630
+    },
+    "evaluations/holdout/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/direct/predictions.csv": {
+      "sha256": "4904ff019af7f4aefcbae52d894bfca096c6b80d98c7e5abca3c93aff56d20cc",
+      "size": 872
+    },
+    "evaluations/holdout/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/direct/predictions.jsonl": {
+      "sha256": "fc34d187753132ce0694f948a0140cba522c27bee9f6f318eda5262e2acd46b8",
+      "size": 9833
+    },
+    "evaluations/holdout/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/split/predictions.csv": {
+      "sha256": "c4572f537abda004fedd0d2c6f771f3be3e87c3aa4915792b10bf7062dce3696",
+      "size": 935
+    },
+    "evaluations/holdout/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/split/predictions.jsonl": {
+      "sha256": "a587b92e48c1ac8ba383dfb23d34339a81572ff6932bb940c29ebdd11f1ada95",
+      "size": 18672
+    }
+  },
+  "drive_metadata": {
+    "checkpoints/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/split/adapter/adapter_config.json": {
+      "id": "1rWhbd_Fk7x8LMTNr_J8W3bCl188iYbCX",
+      "name": "adapter_config.json",
+      "size": 946,
+      "sha256": "f6ab03ee7125637e777941b3a55c73d274f9f861bd28724a59c5ab5c1a3ccb91"
+    },
+    "checkpoints/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/split/adapter/adapter_model.safetensors": {
+      "id": "1XjsTpvsyF6OxLVeGmekkfYz41fc6iwfB",
+      "name": "adapter_model.safetensors",
+      "size": 2242680,
+      "sha256": "52e972375cc0b63c7068e369b78c59708d10bd424331325a6e0cb9b60edf9709"
+    },
+    "checkpoints/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/direct/adapter/adapter_config.json": {
+      "id": "1M8UlAJBMpUZPFboZvio9AW96bNXsaS3r",
+      "name": "adapter_config.json",
+      "size": 946,
+      "sha256": "f6ab03ee7125637e777941b3a55c73d274f9f861bd28724a59c5ab5c1a3ccb91"
+    },
+    "checkpoints/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/direct/adapter/adapter_model.safetensors": {
+      "id": "1ATNFPi9eM1WSYepVQZIaOUPZtwmOaZ7j",
+      "name": "adapter_model.safetensors",
+      "size": 2242680,
+      "sha256": "01ce9525c62944108ba92a4da12deb5c0149f8740694675f72477e2aad10ee9b"
+    },
+    "evaluations/holdout/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/split/predictions.jsonl": {
+      "id": "1Dn-fH0ErS7QrO74cWAdQGilOOTz7MDmm",
+      "name": "predictions.jsonl",
+      "size": 18672,
+      "sha256": "a587b92e48c1ac8ba383dfb23d34339a81572ff6932bb940c29ebdd11f1ada95"
+    },
+    "evaluations/holdout/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/split/predictions.csv": {
+      "id": "1ph4JrBrBBJsT6u-08cXOOH3n9jjeCqnt",
+      "name": "predictions.csv",
+      "size": 935,
+      "sha256": "c4572f537abda004fedd0d2c6f771f3be3e87c3aa4915792b10bf7062dce3696"
+    },
+    "evaluations/holdout/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/direct/predictions.jsonl": {
+      "id": "12RHDe4aS9qzQjeEWytGdcFGFi7-QD1An",
+      "name": "predictions.jsonl",
+      "size": 9833,
+      "sha256": "fc34d187753132ce0694f948a0140cba522c27bee9f6f318eda5262e2acd46b8"
+    },
+    "evaluations/holdout/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/direct/predictions.csv": {
+      "id": "1_wsP3gDrqf8lUS7LWTGYUA1y3a5NtXHu",
+      "name": "predictions.csv",
+      "size": 872,
+      "sha256": "4904ff019af7f4aefcbae52d894bfca096c6b80d98c7e5abca3c93aff56d20cc"
+    },
+    "evaluations/holdout/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/parent/predictions.jsonl": {
+      "id": "1dpOOqInm3z5lMy8JgwZvR7SLFrYQZdHa",
+      "name": "predictions.jsonl",
+      "size": 21630,
+      "sha256": "2478a40821d2acf9500f12cb0d64b2ffa5aee24cae7ab4323088e3f683569338"
+    },
+    "evaluations/holdout/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/parent/predictions.csv": {
+      "id": "1nJWPs1FiYTq2t3IbbvxJkdXasoFLWPKl",
+      "name": "predictions.csv",
+      "size": 991,
+      "sha256": "d7c66e0b1ecd17e8d98bae8e4be908af0bb42bfbdef2717bee97df2050cbce16"
+    },
+    "logs/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/split.jsonl": {
+      "id": "1pUJCE7SZ2bHWmYGizGD6e70TjkKw1EfI",
+      "name": "split.jsonl",
+      "size": 2631,
+      "sha256": "ff7c4248f5e48a5d3795f1572b4631b349a91c979c9061a5b157931810a58dbd"
+    },
+    "logs/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/direct.jsonl": {
+      "id": "1WKrX5J0lvE0tSxIBB_3PuUTFPC7x3rqM",
+      "name": "direct.jsonl",
+      "size": 2621,
+      "sha256": "a8341c02ea8e6705c18c0e61d6e14343070e9f5bf9de03065abbf981def9fc1c"
+    },
+    "configs/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/run.json": {
+      "id": "1mXtz0PsjUycWv4JYb8x0twX4qY2U9DqW",
+      "name": "run.json",
+      "size": 2546,
+      "sha256": "3ce6ab0da5963e6854909d6dde30246ef89c5f6c965feb100ce41eebe0378796"
+    },
+    "configs/12-06-20-09_C_sft-grpo-T79-fromT67-split-direct/questions.json": {
+      "id": "1i7q95s5wR_QduZfFZHQ4YnMn00jLc_BR",
+      "name": "questions.json",
+      "size": 1821,
+      "sha256": "55936986f54f5b32fadbbe8598b48e14bc97c9c2cd353f857ea63cd44e2423e7"
+    }
+  }
+}

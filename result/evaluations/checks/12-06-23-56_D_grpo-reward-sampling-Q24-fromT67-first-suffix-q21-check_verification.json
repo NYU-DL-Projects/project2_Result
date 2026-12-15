@@ -1,0 +1,6033 @@
+{
+  "run_id": "12-06-23-56_D_grpo-reward-sampling-Q24-fromT67-first-suffix-q21-check",
+  "gpu": "NVIDIA L4",
+  "parent": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "ordered_ids_verified": 300,
+  "panel": "development holdout",
+  "greedy": {
+    "num_beams": 1,
+    "do_sample": false,
+    "max_new_tokens": 128
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "inputs": {
+    "corrected_q21": {
+      "run_id": "12-06-22-13_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-q21",
+      "prediction_sha256": "de01cd45dc95f6ccb2198a85b8e939c53ea8148675ce623531db5b278950ad23",
+      "prompt_sha256": "f58f0c60ca1389d6c054a14c22a758c23df51788e12a5efa54e4c8320378c45e"
+    },
+    "two_way": {
+      "run_id": "12-06-23-47_D_grpo-reward-sampling-Q24-fromT67-first-suffix-two-way",
+      "prediction_sha256": "f2f4ed3c64817e7ca5e61004b8b471557b0b14d138d5ad97703505f433495bc8",
+      "prompt_sha256": "72f2a9982c9884b9de51bdd4ba10865756950ffb4d667afaeb4896fd295b7336"
+    },
+    "q21_check": {
+      "run_id": "12-06-23-56_D_grpo-reward-sampling-Q24-fromT67-first-suffix-q21-check",
+      "prediction_sha256": "f3bc1992357ac1906495d4ab7b3324df0db6442a71e76484a7356b589514f957",
+      "prompt_sha256": "68f1790faf3fe18ad0b5bd505592ebdafd17c10de5d9e90511a3c3421b0e19d3"
+    }
+  },
+  "scores": {
+    "corrected_q21": {
+      "exact": 153,
+      "by_template": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 19,
+          "invalid": 1,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 29,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 9,
+          "invalid": 20,
+          "capped": 3,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 34,
+          "invalid": 1,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 34,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 28,
+          "invalid": 2,
+          "capped": 0,
+          "linked_correct": 0
+        }
+      },
+      "invalid": 24,
+      "cap": 3,
+      "bare": 0,
+      "multiply_subtract": {
+        "exact": 28,
+        "invalid": 2,
+        "methods": {
+          "direct_only": 50
+        },
+        "median_tokens": 51.5,
+        "conditional_resolution": null,
+        "both": 0,
+        "disagree": 0,
+        "retry": 0,
+        "resolved": 0,
+        "fallback": 0,
+        "cap": 0
+      }
+    },
+    "two_way": {
+      "exact": 166,
+      "by_template": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 49,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 49,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 13,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 4,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 1,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        }
+      },
+      "invalid": 0,
+      "cap": 0,
+      "bare": 300,
+      "multiply_subtract": {
+        "exact": 1,
+        "invalid": 0,
+        "methods": {
+          "bare_final": 50
+        },
+        "median_tokens": 8.0,
+        "conditional_resolution": null,
+        "both": 0,
+        "disagree": 0,
+        "retry": 0,
+        "resolved": 0,
+        "fallback": 0,
+        "cap": 0
+      }
+    },
+    "q21_check": {
+      "exact": 165,
+      "by_template": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 36,
+          "invalid": 10,
+          "capped": 2,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 33,
+          "invalid": 5,
+          "capped": 6,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 12,
+          "invalid": 12,
+          "capped": 1,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 17,
+          "invalid": 1,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 40,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 27,
+          "invalid": 2,
+          "capped": 0,
+          "linked_correct": 0
+        }
+      },
+      "invalid": 30,
+      "cap": 9,
+      "bare": 0,
+      "multiply_subtract": {
+        "exact": 27,
+        "invalid": 2,
+        "methods": {
+          "direct_only": 50
+        },
+        "median_tokens": 56.0,
+        "conditional_resolution": null,
+        "both": 0,
+        "disagree": 0,
+        "retry": 0,
+        "resolved": 0,
+        "fallback": 0,
+        "cap": 0
+      }
+    }
+  },
+  "paired": {
+    "corrected_q21": {
+      "all": {
+        "fixed": [
+          "train_0068",
+          "train_0071",
+          "train_0095",
+          "train_0149",
+          "train_0190",
+          "train_0193",
+          "train_0254",
+          "train_0325",
+          "train_0345",
+          "train_0359",
+          "train_0389",
+          "train_0427",
+          "train_0438",
+          "train_0478",
+          "train_0572",
+          "train_0576",
+          "train_0580",
+          "train_0584",
+          "train_0598",
+          "train_0654",
+          "train_0663",
+          "train_0699",
+          "train_0755",
+          "train_0784",
+          "train_0793",
+          "train_0832",
+          "train_0855",
+          "train_0872",
+          "train_0915",
+          "train_0959",
+          "train_1002",
+          "train_1094",
+          "train_1119",
+          "train_1254",
+          "train_1295",
+          "train_1305",
+          "train_1324",
+          "train_1338",
+          "train_1392",
+          "train_1407",
+          "train_1426",
+          "train_1430",
+          "train_1434",
+          "train_1527",
+          "train_1544",
+          "train_1573",
+          "train_1584",
+          "train_1604",
+          "train_1635",
+          "train_1651",
+          "train_1672",
+          "train_1688",
+          "train_1701",
+          "train_1711",
+          "train_1725",
+          "train_1730",
+          "train_1739",
+          "train_1762",
+          "train_1771",
+          "train_1788"
+        ],
+        "lost": [
+          "train_0012",
+          "train_0049",
+          "train_0081",
+          "train_0128",
+          "train_0132",
+          "train_0140",
+          "train_0180",
+          "train_0217",
+          "train_0247",
+          "train_0279",
+          "train_0379",
+          "train_0413",
+          "train_0429",
+          "train_0501",
+          "train_0543",
+          "train_0577",
+          "train_0639",
+          "train_0666",
+          "train_0742",
+          "train_0753",
+          "train_0781",
+          "train_0875",
+          "train_0928",
+          "train_0984",
+          "train_1028",
+          "train_1051",
+          "train_1084",
+          "train_1139",
+          "train_1287",
+          "train_1334",
+          "train_1343",
+          "train_1353",
+          "train_1361",
+          "train_1377",
+          "train_1394",
+          "train_1424",
+          "train_1473",
+          "train_1475",
+          "train_1477",
+          "train_1490",
+          "train_1539",
+          "train_1560",
+          "train_1603",
+          "train_1661",
+          "train_1724",
+          "train_1743",
+          "train_1747",
+          "train_1760"
+        ],
+        "both_correct": [
+          "train_0008",
+          "train_0017",
+          "train_0019",
+          "train_0051",
+          "train_0074",
+          "train_0087",
+          "train_0094",
+          "train_0114",
+          "train_0118",
+          "train_0175",
+          "train_0219",
+          "train_0227",
+          "train_0295",
+          "train_0332",
+          "train_0336",
+          "train_0342",
+          "train_0351",
+          "train_0385",
+          "train_0395",
+          "train_0397",
+          "train_0401",
+          "train_0426",
+          "train_0437",
+          "train_0446",
+          "train_0490",
+          "train_0544",
+          "train_0578",
+          "train_0590",
+          "train_0625",
+          "train_0670",
+          "train_0674",
+          "train_0676",
+          "train_0692",
+          "train_0730",
+          "train_0734",
+          "train_0771",
+          "train_0782",
+          "train_0787",
+          "train_0816",
+          "train_0828",
+          "train_0843",
+          "train_0874",
+          "train_0885",
+          "train_0891",
+          "train_0942",
+          "train_0960",
+          "train_0967",
+          "train_0968",
+          "train_0972",
+          "train_0974",
+          "train_0994",
+          "train_1015",
+          "train_1027",
+          "train_1050",
+          "train_1061",
+          "train_1069",
+          "train_1081",
+          "train_1095",
+          "train_1107",
+          "train_1112",
+          "train_1143",
+          "train_1158",
+          "train_1162",
+          "train_1176",
+          "train_1179",
+          "train_1189",
+          "train_1190",
+          "train_1204",
+          "train_1212",
+          "train_1276",
+          "train_1281",
+          "train_1296",
+          "train_1304",
+          "train_1342",
+          "train_1380",
+          "train_1390",
+          "train_1413",
+          "train_1445",
+          "train_1447",
+          "train_1453",
+          "train_1458",
+          "train_1472",
+          "train_1488",
+          "train_1501",
+          "train_1507",
+          "train_1516",
+          "train_1531",
+          "train_1532",
+          "train_1570",
+          "train_1579",
+          "train_1580",
+          "train_1588",
+          "train_1590",
+          "train_1595",
+          "train_1597",
+          "train_1609",
+          "train_1612",
+          "train_1649",
+          "train_1659",
+          "train_1663",
+          "train_1710",
+          "train_1755",
+          "train_1761",
+          "train_1786",
+          "train_1790"
+        ],
+        "both_wrong": [
+          "train_0007",
+          "train_0021",
+          "train_0055",
+          "train_0061",
+          "train_0112",
+          "train_0134",
+          "train_0211",
+          "train_0229",
+          "train_0236",
+          "train_0269",
+          "train_0275",
+          "train_0277",
+          "train_0281",
+          "train_0285",
+          "train_0291",
+          "train_0297",
+          "train_0313",
+          "train_0316",
+          "train_0338",
+          "train_0347",
+          "train_0357",
+          "train_0370",
+          "train_0387",
+          "train_0440",
+          "train_0457",
+          "train_0518",
+          "train_0533",
+          "train_0566",
+          "train_0571",
+          "train_0582",
+          "train_0606",
+          "train_0617",
+          "train_0668",
+          "train_0718",
+          "train_0747",
+          "train_0754",
+          "train_0786",
+          "train_0806",
+          "train_0810",
+          "train_0861",
+          "train_0882",
+          "train_0895",
+          "train_0901",
+          "train_0926",
+          "train_0930",
+          "train_0931",
+          "train_0938",
+          "train_0947",
+          "train_0950",
+          "train_1058",
+          "train_1077",
+          "train_1098",
+          "train_1099",
+          "train_1213",
+          "train_1217",
+          "train_1229",
+          "train_1261",
+          "train_1269",
+          "train_1283",
+          "train_1288",
+          "train_1289",
+          "train_1299",
+          "train_1314",
+          "train_1320",
+          "train_1378",
+          "train_1382",
+          "train_1388",
+          "train_1402",
+          "train_1405",
+          "train_1433",
+          "train_1439",
+          "train_1502",
+          "train_1512",
+          "train_1526",
+          "train_1541",
+          "train_1564",
+          "train_1568",
+          "train_1574",
+          "train_1600",
+          "train_1655",
+          "train_1705",
+          "train_1708",
+          "train_1712",
+          "train_1735",
+          "train_1758",
+          "train_1775",
+          "train_1795"
+        ]
+      },
+      "multiply_subtract": {
+        "fixed": [],
+        "lost": [
+          "train_0666"
+        ],
+        "both_correct": [
+          "train_0114",
+          "train_0118",
+          "train_0175",
+          "train_0219",
+          "train_0227",
+          "train_0351",
+          "train_0385",
+          "train_0490",
+          "train_0730",
+          "train_0816",
+          "train_0828",
+          "train_0942",
+          "train_0960",
+          "train_0967",
+          "train_0968",
+          "train_0974",
+          "train_1015",
+          "train_1081",
+          "train_1112",
+          "train_1158",
+          "train_1342",
+          "train_1453",
+          "train_1458",
+          "train_1580",
+          "train_1609",
+          "train_1761",
+          "train_1786"
+        ],
+        "both_wrong": [
+          "train_0055",
+          "train_0112",
+          "train_0211",
+          "train_0313",
+          "train_0316",
+          "train_0387",
+          "train_0533",
+          "train_0582",
+          "train_0810",
+          "train_0861",
+          "train_0901",
+          "train_0926",
+          "train_0930",
+          "train_1058",
+          "train_1229",
+          "train_1269",
+          "train_1283",
+          "train_1288",
+          "train_1289",
+          "train_1314",
+          "train_1708",
+          "train_1795"
+        ]
+      }
+    },
+    "two_way": {
+      "all": {
+        "fixed": [
+          "train_0019",
+          "train_0074",
+          "train_0094",
+          "train_0095",
+          "train_0114",
+          "train_0118",
+          "train_0175",
+          "train_0219",
+          "train_0227",
+          "train_0336",
+          "train_0342",
+          "train_0351",
+          "train_0359",
+          "train_0385",
+          "train_0426",
+          "train_0446",
+          "train_0478",
+          "train_0490",
+          "train_0544",
+          "train_0576",
+          "train_0578",
+          "train_0590",
+          "train_0670",
+          "train_0676",
+          "train_0692",
+          "train_0730",
+          "train_0782",
+          "train_0787",
+          "train_0816",
+          "train_0828",
+          "train_0832",
+          "train_0843",
+          "train_0874",
+          "train_0885",
+          "train_0915",
+          "train_0942",
+          "train_0960",
+          "train_0967",
+          "train_0968",
+          "train_0972",
+          "train_0974",
+          "train_0994",
+          "train_1002",
+          "train_1027",
+          "train_1050",
+          "train_1069",
+          "train_1081",
+          "train_1112",
+          "train_1158",
+          "train_1162",
+          "train_1189",
+          "train_1276",
+          "train_1304",
+          "train_1305",
+          "train_1342",
+          "train_1380",
+          "train_1413",
+          "train_1430",
+          "train_1453",
+          "train_1458",
+          "train_1570",
+          "train_1573",
+          "train_1579",
+          "train_1580",
+          "train_1590",
+          "train_1609",
+          "train_1612",
+          "train_1635",
+          "train_1725",
+          "train_1739",
+          "train_1755",
+          "train_1761",
+          "train_1786"
+        ],
+        "lost": [
+          "train_0007",
+          "train_0012",
+          "train_0021",
+          "train_0134",
+          "train_0180",
+          "train_0236",
+          "train_0247",
+          "train_0269",
+          "train_0275",
+          "train_0277",
+          "train_0279",
+          "train_0285",
+          "train_0291",
+          "train_0297",
+          "train_0347",
+          "train_0357",
+          "train_0370",
+          "train_0413",
+          "train_0429",
+          "train_0440",
+          "train_0518",
+          "train_0566",
+          "train_0577",
+          "train_0639",
+          "train_0668",
+          "train_0742",
+          "train_0753",
+          "train_0754",
+          "train_0786",
+          "train_0806",
+          "train_0882",
+          "train_0895",
+          "train_0928",
+          "train_0931",
+          "train_0938",
+          "train_0947",
+          "train_0950",
+          "train_0984",
+          "train_1084",
+          "train_1098",
+          "train_1099",
+          "train_1213",
+          "train_1217",
+          "train_1261",
+          "train_1287",
+          "train_1299",
+          "train_1320",
+          "train_1334",
+          "train_1343",
+          "train_1353",
+          "train_1378",
+          "train_1382",
+          "train_1388",
+          "train_1394",
+          "train_1402",
+          "train_1433",
+          "train_1439",
+          "train_1473",
+          "train_1477",
+          "train_1502",
+          "train_1512",
+          "train_1526",
+          "train_1539",
+          "train_1541",
+          "train_1560",
+          "train_1564",
+          "train_1568",
+          "train_1574",
+          "train_1600",
+          "train_1712",
+          "train_1724",
+          "train_1735",
+          "train_1747",
+          "train_1758"
+        ],
+        "both_correct": [
+          "train_0008",
+          "train_0017",
+          "train_0051",
+          "train_0068",
+          "train_0071",
+          "train_0087",
+          "train_0149",
+          "train_0190",
+          "train_0193",
+          "train_0254",
+          "train_0295",
+          "train_0325",
+          "train_0332",
+          "train_0345",
+          "train_0389",
+          "train_0395",
+          "train_0397",
+          "train_0401",
+          "train_0427",
+          "train_0437",
+          "train_0438",
+          "train_0572",
+          "train_0580",
+          "train_0584",
+          "train_0598",
+          "train_0625",
+          "train_0654",
+          "train_0663",
+          "train_0674",
+          "train_0699",
+          "train_0734",
+          "train_0755",
+          "train_0771",
+          "train_0784",
+          "train_0793",
+          "train_0855",
+          "train_0872",
+          "train_0891",
+          "train_0959",
+          "train_1015",
+          "train_1061",
+          "train_1094",
+          "train_1095",
+          "train_1107",
+          "train_1119",
+          "train_1143",
+          "train_1176",
+          "train_1179",
+          "train_1190",
+          "train_1204",
+          "train_1212",
+          "train_1254",
+          "train_1281",
+          "train_1295",
+          "train_1296",
+          "train_1324",
+          "train_1338",
+          "train_1390",
+          "train_1392",
+          "train_1407",
+          "train_1426",
+          "train_1434",
+          "train_1445",
+          "train_1447",
+          "train_1472",
+          "train_1488",
+          "train_1501",
+          "train_1507",
+          "train_1516",
+          "train_1527",
+          "train_1531",
+          "train_1532",
+          "train_1544",
+          "train_1584",
+          "train_1588",
+          "train_1595",
+          "train_1597",
+          "train_1604",
+          "train_1649",
+          "train_1651",
+          "train_1659",
+          "train_1663",
+          "train_1672",
+          "train_1688",
+          "train_1701",
+          "train_1710",
+          "train_1711",
+          "train_1730",
+          "train_1762",
+          "train_1771",
+          "train_1788",
+          "train_1790"
+        ],
+        "both_wrong": [
+          "train_0049",
+          "train_0055",
+          "train_0061",
+          "train_0081",
+          "train_0112",
+          "train_0128",
+          "train_0132",
+          "train_0140",
+          "train_0211",
+          "train_0217",
+          "train_0229",
+          "train_0281",
+          "train_0313",
+          "train_0316",
+          "train_0338",
+          "train_0379",
+          "train_0387",
+          "train_0457",
+          "train_0501",
+          "train_0533",
+          "train_0543",
+          "train_0571",
+          "train_0582",
+          "train_0606",
+          "train_0617",
+          "train_0666",
+          "train_0718",
+          "train_0747",
+          "train_0781",
+          "train_0810",
+          "train_0861",
+          "train_0875",
+          "train_0901",
+          "train_0926",
+          "train_0930",
+          "train_1028",
+          "train_1051",
+          "train_1058",
+          "train_1077",
+          "train_1139",
+          "train_1229",
+          "train_1269",
+          "train_1283",
+          "train_1288",
+          "train_1289",
+          "train_1314",
+          "train_1361",
+          "train_1377",
+          "train_1405",
+          "train_1424",
+          "train_1475",
+          "train_1490",
+          "train_1603",
+          "train_1655",
+          "train_1661",
+          "train_1705",
+          "train_1708",
+          "train_1743",
+          "train_1760",
+          "train_1775",
+          "train_1795"
+        ]
+      },
+      "multiply_subtract": {
+        "fixed": [
+          "train_0114",
+          "train_0118",
+          "train_0175",
+          "train_0219",
+          "train_0227",
+          "train_0351",
+          "train_0385",
+          "train_0490",
+          "train_0730",
+          "train_0816",
+          "train_0828",
+          "train_0942",
+          "train_0960",
+          "train_0967",
+          "train_0968",
+          "train_0974",
+          "train_1081",
+          "train_1112",
+          "train_1158",
+          "train_1342",
+          "train_1453",
+          "train_1458",
+          "train_1580",
+          "train_1609",
+          "train_1761",
+          "train_1786"
+        ],
+        "lost": [],
+        "both_correct": [
+          "train_1015"
+        ],
+        "both_wrong": [
+          "train_0055",
+          "train_0112",
+          "train_0211",
+          "train_0313",
+          "train_0316",
+          "train_0387",
+          "train_0533",
+          "train_0582",
+          "train_0666",
+          "train_0810",
+          "train_0861",
+          "train_0901",
+          "train_0926",
+          "train_0930",
+          "train_1058",
+          "train_1229",
+          "train_1269",
+          "train_1283",
+          "train_1288",
+          "train_1289",
+          "train_1314",
+          "train_1708",
+          "train_1795"
+        ]
+      }
+    }
+  },
+  "target_trace_review": {
+    "corrected_q21": [
+      {
+        "id": "train_0055",
+        "expression": "26 * 86 - 32",
+        "correct": false,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0112",
+        "expression": "34 * 73 - 22",
+        "correct": false,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0114",
+        "expression": "21 * 27 - 73",
+        "correct": true,
+        "tokens": 49,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0118",
+        "expression": "11 * 44 - 92",
+        "correct": true,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0175",
+        "expression": "40 * 80 - 22",
+        "correct": true,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0211",
+        "expression": "52 * 94 - 95",
+        "correct": false,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0219",
+        "expression": "21 * 34 - 67",
+        "correct": true,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0227",
+        "expression": "29 * 48 - 53",
+        "correct": true,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0313",
+        "expression": "58 * 89 - 53",
+        "correct": false,
+        "tokens": 61,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "correct": false,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0351",
+        "expression": "45 * 82 - 70",
+        "correct": true,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0385",
+        "expression": "19 * 82 - 76",
+        "correct": true,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "correct": false,
+        "tokens": 54,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0490",
+        "expression": "12 * 29 - 73",
+        "correct": true,
+        "tokens": 46,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0533",
+        "expression": "39 * 78 - 57",
+        "correct": false,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0582",
+        "expression": "48 * 64 - 61",
+        "correct": false,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0666",
+        "expression": "55 * 88 - 89",
+        "correct": true,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0730",
+        "expression": "37 * 45 - 91",
+        "correct": true,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0810",
+        "expression": "76 * 96 - 89",
+        "correct": false,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0816",
+        "expression": "20 * 27 - 62",
+        "correct": true,
+        "tokens": 49,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0828",
+        "expression": "31 * 68 - 35",
+        "correct": true,
+        "tokens": 54,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0861",
+        "expression": "27 * 59 - 23",
+        "correct": false,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "correct": false,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0926",
+        "expression": "57 * 65 - 45",
+        "correct": false,
+        "tokens": 52,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "correct": false,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0942",
+        "expression": "45 * 72 - 58",
+        "correct": true,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0960",
+        "expression": "30 * 60 - 77",
+        "correct": true,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0967",
+        "expression": "40 * 67 - 89",
+        "correct": true,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0968",
+        "expression": "23 * 45 - 87",
+        "correct": true,
+        "tokens": 51,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0974",
+        "expression": "80 * 88 - 65",
+        "correct": true,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1015",
+        "expression": "21 * 26 - 10",
+        "correct": true,
+        "tokens": 49,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1058",
+        "expression": "47 * 76 - 36",
+        "correct": false,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1081",
+        "expression": "13 * 69 - 46",
+        "correct": true,
+        "tokens": 46,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1112",
+        "expression": "30 * 34 - 10",
+        "correct": true,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1158",
+        "expression": "13 * 28 - 94",
+        "correct": true,
+        "tokens": 46,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1229",
+        "expression": "37 * 89 - 81",
+        "correct": false,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1269",
+        "expression": "41 * 73 - 89",
+        "correct": false,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1283",
+        "expression": "61 * 69 - 94",
+        "correct": false,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1288",
+        "expression": "37 * 64 - 31",
+        "correct": false,
+        "tokens": 54,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1289",
+        "expression": "28 * 57 - 51",
+        "correct": false,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1314",
+        "expression": "51 * 57 - 64",
+        "correct": false,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1342",
+        "expression": "87 * 95 - 33",
+        "correct": true,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1453",
+        "expression": "27 * 32 - 88",
+        "correct": true,
+        "tokens": 49,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1458",
+        "expression": "11 * 97 - 76",
+        "correct": true,
+        "tokens": 55,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1580",
+        "expression": "62 * 90 - 25",
+        "correct": true,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1609",
+        "expression": "17 * 51 - 98",
+        "correct": true,
+        "tokens": 46,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1708",
+        "expression": "82 * 83 - 38",
+        "correct": false,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1761",
+        "expression": "60 * 92 - 43",
+        "correct": true,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1786",
+        "expression": "60 * 99 - 58",
+        "correct": true,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1795",
+        "expression": "58 * 93 - 12",
+        "correct": false,
+        "tokens": 61,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      }
+    ],
+    "two_way": [
+      {
+        "id": "train_0055",
+        "expression": "26 * 86 - 32",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0112",
+        "expression": "34 * 73 - 22",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0114",
+        "expression": "21 * 27 - 73",
+        "correct": false,
+        "tokens": 7,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0118",
+        "expression": "11 * 44 - 92",
+        "correct": false,
+        "tokens": 7,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0175",
+        "expression": "40 * 80 - 22",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0211",
+        "expression": "52 * 94 - 95",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0219",
+        "expression": "21 * 34 - 67",
+        "correct": false,
+        "tokens": 7,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0227",
+        "expression": "29 * 48 - 53",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0313",
+        "expression": "58 * 89 - 53",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0351",
+        "expression": "45 * 82 - 70",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0385",
+        "expression": "19 * 82 - 76",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0490",
+        "expression": "12 * 29 - 73",
+        "correct": false,
+        "tokens": 7,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0533",
+        "expression": "39 * 78 - 57",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0582",
+        "expression": "48 * 64 - 61",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0666",
+        "expression": "55 * 88 - 89",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0730",
+        "expression": "37 * 45 - 91",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0810",
+        "expression": "76 * 96 - 89",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0816",
+        "expression": "20 * 27 - 62",
+        "correct": false,
+        "tokens": 7,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0828",
+        "expression": "31 * 68 - 35",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0861",
+        "expression": "27 * 59 - 23",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0926",
+        "expression": "57 * 65 - 45",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0942",
+        "expression": "45 * 72 - 58",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0960",
+        "expression": "30 * 60 - 77",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0967",
+        "expression": "40 * 67 - 89",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0968",
+        "expression": "23 * 45 - 87",
+        "correct": false,
+        "tokens": 7,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0974",
+        "expression": "80 * 88 - 65",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1015",
+        "expression": "21 * 26 - 10",
+        "correct": true,
+        "tokens": 7,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1058",
+        "expression": "47 * 76 - 36",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1081",
+        "expression": "13 * 69 - 46",
+        "correct": false,
+        "tokens": 7,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1112",
+        "expression": "30 * 34 - 10",
+        "correct": false,
+        "tokens": 7,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1158",
+        "expression": "13 * 28 - 94",
+        "correct": false,
+        "tokens": 7,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1229",
+        "expression": "37 * 89 - 81",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1269",
+        "expression": "41 * 73 - 89",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1283",
+        "expression": "61 * 69 - 94",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1288",
+        "expression": "37 * 64 - 31",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1289",
+        "expression": "28 * 57 - 51",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1314",
+        "expression": "51 * 57 - 64",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1342",
+        "expression": "87 * 95 - 33",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1453",
+        "expression": "27 * 32 - 88",
+        "correct": false,
+        "tokens": 7,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1458",
+        "expression": "11 * 97 - 76",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1580",
+        "expression": "62 * 90 - 25",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1609",
+        "expression": "17 * 51 - 98",
+        "correct": false,
+        "tokens": 7,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1708",
+        "expression": "82 * 83 - 38",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1761",
+        "expression": "60 * 92 - 43",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1786",
+        "expression": "60 * 99 - 58",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1795",
+        "expression": "58 * 93 - 12",
+        "correct": false,
+        "tokens": 8,
+        "cap": false,
+        "method": "bare_final",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      }
+    ],
+    "q21_check": [
+      {
+        "id": "train_0055",
+        "expression": "26 * 86 - 32",
+        "correct": false,
+        "tokens": 56,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0112",
+        "expression": "34 * 73 - 22",
+        "correct": false,
+        "tokens": 58,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0114",
+        "expression": "21 * 27 - 73",
+        "correct": true,
+        "tokens": 46,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0118",
+        "expression": "11 * 44 - 92",
+        "correct": true,
+        "tokens": 72,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0175",
+        "expression": "40 * 80 - 22",
+        "correct": true,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0211",
+        "expression": "52 * 94 - 95",
+        "correct": false,
+        "tokens": 76,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0219",
+        "expression": "21 * 34 - 67",
+        "correct": true,
+        "tokens": 46,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0227",
+        "expression": "29 * 48 - 53",
+        "correct": true,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0313",
+        "expression": "58 * 89 - 53",
+        "correct": false,
+        "tokens": 68,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": true,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "correct": false,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0351",
+        "expression": "45 * 82 - 70",
+        "correct": true,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0385",
+        "expression": "19 * 82 - 76",
+        "correct": true,
+        "tokens": 76,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "correct": false,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0490",
+        "expression": "12 * 29 - 73",
+        "correct": true,
+        "tokens": 72,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0533",
+        "expression": "39 * 78 - 57",
+        "correct": false,
+        "tokens": 58,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": true,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0582",
+        "expression": "48 * 64 - 61",
+        "correct": false,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0666",
+        "expression": "55 * 88 - 89",
+        "correct": false,
+        "tokens": 68,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": true,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0730",
+        "expression": "37 * 45 - 91",
+        "correct": true,
+        "tokens": 58,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": true,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0810",
+        "expression": "76 * 96 - 89",
+        "correct": false,
+        "tokens": 56,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0816",
+        "expression": "20 * 27 - 62",
+        "correct": true,
+        "tokens": 46,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0828",
+        "expression": "31 * 68 - 35",
+        "correct": true,
+        "tokens": 58,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0861",
+        "expression": "27 * 59 - 23",
+        "correct": false,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "correct": false,
+        "tokens": 58,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0926",
+        "expression": "57 * 65 - 45",
+        "correct": false,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "correct": false,
+        "tokens": 76,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0942",
+        "expression": "45 * 72 - 58",
+        "correct": true,
+        "tokens": 58,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": true,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0960",
+        "expression": "30 * 60 - 77",
+        "correct": true,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0967",
+        "expression": "40 * 67 - 89",
+        "correct": true,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0968",
+        "expression": "23 * 45 - 87",
+        "correct": true,
+        "tokens": 48,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_0974",
+        "expression": "80 * 88 - 65",
+        "correct": true,
+        "tokens": 56,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1015",
+        "expression": "21 * 26 - 10",
+        "correct": true,
+        "tokens": 46,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1058",
+        "expression": "47 * 76 - 36",
+        "correct": false,
+        "tokens": 58,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": true,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1081",
+        "expression": "13 * 69 - 46",
+        "correct": true,
+        "tokens": 72,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1112",
+        "expression": "30 * 34 - 10",
+        "correct": true,
+        "tokens": 76,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1158",
+        "expression": "13 * 28 - 94",
+        "correct": true,
+        "tokens": 72,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1229",
+        "expression": "37 * 89 - 81",
+        "correct": false,
+        "tokens": 58,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": true,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1269",
+        "expression": "41 * 73 - 89",
+        "correct": false,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1283",
+        "expression": "61 * 69 - 94",
+        "correct": false,
+        "tokens": 56,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1288",
+        "expression": "37 * 64 - 31",
+        "correct": false,
+        "tokens": 58,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1289",
+        "expression": "28 * 57 - 51",
+        "correct": false,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1314",
+        "expression": "51 * 57 - 64",
+        "correct": false,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1342",
+        "expression": "87 * 95 - 33",
+        "correct": true,
+        "tokens": 58,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1453",
+        "expression": "27 * 32 - 88",
+        "correct": true,
+        "tokens": 46,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1458",
+        "expression": "11 * 97 - 76",
+        "correct": true,
+        "tokens": 74,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1580",
+        "expression": "62 * 90 - 25",
+        "correct": true,
+        "tokens": 52,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1609",
+        "expression": "17 * 51 - 98",
+        "correct": true,
+        "tokens": 72,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1708",
+        "expression": "82 * 83 - 38",
+        "correct": false,
+        "tokens": 53,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1761",
+        "expression": "60 * 92 - 43",
+        "correct": true,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1786",
+        "expression": "60 * 99 - 58",
+        "correct": true,
+        "tokens": 50,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      },
+      {
+        "id": "train_1795",
+        "expression": "58 * 93 - 12",
+        "correct": false,
+        "tokens": 58,
+        "cap": false,
+        "method": "direct_only",
+        "mentions_split_and_add": false,
+        "both": false,
+        "disagree": false,
+        "retry": false,
+        "resolved": false,
+        "fallback": false
+      }
+    ]
+  },
+  "errors": {
+    "corrected_q21": [
+      {
+        "id": "train_0007",
+        "expression": "47 * 4",
+        "expected": 188,
+        "prediction": 200,
+        "finished": true
+      },
+      {
+        "id": "train_0021",
+        "expression": "43 + 76",
+        "expected": 119,
+        "prediction": 506,
+        "finished": true
+      },
+      {
+        "id": "train_0055",
+        "expression": "26 * 86 - 32",
+        "expected": 2204,
+        "prediction": 2184,
+        "finished": true
+      },
+      {
+        "id": "train_0061",
+        "expression": "16 + 6 * 9",
+        "expected": 70,
+        "prediction": 198,
+        "finished": true
+      },
+      {
+        "id": "train_0068",
+        "expression": "40 - 15",
+        "expected": 25,
+        "prediction": 585,
+        "finished": true
+      },
+      {
+        "id": "train_0071",
+        "expression": "99 * 2",
+        "expected": 198,
+        "prediction": 396,
+        "finished": true
+      },
+      {
+        "id": "train_0095",
+        "expression": "96 + 2 * 9",
+        "expected": 114,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0112",
+        "expression": "34 * 73 - 22",
+        "expected": 2460,
+        "prediction": 2540,
+        "finished": true
+      },
+      {
+        "id": "train_0134",
+        "expression": "68 * 4",
+        "expected": 272,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0149",
+        "expression": "94 - 14",
+        "expected": 80,
+        "prediction": 738,
+        "finished": true
+      },
+      {
+        "id": "train_0190",
+        "expression": "29 + 59",
+        "expected": 88,
+        "prediction": 1840,
+        "finished": true
+      },
+      {
+        "id": "train_0193",
+        "expression": "23 + 26",
+        "expected": 49,
+        "prediction": 490,
+        "finished": true
+      },
+      {
+        "id": "train_0211",
+        "expression": "52 * 94 - 95",
+        "expected": 4793,
+        "prediction": 4713,
+        "finished": true
+      },
+      {
+        "id": "train_0229",
+        "expression": "91 + 3 * 6",
+        "expected": 109,
+        "prediction": 564,
+        "finished": true
+      },
+      {
+        "id": "train_0236",
+        "expression": "55 + 63",
+        "expected": 118,
+        "prediction": 684,
+        "finished": true
+      },
+      {
+        "id": "train_0254",
+        "expression": "42 + 90",
+        "expected": 132,
+        "prediction": 510,
+        "finished": true
+      },
+      {
+        "id": "train_0269",
+        "expression": "21 + 95",
+        "expected": 116,
+        "prediction": 2110,
+        "finished": true
+      },
+      {
+        "id": "train_0275",
+        "expression": "56 * 4",
+        "expected": 224,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0277",
+        "expression": "14 * 2",
+        "expected": 28,
+        "prediction": 56,
+        "finished": true
+      },
+      {
+        "id": "train_0281",
+        "expression": "(97 - 18) * 2",
+        "expected": 158,
+        "prediction": 178,
+        "finished": true
+      },
+      {
+        "id": "train_0285",
+        "expression": "15 * 6",
+        "expected": 90,
+        "prediction": 84,
+        "finished": true
+      },
+      {
+        "id": "train_0291",
+        "expression": "58 * 6",
+        "expected": 348,
+        "prediction": 696,
+        "finished": true
+      },
+      {
+        "id": "train_0297",
+        "expression": "74 * 7",
+        "expected": 518,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0313",
+        "expression": "58 * 89 - 53",
+        "expected": 5109,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "expected": 1900,
+        "prediction": 1890,
+        "finished": true
+      },
+      {
+        "id": "train_0325",
+        "expression": "97 - 63",
+        "expected": 34,
+        "prediction": 228,
+        "finished": true
+      },
+      {
+        "id": "train_0338",
+        "expression": "57 + 7 * 9",
+        "expected": 120,
+        "prediction": 576,
+        "finished": true
+      },
+      {
+        "id": "train_0345",
+        "expression": "14 + 70",
+        "expected": 84,
+        "prediction": 1050,
+        "finished": true
+      },
+      {
+        "id": "train_0347",
+        "expression": "10 * 8",
+        "expected": 80,
+        "prediction": 64,
+        "finished": true
+      },
+      {
+        "id": "train_0357",
+        "expression": "72 - 47",
+        "expected": 25,
+        "prediction": 119,
+        "finished": true
+      },
+      {
+        "id": "train_0359",
+        "expression": "(20 - 13) * 8",
+        "expected": 56,
+        "prediction": 43,
+        "finished": true
+      },
+      {
+        "id": "train_0370",
+        "expression": "53 * 7",
+        "expected": 371,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "expected": 3504,
+        "prediction": 3564,
+        "finished": true
+      },
+      {
+        "id": "train_0389",
+        "expression": "55 * 9",
+        "expected": 495,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0427",
+        "expression": "55 * 3",
+        "expected": 165,
+        "prediction": -999999,
+        "finished": false
+      },
+      {
+        "id": "train_0438",
+        "expression": "21 * 3",
+        "expected": 63,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0440",
+        "expression": "25 * 3",
+        "expected": 75,
+        "prediction": 78,
+        "finished": true
+      },
+      {
+        "id": "train_0457",
+        "expression": "23 + 3 * 3",
+        "expected": 32,
+        "prediction": 72,
+        "finished": true
+      },
+      {
+        "id": "train_0478",
+        "expression": "(77 - 62) * 5",
+        "expected": 75,
+        "prediction": 2,
+        "finished": true
+      },
+      {
+        "id": "train_0518",
+        "expression": "98 * 3",
+        "expected": 294,
+        "prediction": 392,
+        "finished": true
+      },
+      {
+        "id": "train_0533",
+        "expression": "39 * 78 - 57",
+        "expected": 2985,
+        "prediction": 2945,
+        "finished": true
+      },
+      {
+        "id": "train_0566",
+        "expression": "67 * 5",
+        "expected": 335,
+        "prediction": 603,
+        "finished": true
+      },
+      {
+        "id": "train_0571",
+        "expression": "82 + 2 * 8",
+        "expected": 98,
+        "prediction": 672,
+        "finished": true
+      },
+      {
+        "id": "train_0572",
+        "expression": "11 + 5 * 6",
+        "expected": 41,
+        "prediction": 96,
+        "finished": true
+      },
+      {
+        "id": "train_0576",
+        "expression": "(61 - 58) * 8",
+        "expected": 24,
+        "prediction": 37,
+        "finished": true
+      },
+      {
+        "id": "train_0580",
+        "expression": "91 - 47",
+        "expected": 44,
+        "prediction": 308,
+        "finished": true
+      },
+      {
+        "id": "train_0582",
+        "expression": "48 * 64 - 61",
+        "expected": 3011,
+        "prediction": 3001,
+        "finished": true
+      },
+      {
+        "id": "train_0584",
+        "expression": "48 * 6",
+        "expected": 288,
+        "prediction": 576,
+        "finished": true
+      },
+      {
+        "id": "train_0598",
+        "expression": "(18 - 15) * 9",
+        "expected": 27,
+        "prediction": 12,
+        "finished": true
+      },
+      {
+        "id": "train_0606",
+        "expression": "19 + 3 * 4",
+        "expected": 31,
+        "prediction": 88,
+        "finished": true
+      },
+      {
+        "id": "train_0617",
+        "expression": "75 + 4 * 7",
+        "expected": 103,
+        "prediction": 553,
+        "finished": true
+      },
+      {
+        "id": "train_0654",
+        "expression": "90 - 61",
+        "expected": 29,
+        "prediction": 209,
+        "finished": true
+      },
+      {
+        "id": "train_0663",
+        "expression": "99 - 72",
+        "expected": 27,
+        "prediction": 918,
+        "finished": true
+      },
+      {
+        "id": "train_0668",
+        "expression": "77 * 6",
+        "expected": 462,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0699",
+        "expression": "30 + 45",
+        "expected": 75,
+        "prediction": 1395,
+        "finished": true
+      },
+      {
+        "id": "train_0718",
+        "expression": "20 + 3 * 8",
+        "expected": 44,
+        "prediction": 184,
+        "finished": true
+      },
+      {
+        "id": "train_0747",
+        "expression": "15 + 5 * 9",
+        "expected": 60,
+        "prediction": 180,
+        "finished": true
+      },
+      {
+        "id": "train_0754",
+        "expression": "87 * 8",
+        "expected": 696,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0755",
+        "expression": "85 - 41",
+        "expected": 44,
+        "prediction": 299,
+        "finished": true
+      },
+      {
+        "id": "train_0784",
+        "expression": "98 - 45",
+        "expected": 53,
+        "prediction": 347,
+        "finished": true
+      },
+      {
+        "id": "train_0786",
+        "expression": "23 + 38",
+        "expected": 61,
+        "prediction": 268,
+        "finished": true
+      },
+      {
+        "id": "train_0793",
+        "expression": "65 * 5",
+        "expected": 325,
+        "prediction": 585,
+        "finished": true
+      },
+      {
+        "id": "train_0806",
+        "expression": "20 * 5",
+        "expected": 100,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0810",
+        "expression": "76 * 96 - 89",
+        "expected": 7207,
+        "prediction": 7367,
+        "finished": true
+      },
+      {
+        "id": "train_0832",
+        "expression": "(84 - 53) * 5",
+        "expected": 155,
+        "prediction": 102,
+        "finished": true
+      },
+      {
+        "id": "train_0855",
+        "expression": "36 + 61",
+        "expected": 97,
+        "prediction": 2257,
+        "finished": true
+      },
+      {
+        "id": "train_0861",
+        "expression": "27 * 59 - 23",
+        "expected": 1570,
+        "prediction": 1630,
+        "finished": true
+      },
+      {
+        "id": "train_0872",
+        "expression": "30 + 74",
+        "expected": 104,
+        "prediction": 2294,
+        "finished": true
+      },
+      {
+        "id": "train_0882",
+        "expression": "63 * 5",
+        "expected": 315,
+        "prediction": 425,
+        "finished": true
+      },
+      {
+        "id": "train_0895",
+        "expression": "86 - 32",
+        "expected": 54,
+        "prediction": 398,
+        "finished": true
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "expected": 6804,
+        "prediction": 6864,
+        "finished": true
+      },
+      {
+        "id": "train_0915",
+        "expression": "(96 - 35) * 3",
+        "expected": 183,
+        "prediction": 186,
+        "finished": true
+      },
+      {
+        "id": "train_0926",
+        "expression": "57 * 65 - 45",
+        "expected": 3660,
+        "prediction": 3740,
+        "finished": true
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "expected": 4720,
+        "prediction": 4760,
+        "finished": true
+      },
+      {
+        "id": "train_0931",
+        "expression": "39 * 9",
+        "expected": 351,
+        "prediction": 381,
+        "finished": true
+      },
+      {
+        "id": "train_0938",
+        "expression": "69 + 94",
+        "expected": 163,
+        "prediction": 784,
+        "finished": true
+      },
+      {
+        "id": "train_0947",
+        "expression": "42 * 2",
+        "expected": 84,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0950",
+        "expression": "23 * 5",
+        "expected": 115,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0959",
+        "expression": "22 + 40",
+        "expected": 62,
+        "prediction": 920,
+        "finished": true
+      },
+      {
+        "id": "train_1002",
+        "expression": "(96 - 83) * 9",
+        "expected": 117,
+        "prediction": 34,
+        "finished": true
+      },
+      {
+        "id": "train_1058",
+        "expression": "47 * 76 - 36",
+        "expected": 3536,
+        "prediction": 3476,
+        "finished": true
+      },
+      {
+        "id": "train_1077",
+        "expression": "31 + 2 * 9",
+        "expected": 49,
+        "prediction": 297,
+        "finished": true
+      },
+      {
+        "id": "train_1094",
+        "expression": "18 + 51",
+        "expected": 69,
+        "prediction": 60,
+        "finished": true
+      },
+      {
+        "id": "train_1098",
+        "expression": "81 * 2",
+        "expected": 162,
+        "prediction": 163,
+        "finished": true
+      },
+      {
+        "id": "train_1099",
+        "expression": "71 - 16",
+        "expected": 55,
+        "prediction": 1120,
+        "finished": true
+      },
+      {
+        "id": "train_1119",
+        "expression": "62 + 81",
+        "expected": 143,
+        "prediction": 5043,
+        "finished": true
+      },
+      {
+        "id": "train_1213",
+        "expression": "62 * 3",
+        "expected": 186,
+        "prediction": -999999,
+        "finished": false
+      },
+      {
+        "id": "train_1217",
+        "expression": "35 + 2 * 5",
+        "expected": 45,
+        "prediction": 185,
+        "finished": true
+      },
+      {
+        "id": "train_1229",
+        "expression": "37 * 89 - 81",
+        "expected": 3212,
+        "prediction": 3372,
+        "finished": true
+      },
+      {
+        "id": "train_1254",
+        "expression": "91 - 68",
+        "expected": 23,
+        "prediction": 205,
+        "finished": true
+      },
+      {
+        "id": "train_1261",
+        "expression": "58 + 2 * 4",
+        "expected": 66,
+        "prediction": 60,
+        "finished": true
+      },
+      {
+        "id": "train_1269",
+        "expression": "41 * 73 - 89",
+        "expected": 2904,
+        "prediction": 2814,
+        "finished": true
+      },
+      {
+        "id": "train_1283",
+        "expression": "61 * 69 - 94",
+        "expected": 4115,
+        "prediction": 4065,
+        "finished": true
+      },
+      {
+        "id": "train_1288",
+        "expression": "37 * 64 - 31",
+        "expected": 2337,
+        "prediction": 2353,
+        "finished": true
+      },
+      {
+        "id": "train_1289",
+        "expression": "28 * 57 - 51",
+        "expected": 1545,
+        "prediction": 1645,
+        "finished": true
+      },
+      {
+        "id": "train_1295",
+        "expression": "74 - 22",
+        "expected": 52,
+        "prediction": 718,
+        "finished": true
+      },
+      {
+        "id": "train_1299",
+        "expression": "36 * 5",
+        "expected": 180,
+        "prediction": 324,
+        "finished": true
+      },
+      {
+        "id": "train_1305",
+        "expression": "(89 - 45) * 7",
+        "expected": 308,
+        "prediction": 268,
+        "finished": true
+      },
+      {
+        "id": "train_1314",
+        "expression": "51 * 57 - 64",
+        "expected": 2843,
+        "prediction": 2873,
+        "finished": true
+      },
+      {
+        "id": "train_1320",
+        "expression": "95 * 4",
+        "expected": 380,
+        "prediction": 475,
+        "finished": true
+      },
+      {
+        "id": "train_1324",
+        "expression": "38 + 98",
+        "expected": 136,
+        "prediction": 3842,
+        "finished": true
+      },
+      {
+        "id": "train_1338",
+        "expression": "20 + 45",
+        "expected": 65,
+        "prediction": 945,
+        "finished": true
+      },
+      {
+        "id": "train_1378",
+        "expression": "79 * 7",
+        "expected": 553,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_1382",
+        "expression": "98 * 2",
+        "expected": 196,
+        "prediction": 392,
+        "finished": true
+      },
+      {
+        "id": "train_1388",
+        "expression": "74 - 10",
+        "expected": 64,
+        "prediction": 656,
+        "finished": true
+      },
+      {
+        "id": "train_1392",
+        "expression": "20 + 33",
+        "expected": 53,
+        "prediction": 693,
+        "finished": true
+      },
+      {
+        "id": "train_1402",
+        "expression": "28 * 5",
+        "expected": 140,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_1405",
+        "expression": "51 + 2 * 7",
+        "expected": 65,
+        "prediction": 371,
+        "finished": true
+      },
+      {
+        "id": "train_1407",
+        "expression": "29 + 58",
+        "expected": 87,
+        "prediction": 1760,
+        "finished": true
+      },
+      {
+        "id": "train_1426",
+        "expression": "21 + 33",
+        "expected": 54,
+        "prediction": 726,
+        "finished": true
+      },
+      {
+        "id": "train_1430",
+        "expression": "(82 - 62) * 3",
+        "expected": 60,
+        "prediction": 40,
+        "finished": true
+      },
+      {
+        "id": "train_1433",
+        "expression": "22 * 3",
+        "expected": 66,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_1434",
+        "expression": "42 + 75",
+        "expected": 117,
+        "prediction": 3225,
+        "finished": true
+      },
+      {
+        "id": "train_1439",
+        "expression": "64 - 30",
+        "expected": 34,
+        "prediction": 610,
+        "finished": true
+      },
+      {
+        "id": "train_1502",
+        "expression": "97 * 5",
+        "expected": 485,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_1512",
+        "expression": "20 * 8",
+        "expected": 160,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_1526",
+        "expression": "70 * 6",
+        "expected": 420,
+        "prediction": 425,
+        "finished": true
+      },
+      {
+        "id": "train_1527",
+        "expression": "41 * 4",
+        "expected": 164,
+        "prediction": 176,
+        "finished": true
+      },
+      {
+        "id": "train_1541",
+        "expression": "80 * 7",
+        "expected": 560,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_1544",
+        "expression": "51 + 91",
+        "expected": 142,
+        "prediction": 4712,
+        "finished": true
+      },
+      {
+        "id": "train_1564",
+        "expression": "77 - 17",
+        "expected": 60,
+        "prediction": 77,
+        "finished": true
+      },
+      {
+        "id": "train_1568",
+        "expression": "74 - 27",
+        "expected": 47,
+        "prediction": 343,
+        "finished": true
+      },
+      {
+        "id": "train_1573",
+        "expression": "13 + 7 * 7",
+        "expected": 62,
+        "prediction": 130,
+        "finished": true
+      },
+      {
+        "id": "train_1574",
+        "expression": "92 + 98",
+        "expected": 190,
+        "prediction": 1018,
+        "finished": true
+      },
+      {
+        "id": "train_1584",
+        "expression": "58 + 90",
+        "expected": 148,
+        "prediction": 760,
+        "finished": true
+      },
+      {
+        "id": "train_1600",
+        "expression": "71 - 59",
+        "expected": 12,
+        "prediction": 83,
+        "finished": true
+      },
+      {
+        "id": "train_1604",
+        "expression": "43 + 64",
+        "expected": 107,
+        "prediction": 643,
+        "finished": true
+      },
+      {
+        "id": "train_1635",
+        "expression": "(83 - 22) * 6",
+        "expected": 366,
+        "prediction": 303,
+        "finished": true
+      },
+      {
+        "id": "train_1651",
+        "expression": "67 * 2",
+        "expected": 134,
+        "prediction": -999999,
+        "finished": false
+      },
+      {
+        "id": "train_1655",
+        "expression": "(91 - 16) * 9",
+        "expected": 675,
+        "prediction": -600,
+        "finished": true
+      },
+      {
+        "id": "train_1672",
+        "expression": "93 + 93",
+        "expected": 186,
+        "prediction": 372,
+        "finished": true
+      },
+      {
+        "id": "train_1688",
+        "expression": "97 - 83",
+        "expected": 14,
+        "prediction": 180,
+        "finished": true
+      },
+      {
+        "id": "train_1701",
+        "expression": "59 + 62",
+        "expected": 121,
+        "prediction": 652,
+        "finished": true
+      },
+      {
+        "id": "train_1705",
+        "expression": "(63 - 38) * 3",
+        "expected": 75,
+        "prediction": 50,
+        "finished": true
+      },
+      {
+        "id": "train_1708",
+        "expression": "82 * 83 - 38",
+        "expected": 6768,
+        "prediction": 6668,
+        "finished": true
+      },
+      {
+        "id": "train_1711",
+        "expression": "49 + 54",
+        "expected": 103,
+        "prediction": 2700,
+        "finished": true
+      },
+      {
+        "id": "train_1712",
+        "expression": "21 + 73",
+        "expected": 94,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_1725",
+        "expression": "(92 - 29) * 4",
+        "expected": 252,
+        "prediction": 160,
+        "finished": true
+      },
+      {
+        "id": "train_1730",
+        "expression": "92 - 49",
+        "expected": 43,
+        "prediction": 319,
+        "finished": true
+      },
+      {
+        "id": "train_1735",
+        "expression": "87 * 2",
+        "expected": 174,
+        "prediction": 190,
+        "finished": true
+      },
+      {
+        "id": "train_1739",
+        "expression": "(38 - 15) * 9",
+        "expected": 207,
+        "prediction": 192,
+        "finished": true
+      },
+      {
+        "id": "train_1758",
+        "expression": "91 + 93",
+        "expected": 184,
+        "prediction": 1749,
+        "finished": true
+      },
+      {
+        "id": "train_1762",
+        "expression": "90 - 52",
+        "expected": 38,
+        "prediction": 308,
+        "finished": true
+      },
+      {
+        "id": "train_1771",
+        "expression": "58 + 71",
+        "expected": 129,
+        "prediction": 4109,
+        "finished": true
+      },
+      {
+        "id": "train_1775",
+        "expression": "(96 - 52) * 4",
+        "expected": 176,
+        "prediction": 124,
+        "finished": true
+      },
+      {
+        "id": "train_1788",
+        "expression": "84 * 4",
+        "expected": 336,
+        "prediction": 420,
+        "finished": true
+      },
+      {
+        "id": "train_1795",
+        "expression": "58 * 93 - 12",
+        "expected": 5382,
+        "prediction": -999999,
+        "finished": true
+      }
+    ],
+    "two_way": [
+      {
+        "id": "train_0019",
+        "expression": "(36 - 17) * 4",
+        "expected": 76,
+        "prediction": 80,
+        "finished": true
+      },
+      {
+        "id": "train_0049",
+        "expression": "49 + 2 * 3",
+        "expected": 55,
+        "prediction": 57,
+        "finished": true
+      },
+      {
+        "id": "train_0055",
+        "expression": "26 * 86 - 32",
+        "expected": 2204,
+        "prediction": 2104,
+        "finished": true
+      },
+      {
+        "id": "train_0061",
+        "expression": "16 + 6 * 9",
+        "expected": 70,
+        "prediction": 94,
+        "finished": true
+      },
+      {
+        "id": "train_0074",
+        "expression": "66 + 2 * 5",
+        "expected": 76,
+        "prediction": 78,
+        "finished": true
+      },
+      {
+        "id": "train_0081",
+        "expression": "(18 - 17) * 7",
+        "expected": 7,
+        "prediction": 28,
+        "finished": true
+      },
+      {
+        "id": "train_0094",
+        "expression": "38 - 19",
+        "expected": 19,
+        "prediction": 20,
+        "finished": true
+      },
+      {
+        "id": "train_0095",
+        "expression": "96 + 2 * 9",
+        "expected": 114,
+        "prediction": 108,
+        "finished": true
+      },
+      {
+        "id": "train_0112",
+        "expression": "34 * 73 - 22",
+        "expected": 2460,
+        "prediction": 2406,
+        "finished": true
+      },
+      {
+        "id": "train_0114",
+        "expression": "21 * 27 - 73",
+        "expected": 494,
+        "prediction": 480,
+        "finished": true
+      },
+      {
+        "id": "train_0118",
+        "expression": "11 * 44 - 92",
+        "expected": 392,
+        "prediction": 386,
+        "finished": true
+      },
+      {
+        "id": "train_0128",
+        "expression": "75 + 5 * 8",
+        "expected": 115,
+        "prediction": 125,
+        "finished": true
+      },
+      {
+        "id": "train_0132",
+        "expression": "61 + 2 * 8",
+        "expected": 77,
+        "prediction": 73,
+        "finished": true
+      },
+      {
+        "id": "train_0140",
+        "expression": "29 + 3 * 7",
+        "expected": 50,
+        "prediction": 58,
+        "finished": true
+      },
+      {
+        "id": "train_0175",
+        "expression": "40 * 80 - 22",
+        "expected": 3178,
+        "prediction": 3168,
+        "finished": true
+      },
+      {
+        "id": "train_0211",
+        "expression": "52 * 94 - 95",
+        "expected": 4793,
+        "prediction": 4837,
+        "finished": true
+      },
+      {
+        "id": "train_0217",
+        "expression": "82 + 5 * 6",
+        "expected": 112,
+        "prediction": 102,
+        "finished": true
+      },
+      {
+        "id": "train_0219",
+        "expression": "21 * 34 - 67",
+        "expected": 647,
+        "prediction": 685,
+        "finished": true
+      },
+      {
+        "id": "train_0227",
+        "expression": "29 * 48 - 53",
+        "expected": 1339,
+        "prediction": 1307,
+        "finished": true
+      },
+      {
+        "id": "train_0229",
+        "expression": "91 + 3 * 6",
+        "expected": 109,
+        "prediction": 105,
+        "finished": true
+      },
+      {
+        "id": "train_0281",
+        "expression": "(97 - 18) * 2",
+        "expected": 158,
+        "prediction": 140,
+        "finished": true
+      },
+      {
+        "id": "train_0313",
+        "expression": "58 * 89 - 53",
+        "expected": 5109,
+        "prediction": 4901,
+        "finished": true
+      },
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "expected": 1900,
+        "prediction": 1800,
+        "finished": true
+      },
+      {
+        "id": "train_0336",
+        "expression": "(77 - 30) * 2",
+        "expected": 94,
+        "prediction": 68,
+        "finished": true
+      },
+      {
+        "id": "train_0338",
+        "expression": "57 + 7 * 9",
+        "expected": 120,
+        "prediction": 126,
+        "finished": true
+      },
+      {
+        "id": "train_0342",
+        "expression": "(87 - 56) * 8",
+        "expected": 248,
+        "prediction": 140,
+        "finished": true
+      },
+      {
+        "id": "train_0351",
+        "expression": "45 * 82 - 70",
+        "expected": 3620,
+        "prediction": 3690,
+        "finished": true
+      },
+      {
+        "id": "train_0359",
+        "expression": "(20 - 13) * 8",
+        "expected": 56,
+        "prediction": 48,
+        "finished": true
+      },
+      {
+        "id": "train_0379",
+        "expression": "(75 - 65) * 5",
+        "expected": 50,
+        "prediction": 100,
+        "finished": true
+      },
+      {
+        "id": "train_0385",
+        "expression": "19 * 82 - 76",
+        "expected": 1482,
+        "prediction": 1430,
+        "finished": true
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "expected": 3504,
+        "prediction": 3510,
+        "finished": true
+      },
+      {
+        "id": "train_0426",
+        "expression": "(45 - 21) * 7",
+        "expected": 168,
+        "prediction": 138,
+        "finished": true
+      },
+      {
+        "id": "train_0446",
+        "expression": "(87 - 54) * 8",
+        "expected": 264,
+        "prediction": 208,
+        "finished": true
+      },
+      {
+        "id": "train_0457",
+        "expression": "23 + 3 * 3",
+        "expected": 32,
+        "prediction": 34,
+        "finished": true
+      },
+      {
+        "id": "train_0478",
+        "expression": "(77 - 62) * 5",
+        "expected": 75,
+        "prediction": 105,
+        "finished": true
+      },
+      {
+        "id": "train_0490",
+        "expression": "12 * 29 - 73",
+        "expected": 275,
+        "prediction": 265,
+        "finished": true
+      },
+      {
+        "id": "train_0501",
+        "expression": "61 + 4 * 7",
+        "expected": 89,
+        "prediction": 93,
+        "finished": true
+      },
+      {
+        "id": "train_0533",
+        "expression": "39 * 78 - 57",
+        "expected": 2985,
+        "prediction": 3063,
+        "finished": true
+      },
+      {
+        "id": "train_0543",
+        "expression": "21 + 6 * 9",
+        "expected": 75,
+        "prediction": 81,
+        "finished": true
+      },
+      {
+        "id": "train_0544",
+        "expression": "(69 - 44) * 7",
+        "expected": 175,
+        "prediction": 128,
+        "finished": true
+      },
+      {
+        "id": "train_0571",
+        "expression": "82 + 2 * 8",
+        "expected": 98,
+        "prediction": 96,
+        "finished": true
+      },
+      {
+        "id": "train_0576",
+        "expression": "(61 - 58) * 8",
+        "expected": 24,
+        "prediction": 32,
+        "finished": true
+      },
+      {
+        "id": "train_0578",
+        "expression": "(56 - 44) * 7",
+        "expected": 84,
+        "prediction": 102,
+        "finished": true
+      },
+      {
+        "id": "train_0582",
+        "expression": "48 * 64 - 61",
+        "expected": 3011,
+        "prediction": 3027,
+        "finished": true
+      },
+      {
+        "id": "train_0590",
+        "expression": "(95 - 93) * 2",
+        "expected": 4,
+        "prediction": 10,
+        "finished": true
+      },
+      {
+        "id": "train_0606",
+        "expression": "19 + 3 * 4",
+        "expected": 31,
+        "prediction": 37,
+        "finished": true
+      },
+      {
+        "id": "train_0617",
+        "expression": "75 + 4 * 7",
+        "expected": 103,
+        "prediction": 109,
+        "finished": true
+      },
+      {
+        "id": "train_0666",
+        "expression": "55 * 88 - 89",
+        "expected": 4751,
+        "prediction": 4723,
+        "finished": true
+      },
+      {
+        "id": "train_0670",
+        "expression": "(87 - 38) * 5",
+        "expected": 245,
+        "prediction": 120,
+        "finished": true
+      },
+      {
+        "id": "train_0676",
+        "expression": "(95 - 24) * 3",
+        "expected": 213,
+        "prediction": 180,
+        "finished": true
+      },
+      {
+        "id": "train_0692",
+        "expression": "(62 - 36) * 9",
+        "expected": 234,
+        "prediction": 210,
+        "finished": true
+      },
+      {
+        "id": "train_0718",
+        "expression": "20 + 3 * 8",
+        "expected": 44,
+        "prediction": 46,
+        "finished": true
+      },
+      {
+        "id": "train_0730",
+        "expression": "37 * 45 - 91",
+        "expected": 1574,
+        "prediction": 1628,
+        "finished": true
+      },
+      {
+        "id": "train_0747",
+        "expression": "15 + 5 * 9",
+        "expected": 60,
+        "prediction": 80,
+        "finished": true
+      },
+      {
+        "id": "train_0781",
+        "expression": "(96 - 15) * 2",
+        "expected": 162,
+        "prediction": 140,
+        "finished": true
+      },
+      {
+        "id": "train_0782",
+        "expression": "(96 - 67) * 3",
+        "expected": 87,
+        "prediction": 45,
+        "finished": true
+      },
+      {
+        "id": "train_0787",
+        "expression": "(94 - 48) * 3",
+        "expected": 138,
+        "prediction": 102,
+        "finished": true
+      },
+      {
+        "id": "train_0810",
+        "expression": "76 * 96 - 89",
+        "expected": 7207,
+        "prediction": 7205,
+        "finished": true
+      },
+      {
+        "id": "train_0816",
+        "expression": "20 * 27 - 62",
+        "expected": 478,
+        "prediction": 458,
+        "finished": true
+      },
+      {
+        "id": "train_0828",
+        "expression": "31 * 68 - 35",
+        "expected": 2073,
+        "prediction": 2107,
+        "finished": true
+      },
+      {
+        "id": "train_0832",
+        "expression": "(84 - 53) * 5",
+        "expected": 155,
+        "prediction": 120,
+        "finished": true
+      },
+      {
+        "id": "train_0843",
+        "expression": "(40 - 22) * 6",
+        "expected": 108,
+        "prediction": 180,
+        "finished": true
+      },
+      {
+        "id": "train_0861",
+        "expression": "27 * 59 - 23",
+        "expected": 1570,
+        "prediction": 1680,
+        "finished": true
+      },
+      {
+        "id": "train_0874",
+        "expression": "(43 - 10) * 8",
+        "expected": 264,
+        "prediction": 224,
+        "finished": true
+      },
+      {
+        "id": "train_0875",
+        "expression": "64 + 4 * 6",
+        "expected": 88,
+        "prediction": 80,
+        "finished": true
+      },
+      {
+        "id": "train_0885",
+        "expression": "(62 - 28) * 7",
+        "expected": 238,
+        "prediction": 140,
+        "finished": true
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "expected": 6804,
+        "prediction": 6802,
+        "finished": true
+      },
+      {
+        "id": "train_0915",
+        "expression": "(96 - 35) * 3",
+        "expected": 183,
+        "prediction": 120,
+        "finished": true
+      },
+      {
+        "id": "train_0926",
+        "expression": "57 * 65 - 45",
+        "expected": 3660,
+        "prediction": 3600,
+        "finished": true
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "expected": 4720,
+        "prediction": 4780,
+        "finished": true
+      },
+      {
+        "id": "train_0942",
+        "expression": "45 * 72 - 58",
+        "expected": 3182,
+        "prediction": 3196,
+        "finished": true
+      },
+      {
+        "id": "train_0960",
+        "expression": "30 * 60 - 77",
+        "expected": 1723,
+        "prediction": 1893,
+        "finished": true
+      },
+      {
+        "id": "train_0967",
+        "expression": "40 * 67 - 89",
+        "expected": 2591,
+        "prediction": 2513,
+        "finished": true
+      },
+      {
+        "id": "train_0968",
+        "expression": "23 * 45 - 87",
+        "expected": 948,
+        "prediction": 960,
+        "finished": true
+      },
+      {
+        "id": "train_0972",
+        "expression": "21 + 2 * 5",
+        "expected": 31,
+        "prediction": 37,
+        "finished": true
+      },
+      {
+        "id": "train_0974",
+        "expression": "80 * 88 - 65",
+        "expected": 6975,
+        "prediction": 7125,
+        "finished": true
+      },
+      {
+        "id": "train_0994",
+        "expression": "(39 - 19) * 7",
+        "expected": 140,
+        "prediction": 126,
+        "finished": true
+      },
+      {
+        "id": "train_1002",
+        "expression": "(96 - 83) * 9",
+        "expected": 117,
+        "prediction": 120,
+        "finished": true
+      },
+      {
+        "id": "train_1027",
+        "expression": "98 + 3 * 6",
+        "expected": 116,
+        "prediction": 120,
+        "finished": true
+      },
+      {
+        "id": "train_1028",
+        "expression": "30 + 5 * 6",
+        "expected": 60,
+        "prediction": 70,
+        "finished": true
+      },
+      {
+        "id": "train_1050",
+        "expression": "(90 - 51) * 2",
+        "expected": 78,
+        "prediction": 74,
+        "finished": true
+      },
+      {
+        "id": "train_1051",
+        "expression": "50 + 2 * 7",
+        "expected": 64,
+        "prediction": 62,
+        "finished": true
+      },
+      {
+        "id": "train_1058",
+        "expression": "47 * 76 - 36",
+        "expected": 3536,
+        "prediction": 3501,
+        "finished": true
+      },
+      {
+        "id": "train_1069",
+        "expression": "(25 - 12) * 8",
+        "expected": 104,
+        "prediction": 160,
+        "finished": true
+      },
+      {
+        "id": "train_1077",
+        "expression": "31 + 2 * 9",
+        "expected": 49,
+        "prediction": 57,
+        "finished": true
+      },
+      {
+        "id": "train_1081",
+        "expression": "13 * 69 - 46",
+        "expected": 851,
+        "prediction": 875,
+        "finished": true
+      },
+      {
+        "id": "train_1112",
+        "expression": "30 * 34 - 10",
+        "expected": 1010,
+        "prediction": 980,
+        "finished": true
+      },
+      {
+        "id": "train_1139",
+        "expression": "62 * 8",
+        "expected": 496,
+        "prediction": 504,
+        "finished": true
+      },
+      {
+        "id": "train_1158",
+        "expression": "13 * 28 - 94",
+        "expected": 270,
+        "prediction": 306,
+        "finished": true
+      },
+      {
+        "id": "train_1162",
+        "expression": "27 + 4 * 5",
+        "expected": 47,
+        "prediction": 59,
+        "finished": true
+      },
+      {
+        "id": "train_1189",
+        "expression": "28 + 2 * 4",
+        "expected": 36,
+        "prediction": 40,
+        "finished": true
+      },
+      {
+        "id": "train_1229",
+        "expression": "37 * 89 - 81",
+        "expected": 3212,
+        "prediction": 3204,
+        "finished": true
+      },
+      {
+        "id": "train_1269",
+        "expression": "41 * 73 - 89",
+        "expected": 2904,
+        "prediction": 2906,
+        "finished": true
+      },
+      {
+        "id": "train_1276",
+        "expression": "(67 - 39) * 6",
+        "expected": 168,
+        "prediction": 120,
+        "finished": true
+      },
+      {
+        "id": "train_1283",
+        "expression": "61 * 69 - 94",
+        "expected": 4115,
+        "prediction": 4057,
+        "finished": true
+      },
+      {
+        "id": "train_1288",
+        "expression": "37 * 64 - 31",
+        "expected": 2337,
+        "prediction": 2209,
+        "finished": true
+      },
+      {
+        "id": "train_1289",
+        "expression": "28 * 57 - 51",
+        "expected": 1545,
+        "prediction": 1603,
+        "finished": true
+      },
+      {
+        "id": "train_1304",
+        "expression": "95 + 4 * 6",
+        "expected": 119,
+        "prediction": 123,
+        "finished": true
+      },
+      {
+        "id": "train_1305",
+        "expression": "(89 - 45) * 7",
+        "expected": 308,
+        "prediction": 210,
+        "finished": true
+      },
+      {
+        "id": "train_1314",
+        "expression": "51 * 57 - 64",
+        "expected": 2843,
+        "prediction": 2933,
+        "finished": true
+      },
+      {
+        "id": "train_1342",
+        "expression": "87 * 95 - 33",
+        "expected": 8232,
+        "prediction": 8204,
+        "finished": true
+      },
+      {
+        "id": "train_1361",
+        "expression": "58 + 2 * 7",
+        "expected": 72,
+        "prediction": 68,
+        "finished": true
+      },
+      {
+        "id": "train_1377",
+        "expression": "62 + 5 * 8",
+        "expected": 102,
+        "prediction": 106,
+        "finished": true
+      },
+      {
+        "id": "train_1380",
+        "expression": "(19 - 15) * 6",
+        "expected": 24,
+        "prediction": 30,
+        "finished": true
+      },
+      {
+        "id": "train_1405",
+        "expression": "51 + 2 * 7",
+        "expected": 65,
+        "prediction": 63,
+        "finished": true
+      },
+      {
+        "id": "train_1413",
+        "expression": "(23 - 13) * 9",
+        "expected": 90,
+        "prediction": 54,
+        "finished": true
+      },
+      {
+        "id": "train_1424",
+        "expression": "79 + 4 * 7",
+        "expected": 107,
+        "prediction": 103,
+        "finished": true
+      },
+      {
+        "id": "train_1430",
+        "expression": "(82 - 62) * 3",
+        "expected": 60,
+        "prediction": 102,
+        "finished": true
+      },
+      {
+        "id": "train_1453",
+        "expression": "27 * 32 - 88",
+        "expected": 776,
+        "prediction": 740,
+        "finished": true
+      },
+      {
+        "id": "train_1458",
+        "expression": "11 * 97 - 76",
+        "expected": 991,
+        "prediction": 1023,
+        "finished": true
+      },
+      {
+        "id": "train_1475",
+        "expression": "(70 - 56) * 2",
+        "expected": 28,
+        "prediction": 40,
+        "finished": true
+      },
+      {
+        "id": "train_1490",
+        "expression": "62 + 8 * 8",
+        "expected": 126,
+        "prediction": 140,
+        "finished": true
+      },
+      {
+        "id": "train_1570",
+        "expression": "(95 - 40) * 6",
+        "expected": 330,
+        "prediction": 210,
+        "finished": true
+      },
+      {
+        "id": "train_1573",
+        "expression": "13 + 7 * 7",
+        "expected": 62,
+        "prediction": 80,
+        "finished": true
+      },
+      {
+        "id": "train_1579",
+        "expression": "(58 - 46) * 5",
+        "expected": 60,
+        "prediction": 100,
+        "finished": true
+      },
+      {
+        "id": "train_1580",
+        "expression": "62 * 90 - 25",
+        "expected": 5555,
+        "prediction": 5735,
+        "finished": true
+      },
+      {
+        "id": "train_1590",
+        "expression": "(54 - 53) * 4",
+        "expected": 4,
+        "prediction": 12,
+        "finished": true
+      },
+      {
+        "id": "train_1603",
+        "expression": "56 + 4 * 8",
+        "expected": 88,
+        "prediction": 92,
+        "finished": true
+      },
+      {
+        "id": "train_1609",
+        "expression": "17 * 51 - 98",
+        "expected": 769,
+        "prediction": 839,
+        "finished": true
+      },
+      {
+        "id": "train_1612",
+        "expression": "28 + 2 * 7",
+        "expected": 42,
+        "prediction": 50,
+        "finished": true
+      },
+      {
+        "id": "train_1635",
+        "expression": "(83 - 22) * 6",
+        "expected": 366,
+        "prediction": 240,
+        "finished": true
+      },
+      {
+        "id": "train_1655",
+        "expression": "(91 - 16) * 9",
+        "expected": 675,
+        "prediction": 405,
+        "finished": true
+      },
+      {
+        "id": "train_1661",
+        "expression": "45 + 2 * 7",
+        "expected": 59,
+        "prediction": 63,
+        "finished": true
+      },
+      {
+        "id": "train_1705",
+        "expression": "(63 - 38) * 3",
+        "expected": 75,
+        "prediction": 45,
+        "finished": true
+      },
+      {
+        "id": "train_1708",
+        "expression": "82 * 83 - 38",
+        "expected": 6768,
+        "prediction": 6704,
+        "finished": true
+      },
+      {
+        "id": "train_1725",
+        "expression": "(92 - 29) * 4",
+        "expected": 252,
+        "prediction": 180,
+        "finished": true
+      },
+      {
+        "id": "train_1739",
+        "expression": "(38 - 15) * 9",
+        "expected": 207,
+        "prediction": 243,
+        "finished": true
+      },
+      {
+        "id": "train_1743",
+        "expression": "39 + 5 * 8",
+        "expected": 79,
+        "prediction": 71,
+        "finished": true
+      },
+      {
+        "id": "train_1755",
+        "expression": "(91 - 67) * 2",
+        "expected": 48,
+        "prediction": 40,
+        "finished": true
+      },
+      {
+        "id": "train_1760",
+        "expression": "(74 - 52) * 7",
+        "expected": 154,
+        "prediction": 106,
+        "finished": true
+      },
+      {
+        "id": "train_1761",
+        "expression": "60 * 92 - 43",
+        "expected": 5477,
+        "prediction": 5787,
+        "finished": true
+      },
+      {
+        "id": "train_1775",
+        "expression": "(96 - 52) * 4",
+        "expected": 176,
+        "prediction": 136,
+        "finished": true
+      },
+      {
+        "id": "train_1786",
+        "expression": "60 * 99 - 58",
+        "expected": 5882,
+        "prediction": 5712,
+        "finished": true
+      },
+      {
+        "id": "train_1795",
+        "expression": "58 * 93 - 12",
+        "expected": 5382,
+        "prediction": 5406,
+        "finished": true
+      }
+    ],
+    "q21_check": [
+      {
+        "id": "train_0007",
+        "expression": "47 * 4",
+        "expected": 188,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0012",
+        "expression": "19 * 7",
+        "expected": 133,
+        "prediction": 126,
+        "finished": true
+      },
+      {
+        "id": "train_0021",
+        "expression": "43 + 76",
+        "expected": 119,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0049",
+        "expression": "49 + 2 * 3",
+        "expected": 55,
+        "prediction": 153,
+        "finished": true
+      },
+      {
+        "id": "train_0055",
+        "expression": "26 * 86 - 32",
+        "expected": 2204,
+        "prediction": 2184,
+        "finished": true
+      },
+      {
+        "id": "train_0061",
+        "expression": "16 + 6 * 9",
+        "expected": 70,
+        "prediction": 76,
+        "finished": true
+      },
+      {
+        "id": "train_0081",
+        "expression": "(18 - 17) * 7",
+        "expected": 7,
+        "prediction": 8,
+        "finished": true
+      },
+      {
+        "id": "train_0112",
+        "expression": "34 * 73 - 22",
+        "expected": 2460,
+        "prediction": 2480,
+        "finished": true
+      },
+      {
+        "id": "train_0128",
+        "expression": "75 + 5 * 8",
+        "expected": 115,
+        "prediction": 640,
+        "finished": true
+      },
+      {
+        "id": "train_0132",
+        "expression": "61 + 2 * 8",
+        "expected": 77,
+        "prediction": 504,
+        "finished": true
+      },
+      {
+        "id": "train_0134",
+        "expression": "68 * 4",
+        "expected": 272,
+        "prediction": 276,
+        "finished": true
+      },
+      {
+        "id": "train_0140",
+        "expression": "29 + 3 * 7",
+        "expected": 50,
+        "prediction": 224,
+        "finished": true
+      },
+      {
+        "id": "train_0180",
+        "expression": "23 * 9",
+        "expected": 207,
+        "prediction": 10,
+        "finished": true
+      },
+      {
+        "id": "train_0211",
+        "expression": "52 * 94 - 95",
+        "expected": 4793,
+        "prediction": 4713,
+        "finished": true
+      },
+      {
+        "id": "train_0217",
+        "expression": "82 + 5 * 6",
+        "expected": 112,
+        "prediction": 522,
+        "finished": true
+      },
+      {
+        "id": "train_0229",
+        "expression": "91 + 3 * 6",
+        "expected": 109,
+        "prediction": 564,
+        "finished": true
+      },
+      {
+        "id": "train_0236",
+        "expression": "55 + 63",
+        "expected": 118,
+        "prediction": 53,
+        "finished": true
+      },
+      {
+        "id": "train_0247",
+        "expression": "46 + 66",
+        "expected": 112,
+        "prediction": -999999,
+        "finished": false
+      },
+      {
+        "id": "train_0269",
+        "expression": "21 + 95",
+        "expected": 116,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0275",
+        "expression": "56 * 4",
+        "expected": 224,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0277",
+        "expression": "14 * 2",
+        "expected": 28,
+        "prediction": 56,
+        "finished": true
+      },
+      {
+        "id": "train_0279",
+        "expression": "47 - 28",
+        "expected": 19,
+        "prediction": -999999,
+        "finished": false
+      },
+      {
+        "id": "train_0281",
+        "expression": "(97 - 18) * 2",
+        "expected": 158,
+        "prediction": 176,
+        "finished": true
+      },
+      {
+        "id": "train_0285",
+        "expression": "15 * 6",
+        "expected": 90,
+        "prediction": 0,
+        "finished": true
+      },
+      {
+        "id": "train_0291",
+        "expression": "58 * 6",
+        "expected": 348,
+        "prediction": 316,
+        "finished": true
+      },
+      {
+        "id": "train_0297",
+        "expression": "74 * 7",
+        "expected": 518,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0313",
+        "expression": "58 * 89 - 53",
+        "expected": 5109,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "expected": 1900,
+        "prediction": 1890,
+        "finished": true
+      },
+      {
+        "id": "train_0338",
+        "expression": "57 + 7 * 9",
+        "expected": 120,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0347",
+        "expression": "10 * 8",
+        "expected": 80,
+        "prediction": 62,
+        "finished": true
+      },
+      {
+        "id": "train_0357",
+        "expression": "72 - 47",
+        "expected": 25,
+        "prediction": 119,
+        "finished": true
+      },
+      {
+        "id": "train_0370",
+        "expression": "53 * 7",
+        "expected": 371,
+        "prediction": 337,
+        "finished": true
+      },
+      {
+        "id": "train_0379",
+        "expression": "(75 - 65) * 5",
+        "expected": 50,
+        "prediction": 60,
+        "finished": true
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "expected": 3504,
+        "prediction": 3544,
+        "finished": true
+      },
+      {
+        "id": "train_0413",
+        "expression": "15 * 5",
+        "expected": 75,
+        "prediction": 60,
+        "finished": true
+      },
+      {
+        "id": "train_0429",
+        "expression": "47 - 33",
+        "expected": 14,
+        "prediction": 37,
+        "finished": true
+      },
+      {
+        "id": "train_0440",
+        "expression": "25 * 3",
+        "expected": 75,
+        "prediction": 84,
+        "finished": true
+      },
+      {
+        "id": "train_0457",
+        "expression": "23 + 3 * 3",
+        "expected": 32,
+        "prediction": 72,
+        "finished": true
+      },
+      {
+        "id": "train_0501",
+        "expression": "61 + 4 * 7",
+        "expected": 89,
+        "prediction": 455,
+        "finished": true
+      },
+      {
+        "id": "train_0518",
+        "expression": "98 * 3",
+        "expected": 294,
+        "prediction": 1274,
+        "finished": true
+      },
+      {
+        "id": "train_0533",
+        "expression": "39 * 78 - 57",
+        "expected": 2985,
+        "prediction": 2945,
+        "finished": true
+      },
+      {
+        "id": "train_0543",
+        "expression": "21 + 6 * 9",
+        "expected": 75,
+        "prediction": 243,
+        "finished": true
+      },
+      {
+        "id": "train_0566",
+        "expression": "67 * 5",
+        "expected": 335,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0571",
+        "expression": "82 + 2 * 8",
+        "expected": 98,
+        "prediction": 672,
+        "finished": true
+      },
+      {
+        "id": "train_0577",
+        "expression": "72 - 63",
+        "expected": 9,
+        "prediction": -51,
+        "finished": true
+      },
+      {
+        "id": "train_0582",
+        "expression": "48 * 64 - 61",
+        "expected": 3011,
+        "prediction": 3001,
+        "finished": true
+      },
+      {
+        "id": "train_0606",
+        "expression": "19 + 3 * 4",
+        "expected": 31,
+        "prediction": 88,
+        "finished": true
+      },
+      {
+        "id": "train_0617",
+        "expression": "75 + 4 * 7",
+        "expected": 103,
+        "prediction": 553,
+        "finished": true
+      },
+      {
+        "id": "train_0639",
+        "expression": "79 + 5 * 9",
+        "expected": 124,
+        "prediction": 756,
+        "finished": true
+      },
+      {
+        "id": "train_0666",
+        "expression": "55 * 88 - 89",
+        "expected": 4751,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0668",
+        "expression": "77 * 6",
+        "expected": 462,
+        "prediction": 0,
+        "finished": true
+      },
+      {
+        "id": "train_0718",
+        "expression": "20 + 3 * 8",
+        "expected": 44,
+        "prediction": 184,
+        "finished": true
+      },
+      {
+        "id": "train_0742",
+        "expression": "13 + 82",
+        "expected": 95,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0747",
+        "expression": "15 + 5 * 9",
+        "expected": 60,
+        "prediction": 65,
+        "finished": true
+      },
+      {
+        "id": "train_0753",
+        "expression": "35 - 16",
+        "expected": 19,
+        "prediction": -999999,
+        "finished": false
+      },
+      {
+        "id": "train_0754",
+        "expression": "87 * 8",
+        "expected": 696,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0781",
+        "expression": "(96 - 15) * 2",
+        "expected": 162,
+        "prediction": 177,
+        "finished": true
+      },
+      {
+        "id": "train_0786",
+        "expression": "23 + 38",
+        "expected": 61,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0806",
+        "expression": "20 * 5",
+        "expected": 100,
+        "prediction": 80,
+        "finished": true
+      },
+      {
+        "id": "train_0810",
+        "expression": "76 * 96 - 89",
+        "expected": 7207,
+        "prediction": 7367,
+        "finished": true
+      },
+      {
+        "id": "train_0861",
+        "expression": "27 * 59 - 23",
+        "expected": 1570,
+        "prediction": 1630,
+        "finished": true
+      },
+      {
+        "id": "train_0875",
+        "expression": "64 + 4 * 6",
+        "expected": 88,
+        "prediction": 408,
+        "finished": true
+      },
+      {
+        "id": "train_0882",
+        "expression": "63 * 5",
+        "expected": 315,
+        "prediction": 295,
+        "finished": true
+      },
+      {
+        "id": "train_0895",
+        "expression": "86 - 32",
+        "expected": 54,
+        "prediction": 68,
+        "finished": true
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "expected": 6804,
+        "prediction": 6864,
+        "finished": true
+      },
+      {
+        "id": "train_0926",
+        "expression": "57 * 65 - 45",
+        "expected": 3660,
+        "prediction": 3740,
+        "finished": true
+      },
+      {
+        "id": "train_0928",
+        "expression": "77 - 54",
+        "expected": 23,
+        "prediction": 0,
+        "finished": true
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "expected": 4720,
+        "prediction": 4760,
+        "finished": true
+      },
+      {
+        "id": "train_0931",
+        "expression": "39 * 9",
+        "expected": 351,
+        "prediction": 282,
+        "finished": true
+      },
+      {
+        "id": "train_0938",
+        "expression": "69 + 94",
+        "expected": 163,
+        "prediction": 154,
+        "finished": true
+      },
+      {
+        "id": "train_0947",
+        "expression": "42 * 2",
+        "expected": 84,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_0950",
+        "expression": "23 * 5",
+        "expected": 115,
+        "prediction": 105,
+        "finished": true
+      },
+      {
+        "id": "train_0984",
+        "expression": "46 + 96",
+        "expected": 142,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_1028",
+        "expression": "30 + 5 * 6",
+        "expected": 60,
+        "prediction": 210,
+        "finished": true
+      },
+      {
+        "id": "train_1051",
+        "expression": "50 + 2 * 7",
+        "expected": 64,
+        "prediction": 364,
+        "finished": true
+      },
+      {
+        "id": "train_1058",
+        "expression": "47 * 76 - 36",
+        "expected": 3536,
+        "prediction": 3476,
+        "finished": true
+      },
+      {
+        "id": "train_1077",
+        "expression": "31 + 2 * 9",
+        "expected": 49,
+        "prediction": 70,
+        "finished": true
+      },
+      {
+        "id": "train_1084",
+        "expression": "53 + 95",
+        "expected": 148,
+        "prediction": 105,
+        "finished": true
+      },
+      {
+        "id": "train_1098",
+        "expression": "81 * 2",
+        "expected": 162,
+        "prediction": 324,
+        "finished": true
+      },
+      {
+        "id": "train_1099",
+        "expression": "71 - 16",
+        "expected": 55,
+        "prediction": -999999,
+        "finished": false
+      },
+      {
+        "id": "train_1139",
+        "expression": "62 * 8",
+        "expected": 496,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_1213",
+        "expression": "62 * 3",
+        "expected": 186,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_1217",
+        "expression": "35 + 2 * 5",
+        "expected": 45,
+        "prediction": 185,
+        "finished": true
+      },
+      {
+        "id": "train_1229",
+        "expression": "37 * 89 - 81",
+        "expected": 3212,
+        "prediction": 3372,
+        "finished": true
+      },
+      {
+        "id": "train_1261",
+        "expression": "58 + 2 * 4",
+        "expected": 66,
+        "prediction": 240,
+        "finished": true
+      },
+      {
+        "id": "train_1269",
+        "expression": "41 * 73 - 89",
+        "expected": 2904,
+        "prediction": 2814,
+        "finished": true
+      },
+      {
+        "id": "train_1283",
+        "expression": "61 * 69 - 94",
+        "expected": 4115,
+        "prediction": 3115,
+        "finished": true
+      },
+      {
+        "id": "train_1287",
+        "expression": "52 - 40",
+        "expected": 12,
+        "prediction": -27,
+        "finished": true
+      },
+      {
+        "id": "train_1288",
+        "expression": "37 * 64 - 31",
+        "expected": 2337,
+        "prediction": 2353,
+        "finished": true
+      },
+      {
+        "id": "train_1289",
+        "expression": "28 * 57 - 51",
+        "expected": 1545,
+        "prediction": 1645,
+        "finished": true
+      },
+      {
+        "id": "train_1299",
+        "expression": "36 * 5",
+        "expected": 180,
+        "prediction": 160,
+        "finished": true
+      },
+      {
+        "id": "train_1314",
+        "expression": "51 * 57 - 64",
+        "expected": 2843,
+        "prediction": 2873,
+        "finished": true
+      },
+      {
+        "id": "train_1320",
+        "expression": "95 * 4",
+        "expected": 380,
+        "prediction": 365,
+        "finished": true
+      },
+      {
+        "id": "train_1334",
+        "expression": "61 + 73",
+        "expected": 134,
+        "prediction": 63,
+        "finished": true
+      },
+      {
+        "id": "train_1343",
+        "expression": "44 + 2 * 9",
+        "expected": 62,
+        "prediction": 414,
+        "finished": true
+      },
+      {
+        "id": "train_1353",
+        "expression": "54 * 5",
+        "expected": 270,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_1361",
+        "expression": "58 + 2 * 7",
+        "expected": 72,
+        "prediction": 420,
+        "finished": true
+      },
+      {
+        "id": "train_1377",
+        "expression": "62 + 5 * 8",
+        "expected": 102,
+        "prediction": 536,
+        "finished": true
+      },
+      {
+        "id": "train_1378",
+        "expression": "79 * 7",
+        "expected": 553,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_1382",
+        "expression": "98 * 2",
+        "expected": 196,
+        "prediction": 194,
+        "finished": true
+      },
+      {
+        "id": "train_1388",
+        "expression": "74 - 10",
+        "expected": 64,
+        "prediction": 11,
+        "finished": true
+      },
+      {
+        "id": "train_1394",
+        "expression": "(96 - 42) * 2",
+        "expected": 108,
+        "prediction": 162,
+        "finished": true
+      },
+      {
+        "id": "train_1402",
+        "expression": "28 * 5",
+        "expected": 140,
+        "prediction": 135,
+        "finished": true
+      },
+      {
+        "id": "train_1405",
+        "expression": "51 + 2 * 7",
+        "expected": 65,
+        "prediction": 116,
+        "finished": true
+      },
+      {
+        "id": "train_1424",
+        "expression": "79 + 4 * 7",
+        "expected": 107,
+        "prediction": 581,
+        "finished": true
+      },
+      {
+        "id": "train_1433",
+        "expression": "22 * 3",
+        "expected": 66,
+        "prediction": 13,
+        "finished": false
+      },
+      {
+        "id": "train_1439",
+        "expression": "64 - 30",
+        "expected": 34,
+        "prediction": -28,
+        "finished": true
+      },
+      {
+        "id": "train_1473",
+        "expression": "10 * 9",
+        "expected": 90,
+        "prediction": 71,
+        "finished": true
+      },
+      {
+        "id": "train_1475",
+        "expression": "(70 - 56) * 2",
+        "expected": 28,
+        "prediction": 42,
+        "finished": true
+      },
+      {
+        "id": "train_1477",
+        "expression": "52 - 14",
+        "expected": 38,
+        "prediction": -999999,
+        "finished": false
+      },
+      {
+        "id": "train_1490",
+        "expression": "62 + 8 * 8",
+        "expected": 126,
+        "prediction": 560,
+        "finished": true
+      },
+      {
+        "id": "train_1502",
+        "expression": "97 * 5",
+        "expected": 485,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_1512",
+        "expression": "20 * 8",
+        "expected": 160,
+        "prediction": 152,
+        "finished": true
+      },
+      {
+        "id": "train_1526",
+        "expression": "70 * 6",
+        "expected": 420,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_1539",
+        "expression": "60 - 54",
+        "expected": 6,
+        "prediction": 114,
+        "finished": true
+      },
+      {
+        "id": "train_1541",
+        "expression": "80 * 7",
+        "expected": 560,
+        "prediction": 543,
+        "finished": true
+      },
+      {
+        "id": "train_1560",
+        "expression": "76 + 8 * 8",
+        "expected": 140,
+        "prediction": 672,
+        "finished": true
+      },
+      {
+        "id": "train_1564",
+        "expression": "77 - 17",
+        "expected": 60,
+        "prediction": -999999,
+        "finished": false
+      },
+      {
+        "id": "train_1568",
+        "expression": "74 - 27",
+        "expected": 47,
+        "prediction": 31,
+        "finished": true
+      },
+      {
+        "id": "train_1574",
+        "expression": "92 + 98",
+        "expected": 190,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_1600",
+        "expression": "71 - 59",
+        "expected": 12,
+        "prediction": 130,
+        "finished": false
+      },
+      {
+        "id": "train_1603",
+        "expression": "56 + 4 * 8",
+        "expected": 88,
+        "prediction": 480,
+        "finished": true
+      },
+      {
+        "id": "train_1655",
+        "expression": "(91 - 16) * 9",
+        "expected": 675,
+        "prediction": 750,
+        "finished": true
+      },
+      {
+        "id": "train_1661",
+        "expression": "45 + 2 * 7",
+        "expected": 59,
+        "prediction": 329,
+        "finished": true
+      },
+      {
+        "id": "train_1705",
+        "expression": "(63 - 38) * 3",
+        "expected": 75,
+        "prediction": 100,
+        "finished": true
+      },
+      {
+        "id": "train_1708",
+        "expression": "82 * 83 - 38",
+        "expected": 6768,
+        "prediction": 6608,
+        "finished": true
+      },
+      {
+        "id": "train_1712",
+        "expression": "21 + 73",
+        "expected": 94,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_1724",
+        "expression": "60 - 56",
+        "expected": 4,
+        "prediction": 60,
+        "finished": true
+      },
+      {
+        "id": "train_1735",
+        "expression": "87 * 2",
+        "expected": 174,
+        "prediction": 170,
+        "finished": true
+      },
+      {
+        "id": "train_1743",
+        "expression": "39 + 5 * 8",
+        "expected": 79,
+        "prediction": 352,
+        "finished": true
+      },
+      {
+        "id": "train_1747",
+        "expression": "48 + 92",
+        "expected": 140,
+        "prediction": -999999,
+        "finished": false
+      },
+      {
+        "id": "train_1758",
+        "expression": "91 + 93",
+        "expected": 184,
+        "prediction": -999999,
+        "finished": true
+      },
+      {
+        "id": "train_1760",
+        "expression": "(74 - 52) * 7",
+        "expected": 154,
+        "prediction": 176,
+        "finished": true
+      },
+      {
+        "id": "train_1775",
+        "expression": "(96 - 52) * 4",
+        "expected": 176,
+        "prediction": 220,
+        "finished": true
+      },
+      {
+        "id": "train_1795",
+        "expression": "58 * 93 - 12",
+        "expected": 5382,
+        "prediction": 5252,
+        "finished": true
+      }
+    ]
+  },
+  "drive_manifest": {
+    "evaluations/holdout/12-06-23-56_D_grpo-reward-sampling-Q24-fromT67-first-suffix-q21-check/predictions.jsonl": {
+      "id": "1cuU0sqE8QovjyuMbQfPBKsGv1h3KWk5k",
+      "sha256": "f3bc1992357ac1906495d4ab7b3324df0db6442a71e76484a7356b589514f957",
+      "size": 71500
+    },
+    "evaluations/holdout/12-06-23-56_D_grpo-reward-sampling-Q24-fromT67-first-suffix-q21-check/predictions.csv": {
+      "id": "1Hf1AHTAon0Ny7cIAowl65j2Q5KndmS90",
+      "sha256": "0ec597f519c0fe7b860d5352f655b2230368fae0e3ac3460b0e0f953efd946ba",
+      "size": 4844
+    },
+    "configs/12-06-23-56_D_grpo-reward-sampling-Q24-fromT67-first-suffix-q21-check/run.json": {
+      "id": "19Ou9Vvi3KwiRrfuK0baP09QgpwQyFGOb",
+      "sha256": "d15e0f8fa46c296bf890b072b072ddf9c47e57af0f25fbbe9334a349135db946",
+      "size": 4296
+    },
+    "configs/12-06-23-56_D_grpo-reward-sampling-Q24-fromT67-first-suffix-q21-check/questions.json": {
+      "id": "1QXPU5oOq0qIf213qJArPRTZhx5MD3RGg",
+      "sha256": "56399785550bba242dfb6db35d6079a493551ebf76490d392686f224594566e5",
+      "size": 5422
+    }
+  },
+  "definitions": {
+    "disagree": "Two visibly calculated product totals differ.",
+    "retry": "Both routes recalculated after a visible disagreement.",
+    "resolved": "Recalculated direct product and split sum agree after a disagreement.",
+    "fallback": "When agreement was not reached, the later calculation explicitly used the most recent completed split sum.",
+    "cap": "128 generated tokens without an end token."
+  }
+}

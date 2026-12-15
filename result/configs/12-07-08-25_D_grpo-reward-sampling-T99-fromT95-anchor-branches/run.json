@@ -1,0 +1,73 @@
+{
+  "run_id": "12-07-08-25_D_grpo-reward-sampling-T99-fromT95-anchor-branches",
+  "parent": "12-07-04-44_D_grpo-reward-sampling-T95-fromT92-unanimous-opening",
+  "source": "ordinary/step-0030",
+  "source_hashes": {
+    "adapter_config.json": "e2036aa9ea55c0de141f5facf9a81ec633a450c4c1be9aa4a9e82adf494e4a87",
+    "adapter_model.safetensors": "1faec67d19cc39d44b50d5583e43c71d575f8c305e30a6ce605649678486f607"
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "parent_training_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "question_seed": 9901,
+  "train_seed": 233,
+  "counts": {
+    "DD + DD": 20,
+    "DD - DD": 16,
+    "DD * D": 24,
+    "DD + D * D": 20,
+    "(DD - DD) * D": 24,
+    "DD * DD - DD": 56
+  },
+  "arms": [
+    "ordinary",
+    "anchor"
+  ],
+  "steps": 40,
+  "group_size": 8,
+  "temperature": 1,
+  "beta": 0,
+  "learning_rate": 1e-05,
+  "max_prompt_length": 512,
+  "longest_prompt": 269,
+  "max_new_tokens": 128,
+  "train_guidance": "4 guided and 4 native first-zero choices per G8, common guided punctuation",
+  "decoding": "unconstrained single-pass greedy",
+  "protocol": "Start each arm from T95 ordinary, which linked all 50 multiply–subtract development traces and answered 45 correctly. Keep the corrected Q21 check prompt, original hard opening sampler, scalar reward and eight-unit split digit credit. Use 160 training expressions, including 32 non-hard expressions where historical G8 draws had a correct worked answer and a wrong final. Sample all non-hard answers from the native distribution. For each eligible pair of fresh draws, identify their first different sampled token after the same prefix. Credit the branch that ended with a correct worked answer, and downweight the one ending wrong. Center across participating draws and divide eight units of token weight over each draw's marked positions. A simple correct answer must end directly after the original operation and its FINAL line; a medium answer can use one to four equations. The controls log the same branches with no extra credit. Neither arm verifies intermediate values. Before fitting, require five of 32 original training expressions with a change of at least one advantage unit, spanning at least two templates, six positives, five negatives and zero correctness-priority violations. Train for 40 matched G8 updates per arm only if the screen passes. Promote one endpoint only above 292/300 development with full links on all 50 hard questions and at least 45 correct linked hard finals. Break ties by overall accuracy, hard correct and then ordinary.",
+  "fit": {},
+  "metrics": {},
+  "target": {},
+  "historical_panel": {
+    "priority_count": 28,
+    "candidates": 41
+  },
+  "retention_run": "12-07-02-26_D_grpo-reward-sampling-T85-fromT84-branch-odds",
+  "retention": {},
+  "stage": "screened-out",
+  "updated_at": "2026-12-07T13:25:58.936041+00:00",
+  "reward_screen": {
+    "groups": 32,
+    "draws": 256,
+    "changed_draws": 0,
+    "changed_preference_groups": 0,
+    "meaningful_groups": 0,
+    "exact_priority_violations": 0,
+    "seed": 8513,
+    "branch_sampling": {
+      "sampler": "unmodified model distribution"
+    },
+    "per_batch_seed": 9907,
+    "anchor_screen": {
+      "material": 2,
+      "positive": 12,
+      "negative": 4,
+      "positions": 16,
+      "questions": 32,
+      "material_templates": [
+        "DD * D"
+      ]
+    },
+    "passed": false
+  }
+}

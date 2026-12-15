@@ -1,0 +1,179 @@
+{
+  "run_id": "12-07-01-54_D_grpo-reward-sampling-T83-fromT82-stop",
+  "parent": "12-07-01-38_D_grpo-reward-sampling-T82-fromT81-literal-split",
+  "source": "t81-control/step-0030",
+  "source_hashes": {
+    "adapter_config.json": "6116adc0099e1f4e37b16568c6b3986c3889dfb1072339cc4f4ee175cc893969",
+    "adapter_model.safetensors": "68d790611a4f17f903799f3a25c34e7b2d89c5e234393a18153a566f465eb4a0"
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "parent_training_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "question_seed": 8301,
+  "train_seed": 211,
+  "counts": {
+    "DD + DD": 12,
+    "DD - DD": 12,
+    "DD * D": 12,
+    "DD + D * D": 12,
+    "(DD - DD) * D": 12,
+    "DD * DD - DD": 60
+  },
+  "arms": [
+    "mixed-control",
+    "stop"
+  ],
+  "steps": 30,
+  "group_size": 8,
+  "temperature": 1,
+  "beta": 0,
+  "learning_rate": 1e-05,
+  "max_prompt_length": 512,
+  "longest_prompt": 269,
+  "max_new_tokens": 128,
+  "train_guidance": "none",
+  "decoding": "unconstrained single-pass greedy",
+  "protocol": "Both arms preserve the T82 literal split reward on multiply–subtract. The treatment rewards copying the terminal result of a single requested equation to FINAL and downweights wrong finals after extra equations. Rollouts and greedy evaluation are unconstrained.",
+  "fit": {
+    "mixed-control": {
+      "seconds": 248.48774626100203,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "43ea94bdefaebc497c1b31814f1b6095c2bb750bdf73ed48e56293ed82b7d5d4",
+        "adapter_model.safetensors": "e5db9d74b2d8ed3a6feb908156ac2d0121a2347b58fa544c230a8c06a30e5842"
+      }
+    },
+    "stop": {
+      "seconds": 216.54688940699998,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "43ea94bdefaebc497c1b31814f1b6095c2bb750bdf73ed48e56293ed82b7d5d4",
+        "adapter_model.safetensors": "0590986380f1950dba7d5bed93a05cf41805a010aac0e5360ca6fd466e312d5d"
+      }
+    }
+  },
+  "metrics": {
+    "mixed-control": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 35,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 33,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 7,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 48,
+        "invalid": 1,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 46,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 26,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      }
+    },
+    "stop": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 20,
+        "invalid": 1,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 48,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 27,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      }
+    }
+  },
+  "target": {
+    "mixed-control": {
+      "questions": 50,
+      "correct": 26,
+      "correct_linked": 0,
+      "linked": 0,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 1,
+      "both": 0,
+      "summed": 0
+    },
+    "stop": {
+      "questions": 50,
+      "correct": 27,
+      "correct_linked": 0,
+      "linked": 0,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 3,
+      "both": 0,
+      "summed": 0
+    }
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-07T07:06:32.105239+00:00",
+  "groups_generated": 120
+}

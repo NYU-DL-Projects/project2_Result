@@ -1,0 +1,206 @@
+{
+  "run_id": "12-07-02-26_D_grpo-reward-sampling-T85-fromT84-branch-odds",
+  "source": "12-07-02-09_D_grpo-reward-sampling-T84-fromT83-first-branch",
+  "source_hashes": {
+    "adapter_config.json": "49f372d442df3068f49813d1560125e4996e00b72bed52cc3cdec4c6a9c79d4d",
+    "adapter_model.safetensors": "585807a174d05fead2bcb4d0f710744b9bea5871621f93268a020083465e29fa"
+  },
+  "gpu": "NVIDIA L4",
+  "gate": {
+    "groups": 16,
+    "draws": 128,
+    "changed_draws": 53,
+    "changed_preference_groups": 5,
+    "meaningful_groups": 3,
+    "exact_priority_violations": 0,
+    "seed": 8513,
+    "branch_sampling": {
+      "zero": {
+        "events": 127,
+        "sum_native_probability": 3.5497228678682546e-07,
+        "sum_sampling_probability": 63.25311267375946
+      },
+      "equals": {
+        "events": 62,
+        "sum_native_probability": 12.683650769293308,
+        "sum_sampling_probability": 56.44396781921387
+      },
+      "space": {
+        "events": 57,
+        "sum_native_probability": 56.99986159801483,
+        "sum_sampling_probability": 56.14193922281265
+      }
+    },
+    "passed": false
+  },
+  "layout": {
+    "exact": 33,
+    "full": 65,
+    "tens_first": 57,
+    "tens_prefix": 62,
+    "both": 49,
+    "linked": 4,
+    "linked_exact": 3,
+    "tens_wrong": 54
+  },
+  "distinct": {
+    "exact": 10,
+    "full": 16,
+    "tens_first": 16,
+    "tens_prefix": 16,
+    "both": 16,
+    "linked": 4,
+    "linked_exact": 3,
+    "tens_wrong": 16
+  },
+  "examples": {
+    "linked": {
+      "q": "52 * 59 - 51",
+      "t": "52 * 50 = 2600\n52 * 9 = 468\n2600 + 468 - 51 = 2917\nFINAL: 2917",
+      "correct": false
+    },
+    "direct": {
+      "q": "52 * 59 - 51",
+      "t": "52 * 59 - 51 = 3048 - 51 = 2997\nFINAL: 2997",
+      "correct": false
+    },
+    "both": {
+      "q": "52 * 59 - 51",
+      "t": "52 * 50 = 2600\n52 * 9 = 468\n2600 + 468 = 3068\nFINAL: 3068",
+      "correct": false
+    },
+    "other": {
+      "q": "13 * 49 - 47",
+      "t": "Let's calculate 13 * 49 - 47 step by step:\n1. First, calculate 13 * 49:\n   13 * 49 = 637\n2. Then, subtract 47 from the result:\n   637 - 47 = 590\nFINAL: 590",
+      "correct": true
+    },
+    "tens": {
+      "q": "13 * 49 - 47",
+      "t": "13 * 40 = 520\n13 * 2 = 26\n520 - 47 = 473\nFINAL: 473",
+      "correct": false
+    }
+  },
+  "draws_sha256": "b7cc1b4eb5923305bbb2d4015b0fea816637d71eaf894d1f7abcd54e67d29064",
+  "drive_manifest": {
+    "logs/12-07-02-26_D_grpo-reward-sampling-T85-fromT84-branch-odds/frozen-screen.jsonl": {
+      "id": "1ZXlOQrCe-GbBI-GTrse2d8AdK68Bf8LM",
+      "size": 15840,
+      "sha256": "b7cc1b4eb5923305bbb2d4015b0fea816637d71eaf894d1f7abcd54e67d29064"
+    },
+    "configs/12-07-02-26_D_grpo-reward-sampling-T85-fromT84-branch-odds/run.json": {
+      "id": "1ugoZOocCkJEOnvZixP8af910KpbCh69D",
+      "size": 5329,
+      "sha256": "1a171534e8f597d0ed7671f6566df32f44c36128133a3a13bbc1889a539250b7"
+    },
+    "configs/12-07-02-26_D_grpo-reward-sampling-T85-fromT84-branch-odds/questions.json": {
+      "id": "1_NE1B8Nvrp5BrfQOmpxBoF7wi7vzi9q-",
+      "size": 7599,
+      "sha256": "97187ddd62f9c577e029a64ca57a6b45c39a83f98d2f42b8f0f6a3f1568f36e3"
+    }
+  },
+  "historical_screen": {
+    "result/logs/12-07-00-35_D_grpo-reward-sampling-T81-fromT67-guided-split/guided-control.jsonl": {
+      "groups": 109,
+      "draws": 872,
+      "changed_draws": 311,
+      "changed_preference_groups": 25,
+      "meaningful_groups": 13,
+      "exact_priority_violations": 0,
+      "example": {
+        "expression": "49 * 79 - 95",
+        "text": "49 * 70 = 3430\n49 * 7 = 343\n3430 + 95 = 3525\n3525 * 7 = 24675\n24675 - 295 = 24380\nFINAL: 24380",
+        "correct_label": 3776,
+        "old": 0.15,
+        "new": 0.22,
+        "advantage_change": 0.20494998490827573
+      }
+    },
+    "result/logs/12-07-00-35_D_grpo-reward-sampling-T81-fromT67-guided-split/guided-premium.jsonl": {
+      "groups": 7,
+      "draws": 56,
+      "changed_draws": 36,
+      "changed_preference_groups": 3,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "example": null
+    },
+    "result/logs/12-07-00-47_D_grpo-reward-sampling-T81-fromT67-guided-split-check-link/guided-premium.jsonl": {
+      "groups": 109,
+      "draws": 872,
+      "changed_draws": 270,
+      "changed_preference_groups": 23,
+      "meaningful_groups": 8,
+      "exact_priority_violations": 0,
+      "example": {
+        "expression": "45 * 65 - 57",
+        "text": "45 * 60 = 2700\n45 * 57 = 2665\n2700 + 2665 = 5365\n10 * 65 = 650\n65 - 57 = 8\nFINAL: 8",
+        "correct_label": 2868,
+        "old": 0.15,
+        "new": 0.22,
+        "advantage_change": 0.22191933456231383
+      }
+    },
+    "result/logs/12-07-01-38_D_grpo-reward-sampling-T82-fromT81-literal-split/literal-digits.jsonl": {
+      "groups": 108,
+      "draws": 864,
+      "changed_draws": 20,
+      "changed_preference_groups": 1,
+      "meaningful_groups": 1,
+      "exact_priority_violations": 0,
+      "example": {
+        "expression": "16 * 28 - 88",
+        "text": "16 * 20 = 320\n16 * 8 = 128\nCombine the partial products: 320 + 128 = 448\n16 * 28 = 448\nCalculate the direct multiplication: 16 * 28 = 448\nSubtract the result of the second multiplication from the result of the first: 448 - 88 = 360\nFINAL: 360",
+        "correct_label": 360,
+        "old": 1.1,
+        "new": 1.2,
+        "advantage_change": 0.17810904744845713
+      }
+    },
+    "result/logs/12-07-01-38_D_grpo-reward-sampling-T82-fromT81-literal-split/t81-control.jsonl": {
+      "groups": 108,
+      "draws": 864,
+      "changed_draws": 12,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "example": null
+    },
+    "result/logs/12-07-01-54_D_grpo-reward-sampling-T83-fromT82-stop/mixed-control.jsonl": {
+      "groups": 54,
+      "draws": 432,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "example": null
+    },
+    "result/logs/12-07-01-54_D_grpo-reward-sampling-T83-fromT82-stop/stop.jsonl": {
+      "groups": 54,
+      "draws": 432,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "example": null
+    },
+    "result/logs/12-07-02-09_D_grpo-reward-sampling-T84-fromT83-first-branch/first-branch.jsonl": {
+      "groups": 57,
+      "draws": 456,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "example": null
+    },
+    "result/logs/12-07-02-09_D_grpo-reward-sampling-T84-fromT83-first-branch/soft-control.jsonl": {
+      "groups": 57,
+      "draws": 456,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "example": null
+    }
+  },
+  "training_updates": 0
+}

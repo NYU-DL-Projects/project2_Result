@@ -1,0 +1,92 @@
+{
+  "run_id": "12-07-07-07_D_grpo-reward-sampling-T96-fromT92-greedy-rescues",
+  "parent": "12-07-04-04_D_grpo-reward-sampling-T92-fromT90-history-forks",
+  "source": "fork/step-0030",
+  "source_hashes": {
+    "adapter_config.json": "98d5980417c375ed72ad6b953bbb9761e2c5734f8d69108cfe32dd2deebb8737",
+    "adapter_model.safetensors": "d08fe7930d84cb8ad41ed4707c80449eb1b332afe710d29f95b3ef8a71895d3b"
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "parent_training_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "question_seed": 9601,
+  "train_seed": 233,
+  "counts": {
+    "DD + DD": 32,
+    "DD - DD": 32,
+    "DD * D": 16,
+    "DD + D * D": 16,
+    "(DD - DD) * D": 32,
+    "DD * DD - DD": 128
+  },
+  "arms": [
+    "ordinary",
+    "rescue"
+  ],
+  "steps": 64,
+  "group_size": 8,
+  "temperature": 1,
+  "beta": 0,
+  "learning_rate": 1e-05,
+  "max_prompt_length": 512,
+  "longest_prompt": 269,
+  "max_new_tokens": 128,
+  "train_guidance": "4 guided and 4 native first-zero choices per G8, common guided punctuation",
+  "decoding": "unconstrained single-pass greedy",
+  "protocol": "Run the frozen parent greedily on the nonzero-ones multiply–subtract expressions in the 256-question training panel. Keep its wrong final answers for training bookkeeping. With the usual four guided and four ordinary opening draws, sample up to 32 of its wrong answers and eight correctly answered anchors. Count a comparison when a correct linked completion and a linked completion repeating the parent's wrong final choose different result digits after an identical written prefix. Both arms retain the split reward, opening credit and ordinary terminal credit on written digit forks. The rescue arm adds two times the centered final-hit indicator only on these competing draws, using the same digit positions and eight units of weight per draw as the ordinary arm. Require at least four missed training questions with a token advantage change of at least one, five with a correct linked alternative, seven covered anchors, and zero priority violations before either arm trains. Use the same 64 G8 updates per arm. Confirm one endpoint only above 292/300 development, with all 50 multiply–subtract chains linked and at least 45 correct linked finals. Rank eligible arms by overall accuracy, correct linked finals, then ordinary. All evaluation uses unconstrained greedy decoding.",
+  "fit": {},
+  "metrics": {},
+  "target": {},
+  "historical_panel": {
+    "priority_count": 32,
+    "candidates": 41
+  },
+  "retention_run": "12-07-02-26_D_grpo-reward-sampling-T85-fromT84-branch-odds",
+  "retention": {},
+  "stage": "screened-out",
+  "updated_at": "2026-12-07T12:08:52.816023+00:00",
+  "reward_screen": {
+    "groups": 13,
+    "draws": 104,
+    "changed_draws": 0,
+    "changed_preference_groups": 0,
+    "meaningful_groups": 0,
+    "exact_priority_violations": 0,
+    "seed": 8513,
+    "branch_sampling": {
+      "zero_guided": {
+        "events": 52,
+        "sum_native_probability": 51.99913692474365,
+        "sum_sampling_probability": 51.098888874053955
+      },
+      "zero_native": {
+        "events": 52,
+        "sum_native_probability": 51.99913692474365,
+        "sum_sampling_probability": 51.99913692474365
+      },
+      "equals": {
+        "events": 102,
+        "sum_native_probability": 101.99004232883453,
+        "sum_sampling_probability": 99.51782751083374
+      },
+      "space": {
+        "events": 99,
+        "sum_native_probability": 98.99999272823334,
+        "sum_sampling_probability": 97.99843752384186
+      }
+    },
+    "per_batch_seed": 9603,
+    "comparisons": 1,
+    "sampled_rescues": 1,
+    "material_groups": 1,
+    "anchors": 8,
+    "anchor_coverage": 8,
+    "positive_draws": 4,
+    "negative_draws": 4,
+    "scanned": 116,
+    "wrong_integer_greedy": 5,
+    "screened_misses": 5,
+    "passed": false
+  }
+}

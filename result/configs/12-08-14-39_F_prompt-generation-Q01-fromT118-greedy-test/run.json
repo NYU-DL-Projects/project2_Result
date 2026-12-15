@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "run_id": "12-08-14-39_F_prompt-generation-Q01-fromT118-greedy-test",
+  "kind": "evaluation",
+  "group": "F",
+  "task": "Q01",
+  "started_at": "2026-12-08T14:39:32.245738-05:00",
+  "from_task": "T118",
+  "seed": 42,
+  "source_run": "12-08-12-51_C_sft-grpo-T118-fromT61-t07-lr1e5",
+  "controls": [],
+  "control_seeds": {},
+  "pending_control_tasks": [],
+  "notebook_feature": "",
+  "change": "greedy-test",
+  "parameter_overrides": {},
+  "settings": null,
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "predict_scripts": {
+    "evaluations/validation/12-08-14-39_F_prompt-generation-Q01-fromT118-greedy-test/dtype-bf16/predictions.csv": "configs/12-08-12-51_C_sft-grpo-T118-fromT61-t07-lr1e5/group_model.py",
+    "evaluations/validation/12-08-14-39_F_prompt-generation-Q01-fromT118-greedy-test/dtype-fp16/predictions.csv": "configs/12-08-12-51_C_sft-grpo-T118-fromT61-t07-lr1e5/group_model.py",
+    "evaluations/test/12-08-14-39_F_prompt-generation-Q01-fromT118-greedy-test/12-08-14-39_F_prompt-generation-Q01-fromT118-greedy-test_submission.csv": "configs/12-08-12-51_C_sft-grpo-T118-fromT61-t07-lr1e5/group_model.py"
+  },
+  "dtype_check": {
+    "reference": "bf16",
+    "fp16_degrades": false,
+    "inference_dtype_without_bf16": "fp16",
+    "validation": {
+      "bf16": {
+        "accuracy": 0.9666666666666667,
+        "correct": 290,
+        "invalid": 1
+      },
+      "fp16": {
+        "accuracy": 0.9733333333333334,
+        "correct": 292,
+        "invalid": 0
+      }
+    },
+    "fp16_versus_reference": {
+      "corrected": 2,
+      "newly_missed": 0,
+      "mcnemar_p_value": 0.5
+    }
+  },
+  "export_dtype": "auto",
+  "inference_dtype_without_bf16": "fp16",
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/test/12-08-14-39_F_prompt-generation-Q01-fromT118-greedy-test/12-08-14-39_F_prompt-generation-Q01-fromT118-greedy-test_submission.csv"
+}

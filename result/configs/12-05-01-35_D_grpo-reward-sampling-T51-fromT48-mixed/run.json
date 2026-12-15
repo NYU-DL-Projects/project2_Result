@@ -1,0 +1,604 @@
+{
+  "run_id": "12-05-01-35_D_grpo-reward-sampling-T51-fromT48-mixed",
+  "task": "T51",
+  "from_task": "T48",
+  "owner": "H.W.",
+  "gpu": "NVIDIA L4",
+  "source_run": "12-04-23-31_C_sft-grpo-T48-fromT35-chain",
+  "source_checkpoint": "structure/step-0150",
+  "source_hashes": {
+    "adapter_config.json": "52fcb6f0ebee4e3074d6c47375eec540d4e3342391bf5be6136c3222a8020f93",
+    "adapter_model.safetensors": "78db1fc5b09926734375dcf9d23244ee92209da14414620843360730fede8723"
+  },
+  "seed": 42,
+  "settings": {
+    "sft_epochs": 1,
+    "steps": 225,
+    "rank": 1,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 3e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 16,
+    "accumulation": 4,
+    "group_size": 8,
+    "temperature": 1.0,
+    "beta": 0.0,
+    "training_tokens": 128,
+    "reward": "starter",
+    "sampling": "shuffled",
+    "prompt": "split_multiplication",
+    "greedy_tokens": 128,
+    "max_prompt_length": 256,
+    "loss_type": "bnpo",
+    "epsilon_high": 0.28,
+    "scale_rewards": true,
+    "mask_truncated": false,
+    "pool": "outside_holdout",
+    "passes": 0,
+    "save_every": 75,
+    "mlp_rank": null
+  },
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "holdout_candidates": {
+    "75": {
+      "all": {
+        "rows": 300,
+        "correct": 276,
+        "accuracy": 0.92,
+        "invalid": 0,
+        "valid_wrong": 24,
+        "wrong_42": 0
+      },
+      "easy": {
+        "rows": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "medium": {
+        "rows": 100,
+        "correct": 99,
+        "accuracy": 0.99,
+        "invalid": 0,
+        "valid_wrong": 1,
+        "wrong_42": 0
+      },
+      "hard": {
+        "rows": 100,
+        "correct": 77,
+        "accuracy": 0.77,
+        "invalid": 0,
+        "valid_wrong": 23,
+        "wrong_42": 0
+      },
+      "templates": {
+        "DD + DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD - DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD + D * D": {
+          "rows": 50,
+          "correct": 49,
+          "accuracy": 0.98,
+          "invalid": 0,
+          "valid_wrong": 1,
+          "wrong_42": 0
+        },
+        "(DD - DD) * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * DD - DD": {
+          "rows": 50,
+          "correct": 27,
+          "accuracy": 0.54,
+          "invalid": 0,
+          "valid_wrong": 23,
+          "wrong_42": 0
+        }
+      }
+    },
+    "150": {
+      "all": {
+        "rows": 300,
+        "correct": 276,
+        "accuracy": 0.92,
+        "invalid": 0,
+        "valid_wrong": 24,
+        "wrong_42": 0
+      },
+      "easy": {
+        "rows": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "medium": {
+        "rows": 100,
+        "correct": 99,
+        "accuracy": 0.99,
+        "invalid": 0,
+        "valid_wrong": 1,
+        "wrong_42": 0
+      },
+      "hard": {
+        "rows": 100,
+        "correct": 77,
+        "accuracy": 0.77,
+        "invalid": 0,
+        "valid_wrong": 23,
+        "wrong_42": 0
+      },
+      "templates": {
+        "DD + DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD - DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD + D * D": {
+          "rows": 50,
+          "correct": 49,
+          "accuracy": 0.98,
+          "invalid": 0,
+          "valid_wrong": 1,
+          "wrong_42": 0
+        },
+        "(DD - DD) * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * DD - DD": {
+          "rows": 50,
+          "correct": 27,
+          "accuracy": 0.54,
+          "invalid": 0,
+          "valid_wrong": 23,
+          "wrong_42": 0
+        }
+      }
+    },
+    "225": {
+      "all": {
+        "rows": 300,
+        "correct": 278,
+        "accuracy": 0.9266666666666666,
+        "invalid": 0,
+        "valid_wrong": 22,
+        "wrong_42": 0
+      },
+      "easy": {
+        "rows": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "medium": {
+        "rows": 100,
+        "correct": 99,
+        "accuracy": 0.99,
+        "invalid": 0,
+        "valid_wrong": 1,
+        "wrong_42": 0
+      },
+      "hard": {
+        "rows": 100,
+        "correct": 79,
+        "accuracy": 0.79,
+        "invalid": 0,
+        "valid_wrong": 21,
+        "wrong_42": 0
+      },
+      "templates": {
+        "DD + DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD - DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD + D * D": {
+          "rows": 50,
+          "correct": 49,
+          "accuracy": 0.98,
+          "invalid": 0,
+          "valid_wrong": 1,
+          "wrong_42": 0
+        },
+        "(DD - DD) * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * DD - DD": {
+          "rows": 50,
+          "correct": 29,
+          "accuracy": 0.58,
+          "invalid": 0,
+          "valid_wrong": 21,
+          "wrong_42": 0
+        }
+      }
+    }
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Write one operation per line, with no other text. To multiply two two-digit numbers, split the second number into tens and ones, multiply by each part, then add the partial products. The last line must be FINAL: followed by the integer answer.",
+  "metrics": {
+    "holdout": {
+      "all": {
+        "rows": 300,
+        "correct": 278,
+        "accuracy": 0.9266666666666666,
+        "invalid": 0,
+        "valid_wrong": 22,
+        "wrong_42": 0
+      },
+      "easy": {
+        "rows": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "medium": {
+        "rows": 100,
+        "correct": 99,
+        "accuracy": 0.99,
+        "invalid": 0,
+        "valid_wrong": 1,
+        "wrong_42": 0
+      },
+      "hard": {
+        "rows": 100,
+        "correct": 79,
+        "accuracy": 0.79,
+        "invalid": 0,
+        "valid_wrong": 21,
+        "wrong_42": 0
+      },
+      "templates": {
+        "DD + DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD - DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD + D * D": {
+          "rows": 50,
+          "correct": 49,
+          "accuracy": 0.98,
+          "invalid": 0,
+          "valid_wrong": 1,
+          "wrong_42": 0
+        },
+        "(DD - DD) * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * DD - DD": {
+          "rows": 50,
+          "correct": 29,
+          "accuracy": 0.58,
+          "invalid": 0,
+          "valid_wrong": 21,
+          "wrong_42": 0
+        }
+      }
+    },
+    "validation": {
+      "all": {
+        "rows": 300,
+        "correct": 282,
+        "accuracy": 0.94,
+        "invalid": 0,
+        "valid_wrong": 18,
+        "wrong_42": 0
+      },
+      "easy": {
+        "rows": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "medium": {
+        "rows": 100,
+        "correct": 99,
+        "accuracy": 0.99,
+        "invalid": 0,
+        "valid_wrong": 1,
+        "wrong_42": 0
+      },
+      "hard": {
+        "rows": 100,
+        "correct": 83,
+        "accuracy": 0.83,
+        "invalid": 0,
+        "valid_wrong": 17,
+        "wrong_42": 0
+      },
+      "templates": {
+        "DD + DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD - DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * D": {
+          "rows": 50,
+          "correct": 49,
+          "accuracy": 0.98,
+          "invalid": 0,
+          "valid_wrong": 1,
+          "wrong_42": 0
+        },
+        "DD + D * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "(DD - DD) * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * DD - DD": {
+          "rows": 50,
+          "correct": 33,
+          "accuracy": 0.66,
+          "invalid": 0,
+          "valid_wrong": 17,
+          "wrong_42": 0
+        }
+      }
+    }
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-05T06:58:55.284562+00:00",
+  "sampling_source": "12-05-01-01_D_grpo-reward-sampling-T50-fromT48-format",
+  "sampling_sha256": "dea921085a6548f14c3b31155f1288efa122a73c7889bfe12970b659717767a5",
+  "mixed_training_ids": [
+    "train_0005",
+    "train_0023",
+    "train_0053",
+    "train_0086",
+    "train_0131",
+    "train_0142",
+    "train_0177",
+    "train_0181",
+    "train_0200",
+    "train_0204",
+    "train_0207",
+    "train_0233",
+    "train_0238",
+    "train_0253",
+    "train_0262",
+    "train_0299",
+    "train_0328",
+    "train_0353",
+    "train_0388",
+    "train_0396",
+    "train_0403",
+    "train_0404",
+    "train_0406",
+    "train_0414",
+    "train_0448",
+    "train_0468",
+    "train_0477",
+    "train_0482",
+    "train_0483",
+    "train_0527",
+    "train_0528",
+    "train_0535",
+    "train_0539",
+    "train_0558",
+    "train_0568",
+    "train_0569",
+    "train_0586",
+    "train_0591",
+    "train_0596",
+    "train_0609",
+    "train_0611",
+    "train_0629",
+    "train_0638",
+    "train_0641",
+    "train_0653",
+    "train_0671",
+    "train_0672",
+    "train_0684",
+    "train_0708",
+    "train_0711",
+    "train_0713",
+    "train_0738",
+    "train_0791",
+    "train_0833",
+    "train_0841",
+    "train_0847",
+    "train_0906",
+    "train_0914",
+    "train_0943",
+    "train_0951",
+    "train_0957",
+    "train_0970",
+    "train_0975",
+    "train_0987",
+    "train_1010",
+    "train_1038",
+    "train_1064",
+    "train_1079",
+    "train_1125",
+    "train_1175",
+    "train_1200",
+    "train_1210",
+    "train_1235",
+    "train_1248",
+    "train_1267",
+    "train_1293",
+    "train_1298",
+    "train_1311",
+    "train_1321",
+    "train_1349",
+    "train_1360",
+    "train_1370",
+    "train_1374",
+    "train_1389",
+    "train_1393",
+    "train_1415",
+    "train_1456",
+    "train_1457",
+    "train_1482",
+    "train_1489",
+    "train_1493",
+    "train_1496",
+    "train_1534",
+    "train_1547",
+    "train_1557",
+    "train_1562",
+    "train_1576",
+    "train_1632",
+    "train_1650",
+    "train_1653",
+    "train_1665",
+    "train_1673",
+    "train_1675",
+    "train_1680",
+    "train_1689",
+    "train_1691",
+    "train_1714",
+    "train_1719",
+    "train_1734",
+    "train_1737",
+    "train_1738",
+    "train_1745",
+    "train_1756",
+    "train_1763",
+    "train_1785",
+    "train_1789",
+    "train_1794"
+  ],
+  "update": 225,
+  "trainable_parameters": 549888,
+  "evaluating_step": 225,
+  "selected_step": 225
+}

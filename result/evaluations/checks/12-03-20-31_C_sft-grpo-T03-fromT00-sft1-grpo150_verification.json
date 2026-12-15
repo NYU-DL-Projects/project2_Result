@@ -1,0 +1,621 @@
+{
+  "run_id": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+  "task": "T03",
+  "from_task": "T00",
+  "seed": 42,
+  "baseline": "12-03-19-48_A_baseline-optimization-T00-fromT00-grpo-r8",
+  "pending_control_tasks": [],
+  "stages": {
+    "sft": {
+      "stage": "sft",
+      "steps": 225,
+      "seed": 42,
+      "trainable_parameters": 540672,
+      "gpu": "NVIDIA L4",
+      "seconds": 195.40032849,
+      "peak_allocated_gib": 1.2409648895263672
+    },
+    "grpo": {
+      "stage": "grpo",
+      "steps": 150,
+      "seed": 42,
+      "trainable_parameters": 540672,
+      "gpu": "NVIDIA L4",
+      "seconds": 213.69492437500003,
+      "peak_allocated_gib": 1.0088915824890137,
+      "prompt_groups": 300,
+      "distinct_training_ids": 300,
+      "groups_by_difficulty": {
+        "hard": 102,
+        "easy": 97,
+        "medium": 101
+      },
+      "mixed_reward_groups": 37,
+      "groups_with_correct_answer": 175,
+      "sampled_completions": 1200,
+      "generated_tokens": 7908,
+      "reward_points": 30,
+      "first_logged_reward": 0.5700000047683715,
+      "last_logged_reward": 0.730000002682209
+    }
+  },
+  "validation": {
+    "rows": 300,
+    "invalid": {
+      "all": 0,
+      "easy": 0,
+      "medium": 0,
+      "hard": 0
+    },
+    "ids_order_and_parser_verified": true,
+    "exact_match": {
+      "all": {
+        "rows": 300,
+        "correct": 160,
+        "invalid": 0,
+        "valid_wrong": 140,
+        "wrong_42": 0,
+        "accuracy": 0.5333333333333333
+      },
+      "easy": {
+        "rows": 100,
+        "correct": 97,
+        "invalid": 0,
+        "valid_wrong": 3,
+        "wrong_42": 0,
+        "accuracy": 0.97
+      },
+      "medium": {
+        "rows": 100,
+        "correct": 57,
+        "invalid": 0,
+        "valid_wrong": 43,
+        "wrong_42": 0,
+        "accuracy": 0.57
+      },
+      "hard": {
+        "rows": 100,
+        "correct": 6,
+        "invalid": 0,
+        "valid_wrong": 94,
+        "wrong_42": 0,
+        "accuracy": 0.06
+      }
+    },
+    "csv": "result/evaluations/validation/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/predictions.csv"
+  },
+  "paired_vs_T00": {
+    "corrected": 20,
+    "newly_missed": 2,
+    "both_correct": 140,
+    "both_wrong": 138,
+    "delta_percentage_points": 6.0,
+    "corrected_ids": [
+      "validation_0010",
+      "validation_0013",
+      "validation_0023",
+      "validation_0034",
+      "validation_0037",
+      "validation_0041",
+      "validation_0054",
+      "validation_0064",
+      "validation_0088",
+      "validation_0116",
+      "validation_0135",
+      "validation_0149",
+      "validation_0161",
+      "validation_0197",
+      "validation_0209",
+      "validation_0228",
+      "validation_0251",
+      "validation_0256",
+      "validation_0276",
+      "validation_0287"
+    ],
+    "newly_missed_ids": [
+      "validation_0030",
+      "validation_0191"
+    ]
+  },
+  "sft_evaluation_run": "12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only",
+  "sft_validation": {
+    "rows": 300,
+    "invalid": {
+      "all": 0,
+      "easy": 0,
+      "medium": 0,
+      "hard": 0
+    },
+    "ids_order_and_parser_verified": true,
+    "exact_match": {
+      "all": {
+        "rows": 300,
+        "correct": 161,
+        "invalid": 0,
+        "valid_wrong": 139,
+        "wrong_42": 0,
+        "accuracy": 0.5366666666666666
+      },
+      "easy": {
+        "rows": 100,
+        "correct": 97,
+        "invalid": 0,
+        "valid_wrong": 3,
+        "wrong_42": 0,
+        "accuracy": 0.97
+      },
+      "medium": {
+        "rows": 100,
+        "correct": 58,
+        "invalid": 0,
+        "valid_wrong": 42,
+        "wrong_42": 0,
+        "accuracy": 0.58
+      },
+      "hard": {
+        "rows": 100,
+        "correct": 6,
+        "invalid": 0,
+        "valid_wrong": 94,
+        "wrong_42": 0,
+        "accuracy": 0.06
+      }
+    },
+    "csv": "result/evaluations/validation/12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only/predictions.csv"
+  },
+  "paired_vs_Q02": {
+    "corrected": 0,
+    "newly_missed": 1,
+    "both_correct": 160,
+    "both_wrong": 139,
+    "delta_percentage_points": -0.3333333333333333,
+    "corrected_ids": [],
+    "newly_missed_ids": [
+      "validation_0191"
+    ]
+  },
+  "test_export_run": "12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test",
+  "test": {
+    "rows": 600,
+    "invalid": {
+      "all": 0,
+      "easy": 0,
+      "medium": 0,
+      "hard": 0
+    },
+    "ids_order_and_parser_verified": true,
+    "csv": "result/evaluations/test/12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test/12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test_submission.csv"
+  },
+  "checked_at": "2026-12-03T20:41:54-05:00",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "gpu_session": "P2-T00",
+  "greedy_protocol": {
+    "completion_count": 1,
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 64,
+    "parser": "Archive/project2_starterkit/reward.py"
+  },
+  "local_course_inventory_matches": 14,
+  "executed_notebooks": {
+    "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150": {
+      "path": "result/configs/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/C_SFT_GRPO.ipynb",
+      "bytes": 138630,
+      "sha256": "99ae1c76e5b32d4bedc137af587a64a56409413c818e2f6191e677ef7463d252",
+      "id": "1WZoyDm0jJTIxjklS91qPs_bJ-wgp8WOc",
+      "parent": "1l53LOm__CDm5xeCPU1BETsOL6xYhHRNc"
+    },
+    "12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test": {
+      "path": "result/configs/12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test/F_Prompt_Generation.ipynb",
+      "bytes": 23513,
+      "sha256": "4a928814375ad47f470f178e9b11bb9bc344dbb1c8ab733474cb1c632529c1ec",
+      "id": "1I3phhhHOJeErS6_a2O_359Kjf5UE4e76",
+      "parent": "1T2r1Fl9eOqrfaXufpg6Jds2xmK4WdXSe"
+    }
+  },
+  "non_weight_artifacts": [
+    {
+      "path": "result/configs/12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only/baseline.py",
+      "id": "16ER2nRyU2yzMHGtN-RziilqplFVNrQOO",
+      "folder_id": "1BxaYShrK7VQ8lmHyVlJ7SxCoQYYbPDts",
+      "run": "12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only",
+      "bytes": 5573,
+      "sha256": "a2c29325d8790dc055e6b4c9f8eba487816b46cc3073794dec1ffdea1bcc1284"
+    },
+    {
+      "path": "result/configs/12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only/group_model.py",
+      "id": "1zp2EuVWllxaHtSYWDfkO4su-Vhepus3Q",
+      "folder_id": "1BxaYShrK7VQ8lmHyVlJ7SxCoQYYbPDts",
+      "run": "12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only",
+      "bytes": 11334,
+      "sha256": "c7c9040d2d1a238e31e3b69a9b5ddac86b662caf8d988aaf2c9db4fc4dfbc84f"
+    },
+    {
+      "path": "result/configs/12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only/group_recipes.py",
+      "id": "13yY9Xz9QekRx_T7ScZ5FPymxHlwd3o1r",
+      "folder_id": "1BxaYShrK7VQ8lmHyVlJ7SxCoQYYbPDts",
+      "run": "12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only",
+      "bytes": 9238,
+      "sha256": "2b0c02f047786f91907489f752e5876579aface1f682b57c8dd5a5857197b106"
+    },
+    {
+      "path": "result/configs/12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only/group_workflow.py",
+      "id": "1QV-lKnOsTrlczFdKvU6mTK0CBQG2oPhj",
+      "folder_id": "1BxaYShrK7VQ8lmHyVlJ7SxCoQYYbPDts",
+      "run": "12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only",
+      "bytes": 18010,
+      "sha256": "7aac3555817215373bc8eda8ddf75c24e85a0776035348ed8230fc964f510f8b"
+    },
+    {
+      "path": "result/configs/12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only/requirements.txt",
+      "id": "13wvnncHCt_3XvVjRb92shP5yK6JnR-0Q",
+      "folder_id": "1BxaYShrK7VQ8lmHyVlJ7SxCoQYYbPDts",
+      "run": "12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only",
+      "bytes": 80,
+      "sha256": "20d0643050fe6ed5b33c2bd7cc4187245ab1df8c3c05faacbac313843bd73df9"
+    },
+    {
+      "path": "result/configs/12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only/reward.py",
+      "id": "1h4976MZiGE6l90U1U9Hi8Vl0ZdNamhal",
+      "folder_id": "1BxaYShrK7VQ8lmHyVlJ7SxCoQYYbPDts",
+      "run": "12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only",
+      "bytes": 1425,
+      "sha256": "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db"
+    },
+    {
+      "path": "result/evaluations/validation/12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only/predictions.csv",
+      "id": "1nBpXmy3EtLfrVpF4A7WqFF1vOAgppCVZ",
+      "folder_id": "1rXGg-Gw6npFc4rVUGyMJWjOJIbE5jS1w",
+      "run": "12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only",
+      "bytes": 6220,
+      "sha256": "02a684c84714ba2d851398dbb11bb9b313cf759ca8b292591c5cf516f2cb9d20"
+    },
+    {
+      "path": "result/evaluations/validation/12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only/predictions.jsonl",
+      "id": "1MSvRgDNk1Qkzh_30S5ERWO5XB3xF5xMW",
+      "folder_id": "1rXGg-Gw6npFc4rVUGyMJWjOJIbE5jS1w",
+      "run": "12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only",
+      "bytes": 21718,
+      "sha256": "34ff3b62fb171dd53b9a130c1c9f052ef697a729b579193c4723f02ba7e42f8d"
+    },
+    {
+      "path": "result/evaluations/validation/12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only/predictions.metrics.json",
+      "id": "1yCR0QT7kK6W1cW-oLGa-iG7yQQLBt_pd",
+      "folder_id": "1rXGg-Gw6npFc4rVUGyMJWjOJIbE5jS1w",
+      "run": "12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only",
+      "bytes": 554,
+      "sha256": "9ac1eeb537f2f2845108d8963c07f7ee93675070d46d96f3082fbf34624c9675"
+    },
+    {
+      "path": "result/logs/12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only/console.log",
+      "id": "13R3bXb8ck7wobBzMKs0L-IFLitbXFoYp",
+      "folder_id": "1yM3uVlMhUC1BbTcadVKDj-X9KpKaQzW_",
+      "run": "12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only",
+      "bytes": 7108,
+      "sha256": "6fb2be546447c79771f2385133bb77d18cd62b60e3ec681a031efa92cfb1f649"
+    },
+    {
+      "path": "result/configs/12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only/commands.jsonl",
+      "id": "1noA9AuyOsIc6vrh-cPlHNnX37nS12XkC",
+      "folder_id": "1BxaYShrK7VQ8lmHyVlJ7SxCoQYYbPDts",
+      "run": "12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only",
+      "bytes": 553,
+      "sha256": "96d3db883fb30fc94976c533f406a1969703ad2ba86b4713c008bcb91143b99a"
+    },
+    {
+      "path": "result/configs/12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only/run.json",
+      "id": "1DmMkN-l8TtfOp2nve9OSydODpc3MNhqB",
+      "folder_id": "1BxaYShrK7VQ8lmHyVlJ7SxCoQYYbPDts",
+      "run": "12-03-20-35_C_sft-grpo-Q02-fromT03-sft-only",
+      "bytes": 668,
+      "sha256": "af7d0b33101c68ed0f5aa15447efc2313d7926e3e54212435336b6f87948228f"
+    },
+    {
+      "path": "result/configs/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/baseline.py",
+      "id": "1NJHJZGmyaHYXeMMXvmc4lhfaL_CoMTyP",
+      "folder_id": "1l53LOm__CDm5xeCPU1BETsOL6xYhHRNc",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 5573,
+      "sha256": "a2c29325d8790dc055e6b4c9f8eba487816b46cc3073794dec1ffdea1bcc1284"
+    },
+    {
+      "path": "result/configs/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/commands.jsonl",
+      "id": "1IjbB2QpHlqgHftQYnO4tCTI0UOCioQ14",
+      "folder_id": "1l53LOm__CDm5xeCPU1BETsOL6xYhHRNc",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 1691,
+      "sha256": "3879f3c23d4e4abe7b1cbe9f0a6bafa6a98f58d7c537a59b2e37a39a291cbc37"
+    },
+    {
+      "path": "result/configs/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/group_model.py",
+      "id": "1dKBukTampNJA3nUoV3AxZRhyk4JOIXeu",
+      "folder_id": "1l53LOm__CDm5xeCPU1BETsOL6xYhHRNc",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 11334,
+      "sha256": "c7c9040d2d1a238e31e3b69a9b5ddac86b662caf8d988aaf2c9db4fc4dfbc84f"
+    },
+    {
+      "path": "result/configs/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/group_recipes.py",
+      "id": "1rcc_VMguZ4TT_AhiLjJfQRtNTxIIM7iP",
+      "folder_id": "1l53LOm__CDm5xeCPU1BETsOL6xYhHRNc",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 9238,
+      "sha256": "2b0c02f047786f91907489f752e5876579aface1f682b57c8dd5a5857197b106"
+    },
+    {
+      "path": "result/configs/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/group_workflow.py",
+      "id": "1Y9gof7dDlQ8rvoMMZ0SEkwofcmHBHlbp",
+      "folder_id": "1l53LOm__CDm5xeCPU1BETsOL6xYhHRNc",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 18010,
+      "sha256": "7aac3555817215373bc8eda8ddf75c24e85a0776035348ed8230fc964f510f8b"
+    },
+    {
+      "path": "result/configs/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/requirements.txt",
+      "id": "12kDbAKyF8yFjy_4A2RnZCPOQciDbEG7_",
+      "folder_id": "1l53LOm__CDm5xeCPU1BETsOL6xYhHRNc",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 80,
+      "sha256": "20d0643050fe6ed5b33c2bd7cc4187245ab1df8c3c05faacbac313843bd73df9"
+    },
+    {
+      "path": "result/configs/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/reward.py",
+      "id": "1LO7xfrjYEyFhyFe3tYn0Yg6kQSjJsrtL",
+      "folder_id": "1l53LOm__CDm5xeCPU1BETsOL6xYhHRNc",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 1425,
+      "sha256": "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db"
+    },
+    {
+      "path": "result/configs/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/run.json",
+      "id": "1pzadT3JA-k2Uqdk25Q62hxLXXmPW1oL2",
+      "folder_id": "1l53LOm__CDm5xeCPU1BETsOL6xYhHRNc",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 1472,
+      "sha256": "502338a34616185b84da6e60312caeacc6873495f80e389b3bff3a251a7855d3"
+    },
+    {
+      "path": "result/evaluations/validation/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/compared-to-Q02.json",
+      "id": "1ulbjIs-N737SE1cZxVb5i1sBgEjdQbDO",
+      "folder_id": "1eNhQ39x3cmIH59yPedQM5LgsAsSFk4yE",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 456,
+      "sha256": "571856c7e9487fc858d53c9a6799341901bdb6e24397ac79da02b022449b0c4b"
+    },
+    {
+      "path": "result/evaluations/validation/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/controls/12-03-19-48_A_baseline-optimization-T00-fromT00-grpo-r8/training-effect.json",
+      "id": "1To-dojeaQ-ued2pPawfJXmufjEbJuoo7",
+      "folder_id": "1lphDqM2BYKJElD2CD0IlcA4coxiAFMSx",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 938,
+      "sha256": "2abbf1116ddf649670208bf6415198af2540e215103d125ba60585a511cb18e9"
+    },
+    {
+      "path": "result/evaluations/validation/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/predictions.csv",
+      "id": "1-AqpQmjo7U6XBqZlLPvLRI5r00cVuRQB",
+      "folder_id": "1eNhQ39x3cmIH59yPedQM5LgsAsSFk4yE",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 6215,
+      "sha256": "30fb338cdb3f370f6228779b12e1410c775c1aa18e143642eccf2e80643c68a8"
+    },
+    {
+      "path": "result/evaluations/validation/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/predictions.jsonl",
+      "id": "1mxGUJJM7RLgcmJxoBYYGz9ILz0jmz2Z_",
+      "folder_id": "1eNhQ39x3cmIH59yPedQM5LgsAsSFk4yE",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 21708,
+      "sha256": "8d210f141a3fed8427e9220c11e4d85277a7d45344bf6dc95bceb4a348de497d"
+    },
+    {
+      "path": "result/evaluations/validation/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/predictions.metrics.json",
+      "id": "17xGvPmkYl4he4uWSimUK8JhzuuQ6tKiY",
+      "folder_id": "1eNhQ39x3cmIH59yPedQM5LgsAsSFk4yE",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 554,
+      "sha256": "f505ca274abb2a026b8e1f43290614f8f64929f5b732b989cb5efced217833e4"
+    },
+    {
+      "path": "result/logs/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/console.log",
+      "id": "1e5PHQ5zyH9hd7ffGarf7oCc7Em2giUz3",
+      "folder_id": "1VR6DZeHpyIT-KeoCUsRuU3umRjDaDOLt",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 69000,
+      "sha256": "206c78f749358aefe8e323d455d6e1aced82691df97b9288be328b0a40f8f2c7"
+    },
+    {
+      "path": "result/logs/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/grpo/groups.jsonl",
+      "id": "1g1Jgz6gGGXZUaQrpWpbVXdrosnEq2ZyD",
+      "folder_id": "1AcLDMwbbEpBlHzr1C31yIEm9Wd5j9v8m",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 53498,
+      "sha256": "9626a3b4b2a225f5f65b466b70c077403d6928a9b8fd3caf6041dd01b954d4a8"
+    },
+    {
+      "path": "result/logs/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/grpo/history.json",
+      "id": "1E84Sn19KV-xRytPP8ACXWx8sHoDumEDp",
+      "folder_id": "1AcLDMwbbEpBlHzr1C31yIEm9Wd5j9v8m",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 25908,
+      "sha256": "975508894e7e2412fa18fb24f3eed40e680687b2c15fd30f66817cea35f3cf8b"
+    },
+    {
+      "path": "result/logs/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/grpo/history.jsonl",
+      "id": "1ZVinkn-1oKBdnnLwErsC4XkqXMtHpuwb",
+      "folder_id": "1AcLDMwbbEpBlHzr1C31yIEm9Wd5j9v8m",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 22780,
+      "sha256": "7443f2c97ec382e23866b9e95366291f9077437fdd81ef005946f18384d34468"
+    },
+    {
+      "path": "result/logs/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/grpo/reward.png",
+      "id": "1Gwlf40aTARw3tjjr0Qh6a6euCK8ATu3A",
+      "folder_id": "1AcLDMwbbEpBlHzr1C31yIEm9Wd5j9v8m",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 48385,
+      "sha256": "8bc690e79b14f60f0f26782660152e4b8e085ee2fb4027cb4846186b1743733b"
+    },
+    {
+      "path": "result/logs/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/grpo/stats.json",
+      "id": "1DGK7prX1rV7YM2q4O-pDv8rH27K7D38r",
+      "folder_id": "1AcLDMwbbEpBlHzr1C31yIEm9Wd5j9v8m",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 450,
+      "sha256": "7cb393e03486cf50fa0a90fc734502002af89e702653f59a8dc5fa830e676d34"
+    },
+    {
+      "path": "result/logs/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/sft/history.json",
+      "id": "16BRZkydilzc9S--A8dcLNTRrW8HXDe2v",
+      "folder_id": "1Gqjgjj2Hr1r1YR_LXqJ46ZsrFId8uQra",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 7257,
+      "sha256": "dd28b8735d9a487652cf793446d046e47389a8b257b84b1eb31d82f52a8766d8"
+    },
+    {
+      "path": "result/logs/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/sft/history.jsonl",
+      "id": "1Dw_g4-vwdbRfNPxGLTnxQuMFniIzc8Xh",
+      "folder_id": "1Gqjgjj2Hr1r1YR_LXqJ46ZsrFId8uQra",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 6004,
+      "sha256": "db960ddfd35ee6d2335c36467938227d13d1dc0bb3278a5b986fe6de36951103"
+    },
+    {
+      "path": "result/logs/12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150/sft/stats.json",
+      "id": "1YD13-P9-tdFp5f3ccXN6uMhp7xByow2E",
+      "folder_id": "1Gqjgjj2Hr1r1YR_LXqJ46ZsrFId8uQra",
+      "run": "12-03-20-31_C_sft-grpo-T03-fromT00-sft1-grpo150",
+      "bytes": 178,
+      "sha256": "be33ea0af25af2b6acf9c3e9aac0719e5e6d42a8fc1e87f51ff36ebbcd7796d9"
+    },
+    {
+      "path": "result/configs/12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test/baseline.py",
+      "id": "1kkp9YfieRywFR8mSBTDL4k5ArfPQX8A0",
+      "folder_id": "1T2r1Fl9eOqrfaXufpg6Jds2xmK4WdXSe",
+      "run": "12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test",
+      "bytes": 5573,
+      "sha256": "a2c29325d8790dc055e6b4c9f8eba487816b46cc3073794dec1ffdea1bcc1284"
+    },
+    {
+      "path": "result/configs/12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test/commands.jsonl",
+      "id": "1Ix4TESrFt48OO8IEfjsiNj_tsauLWkmL",
+      "folder_id": "1T2r1Fl9eOqrfaXufpg6Jds2xmK4WdXSe",
+      "run": "12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test",
+      "bytes": 604,
+      "sha256": "13f90b1617d1634247176a4b5bcc32bf883510baed61fea94f3def31eb78c216"
+    },
+    {
+      "path": "result/configs/12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test/group_model.py",
+      "id": "1nio8_XWHmgAo7153Euzctx2BshX-qwmr",
+      "folder_id": "1T2r1Fl9eOqrfaXufpg6Jds2xmK4WdXSe",
+      "run": "12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test",
+      "bytes": 11334,
+      "sha256": "c7c9040d2d1a238e31e3b69a9b5ddac86b662caf8d988aaf2c9db4fc4dfbc84f"
+    },
+    {
+      "path": "result/configs/12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test/group_recipes.py",
+      "id": "1dAwJHWxNjyDDyxpXXAVdQhjZkNra-dTy",
+      "folder_id": "1T2r1Fl9eOqrfaXufpg6Jds2xmK4WdXSe",
+      "run": "12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test",
+      "bytes": 9238,
+      "sha256": "2b0c02f047786f91907489f752e5876579aface1f682b57c8dd5a5857197b106"
+    },
+    {
+      "path": "result/configs/12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test/group_workflow.py",
+      "id": "1Oe1Vf_lZTavlJRqwB0yCykApfidSaHha",
+      "folder_id": "1T2r1Fl9eOqrfaXufpg6Jds2xmK4WdXSe",
+      "run": "12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test",
+      "bytes": 18010,
+      "sha256": "7aac3555817215373bc8eda8ddf75c24e85a0776035348ed8230fc964f510f8b"
+    },
+    {
+      "path": "result/configs/12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test/requirements.txt",
+      "id": "1pZpatQdxj0UhO8enVQ3rmLs9eBo6t_qL",
+      "folder_id": "1T2r1Fl9eOqrfaXufpg6Jds2xmK4WdXSe",
+      "run": "12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test",
+      "bytes": 80,
+      "sha256": "20d0643050fe6ed5b33c2bd7cc4187245ab1df8c3c05faacbac313843bd73df9"
+    },
+    {
+      "path": "result/configs/12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test/reward.py",
+      "id": "1biH-zW7NUEbsZEufpwPVBhohc560nXGt",
+      "folder_id": "1T2r1Fl9eOqrfaXufpg6Jds2xmK4WdXSe",
+      "run": "12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test",
+      "bytes": 1425,
+      "sha256": "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db"
+    },
+    {
+      "path": "result/configs/12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test/run.json",
+      "id": "1l3xUX97c-OikLJ823MwuqHaWW3oWPSka",
+      "folder_id": "1T2r1Fl9eOqrfaXufpg6Jds2xmK4WdXSe",
+      "run": "12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test",
+      "bytes": 677,
+      "sha256": "5345c88e04b31983935345a0f12d5b0abdc4f1e2e09f3f472f9d0f7841a30119"
+    },
+    {
+      "path": "result/evaluations/test/12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test/12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test_submission.csv",
+      "id": "1nCDiD7ek1ODfiakgXYqU19C7JRr3rcqj",
+      "folder_id": "17SjzHxI86LXZHBlx3RTuKJ91iaP9FswI",
+      "run": "12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test",
+      "bytes": 8819,
+      "sha256": "3a14923a403a408044b8a2668e5e81a8ddbb4b777479687310241996ba2a6cc7"
+    },
+    {
+      "path": "result/evaluations/test/12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test/12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test_submission.jsonl",
+      "id": "19ExU5VvxELITMCjknJHKiTERo0rM9IAI",
+      "folder_id": "17SjzHxI86LXZHBlx3RTuKJ91iaP9FswI",
+      "run": "12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test",
+      "bytes": 39816,
+      "sha256": "478e6ca223e01c01d7fce9fd4c421319e33661e3b22a1edb5ff2bc5f515eda29"
+    },
+    {
+      "path": "result/evaluations/test/12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test/12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test_submission.metrics.json",
+      "id": "1oHY2P7zgFgrmWW5L1Fr-66TTfgh4i91C",
+      "folder_id": "17SjzHxI86LXZHBlx3RTuKJ91iaP9FswI",
+      "run": "12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test",
+      "bytes": 58,
+      "sha256": "f3dbe0b3a6dde34fb6af1df146f99887bf0a1ae1a7ccd4978d6546b273c0ecba"
+    },
+    {
+      "path": "result/logs/12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test/console.log",
+      "id": "1IV9hJM4cJsmjmch3THeVq3ANmSDVNxC4",
+      "folder_id": "1ExSmRTF8-bwASK9LfSCtuNuIRvHJiPvF",
+      "run": "12-03-20-40_F_prompt-generation-Q01-fromT03-greedy-test",
+      "bytes": 12793,
+      "sha256": "6c6f42a5bc197a199b9bc571c30b4e8de145a19dcb21f99b88bad7bc6f8edb04"
+    }
+  ],
+  "drive_adapter_metadata": {
+    "adapter": {
+      "drive_folder_id": "1IlfoSdAy_GXTnPepRURwYfQ1NthrOma7",
+      "files": [
+        {
+          "name": "adapter_config.json",
+          "drive_file_id": "1VGcot19hhTVj1LxdN7D81ZBWfLGg-vyi",
+          "bytes": 780
+        },
+        {
+          "name": "adapter_model.safetensors",
+          "drive_file_id": "1fFWed6o6z3btC_W8yzcQRD1uqUsN4Yvi",
+          "bytes": 2175168
+        }
+      ],
+      "verification": "Drive directory and byte counts"
+    },
+    "sft-adapter": {
+      "drive_folder_id": "1hkYkRZ47L5e5awA0_9BkNwKZt50xrs22",
+      "files": [
+        {
+          "name": "adapter_config.json",
+          "drive_file_id": "1hZFSsgjaZmqQolcVJyFzTiqo6slQDcL2",
+          "bytes": 780
+        },
+        {
+          "name": "adapter_model.safetensors",
+          "drive_file_id": "1DN5YjGpqvicpbwkp0K8L4w3BWxwpm952",
+          "bytes": 2175168
+        }
+      ],
+      "verification": "Drive directory and byte counts"
+    }
+  },
+  "storage": "Trained weights remained on Google Drive. The local verification used saved predictions, traces, training logs, model settings and remote adapter metadata."
+}

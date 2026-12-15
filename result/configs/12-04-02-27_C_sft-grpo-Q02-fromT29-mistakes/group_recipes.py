@@ -1,0 +1,511 @@
+"""Task settings and training-only sampling policies shared by the experiment notebooks."""
+
+from collections import Counter, defaultdict
+from dataclasses import dataclass, replace
+from datetime import datetime
+from math import isfinite
+import random
+import re
+from typing import Optional
+from zoneinfo import ZoneInfo
+
+
+GROUPS = {
+    "A": ("Q00", "T00", "T02", "T14", "T15", "T16", "T17"),
+    "B": ("T01", "T04", "T05", "T23", "T24"),
+    "C": ("T03", "Q02", "T25", "Q06", "T28", "Q08", "T29"),
+    "D": ("T06", "T07", "T08", "T09", "T10", "T26"),
+    "E": ("T11", "T12", "T13"),
+    "F": ("T18", "T19", "T27", "Q01", "Q07"),
+    "G": ("Q03", "Q04", "Q05", "T20", "T21", "T22"),
+}
+
+GROUP_NAMES = {"A": "A_baseline-optimization", "B": "B_lora-allocation", "C": "C_sft-grpo",
+               "D": "D_grpo-reward-sampling", "E": "E_training-curriculum", "F": "F_prompt-generation",
+               "G": "G_research-main-line"}
+DESCRIPTIONS = {
+    "Q00": "frozen-greedy", "T00": "grpo-r8", "T01": "qv-r4-a8", "T02": "grpo-900",
+    "T03": "sft1-grpo150", "T04": "qkvo-r4-a8", "T05": "qv-r8-a8", "T06": "binary-reward",
+    "T07": "length-penalty", "T08": "eight-completions", "T09": "temp-1p1", "T10": "kl-0p01",
+    "T11": "easy-first-900", "T12": "hard-weighted", "T13": "mixed-reward-pool",
+    "T14": "lr-1e-5", "T15": "cosine", "T16": "accum8-75", "T17": "adafactor",
+    "T18": "no-numeric-example", "T19": "rollout-96", "Q02": "sft-only", "Q01": "greedy-test",
+    "Q08": "draws8-16",
+    "Q03": "frozen-128-failures", "Q04": "train-pass-rates", "Q05": "prompt-selection",
+    "Q07": "one-intermediate-step", "Q06": "rft-sft-only", "T20": "lr-sweep", "T21": "main-recipe", "T22": "difficulty-filter",
+    "T23": "all-linear-r1-a32", "T24": "qv-r4-a16", "T25": "rft-sft-grpo",
+    "T26": "soft-length-penalty", "T27": "train-eval-128", "T28": "twoop-weight2", "T29": "mistakes",
+}
+
+# Direct predecessors other than the T00 default. A source run replaces the predecessor, except when
+# SOURCE_RUN only supplies sampled data (a Q04 run for T22 and T25).
+PARENTS = {"T04": "T01", "T11": "T02", "Q03": "Q00", "Q04": "Q00", "Q05": "Q00",
+           "T21": "T20", "T22": "T21", "T25": "T21", "T26": "T21", "T28": "T03"}
+# Tasks that read one exact saved run, and the tasks that run may come from. Q01 accepts any training run.
+SOURCES = {"Q08": ("T03",), "Q07": ("T03",), "Q02": ("T03", "T28", "T29"), "T29": ("T03",), "T03": ("T03",), "T18": ("T18",), "Q06": ("T25",),
+           "T22": ("Q04",), "T25": ("Q04", "T25")}
+SOURCE_REQUIRED = ("T29", "Q08", "Q07", "Q01", "Q02", "Q06", "T22", "T25")
+DATA_SOURCES = {"T22": "Q04", "T25": "Q04"}
+# Supervised warm starts and the evaluation task that scores each saved SFT stage.
+WARM_STARTS = {"T03": "answer_sft", "T25": "rft_sft", "T28": "answer_sft", "T29": "continued_sft"}
+SFT_EVALUATIONS = {"T03": "Q02", "T25": "Q06", "T28": "Q02", "T29": "Q02"}
+SFT_SETTINGS = {
+    "T03": {"epochs": 1, "optimizer": "adamw_torch", "lr": 5e-5, "scheduler": "linear", "warmup_steps": 0,
+            "microbatch": 2, "accumulation": 4, "effective_batch": 8, "updates": 225,
+            "targets": "FINAL: <provided answer> followed by EOS"},
+    # Alpha 32 doubles T03's alpha 16, so half of T03's LR keeps the same alpha x LR update size.
+    "T25": {"epochs": 1, "optimizer": "adamw_torch", "lr": 2.5e-5, "scheduler": "linear", "warmup_steps": 0,
+            "microbatch": 8, "accumulation": 1, "effective_batch": 8,
+            "targets": "the frozen model's own finished completion whose parsed answer equals the "
+                       "provided label, followed by EOS"},
+}
+SFT_SETTINGS["T28"] = {**SFT_SETTINGS["T03"], "epochs": 2, "updates": 450, "two_operation_target_weight": 2}
+SFT_SETTINGS["T29"] = {**SFT_SETTINGS["T03"], "updates": 60, "examples": 480}
+# Evaluations that start from the frozen base yet take a PARAMETERS override: Q04 samples under a chosen prompt.
+EVALUATION_PARAMETERS = {"Q04": ("prompt",)}
+
+
+def preceding_task(task, source_task=None):
+    if source_task and DATA_SOURCES.get(task) != source_task:
+        return source_task
+    if task in SOURCE_REQUIRED and task not in DATA_SOURCES:
+        raise ValueError(f"Choose a source run for {task}")
+    if task in ("T00", "Q00"):
+        return task
+    return PARENTS.get(task, "T00")
+
+
+def notebook_stem(group_name, task, parent, feature=""):
+    if (not re.fullmatch(r"[A-Z]_[a-z0-9]+(?:-[a-z0-9]+)*", group_name)
+            or not all(re.fullmatch(r"[TQ][0-9]{2,}", item) for item in (task, parent))):
+        raise ValueError("Invalid group, task or direct predecessor")
+    if feature != "" and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+){0,2}", feature):
+        raise ValueError("Notebook feature must be empty or contain one to three hyphen-separated keywords")
+    stem = f"{group_name}-{task}-from{parent}"
+    return f"{stem}-{feature}" if feature else stem
+
+
+def allocate_run(configs, group_name, task, parent, description="", started=None, *, notebook_feature=""):
+    """Reserve a timestamped notebook stem, with an optional run change and a collision counter."""
+    stem = notebook_stem(group_name, task, parent, notebook_feature)
+    if description != "" and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)?", description):
+        raise ValueError("Run change must be empty or contain one or two hyphen-separated keywords")
+    if description:
+        stem += f"-{description}"
+    zone = ZoneInfo("America/New_York")
+    stamp = (started or datetime.now(zone)).astimezone(zone).strftime("%m-%d-%H-%M")
+    prefix = f"{stamp}_{stem}"
+    configs.mkdir(parents=True, exist_ok=True)
+    attempt = 1
+    while True:
+        name = prefix if attempt == 1 else f"{prefix}-r{attempt}"
+        folder = configs / name
+        try:
+            folder.mkdir()
+            return folder
+        except FileExistsError:
+            attempt += 1
+
+
+ALL_LINEAR = ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj")
+# LoRA parameters per unit rank in one layer: input plus output width of each Qwen2.5-0.5B projection.
+LORA_WIDTHS = {"q_proj": 1792, "k_proj": 1024, "v_proj": 1024, "o_proj": 1792,
+               "gate_proj": 5760, "up_proj": 5760, "down_proj": 5760}
+
+
+@dataclass(frozen=True)
+class Recipe:
+    sft_epochs: int = 1
+    steps: int = 150
+    rank: int = 8
+    alpha: int = 16
+    targets: tuple = ("q_proj", "v_proj")
+    lr: float = 2e-5
+    scheduler: str = "linear"
+    optimizer: str = "adamw_torch"
+    microbatch: int = 2
+    accumulation: int = 4
+    group_size: int = 4
+    temperature: float = 0.9
+    beta: float = 0.02
+    training_tokens: int = 64
+    reward: str = "starter"
+    sampling: str = "shuffled"
+    prompt: str = "starter"
+    # The defaults below reproduce what the first 23 tasks already did.
+    greedy_tokens: int = 64
+    max_prompt_length: int = 128
+    loss_type: str = "grpo"
+    epsilon_high: Optional[float] = None
+    scale_rewards: bool = True
+    mask_truncated: bool = False
+    pool: str = "all"  # all | outside_holdout | difficulty_filter
+    passes: int = 0  # 0 trains for `steps` updates; n trains n passes over the training pool
+    save_every: int = 0  # 0 saves only the final adapter
+
+    @property
+    def trainable_count(self):
+        return 24 * self.rank * sum(LORA_WIDTHS[target] for target in self.targets)
+
+    @property
+    def prompts_per_step(self):
+        return self.microbatch * self.accumulation // self.group_size
+
+
+# Research main line: all-linear rank 1 at fixed alpha 32, 128 tokens in training and evaluation, eight
+# completions for each of eight prompts per update, Clip-Higher, no KL term and a checkpoint every 25 updates
+# chosen on the training holdout.
+MAIN = {"rank": 1, "alpha": 32, "targets": ALL_LINEAR, "lr": 3e-5, "microbatch": 16, "accumulation": 4,
+        "group_size": 8, "temperature": 1.0, "beta": 0.0, "training_tokens": 128, "greedy_tokens": 128,
+        "max_prompt_length": 256, "loss_type": "bnpo", "epsilon_high": 0.28, "scale_rewards": True,
+        "mask_truncated": False, "pool": "outside_holdout", "passes": 2, "save_every": 25}
+
+CHANGES = {
+    "T00": {},
+    "T01": {"rank": 4, "alpha": 8},
+    "T02": {"steps": 900},
+    "T03": {},  # The workflow supplies its own supervised adapter.
+    "T04": {"rank": 4, "alpha": 8, "targets": ("q_proj", "k_proj", "v_proj", "o_proj")},
+    "T05": {"alpha": 8},
+    "T06": {"reward": "correctness"},
+    "T07": {"reward": "length"},
+    "T08": {"group_size": 8},
+    "T09": {"temperature": 1.1},
+    "T10": {"beta": 0.01},
+    "T11": {"sampling": "curriculum", "steps": 900},
+    "T12": {"sampling": "hard_weighted"},
+    "T13": {"sampling": "mixed_reward"},
+    "T14": {"lr": 1e-5},
+    "T15": {"scheduler": "cosine"},
+    "T16": {"accumulation": 8, "steps": 75},
+    "T17": {"optimizer": "adafactor"},
+    "T18": {"prompt": "without_example"},
+    "T19": {"training_tokens": 96},
+    "T20": {**MAIN, "passes": 0, "steps": 100},
+    "T21": MAIN,
+    "T22": {**MAIN, "pool": "difficulty_filter"},  # T21's update count, split over two filtered stages.
+    # Half of T00's LR at twice its alpha keeps T00's alpha x LR update size.
+    "T23": {"rank": 1, "alpha": 32, "targets": ALL_LINEAR, "lr": 1e-5},
+    "T24": {"rank": 4, "alpha": 16},
+    "T25": MAIN,  # The workflow first fits this adapter by SFT on filtered self-samples.
+    "T26": {**MAIN, "reward": "soft_length"},
+    "T27": {"training_tokens": 128, "greedy_tokens": 128},
+    "T28": {"sft_epochs": 2},
+    "T29": {"group_size": 8},
+}
+
+
+def recipe(task, parameters=None):
+    """Apply a notebook's numerical variations, and optionally a fixed prompt template, to the registered recipe."""
+    settings = replace(Recipe(), **CHANGES[task])
+    if parameters is None:
+        return settings
+    if not isinstance(parameters, dict):
+        raise ValueError("PARAMETERS must be a dictionary of recipe fields and numeric values")
+    for name, value in parameters.items():
+        if name == "prompt":
+            if value not in PROMPT_TEMPLATES:
+                raise ValueError(f"Unknown prompt template {value!r}; choose from {PROMPT_TEMPLATES}")
+            continue
+        default = getattr(settings, name, None)
+        if type(default) not in (int, float) or type(value) not in (int, float):
+            raise ValueError(f"Unknown or non-numeric experiment parameter: {name}")
+        if type(default) is int and type(value) is not int:
+            raise ValueError(f"{name} needs an integer")
+        if not isfinite(value) or value < 0 or (value == 0 and name != "beta"):
+            raise ValueError(f"Invalid value for {name}: {value}")
+    if "steps" in parameters and settings.passes:
+        raise ValueError("This recipe counts its updates in passes over the training pool; override passes")
+    if settings.pool == "all" and {"passes", "save_every"} & parameters.keys():
+        raise ValueError("passes and save_every apply only to holdout main-line recipes; override steps instead")
+    if "sft_epochs" in parameters and task != "T03":
+        raise ValueError("Only T03 supports changing the supervised epoch count")
+    settings = replace(settings, **parameters)
+    if settings.trainable_count > 1_000_000:
+        raise ValueError("This LoRA configuration exceeds the course parameter budget")
+    if max(settings.greedy_tokens, settings.training_tokens) > 128:
+        raise ValueError("The course allows at most 128 generated tokens")
+    batch = settings.microbatch * settings.accumulation
+    if settings.group_size < 2 or batch % settings.group_size:
+        raise ValueError("The effective GRPO batch must contain whole groups of at least two completions")
+    if settings.sampling != "shuffled" and batch != 2 * settings.group_size:
+        raise ValueError("The training-ID samplers choose two prompt groups per update")
+    schedule_limit = {"curriculum": 900, "hard_weighted": 150}.get(settings.sampling)
+    if schedule_limit is not None and settings.steps > schedule_limit:
+        raise ValueError(f"This training-ID schedule covers at most {schedule_limit} updates")
+    return settings
+
+
+def fit_to_pool(settings, pool_size):
+    """Convert passes into optimizer updates. TRL drops the last incomplete set of prompts in each pass."""
+    if not settings.passes:
+        return settings
+    steps = settings.passes * (pool_size // settings.prompts_per_step)
+    if steps < 1:
+        raise ValueError(f"A pool of {pool_size} questions cannot fill one update")
+    return replace(settings, steps=steps)
+
+
+def stage_steps(settings, pool_size):
+    """T22 matches T21's total updates on the unfiltered pool and splits them over its two filtered stages."""
+    total = fit_to_pool(settings, pool_size).steps
+    return [total // 2, total - total // 2]
+
+
+CONTROLS = {"T00": ("Q00",), "T04": ("T00", "T01"), "T11": ("T02",), "Q03": ("Q00",),
+            "T20": (), "T21": ("Q03", "Q05", "T00"), "T22": ("T21",), "T25": ("T21",), "T26": ("T21",), "T28": ("T03",), "T29": ("T03",)}
+
+
+def controls_for(task):
+    if task in CONTROLS:
+        return CONTROLS[task]
+    return ("T00",) if task in CHANGES else ()
+
+
+# The six expression shapes of the course splits, each digit written as D. Used for accounting only.
+TEMPLATES = ("DD + DD", "DD - DD", "DD * D", "DD + D * D", "(DD - DD) * D", "DD * DD - DD")
+HOLDOUT_SEED = 2026
+HOLDOUT_PER_TEMPLATE = 50
+
+
+def template_of(expression):
+    shape = re.sub(r"\d+", lambda match: "D" * len(match.group()), expression.strip())
+    if shape not in TEMPLATES:
+        raise ValueError(f"Unexpected expression shape {expression!r}")
+    return shape
+
+
+def continuation_examples(rows, predictions, variant, seed):
+    """Share 240 uniformly chosen training IDs. Vary only how the other 240 IDs are selected."""
+    ids = [row["id"] for row in rows]
+    if len(set(ids)) != 1800 or len(ids) != 1800 or list(predictions) != ids:
+        raise ValueError("Expected greedy predictions in course training order")
+    rng = random.Random(seed)
+    shuffled = rng.sample(ids, len(ids))
+    common = shuffled[:240]
+    if variant == "uniform":
+        extra = shuffled[240:480]
+    elif variant == "mistakes":
+        by_id = {row["id"]: row for row in rows}
+        extra = []
+        for shape in TEMPLATES[3:]:
+            missed = [i for i in shuffled[240:] if template_of(by_id[i]["expression"]) == shape
+                      and predictions[i] != int(by_id[i]["answer"])]
+            if len(missed) < 80:
+                raise ValueError(f"Need 80 distinct missed examples of {shape}; found {len(missed)}")
+            extra.extend(missed[:80])
+    else:
+        raise ValueError(f"Unknown T29 arm {variant}")
+    return {"shared_uniform": common, "arm_specific": extra}
+
+
+def training_pool(rows, template):
+    """Main-line training IDs: everything outside the holdout, minus the worked example when its prompt shows it."""
+    excluded = set(holdout_ids(rows)) | ({WORKED_EXAMPLE["id"]} if template == "worked_example" else set())
+    return sorted(row["id"] for row in rows if row["id"] not in excluded)
+
+
+def holdout_ids(rows):
+    """Fixed stratified holdout: 50 training IDs per template that main-line runs never train on."""
+    by_template = defaultdict(list)
+    for row in rows:
+        by_template[template_of(row["expression"])].append(row["id"])
+    if len(rows) != 1800 or any(len(by_template[t]) != 300 for t in TEMPLATES):
+        raise ValueError("The course training split must have 300 IDs per template")
+    rng = random.Random(HOLDOUT_SEED)
+    return sorted(key for t in TEMPLATES for key in rng.sample(sorted(by_template[t]), HOLDOUT_PER_TEMPLATE))
+
+
+# Fixed prompt templates. None depends on the row ID or difficulty. The worked example is training row
+# train_0000 with its supplied answer; its two working lines are fixed prompt text.
+PROMPT_TEMPLATES = ("starter", "without_example", "one_step_per_line", "worked_example",
+                    "split_multiplication", "system_prompt")
+STEP_PROMPT = ("Calculate {expression}. Use standard order of operations. Write one operation per line, "
+               "with no other text.{hint} The last line must be FINAL: followed by the integer answer.")
+SPLIT_HINT = (" To multiply two two-digit numbers, split the second number into tens and ones, multiply "
+              "by each part, then add the partial products.")
+WORKED_EXAMPLE = {"id": "train_0000", "expression": "33 * 50 - 83", "answer": 1567,
+                  "text": "Example: 33 * 50 - 83\n33 * 50 = 1650\n1650 - 83 = 1567\nFINAL: 1567"}
+MATH_SYSTEM = "You are a careful math assistant. Follow the requested format exactly."
+
+
+def prompt_for(expression, template):
+    if template in ("starter", "without_example", "one_intermediate"):
+        from reward import messages
+
+        prompt = messages(expression)
+        if template == "one_intermediate":
+            prompt[-1]["content"] = prompt[-1]["content"].replace(
+                "Show brief working if helpful.",
+                "Write one intermediate calculation with its numerical result before the final answer.")
+        if template == "without_example":
+            suffix = " For example: FINAL: 42"
+            if not prompt[-1]["content"].endswith(suffix):
+                raise ValueError("Unexpected starter prompt for T18")
+            prompt[-1]["content"] = prompt[-1]["content"].removesuffix(suffix)
+        return prompt
+    hint = SPLIT_HINT if template == "split_multiplication" else ""
+    steps = STEP_PROMPT.format(expression=expression, hint=hint)
+    if template in ("one_step_per_line", "split_multiplication"):
+        return [{"role": "user", "content": steps}]
+    if template == "worked_example":
+        return [{"role": "user", "content": WORKED_EXAMPLE["text"] + "\n\n" + steps}]
+    if template == "system_prompt":
+        return [{"role": "system", "content": MATH_SYSTEM}, {"role": "user", "content": steps}]
+    raise ValueError(f"Unknown prompt template {template!r}")
+
+
+def soft_length_penalty(length, start=96, end=128, size=0.1):
+    """Zero up to `start` generated tokens, then rising linearly to `size` at `end`."""
+    return size * min(end - start, max(0, length - start)) / (end - start)
+
+
+def difficulty_pool(counts, seed, replay=0.12, unsolved=0.25):
+    """Offline difficulty filter over {train_id: (correct samples, samples)}.
+
+    Keep every question whose pass rate lies strictly between 0 and 1, a random `replay` share of the
+    questions that every sample solved and a random `unsolved` share of those that no sample solved.
+    """
+    solved = sorted(k for k, (c, n) in counts.items() if n and c == n)
+    mixed = sorted(k for k, (c, n) in counts.items() if 0 < c < n)
+    failed = sorted(k for k, (c, n) in counts.items() if n and c == 0)
+    if len(solved) + len(mixed) + len(failed) != len(counts):
+        raise ValueError("Every pass rate needs at least one sample and at most one success per sample")
+    rng = random.Random(seed)
+    kept_solved = rng.sample(solved, round(replay * len(solved)))
+    kept_failed = rng.sample(failed, round(unsolved * len(failed)))
+    pool = sorted(kept_solved + mixed + kept_failed)
+    return pool, {"questions": len(counts), "pass_rate_1": len(solved), "pass_rate_1_kept": len(kept_solved),
+                  "mixed": len(mixed), "pass_rate_0": len(failed), "pass_rate_0_kept": len(kept_failed),
+                  "pool": len(pool)}
+
+
+def rft_examples(rows, completions, excluded, parse_answer, invalid, limit=128, per_question=2):
+    """Self-sampled SFT targets: the model's own finished completions whose parsed answer equals the label.
+
+    Keeps up to `per_question` of the shortest distinct texts per question and skips `excluded` questions (the
+    holdout, and the worked example under its own prompt) and questions without a correct completion. The
+    traces are sampled text; code never writes or computes them.
+    """
+    rows = {row["id"]: row for row in rows}
+    found = defaultdict(dict)
+    for item in completions:
+        key = item["id"]
+        if key not in rows:
+            raise ValueError(f"Sample for an unknown training ID {key}")
+        if key in excluded or not item["finished"] or item["tokens"] > limit:
+            continue
+        predicted = parse_answer(item["completion"])
+        if predicted == invalid or predicted != int(rows[key]["answer"]):
+            continue
+        text = item["completion"]
+        found[key][text] = min(found[key].get(text, item["tokens"]), item["tokens"])
+    examples = []
+    for key in sorted(found):
+        for text, tokens in sorted(found[key].items(), key=lambda pair: (pair[1], pair[0]))[:per_question]:
+            examples.append({"id": key, "expression": rows[key]["expression"], "completion": text,
+                             "tokens": tokens})
+    table = {t: {"questions": 0, "with_example": 0, "examples": 0} for t in TEMPLATES}
+    for key, row in rows.items():
+        if key not in excluded:
+            table[template_of(row["expression"])]["questions"] += 1
+    for key in found:
+        table[template_of(rows[key]["expression"])]["with_example"] += 1
+    for item in examples:
+        table[template_of(item["expression"])]["examples"] += 1
+    return examples, table
+
+
+class TrainingGroups:
+    """Track the IDs actually scored. Only E replaces the standard TRL sampler's prompts."""
+
+    def __init__(self, rows, settings, seed):
+        self.settings = settings
+        self.records = []
+        self.mixed = set()
+        self.latest_pool_draw = None
+        self.rng = random.Random(seed)
+        self.ids = [row["train_id"] for row in rows]
+        self.by_id = {row["train_id"]: row for row in rows}
+        self.order = []
+        if settings.sampling in ("curriculum", "hard_weighted"):
+            levels = [[r["train_id"] for r in rows if r["difficulty"] == level]
+                      for level in ("easy", "medium", "hard")]
+            if any(len(ids) != 600 for ids in levels):
+                raise ValueError("The course training split must have 600 IDs per difficulty")
+            for ids in levels:
+                self.rng.shuffle(ids)
+            if settings.sampling == "curriculum":
+                cuts = (450, 300, 150)
+                first = [x for ids, n in zip(levels, cuts) for x in ids[:n]]
+                last = [x for ids, n in zip(levels, cuts) for x in ids[n:]]
+                self.rng.shuffle(first)
+                self.rng.shuffle(last)
+                self.order = first + last
+            else:
+                self.order = levels[0][:75] + levels[1][:75] + levels[2][:150]
+                self.rng.shuffle(self.order)
+
+    def next_inputs(self, step):
+        if self.settings.sampling == "mixed_reward":
+            first = self.rng.choice(self.ids)
+            self.latest_pool_draw = bool(self.mixed)
+            second = self.rng.choice(sorted(self.mixed) if self.mixed else self.ids)
+            ids = [first, second]
+        else:
+            ids = self.order[2 * step:2 * step + 2]
+            if len(ids) != 2:
+                raise ValueError(f"No scheduled training pair at update {step + 1}")
+        return [self.by_id[key] for key in ids for _ in range(self.settings.group_size)]
+
+    def score(self, completions, completion_ids, answer, train_id, **kwargs):
+        from reward import INVALID, parse_answer
+
+        group = self.settings.group_size
+        predictions = [parse_answer(c[0]["content"] if isinstance(c, list) else c) for c in completions]
+        lengths = [len(x) for x in completion_ids]  # TRL supplies generated, unpadded IDs.
+        correct = [p != INVALID and p == int(gold) for p, gold in zip(predictions, answer, strict=True)]
+        scores = []
+        for pred, ok, length in zip(predictions, correct, lengths, strict=True):
+            value = float(ok)
+            if not ok and pred != INVALID and self.settings.reward != "correctness":
+                value = 0.1
+            if self.settings.reward == "length":
+                value -= 0.1 * min(16, max(0, length - 48)) / 16
+            elif self.settings.reward == "soft_length":
+                # Only answers with a parsed final line lose reward. A truncated completion stays at 0.
+                value = max(0.0, value - soft_length_penalty(length))
+            scores.append(value)
+        if len(scores) != len(train_id) or len(scores) % group:
+            raise ValueError("Incomplete GRPO prompt group")
+        for start in range(0, len(scores), group):
+            end = start + group
+            key = train_id[start]
+            if any(other != key for other in train_id[start:end]):
+                raise ValueError("A GRPO group contains different training IDs")
+            varied = len(set(scores[start:end])) > 1
+            self.mixed.discard(key)
+            if varied:
+                self.mixed.add(key)
+            self.records.append({
+                "train_id": key, "difficulty": self.by_id[key]["difficulty"],
+                "correct": sum(correct[start:end]), "invalid": predictions[start:end].count(INVALID),
+                "mixed_reward": varied, "generated_tokens": sum(lengths[start:end]),
+                "pool_draw": self.latest_pool_draw if start == group else None,
+                "mixed_pool_size_after_group": len(self.mixed),
+            })
+        return scores
+
+    def summary(self):
+        groups = len(self.records)
+        mixed = sum(r["mixed_reward"] for r in self.records)
+        return {
+            "prompt_groups": groups,
+            "distinct_training_ids": len({r["train_id"] for r in self.records}),
+            "groups_by_difficulty": dict(Counter(r["difficulty"] for r in self.records)),
+            "mixed_reward_groups": mixed,
+            "mixed_reward_fraction": mixed / groups if groups else None,
+            "groups_with_correct_answer": sum(r["correct"] > 0 for r in self.records),
+            "sampled_completions": len(self.records) * self.settings.group_size,
+            "generated_tokens": sum(r["generated_tokens"] for r in self.records),
+        }

@@ -1,0 +1,33 @@
+{
+  "task": "T44",
+  "replay": "uniform",
+  "from_task": "T40",
+  "run_id": "12-04-15-12_C_sft-grpo-T44-fromT40-uniform",
+  "source_run": "12-04-12-42_C_sft-grpo-T40-fromT39-partials",
+  "source_checkpoint": "step-0275",
+  "device": "mps",
+  "dtype": "bf16 frozen base, fp32 trainable LoRA",
+  "seed": 42,
+  "steps": 36,
+  "lr": 5e-06,
+  "group_size": 8,
+  "prompt_groups_per_update": 8,
+  "max_new_tokens": 128,
+  "parameters": 549888,
+  "source_sha256": "a4b714832ca3518f6bd73ecb83ddbbd8750193b8d487def54e09f63ee120fd6e",
+  "holdout_selection": "Include step 0. Require at least +2 correct over the same-device control, no more invalids and no loss on multiply\u2013subtract. Among eligible steps, choose highest total with ties going to the earliest.",
+  "status": "complete",
+  "sft": {
+    "steps": 25,
+    "seconds": 58.30433987500146,
+    "examples": 200,
+    "hard": 50,
+    "broad": 150,
+    "lr": 5e-06,
+    "source_teacher": "12-04-12-42_C_sft-grpo-T40-fromT39-partials"
+  },
+  "selected_step": 0,
+  "validation_correct": 297,
+  "best_trained_step": 12,
+  "best_trained_validation": 294
+}

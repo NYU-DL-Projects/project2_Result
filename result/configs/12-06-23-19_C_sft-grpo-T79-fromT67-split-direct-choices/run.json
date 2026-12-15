@@ -1,0 +1,38 @@
+{
+  "run_id": "12-06-23-19_C_sft-grpo-T79-fromT67-split-direct-choices",
+  "trained": "12-06-23-01_C_sft-grpo-T79-fromT67-split-direct-corrected",
+  "parent": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "weights": {
+    "parent": {
+      "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+      "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+    },
+    "split": {
+      "adapter_config.json": "047a7d2ba3bbae33ee338259e146c24e3ffe0644d66498a312ce6d2ab5391a07",
+      "adapter_model.safetensors": "f99881c9a64e1a9aaa621ec84a013522a4a3f234658ed2eab2f49fe2b6b6bad8"
+    }
+  },
+  "gpu": "NVIDIA L4",
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "seed": 7791,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": 0,
+  "max_new_tokens": 128,
+  "draws": 8,
+  "decoding": "unrestricted",
+  "files": {
+    "parent-choices.jsonl": "ace8110cf7f03c0becb976a765139c719d768775a7fa2864a726964762a15465",
+    "parent-greedy.jsonl": "7e8fa5e33947b9309d7238f0f3401c65bf9945953e59a8dc4ed88872bc658df9",
+    "parent-samples.jsonl": "ef287d71fdd7b936fa0d244adc231c103a6ccf5aa3e8f11b6d08b5775d4aa53b",
+    "split-choices.jsonl": "8acb7ab8b08e1391a94af6421b2365e1ebfc2f1368465a41bb1299d60b501461",
+    "split-greedy.jsonl": "6e9f43be3077815fa12f8760b9c2c71d8a0d1a75fd536c57751f73191c4c4a54",
+    "split-samples.jsonl": "65cb6b5efdaa54006d9c0c3847d386e043f2cd326361b0e030013bc7e196ebcb"
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-07T04:35:57.553953+00:00",
+  "checkpoint": "split",
+  "completed": 248
+}

@@ -1,0 +1,46 @@
+{
+  "training_run": "12-04-12-42_C_sft-grpo-T40-fromT39-partials",
+  "evaluation": "12-04-14-23_F_prompt-generation-Q12-fromT40-holdout",
+  "checkpoint": "step-0275",
+  "training_gpu": "NVIDIA L4",
+  "inference_gpu": "NVIDIA L4",
+  "adapter_sha256": "a4b714832ca3518f6bd73ecb83ddbbd8750193b8d487def54e09f63ee120fd6e",
+  "prompt": "one_step_per_line",
+  "greedy": true,
+  "rows": 300,
+  "correct": 296,
+  "invalid": 0,
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "bfloat16": true,
+  "max_new_tokens": 128,
+  "batch_size": 8,
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "transformers": "4.52.4",
+  "peft": "0.15.2",
+  "compared_to": {
+    "original_l4": {
+      "corrected": 0,
+      "newly_missed": 0,
+      "corrected_ids": [],
+      "newly_missed_ids": [],
+      "mcnemar_p_value": 1.0
+    },
+    "m4_pro": {
+      "corrected": 0,
+      "newly_missed": 1,
+      "corrected_ids": [],
+      "newly_missed_ids": [
+        "validation_0279"
+      ],
+      "mcnemar_p_value": 1.0
+    }
+  },
+  "script_sha256": "1dee32d16925a9d4f9c81321a96593f816bc0932a7714f87847cfa0c57bf8b7b",
+  "output_sha256": {
+    "predictions.csv": "db8b3f070e80734a3a08fdd503b61baa052949d9457a4dad4df432aa1cc41371",
+    "predictions.jsonl": "86159acc6464f67536fac81e3fa2c003e62a4c7f538c2afee674a9339de87dfe",
+    "metrics.json": "a2f266c7faff8357c79b56f1ec418e9eda9309924c924def03ec35babc5fb3e0"
+  },
+  "finished": "2026-12-04T17:36:24.935951-05:00"
+}

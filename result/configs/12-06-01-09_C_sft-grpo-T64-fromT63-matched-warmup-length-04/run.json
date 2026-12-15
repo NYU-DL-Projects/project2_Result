@@ -1,0 +1,104 @@
+{
+  "run_id": "12-06-01-09_C_sft-grpo-T64-fromT63-matched-warmup-length-04",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "source_draws": "12-05-22-08_C_sft-grpo-T61-fromT58-fresh-hierarchy",
+  "source_sha256": "a86d8fd653d2fd972ad92607fceee98acacfee48039ce5b4e8aa673843e431b3",
+  "train_seed": 42,
+  "probe_seed": 6442,
+  "training_questions": 1500,
+  "structure_examples": 63,
+  "fit": {
+    "length-04": {
+      "initial_sha256": "f5903836d3a33bb2bd4462dd1bb4efae2762dc3c719f1d269f8eaa95f34affe7",
+      "parameters": 549888,
+      "updates": 376,
+      "seconds": 160.8866,
+      "hashes": {
+        "adapter_config.json": "21deffc0932e3752cbe031d83f5e70ca904cdd26664ab82034213ddf27290371",
+        "adapter_model.safetensors": "f6cd3bf44f1979935a1e44c9291947dbbfe4fdf39747df4d3e8f011f560b2431"
+      },
+      "newline_penalty": {
+        "coefficient": 0.1,
+        "question_count": 1500,
+        "sites_per_epoch": {
+          "": 3000,
+          ":": 1500
+        },
+        "candidate_tokens": {
+          "": 200,
+          ":": 7
+        },
+        "normalize": "sum over boundary sites, mean over questions"
+      },
+      "length_loss": {
+        "coefficient": 0.4,
+        "minimum": 8,
+        "maximum": 32,
+        "cap": 128,
+        "eos_token_id": 151645,
+        "questions": 1500,
+        "below_band_horizon": 1243,
+        "above_band_horizon": 3,
+        "longest_horizon": 51,
+        "estimator": "expected token distance, censored one token after last teacher-forced prefix"
+      }
+    }
+  },
+  "probe": {
+    "length-04": {
+      "draws": 400,
+      "questions": 50,
+      "per_draw": {
+        "parsed": 193,
+        "correct": 5,
+        "linked": 0,
+        "linked_correct": 0,
+        "linked_products": 0,
+        "linked_with_prose": 1,
+        "linked_correct_with_prose": 1
+      },
+      "any_of_eight": {
+        "parsed": 49,
+        "correct": 5,
+        "linked": 0,
+        "linked_correct": 0,
+        "linked_products": 0,
+        "linked_with_prose": 1,
+        "linked_correct_with_prose": 1
+      }
+    }
+  },
+  "comparison_run": "12-06-00-37_C_sft-grpo-T64-fromT63-matched-warmup-length-band",
+  "equals_examples": 61,
+  "stage": "complete",
+  "updated_at": "2026-12-06T06:14:19.068948+00:00",
+  "format": {
+    "length-04": {
+      "work_and_final": 17,
+      "equals_and_final": 10,
+      "work_and_correct": 4,
+      "equals_and_correct": 3,
+      "completed": 376,
+      "below_band": 184,
+      "within_band": 58,
+      "above_band": 158,
+      "max_text_tokens": 129,
+      "median_text_tokens": 14.0,
+      "p90_text_tokens": 97
+    },
+    "length-band": {
+      "work_and_final": 23,
+      "equals_and_final": 15,
+      "work_and_correct": 1,
+      "equals_and_correct": 1,
+      "completed": 399,
+      "below_band": 367,
+      "within_band": 28,
+      "above_band": 5,
+      "max_text_tokens": 128,
+      "median_text_tokens": 7.0,
+      "p90_text_tokens": 7
+    }
+  }
+}

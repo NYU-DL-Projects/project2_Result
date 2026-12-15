@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "run_id": "12-12-05-49_F_prompt-generation-Q32-fromT129-sampled-validation",
+  "kind": "evaluation",
+  "group": "F",
+  "task": "Q32",
+  "started_at": "2026-12-12T05:49:21.162546-05:00",
+  "from_task": "T129",
+  "seed": 42,
+  "source_run": "12-09-20-52_E_training-curriculum-T129-fromT121-subtract-focus",
+  "controls": [],
+  "control_seeds": {},
+  "pending_control_tasks": [],
+  "notebook_feature": "",
+  "change": "sampled-validation",
+  "parameter_overrides": {},
+  "settings": null,
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "sampled_validation": {
+    "samples": 16,
+    "temperature": 1.0,
+    "repetition_penalty": 1.0,
+    "sampling_seed": 42,
+    "max_new_tokens": 128,
+    "prompt": "one_step_per_line",
+    "gpu": "NVIDIA L4",
+    "precision": "bf16",
+    "adapters": {
+      "grpo-step-0025": {
+        "adapter": "checkpoints/12-09-20-52_E_training-curriculum-T129-fromT121-subtract-focus/grpo/step-0025",
+        "adapter_sha256": "6ec6303f70e82a4ed6eb414302c38c7a3358582df4f3ac7c22360389fbc296de",
+        "pass_rate": 0.9735416666666666,
+        "standard_error": 0.007012555016639071,
+        "all_correct": 274,
+        "below_half": 4,
+        "invalid": 1,
+        "finished": 1.0,
+        "templates": {
+          "DD + DD": 0.98375,
+          "DD - DD": 1.0,
+          "DD * D": 0.99375,
+          "DD + D * D": 0.995,
+          "(DD - DD) * D": 0.9825,
+          "DD * DD - DD": 0.88625
+        }
+      },
+      "grpo-step-0050": {
+        "adapter": "checkpoints/12-09-20-52_E_training-curriculum-T129-fromT121-subtract-focus/grpo/step-0050",
+        "adapter_sha256": "e7652ad35e93729638e2195cd84815f44053db71d4db72ff9da3b5c0df4857b7",
+        "pass_rate": 0.9579166666666666,
+        "standard_error": 0.00942072800413182,
+        "all_correct": 267,
+        "below_half": 12,
+        "invalid": 2,
+        "finished": 0.9997916666666666,
+        "templates": {
+          "DD + DD": 0.97875,
+          "DD - DD": 1.0,
+          "DD * D": 0.9975,
+          "DD + D * D": 1.0,
+          "(DD - DD) * D": 0.99375,
+          "DD * DD - DD": 0.7775
+        }
+      },
+      "grpo-step-0075": {
+        "adapter": "checkpoints/12-09-20-52_E_training-curriculum-T129-fromT121-subtract-focus/grpo/step-0075",
+        "adapter_sha256": "108948732b51b6e0dfb6eecaa36a0820e795f0154a3edd50f708e1b1d536a5e8",
+        "pass_rate": 0.980625,
+        "standard_error": 0.0065133013397394674,
+        "all_correct": 284,
+        "below_half": 5,
+        "invalid": 0,
+        "finished": 1.0,
+        "templates": {
+          "DD + DD": 0.9825,
+          "DD - DD": 1.0,
+          "DD * D": 1.0,
+          "DD + D * D": 1.0,
+          "(DD - DD) * D": 0.99375,
+          "DD * DD - DD": 0.9075
+        }
+      },
+      "grpo-step-0100": {
+        "adapter": "checkpoints/12-09-20-52_E_training-curriculum-T129-fromT121-subtract-focus/grpo/step-0100",
+        "adapter_sha256": "b728156a817711841106e770764d92d75f9694d2da251450709e5efcd2fd2e43",
+        "pass_rate": 0.9835416666666666,
+        "standard_error": 0.006281957964349102,
+        "all_correct": 286,
+        "below_half": 5,
+        "invalid": 0,
+        "finished": 1.0,
+        "templates": {
+          "DD + DD": 0.9825,
+          "DD - DD": 1.0,
+          "DD * D": 0.99875,
+          "DD + D * D": 1.0,
+          "(DD - DD) * D": 0.9975,
+          "DD * DD - DD": 0.9225
+        }
+      },
+      "grpo-step-0125": {
+        "adapter": "checkpoints/12-09-20-52_E_training-curriculum-T129-fromT121-subtract-focus/grpo/step-0125",
+        "adapter_sha256": "ec9e674dfa5e35f8ec45c0821a3eab7498d50f9aa6f002da83553e81b691ca9a",
+        "pass_rate": 0.9804166666666667,
+        "standard_error": 0.006614071025157412,
+        "all_correct": 285,
+        "below_half": 5,
+        "invalid": 0,
+        "finished": 1.0,
+        "templates": {
+          "DD + DD": 0.9825,
+          "DD - DD": 1.0,
+          "DD * D": 1.0,
+          "DD + D * D": 1.0,
+          "(DD - DD) * D": 0.99625,
+          "DD * DD - DD": 0.90375
+        }
+      },
+      "grpo-step-0150": {
+        "adapter": "checkpoints/12-09-20-52_E_training-curriculum-T129-fromT121-subtract-focus/grpo/step-0150",
+        "adapter_sha256": "3f3efa4f84767e911088f8b36bc39b5585d1786489b943d25eb1b8787321b94b",
+        "pass_rate": 0.984375,
+        "standard_error": 0.005866324033365102,
+        "all_correct": 283,
+        "below_half": 3,
+        "invalid": 0,
+        "finished": 1.0,
+        "templates": {
+          "DD + DD": 0.98125,
+          "DD - DD": 1.0,
+          "DD * D": 1.0,
+          "DD + D * D": 1.0,
+          "(DD - DD) * D": 0.99375,
+          "DD * DD - DD": 0.93125
+        }
+      },
+      "grpo-step-0175": {
+        "adapter": "checkpoints/12-09-20-52_E_training-curriculum-T129-fromT121-subtract-focus/grpo/step-0175",
+        "adapter_sha256": "58bee345acf4515db1bc1c527de54673c671baf77b94ce5da37f1cd3179d0fdf",
+        "pass_rate": 0.9808333333333333,
+        "standard_error": 0.00657855301092703,
+        "all_correct": 284,
+        "below_half": 4,
+        "invalid": 0,
+        "finished": 1.0,
+        "templates": {
+          "DD + DD": 0.98125,
+          "DD - DD": 1.0,
+          "DD * D": 1.0,
+          "DD + D * D": 1.0,
+          "(DD - DD) * D": 0.99625,
+          "DD * DD - DD": 0.9075
+        }
+      },
+      "grpo-step-0200": {
+        "adapter": "checkpoints/12-09-20-52_E_training-curriculum-T129-fromT121-subtract-focus/grpo/step-0200",
+        "adapter_sha256": "1f7591815f9f5103d123e6fe6da2021c8882c337b9e089582564d12e51f39277",
+        "pass_rate": 0.98375,
+        "standard_error": 0.005945479954054001,
+        "all_correct": 285,
+        "below_half": 3,
+        "invalid": 0,
+        "finished": 1.0,
+        "templates": {
+          "DD + DD": 0.98125,
+          "DD - DD": 1.0,
+          "DD * D": 1.0,
+          "DD + D * D": 1.0,
+          "(DD - DD) * D": 0.99625,
+          "DD * DD - DD": 0.925
+        }
+      },
+      "final": {
+        "same_as": "grpo-step-0200",
+        "adapter_sha256": "1f7591815f9f5103d123e6fe6da2021c8882c337b9e089582564d12e51f39277"
+      }
+    }
+  },
+  "predictions": null
+}

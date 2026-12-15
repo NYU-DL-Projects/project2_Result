@@ -1,0 +1,124 @@
+{
+  "samples": 16,
+  "temperature": 1.0,
+  "repetition_penalty": 1.0,
+  "sampling_seed": 42,
+  "max_new_tokens": 128,
+  "prompt": "one_step_per_line",
+  "gpu": "NVIDIA L4",
+  "precision": "bf16",
+  "adapters": {
+    "sft": {
+      "adapter": "checkpoints/12-12-08-44_C_sft-grpo-T133-fromT00-stable-seed43/sft-adapter",
+      "adapter_sha256": "6535f465fa749821ca2d3c6e688046fbe1b9389561769706f6cbcc657d7ef2a4",
+      "pass_rate": 0.9908333333333333,
+      "standard_error": 0.004294715799426624,
+      "all_correct": 291,
+      "below_half": 3,
+      "invalid": 2,
+      "finished": 0.9997916666666666,
+      "templates": {
+        "DD + DD": 0.99875,
+        "DD - DD": 1.0,
+        "DD * D": 1.0,
+        "DD + D * D": 0.99875,
+        "(DD - DD) * D": 1.0,
+        "DD * DD - DD": 0.9475
+      }
+    },
+    "grpo-step-0060": {
+      "adapter": "checkpoints/12-12-08-44_C_sft-grpo-T133-fromT00-stable-seed43/grpo/step-0060",
+      "adapter_sha256": "9187f3fbd8a6eee68981b37e2350de0812bebf325ad2e2b3062c3f3ff6893784",
+      "pass_rate": 0.985625,
+      "standard_error": 0.0058323752000194184,
+      "all_correct": 287,
+      "below_half": 4,
+      "invalid": 0,
+      "finished": 1.0,
+      "templates": {
+        "DD + DD": 1.0,
+        "DD - DD": 1.0,
+        "DD * D": 0.995,
+        "DD + D * D": 1.0,
+        "(DD - DD) * D": 0.99875,
+        "DD * DD - DD": 0.92
+      }
+    },
+    "grpo-step-0120": {
+      "adapter": "checkpoints/12-12-08-44_C_sft-grpo-T133-fromT00-stable-seed43/grpo/step-0120",
+      "adapter_sha256": "1522d880a818c30bc5b1f0ced6fd441dbcbebeaf077ce298550f1ff98a61b22d",
+      "pass_rate": 0.988125,
+      "standard_error": 0.004307995421779034,
+      "all_correct": 287,
+      "below_half": 2,
+      "invalid": 0,
+      "finished": 1.0,
+      "templates": {
+        "DD + DD": 0.99875,
+        "DD - DD": 1.0,
+        "DD * D": 0.97,
+        "DD + D * D": 1.0,
+        "(DD - DD) * D": 0.99625,
+        "DD * DD - DD": 0.96375
+      }
+    },
+    "grpo-step-0180": {
+      "adapter": "checkpoints/12-12-08-44_C_sft-grpo-T133-fromT00-stable-seed43/grpo/step-0180",
+      "adapter_sha256": "38c9a63e39ea4a85e7029ab80175d428d987aeed8929cc95e0f793b5d9329f90",
+      "pass_rate": 0.990625,
+      "standard_error": 0.0041118714427164395,
+      "all_correct": 290,
+      "below_half": 2,
+      "invalid": 1,
+      "finished": 1.0,
+      "templates": {
+        "DD + DD": 1.0,
+        "DD - DD": 1.0,
+        "DD * D": 0.99625,
+        "DD + D * D": 1.0,
+        "(DD - DD) * D": 0.9975,
+        "DD * DD - DD": 0.95
+      }
+    },
+    "grpo-step-0240": {
+      "adapter": "checkpoints/12-12-08-44_C_sft-grpo-T133-fromT00-stable-seed43/grpo/step-0240",
+      "adapter_sha256": "e91e5f5ecf5f2e4faa9b9edc1a4fb9e704a3b89553aec812a99b46a9303673a4",
+      "pass_rate": 0.9883333333333333,
+      "standard_error": 0.004988955658066807,
+      "all_correct": 293,
+      "below_half": 2,
+      "invalid": 0,
+      "finished": 1.0,
+      "templates": {
+        "DD + DD": 1.0,
+        "DD - DD": 1.0,
+        "DD * D": 1.0,
+        "DD + D * D": 1.0,
+        "(DD - DD) * D": 1.0,
+        "DD * DD - DD": 0.93
+      }
+    },
+    "grpo-step-0300": {
+      "adapter": "checkpoints/12-12-08-44_C_sft-grpo-T133-fromT00-stable-seed43/grpo/step-0300",
+      "adapter_sha256": "451537470d4acf79732a6b2687fac4cff60abbfa29be2370a10501f8939e0aa3",
+      "pass_rate": 0.9902083333333334,
+      "standard_error": 0.004531975740840899,
+      "all_correct": 293,
+      "below_half": 3,
+      "invalid": 0,
+      "finished": 1.0,
+      "templates": {
+        "DD + DD": 1.0,
+        "DD - DD": 1.0,
+        "DD * D": 1.0,
+        "DD + D * D": 1.0,
+        "(DD - DD) * D": 1.0,
+        "DD * DD - DD": 0.94125
+      }
+    },
+    "final": {
+      "same_as": "grpo-step-0300",
+      "adapter_sha256": "451537470d4acf79732a6b2687fac4cff60abbfa29be2370a10501f8939e0aa3"
+    }
+  }
+}

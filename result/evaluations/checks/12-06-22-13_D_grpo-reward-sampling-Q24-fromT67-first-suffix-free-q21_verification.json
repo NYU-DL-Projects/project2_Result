@@ -1,0 +1,211 @@
+{
+  "run_id": "12-06-22-13_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-q21",
+  "gpu": "NVIDIA L4",
+  "parent": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "prompt_sha256": "f58f0c60ca1389d6c054a14c22a758c23df51788e12a5efa54e4c8320378c45e",
+  "greedy_comparison": {
+    "original": {
+      "exact": 281,
+      "invalid": 0,
+      "capped": 0,
+      "by_template": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 31,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        }
+      }
+    },
+    "conditional": {
+      "exact": 276,
+      "invalid": 3,
+      "capped": 3,
+      "by_template": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 47,
+          "invalid": 3,
+          "capped": 3,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 29,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        }
+      }
+    },
+    "modified": {
+      "exact": 153,
+      "invalid": 24,
+      "capped": 3,
+      "by_template": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 19,
+          "invalid": 1,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 29,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 9,
+          "invalid": 20,
+          "capped": 3,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 34,
+          "invalid": 1,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 34,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 28,
+          "invalid": 2,
+          "capped": 0,
+          "linked_correct": 0
+        }
+      }
+    }
+  },
+  "paired_against": {
+    "original": {
+      "gained": 0,
+      "lost": 128,
+      "both_correct": 153,
+      "both_wrong": 19
+    },
+    "conditional": {
+      "gained": 3,
+      "lost": 126,
+      "both_correct": 150,
+      "both_wrong": 21
+    }
+  },
+  "training_sampling": "12-06-21-59_D_grpo-reward-sampling-Q24-fromT67-first-suffix-relaxed-q21",
+  "previous_comparison": "12-06-21-02_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-prompts",
+  "drive_manifest": {
+    "evaluations/holdout/12-06-22-13_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-q21/predictions.jsonl": {
+      "id": "1eQBWMT9uM2AIDw13rgocpQ_zynSG8lwX",
+      "size": 67243,
+      "sha256": "de01cd45dc95f6ccb2198a85b8e939c53ea8148675ce623531db5b278950ad23"
+    },
+    "evaluations/holdout/12-06-22-13_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-q21/predictions.csv": {
+      "id": "1aPcdX8d3CMSkmC61430oIm-8BHSc7aW7",
+      "size": 4847,
+      "sha256": "c51b5ad8e5d889ddfe503a389cfef68a6d0e818b8691dc81beeabda1a596e7d7"
+    },
+    "configs/12-06-22-13_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-q21/run.json": {
+      "id": "1fqQ_Q4HxaWmt3xzMUQ0vTRhmxLyNiIHn",
+      "size": 2586,
+      "sha256": "7fdf28e3ccdbcc1736d1a65265033c566cc7826962648d4f1097fcaf8f9091d4"
+    },
+    "configs/12-06-22-13_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-q21/questions.json": {
+      "id": "1XYkGUCNO3BbOyVSmGHoGl7C9epUZZims",
+      "size": 5422,
+      "sha256": "56399785550bba242dfb6db35d6079a493551ebf76490d392686f224594566e5"
+    }
+  },
+  "unexpected_numeric_multiplication_on_100_add_or_subtract": {
+    "observed_in": {
+      "original": 0,
+      "conditional": 0,
+      "modified": 50
+    },
+    "wrong_when_observed": {
+      "original": 0,
+      "conditional": 0,
+      "modified": 50
+    },
+    "criterion": "Two written integers separated by *, ×, LaTeX times or cdot, allowing intervening whitespace."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "run_id": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+  "kind": "training",
+  "group": "B",
+  "task": "T23",
+  "started_at": "2026-12-04T00:26:53.194175-05:00",
+  "from_task": "T00",
+  "seed": 42,
+  "source_run": null,
+  "controls": [
+    "12-03-19-48_A_baseline-optimization-T00-fromT00-grpo-r8"
+  ],
+  "control_seeds": {
+    "12-03-19-48_A_baseline-optimization-T00-fromT00-grpo-r8": 42
+  },
+  "pending_control_tasks": [],
+  "change": "alllinear-r1",
+  "parameter_overrides": {},
+  "settings": {
+    "steps": 150,
+    "rank": 1,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 1e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 2,
+    "accumulation": 4,
+    "group_size": 4,
+    "temperature": 0.9,
+    "beta": 0.02,
+    "training_tokens": 64,
+    "reward": "starter",
+    "sampling": "shuffled",
+    "prompt": "starter",
+    "greedy_tokens": 64,
+    "max_prompt_length": 128,
+    "loss_type": "grpo",
+    "epsilon_high": null,
+    "scale_rewards": true,
+    "mask_truncated": false,
+    "pool": "all",
+    "passes": 0,
+    "save_every": 0
+  },
+  "status": "complete",
+  "prompt": "starter",
+  "greedy_max_new_tokens": 64,
+  "predict_scripts": {
+    "evaluations/validation/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/predictions.csv": "configs/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/group_model.py"
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/predictions.csv"
+}

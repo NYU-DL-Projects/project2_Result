@@ -1,0 +1,149 @@
+{
+  "run_id": "12-06-18-59_C_sft-grpo-T78-fromT67-reuse-repeat",
+  "parent": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "gpu": "NVIDIA L4",
+  "seed": 42,
+  "context_sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": null,
+    "max_new_tokens": 128
+  },
+  "epochs": 2,
+  "batch": 8,
+  "lr": 1.5e-05,
+  "auxiliary_weights": {
+    "final": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "structure": [
+      0.2,
+      0.0,
+      0.0
+    ],
+    "reuse-repeat": [
+      0.2,
+      0.05,
+      0.05
+    ]
+  },
+  "newline_weight": 0.1,
+  "prompt": "Calculate {expression}. Use standard order of operations. Return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "fit": {
+    "final": {
+      "steps": 62,
+      "parameters": 549888,
+      "eligible_sites": {
+        "structure": 6182,
+        "reuse": 44,
+        "repeat": 10,
+        "newline": 1984
+      },
+      "hashes": {
+        "adapter_config.json": "47e9046e6928293b055ce46e997bfc58f7a5b4f54922c3baaa155fa3466cb508",
+        "adapter_model.safetensors": "ceada0f23f45f0582dd1247353bfd2ce324a3c24fd3a4cb3eb068301bb49dfd5"
+      }
+    },
+    "structure": {
+      "steps": 62,
+      "parameters": 549888,
+      "eligible_sites": {
+        "structure": 6182,
+        "reuse": 44,
+        "repeat": 10,
+        "newline": 1984
+      },
+      "hashes": {
+        "adapter_config.json": "47e9046e6928293b055ce46e997bfc58f7a5b4f54922c3baaa155fa3466cb508",
+        "adapter_model.safetensors": "26cecaa188c7f2837903e353b824a462d02d38834d4f6ba6b1137b1272e9beee"
+      }
+    },
+    "reuse-repeat": {
+      "steps": 62,
+      "parameters": 549888,
+      "eligible_sites": {
+        "structure": 6182,
+        "reuse": 44,
+        "repeat": 10,
+        "newline": 1984
+      },
+      "hashes": {
+        "adapter_config.json": "47e9046e6928293b055ce46e997bfc58f7a5b4f54922c3baaa155fa3466cb508",
+        "adapter_model.safetensors": "4e235a77cdb9f74d08a670c04536df8e56fb7a19588ada1ae5868f89da236e4a"
+      }
+    }
+  },
+  "holdout": {
+    "parent": {
+      "questions": 50,
+      "correct": 3,
+      "correct_linked": 0,
+      "linked": 0,
+      "capped": 40,
+      "reached_128": 41,
+      "invalid": 44,
+      "prose": 50,
+      "one_or_more": 1,
+      "both": 0,
+      "summed": 0,
+      "useful_reuse": 0,
+      "duplicate_equation": 0
+    },
+    "final": {
+      "questions": 50,
+      "correct": 0,
+      "correct_linked": 0,
+      "linked": 0,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 0,
+      "both": 0,
+      "summed": 0,
+      "useful_reuse": 0,
+      "duplicate_equation": 0
+    },
+    "structure": {
+      "questions": 50,
+      "correct": 0,
+      "correct_linked": 0,
+      "linked": 0,
+      "capped": 3,
+      "reached_128": 3,
+      "invalid": 7,
+      "prose": 4,
+      "one_or_more": 0,
+      "both": 0,
+      "summed": 0,
+      "useful_reuse": 0,
+      "duplicate_equation": 0
+    },
+    "reuse-repeat": {
+      "questions": 50,
+      "correct": 2,
+      "correct_linked": 0,
+      "linked": 0,
+      "capped": 2,
+      "reached_128": 2,
+      "invalid": 6,
+      "prose": 4,
+      "one_or_more": 0,
+      "both": 0,
+      "summed": 0,
+      "useful_reuse": 0,
+      "duplicate_equation": 0
+    }
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-07T00:26:22.422394+00:00",
+  "step": 60
+}

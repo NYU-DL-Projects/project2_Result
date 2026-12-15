@@ -1,0 +1,282 @@
+{
+  "run_id": "12-06-01-09_C_sft-grpo-T64-fromT63-matched-warmup-length-04",
+  "comparison_run": "12-06-00-37_C_sft-grpo-T64-fromT63-matched-warmup-length-band",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "train_seed": 42,
+  "probe_seed": 6442,
+  "matched_init_sha256": "f5903836d3a33bb2bd4462dd1bb4efae2762dc3c719f1d269f8eaa95f34affe7",
+  "trainable_parameters": 549888,
+  "training_expressions": 1500,
+  "updates_each": 376,
+  "training_seconds": 160.8866,
+  "matched_source_expressions": 63,
+  "equals_examples": 61,
+  "multiply_subtract_examples": 2,
+  "holdout_expressions": 50,
+  "draws_per_expression": 8,
+  "comparisons": {
+    "length-band": {
+      "sampling": {
+        "draws": 400,
+        "questions": 50,
+        "per_draw": {
+          "parsed": 388,
+          "correct": 7,
+          "linked": 1,
+          "linked_correct": 1,
+          "linked_products": 0,
+          "linked_with_prose": 1,
+          "linked_correct_with_prose": 1
+        },
+        "any_of_eight": {
+          "parsed": 50,
+          "correct": 7,
+          "linked": 1,
+          "linked_correct": 1,
+          "linked_products": 0,
+          "linked_with_prose": 1,
+          "linked_correct_with_prose": 1
+        }
+      },
+      "format": {
+        "work_and_final": 23,
+        "equals_and_final": 15,
+        "work_and_correct": 1,
+        "equals_and_correct": 1,
+        "completed": 399,
+        "below_band": 367,
+        "within_band": 28,
+        "above_band": 5,
+        "max_text_tokens": 128,
+        "median_text_tokens": 7.0,
+        "p90_text_tokens": 7
+      },
+      "questions_with_work": 20,
+      "questions_with_equals": 13,
+      "working_line_counts": {
+        "with_parseable_final": {
+          "zero": 365,
+          "one": 18,
+          "two_or_more": 5
+        },
+        "all_completions": {
+          "zero": 368,
+          "one": 25,
+          "two_or_more": 7
+        },
+        "equals_lines_with_parseable_final": {
+          "zero": 373,
+          "one": 12,
+          "two_or_more": 3
+        }
+      },
+      "questions_with_two_plus_lines_and_parseable_final": 5,
+      "two_plus_lines_and_correct": 1,
+      "max_working_lines_with_parseable_final": 4,
+      "unparseable_by_reason": {
+        "missing_marker": 8,
+        "invalid_last_line": 4
+      },
+      "exact_literal_format": 382,
+      "invalid_marker_then_integer_on_next_line": 1,
+      "split_integer_matches_label": 0,
+      "equation_steps_before_valid_final": {
+        "at_least_one": 12,
+        "one_to_four": 12,
+        "more_than_four": 0,
+        "one_to_four_and_correct": 1,
+        "equations_only_one_to_four": 11
+      }
+    },
+    "length-04": {
+      "sampling": {
+        "draws": 400,
+        "questions": 50,
+        "per_draw": {
+          "parsed": 193,
+          "correct": 5,
+          "linked": 0,
+          "linked_correct": 0,
+          "linked_products": 0,
+          "linked_with_prose": 1,
+          "linked_correct_with_prose": 1
+        },
+        "any_of_eight": {
+          "parsed": 49,
+          "correct": 5,
+          "linked": 0,
+          "linked_correct": 0,
+          "linked_products": 0,
+          "linked_with_prose": 1,
+          "linked_correct_with_prose": 1
+        }
+      },
+      "format": {
+        "work_and_final": 17,
+        "equals_and_final": 10,
+        "work_and_correct": 4,
+        "equals_and_correct": 3,
+        "completed": 376,
+        "below_band": 184,
+        "within_band": 58,
+        "above_band": 158,
+        "max_text_tokens": 129,
+        "median_text_tokens": 14.0,
+        "p90_text_tokens": 97
+      },
+      "questions_with_work": 17,
+      "questions_with_equals": 10,
+      "working_line_counts": {
+        "with_parseable_final": {
+          "zero": 176,
+          "one": 14,
+          "two_or_more": 3
+        },
+        "all_completions": {
+          "zero": 360,
+          "one": 31,
+          "two_or_more": 9
+        },
+        "equals_lines_with_parseable_final": {
+          "zero": 183,
+          "one": 8,
+          "two_or_more": 2
+        }
+      },
+      "questions_with_two_plus_lines_and_parseable_final": 3,
+      "two_plus_lines_and_correct": 3,
+      "max_working_lines_with_parseable_final": 7,
+      "unparseable_by_reason": {
+        "invalid_last_line": 183,
+        "missing_marker": 12,
+        "multiple_markers": 12
+      },
+      "exact_literal_format": 190,
+      "invalid_marker_then_integer_on_next_line": 3,
+      "split_integer_matches_label": 0,
+      "equation_steps_before_valid_final": {
+        "at_least_one": 8,
+        "one_to_four": 8,
+        "more_than_four": 0,
+        "one_to_four_and_correct": 2,
+        "equations_only_one_to_four": 6
+      }
+    }
+  },
+  "paired_counts_by_expression": {
+    "correct": {
+      "more": 4,
+      "same": 40,
+      "fewer": 6,
+      "newly_covered": 4,
+      "lost_coverage": 6
+    },
+    "parsed": {
+      "more": 0,
+      "same": 2,
+      "fewer": 48,
+      "newly_covered": 0,
+      "lost_coverage": 1
+    },
+    "work": {
+      "more": 6,
+      "same": 34,
+      "fewer": 10,
+      "newly_covered": 6,
+      "lost_coverage": 9
+    }
+  },
+  "sha256": {
+    "configs/12-06-01-09_C_sft-grpo-T64-fromT63-matched-warmup-length-04/questions.json": "b5fab7e5c111fdf62e545f54a36429c2fc268c346fb91f80e0e05bb009bb2709",
+    "configs/12-06-01-09_C_sft-grpo-T64-fromT63-matched-warmup-length-04/run.json": "f9dc9f06182e9ee4561dcbf8053f4f1c7340ad52cf46a41ffec1521cfe99cae6",
+    "configs/12-06-01-09_C_sft-grpo-T64-fromT63-matched-warmup-length-04/structure.json": "b71a48f5ef67f6e17064b167415e1034591fdf34e79f726d73bac4787a253b72",
+    "logs/12-06-01-09_C_sft-grpo-T64-fromT63-matched-warmup-length-04/length-04.jsonl": "a3241d641aa4044354d2460bcf90cee6b85316149af63ead0b5ef834840ae528"
+  },
+  "boundary_unlikelihood": {
+    "coefficient": 0.1,
+    "question_count": 1500,
+    "sites_per_epoch": {
+      "": 3000,
+      ":": 1500
+    },
+    "candidate_tokens": {
+      "": 200,
+      ":": 7
+    },
+    "normalize": "sum over boundary sites, mean over questions"
+  },
+  "length_loss": {
+    "coefficient": 0.4,
+    "minimum": 8,
+    "maximum": 32,
+    "cap": 128,
+    "eos_token_id": 151645,
+    "questions": 1500,
+    "below_band_horizon": 1243,
+    "above_band_horizon": 3,
+    "longest_horizon": 51,
+    "estimator": "expected token distance, censored one token after last teacher-forced prefix"
+  },
+  "control_length_loss": {
+    "coefficient": 0.1,
+    "minimum": 8,
+    "maximum": 32,
+    "cap": 128,
+    "eos_token_id": 151645,
+    "questions": 1500,
+    "below_band_horizon": 1243,
+    "above_band_horizon": 3,
+    "longest_horizon": 51,
+    "estimator": "expected token distance, censored one token after last teacher-forced prefix"
+  },
+  "length_audit_tokenizer_sha256": "5eee858c5123a4279c3e1f7b81247343f356ac767940b2692a928ad929543214",
+  "baseline_draw_sha256": "3a8d86811b29153d9261c6fba2a512af86154ede455ba3455d96182ef251e453",
+  "equation_steps_definition": "For a course-parseable final, accept preceding calculation lines with the existing relaxed_trace arithmetic-syntax parser. Count equality signs on accepted lines as steps, including chained equalities. Other prose lines contribute zero. No intermediate arithmetic is evaluated.",
+  "adapter_config_comparison": {
+    "length-04": {
+      "sha256": "21deffc0932e3752cbe031d83f5e70ca904cdd26664ab82034213ddf27290371",
+      "target_modules": [
+        "down_proj",
+        "q_proj",
+        "v_proj",
+        "gate_proj",
+        "o_proj",
+        "k_proj",
+        "up_proj"
+      ]
+    },
+    "length-band": {
+      "sha256": "b8ce3c03d209e8cb16d300a7361156c76fd6f71a1c6f4c47fd1a9752fdd1423f",
+      "target_modules": [
+        "down_proj",
+        "q_proj",
+        "k_proj",
+        "gate_proj",
+        "v_proj",
+        "up_proj",
+        "o_proj"
+      ]
+    },
+    "differing_fields": [
+      "target_modules"
+    ],
+    "equal_after_sorting_target_modules": true
+  },
+  "setup_cells_identical_to_control": [
+    3,
+    4
+  ],
+  "sampling_settings": {
+    "seed": 6442,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "max_new_tokens": 128,
+    "draws_per_expression": 8
+  },
+  "unparseable_with_previously_valid_final_followed_by_extra_lines": {
+    "length-band": 0,
+    "length-04": 180
+  }
+}

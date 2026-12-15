@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "run_id": "12-09-18-57_E_training-curriculum-T127-fromT124-focused-correctness",
+  "kind": "training",
+  "group": "E",
+  "task": "T127",
+  "started_at": "2026-12-09T18:57:19.946308-05:00",
+  "from_task": "T124",
+  "seed": 42,
+  "source_run": "12-09-10-08_C_sft-grpo-T124-fromT121-unscaled-correctness",
+  "controls": [
+    "12-09-10-08_C_sft-grpo-T124-fromT121-unscaled-correctness"
+  ],
+  "control_seeds": {
+    "12-09-10-08_C_sft-grpo-T124-fromT121-unscaled-correctness": 42
+  },
+  "pending_control_tasks": [
+    "T115",
+    "T127"
+  ],
+  "notebook_feature": "",
+  "change": "focused-correctness",
+  "parameter_overrides": {},
+  "settings": {
+    "sft_epochs": 1,
+    "steps": 100,
+    "rank": 1,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 1e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 16,
+    "accumulation": 8,
+    "group_size": 16,
+    "temperature": 1.0,
+    "beta": 0.0,
+    "training_tokens": 128,
+    "reward": "correctness",
+    "sampling": "shuffled",
+    "prompt": "one_step_per_line",
+    "greedy_tokens": 128,
+    "max_prompt_length": 256,
+    "loss_type": "bnpo",
+    "epsilon_high": 0.28,
+    "scale_rewards": true,
+    "mask_truncated": false,
+    "pool": "full_all",
+    "passes": 0,
+    "save_every": 25,
+    "mlp_rank": 2
+  },
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "reward_arm": "reference",
+  "parent_adapter_file_sha256": "fb50c13556456424c86c63d30e30adc2d2606769f355897b64e6e56e422e9ebe",
+  "sampling_design": {
+    "source": "12-09-10-08_C_sft-grpo-T124-fromT121-unscaled-correctness",
+    "ms_focus": 126,
+    "ms_focus_pass2": 51,
+    "ms_anchor": 174,
+    "other_focus": 41,
+    "other_focus_pass2": 13,
+    "other_anchor": 1459,
+    "slots_per_update": {
+      "ms_focus": 4,
+      "ms_anchor": 2,
+      "other_focus": 1,
+      "other_anchor": 1
+    },
+    "updates": 100
+  },
+  "stages": [
+    {
+      "stage": "grpo",
+      "pool": {
+        "pool": 1800
+      },
+      "planned_steps": 100,
+      "steps": 100,
+      "prompt_groups": 800,
+      "mixed_reward_groups": 90,
+      "mixed_reward_fraction": 0.1125,
+      "groups_with_correct_answer": 784
+    }
+  ],
+  "selected_checkpoint": {
+    "stage": "grpo",
+    "checkpoint": "step-0100",
+    "path": "/content/drive/MyDrive/DL_Project2/result/checkpoints/12-09-18-57_E_training-curriculum-T127-fromT124-focused-correctness/grpo/step-0100",
+    "rule": "final annealed checkpoint (full 1,800 train pool; no holdout)"
+  },
+  "predict_scripts": {
+    "evaluations/validation/12-09-18-57_E_training-curriculum-T127-fromT124-focused-correctness/predictions.csv": "configs/12-09-18-57_E_training-curriculum-T127-fromT124-focused-correctness/group_model.py"
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-09-18-57_E_training-curriculum-T127-fromT124-focused-correctness/predictions.csv",
+  "error_traces": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-09-18-57_E_training-curriculum-T127-fromT124-focused-correctness/predictions.errors.json"
+}

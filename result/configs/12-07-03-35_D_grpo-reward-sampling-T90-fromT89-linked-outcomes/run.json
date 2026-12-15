@@ -1,0 +1,815 @@
+{
+  "run_id": "12-07-03-35_D_grpo-reward-sampling-T90-fromT89-linked-outcomes",
+  "parent": "12-07-03-13_D_grpo-reward-sampling-T89-fromT87-mixed-opening",
+  "source": "control/step-0030",
+  "source_hashes": {
+    "adapter_config.json": "6a684e113a5757e73716eea7e22a68cca818c44623991bf7df5984274b7f1c38",
+    "adapter_model.safetensors": "af0ca29c4c1bce53b45fc0310bd9abd11303af3b90d584d57c7eb47e15f89a3c"
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "parent_training_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "question_seed": 9001,
+  "train_seed": 229,
+  "counts": {
+    "DD + DD": 12,
+    "DD - DD": 12,
+    "DD * D": 12,
+    "DD + D * D": 12,
+    "(DD - DD) * D": 12,
+    "DD * DD - DD": 60
+  },
+  "arms": [
+    "control",
+    "suffix"
+  ],
+  "steps": 30,
+  "group_size": 8,
+  "temperature": 1,
+  "beta": 0,
+  "learning_rate": 1e-05,
+  "max_prompt_length": 512,
+  "longest_prompt": 269,
+  "max_new_tokens": 128,
+  "train_guidance": "4 guided and 4 native first-zero choices per G8, common guided punctuation",
+  "decoding": "unconstrained single-pass greedy",
+  "protocol": "Pair T89’s mixed G8 sampling, 16-fold opening decision credit and 2.00 reward for a correct linked split. In the treatment only, if linked draws for the same expression have both correct and incorrect final answers, add twice the difference between that draw’s final-answer indicator and the mean among its linked siblings to GRPO credit on generated digit tokens after the first equals sign. Early operand tokens and punctuation keep their original credit. Only the supplied final answer determines success. Intermediate values are opaque identifiers in the structural link check. Require at least 6 of 32 frozen training groups with a change of at least one advantage unit, 24 groups with a correct linked split and zero final-priority violations. Compare both arms on the same 300 unconstrained greedy development outputs and the original 16 held-aside training questions. An endpoint qualifies for one official validation run if it exceeds the parent’s 289/300 development score, retains at least 40 correct linked finals and writes linked splits on at least 45 of the 47 nonzero-ones multiply–subtract questions. Among eligible arms, choose overall accuracy, then correct linked finals, hard accuracy and control.",
+  "fit": {
+    "control": {
+      "seconds": 209.3990259800048,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "e762994a1b46c892fc85d93eafb2052454191c624a970ac25daf108e9dcc143b",
+        "adapter_model.safetensors": "0b77fcbea99153304c4fbf15948ffa9bc970e43fb498a9389bc3700e5227af38"
+      },
+      "branch_sampling": {
+        "suffix_outcomes": [
+          {
+            "update": 1,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 2,
+            "groups": 1,
+            "positive": 7,
+            "negative": 1,
+            "positions": 280,
+            "applied": false
+          },
+          {
+            "update": 3,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 4,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 5,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 6,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 7,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 8,
+            "groups": 1,
+            "positive": 6,
+            "negative": 1,
+            "positions": 189,
+            "applied": false
+          },
+          {
+            "update": 9,
+            "groups": 2,
+            "positive": 7,
+            "negative": 8,
+            "positions": 505,
+            "applied": false
+          },
+          {
+            "update": 10,
+            "groups": 2,
+            "positive": 11,
+            "negative": 4,
+            "positions": 511,
+            "applied": false
+          },
+          {
+            "update": 11,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 12,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 13,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 14,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 15,
+            "groups": 1,
+            "positive": 2,
+            "negative": 3,
+            "positions": 165,
+            "applied": false
+          },
+          {
+            "update": 16,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 17,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 18,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 19,
+            "groups": 1,
+            "positive": 3,
+            "negative": 5,
+            "positions": 280,
+            "applied": false
+          },
+          {
+            "update": 20,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 21,
+            "groups": 1,
+            "positive": 5,
+            "negative": 3,
+            "positions": 280,
+            "applied": false
+          },
+          {
+            "update": 22,
+            "groups": 1,
+            "positive": 4,
+            "negative": 3,
+            "positions": 245,
+            "applied": false
+          },
+          {
+            "update": 23,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 24,
+            "groups": 1,
+            "positive": 3,
+            "negative": 5,
+            "positions": 280,
+            "applied": false
+          },
+          {
+            "update": 25,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 26,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 27,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 28,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 29,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          },
+          {
+            "update": 30,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": false
+          }
+        ],
+        "zero_guided": {
+          "events": 224,
+          "sum_native_probability": 223.92290115356445,
+          "sum_sampling_probability": 217.96177172660828
+        },
+        "zero_native": {
+          "events": 224,
+          "sum_native_probability": 223.92290115356445,
+          "sum_sampling_probability": 223.92290115356445
+        },
+        "equals": {
+          "events": 443,
+          "sum_native_probability": 433.6124910712242,
+          "sum_sampling_probability": 425.87952250242233
+        },
+        "space": {
+          "events": 419,
+          "sum_native_probability": 418.9996291399002,
+          "sum_sampling_probability": 413.3670508861542
+        },
+        "replayed_zero_events": {
+          "native": 224,
+          "guided": 224
+        },
+        "first_choice_gradient": {
+          "backward_calls": 54,
+          "positions": 448
+        }
+      }
+    },
+    "suffix": {
+      "seconds": 211.28031004300283,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "e762994a1b46c892fc85d93eafb2052454191c624a970ac25daf108e9dcc143b",
+        "adapter_model.safetensors": "364a05414147015543c8cf5dac56be58847b198e5c6d4f425dbfe3aa20f27714"
+      },
+      "branch_sampling": {
+        "suffix_outcomes": [
+          {
+            "update": 1,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 2,
+            "groups": 1,
+            "positive": 5,
+            "negative": 3,
+            "positions": 280,
+            "applied": true
+          },
+          {
+            "update": 3,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 4,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 5,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 6,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 7,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 8,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 9,
+            "groups": 2,
+            "positive": 8,
+            "negative": 6,
+            "positions": 472,
+            "applied": true
+          },
+          {
+            "update": 10,
+            "groups": 2,
+            "positive": 9,
+            "negative": 6,
+            "positions": 511,
+            "applied": true
+          },
+          {
+            "update": 11,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 12,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 13,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 14,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 15,
+            "groups": 1,
+            "positive": 3,
+            "negative": 3,
+            "positions": 198,
+            "applied": true
+          },
+          {
+            "update": 16,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 17,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 18,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 19,
+            "groups": 1,
+            "positive": 1,
+            "negative": 7,
+            "positions": 280,
+            "applied": true
+          },
+          {
+            "update": 20,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 21,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 22,
+            "groups": 1,
+            "positive": 7,
+            "negative": 1,
+            "positions": 280,
+            "applied": true
+          },
+          {
+            "update": 23,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 24,
+            "groups": 2,
+            "positive": 8,
+            "negative": 8,
+            "positions": 560,
+            "applied": true
+          },
+          {
+            "update": 25,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 26,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 27,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 28,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 29,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 30,
+            "groups": 1,
+            "positive": 7,
+            "negative": 1,
+            "positions": 280,
+            "applied": true
+          }
+        ],
+        "suffix_replay_positions": 2861,
+        "zero_guided": {
+          "events": 224,
+          "sum_native_probability": 223.92892241477966,
+          "sum_sampling_probability": 218.01830101013184
+        },
+        "zero_native": {
+          "events": 224,
+          "sum_native_probability": 223.92892241477966,
+          "sum_sampling_probability": 223.92892241477966
+        },
+        "equals": {
+          "events": 447,
+          "sum_native_probability": 433.62661933898926,
+          "sum_sampling_probability": 429.49234116077423
+        },
+        "space": {
+          "events": 423,
+          "sum_native_probability": 422.9995917081833,
+          "sum_sampling_probability": 417.2884014248848
+        },
+        "replayed_zero_events": {
+          "native": 224,
+          "guided": 224
+        },
+        "first_choice_gradient": {
+          "backward_calls": 54,
+          "positions": 448
+        }
+      }
+    }
+  },
+  "metrics": {
+    "control": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 48,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 43,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 43
+      }
+    },
+    "suffix": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 49,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 48,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 43,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 43
+      }
+    }
+  },
+  "target": {
+    "control": {
+      "questions": 50,
+      "correct": 43,
+      "correct_linked": 43,
+      "linked": 50,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 47,
+      "both": 47,
+      "summed": 47
+    },
+    "suffix": {
+      "questions": 50,
+      "correct": 43,
+      "correct_linked": 43,
+      "linked": 50,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 47,
+      "both": 47,
+      "summed": 47
+    }
+  },
+  "retention_run": "12-07-02-26_D_grpo-reward-sampling-T85-fromT84-branch-odds",
+  "retention": {
+    "control": {
+      "groups": 16,
+      "draws": 128,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "seed": 8513,
+      "branch_sampling": {
+        "zero": {
+          "events": 128,
+          "sum_native_probability": 127.94094848632812,
+          "sum_sampling_probability": 124.6129641532898
+        },
+        "equals": {
+          "events": 123,
+          "sum_native_probability": 122.90454828739166,
+          "sum_sampling_probability": 119.1489886045456
+        },
+        "space": {
+          "events": 119,
+          "sum_native_probability": 118.99995338916779,
+          "sum_sampling_probability": 117.54565864801407
+        }
+      }
+    },
+    "suffix": {
+      "groups": 16,
+      "draws": 128,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "seed": 8513,
+      "branch_sampling": {
+        "zero": {
+          "events": 128,
+          "sum_native_probability": 127.96143960952759,
+          "sum_sampling_probability": 124.77246952056885
+        },
+        "equals": {
+          "events": 125,
+          "sum_native_probability": 124.96646249294281,
+          "sum_sampling_probability": 121.60603004693985
+        },
+        "space": {
+          "events": 124,
+          "sum_native_probability": 123.9999532699585,
+          "sum_sampling_probability": 122.49387550354004
+        }
+      }
+    }
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-07T08:49:20.410466+00:00",
+  "reward_screen": {
+    "groups": 32,
+    "draws": 256,
+    "changed_draws": 0,
+    "changed_preference_groups": 0,
+    "meaningful_groups": 0,
+    "exact_priority_violations": 0,
+    "seed": 8513,
+    "branch_sampling": {
+      "zero_guided": {
+        "events": 128,
+        "sum_native_probability": 127.96877026557922,
+        "sum_sampling_probability": 124.54591131210327
+      },
+      "zero_native": {
+        "events": 128,
+        "sum_native_probability": 127.9688401222229,
+        "sum_sampling_probability": 127.9688401222229
+      },
+      "equals": {
+        "events": 253,
+        "sum_native_probability": 214.3321208357811,
+        "sum_sampling_probability": 237.49827313423157
+      },
+      "space": {
+        "events": 239,
+        "sum_native_probability": 238.999734044075,
+        "sum_sampling_probability": 235.68842434883118
+      }
+    },
+    "outcome_contrasts": 7,
+    "correct_linked_questions": 32,
+    "credited_draws": 33,
+    "debited_draws": 19,
+    "passed": true
+  },
+  "groups_generated": 120
+}

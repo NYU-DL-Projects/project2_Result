@@ -1,0 +1,49 @@
+{
+  "run_id": "12-04-20-26_F_prompt-generation-Q01-fromT45-greedy-test",
+  "training_run": "12-04-16-20_C_sft-grpo-T45-fromT40-expanded-partials",
+  "selected_checkpoint": "step-0374",
+  "adapter_sha256": "1dc9ae387359d50427010a981deb1b2d7f96e8bca175ade6527951ccfa3cae0a",
+  "base": "Qwen/Qwen2.5-0.5B-Instruct",
+  "validation_correct": 298,
+  "validation_count": 300,
+  "training_gpu": "Tesla T4",
+  "training_precision": "fp16",
+  "inference_gpu": "NVIDIA L4",
+  "dtype": "bfloat16",
+  "dtype_check": {
+    "bf16": {
+      "accuracy": 0.9933333333333333,
+      "correct": 298,
+      "invalid": 0
+    },
+    "fp16": {
+      "accuracy": 0.9933333333333333,
+      "correct": 298,
+      "invalid": 0
+    }
+  },
+  "prompt": "one_step_per_line",
+  "do_sample": false,
+  "num_beams": 1,
+  "num_return_sequences": 1,
+  "max_new_tokens": 128,
+  "audit": {
+    "rows": 600,
+    "id_order_and_parser_verified": true
+  },
+  "invalid": 0,
+  "input_sha256": {
+    "result/checkpoints/12-04-16-20_C_sft-grpo-T45-fromT40-expanded-partials/adapter/adapter_model.safetensors": "1dc9ae387359d50427010a981deb1b2d7f96e8bca175ade6527951ccfa3cae0a",
+    "result/checkpoints/12-04-16-20_C_sft-grpo-T45-fromT40-expanded-partials/adapter/adapter_config.json": "384587f8d23d0bd6da77657fe1cbc68662f16b01a7139f36ff36f5bfc3378254",
+    "Archive/project2_starterkit/reward.py": "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db",
+    "Archive/project2_starterkit/test.csv": "f2ecb6f6767e261ddc1e568c4621814af67b9ae1ed87b235e5419ad798da5896",
+    "Archive/project2_starterkit/sample_submission.csv": "8ed3e0255c3d571a26ee80f5bae8130816a1700147b72400639697ecf9c478e8",
+    "result/configs/12-04-16-20_C_sft-grpo-T45-fromT40-expanded-partials/group_model.py": "658f8e788c7c8f48b660513a03d3e8bac0c6def47020da4282fa909083ba981a",
+    "result/configs/12-04-16-20_C_sft-grpo-T45-fromT40-expanded-partials/group_recipes.py": "90b3ca40d149a603231927328d4897a434bb75f1a4c5995788372714280a3beb",
+    "result/configs/12-04-16-20_C_sft-grpo-T45-fromT40-expanded-partials/group_workflow.py": "2ad4f71c76ba027143e27dfd22eb01f178f1ecc14b83153668827b132ef37869"
+  },
+  "output_sha256": {
+    "12-04-20-26_F_prompt-generation-Q01-fromT45-greedy-test_submission.csv": "e72cda12f67402b1084d26deb2bc9f17918b5380aac1fca2ff716ab38520c4b2",
+    "12-04-20-26_F_prompt-generation-Q01-fromT45-greedy-test_submission.jsonl": "7c52970729824f12d6df77297451ae26861255445a6ca9fd38a96a06b25710dc"
+  }
+}

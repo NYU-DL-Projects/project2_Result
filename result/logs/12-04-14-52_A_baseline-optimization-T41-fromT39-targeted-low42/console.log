@@ -1,0 +1,1468 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796413978.556090  305067 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796413978.626503  305067 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796413981.978309  305067 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796413981.978818  305067 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Trainable LoRA parameters: 549,888
+No label_names provided for model class `PeftModelForCausalLM`. Since `PeftModel` hides base models input arguments, if label_names is not given, label_names can't be set automatically within `Trainer`. Note that empty label_names list will be used instead.
+
+  0%|          | 0/374 [00:00<?, ?it/s]`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+
+  0%|          | 1/374 [00:06<41:49,  6.73s/it]
+  1%|          | 2/374 [00:11<33:11,  5.35s/it]
+  1%|          | 3/374 [00:15<30:41,  4.96s/it]
+  1%|          | 4/374 [00:19<29:09,  4.73s/it]
+  1%|▏         | 5/374 [00:23<27:22,  4.45s/it]
+                                               
+{'loss': 0.002, 'grad_norm': 4.006080150604248, 'learning_rate': 9.893048128342247e-06, 'num_tokens': 29997.0, 'completions/mean_length': 24.140625, 'completions/min_length': 16.2, 'completions/max_length': 34.6, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.140625, 'completions/min_terminated_length': 16.2, 'completions/max_terminated_length': 34.6, 'rewards/score/mean': 0.9096875071525574, 'rewards/score/std': 0.2682017683982849, 'reward': 0.9096874952316284, 'reward_std': 0.07966677621006965, 'frac_reward_zero_std': 0.8, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.11666523888707162, 'epoch': 0.03}
+
+  1%|▏         | 5/374 [00:23<27:22,  4.45s/it]
+  2%|▏         | 6/374 [00:28<27:50,  4.54s/it]
+  2%|▏         | 7/374 [00:33<27:36,  4.51s/it]
+  2%|▏         | 8/374 [00:37<27:22,  4.49s/it]
+  2%|▏         | 9/374 [00:42<27:14,  4.48s/it]
+  3%|▎         | 10/374 [00:46<27:10,  4.48s/it]
+                                                
+{'loss': 0.002, 'grad_norm': 0.0, 'learning_rate': 9.759358288770054e-06, 'num_tokens': 59601.0, 'completions/mean_length': 23.1125, 'completions/min_length': 17.0, 'completions/max_length': 36.8, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.1125, 'completions/min_terminated_length': 17.0, 'completions/max_terminated_length': 36.8, 'rewards/score/mean': 0.9462499976158142, 'rewards/score/std': 0.15087324976921082, 'reward': 0.9462499976158142, 'reward_std': 0.01925431042909622, 'frac_reward_zero_std': 0.95, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03397942893207073, 'epoch': 0.05}
+
+  3%|▎         | 10/374 [00:46<27:10,  4.48s/it]
+  3%|▎         | 11/374 [00:50<27:06,  4.48s/it]
+  3%|▎         | 12/374 [00:55<27:26,  4.55s/it]
+  3%|▎         | 13/374 [01:00<27:19,  4.54s/it]
+  4%|▎         | 14/374 [01:04<26:12,  4.37s/it]
+  4%|▍         | 15/374 [01:08<26:17,  4.39s/it]
+                                                
+{'loss': 0.0007, 'grad_norm': 2.114392042160034, 'learning_rate': 9.625668449197861e-06, 'num_tokens': 89551.0, 'completions/mean_length': 24.06875, 'completions/min_length': 17.2, 'completions/max_length': 35.4, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.06875, 'completions/min_terminated_length': 17.2, 'completions/max_terminated_length': 35.4, 'rewards/score/mean': 0.9543749928474426, 'rewards/score/std': 0.10245966911315918, 'reward': 0.9543750047683716, 'reward_std': 0.01696726754307747, 'frac_reward_zero_std': 0.95, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03599577210843563, 'epoch': 0.08}
+
+  4%|▍         | 15/374 [01:08<26:17,  4.39s/it]
+  4%|▍         | 16/374 [01:13<26:17,  4.41s/it]
+  5%|▍         | 17/374 [01:17<26:21,  4.43s/it]
+  5%|▍         | 18/374 [01:21<26:12,  4.42s/it]
+  5%|▌         | 19/374 [01:26<26:14,  4.43s/it]
+  5%|▌         | 20/374 [01:30<26:20,  4.47s/it]
+                                                
+{'loss': 0.0008, 'grad_norm': 4.829212188720703, 'learning_rate': 9.49197860962567e-06, 'num_tokens': 119762.0, 'completions/mean_length': 24.759375, 'completions/min_length': 16.4, 'completions/max_length': 36.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.759375, 'completions/min_terminated_length': 16.4, 'completions/max_terminated_length': 36.0, 'rewards/score/mean': 0.8762499928474426, 'rewards/score/std': 0.2928282797336578, 'reward': 0.8762500047683716, 'reward_std': 0.05634066238999367, 'frac_reward_zero_std': 0.85, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.04423046261072159, 'epoch': 0.11}
+
+  5%|▌         | 20/374 [01:30<26:20,  4.47s/it]
+  6%|▌         | 21/374 [01:34<25:18,  4.30s/it]
+  6%|▌         | 22/374 [01:39<25:26,  4.34s/it]
+  6%|▌         | 23/374 [01:43<24:58,  4.27s/it]
+  6%|▋         | 24/374 [01:47<25:12,  4.32s/it]
+  7%|▋         | 25/374 [01:53<27:50,  4.79s/it]
+                                                
+{'loss': -0.0014, 'grad_norm': 2.0763113498687744, 'learning_rate': 9.358288770053477e-06, 'num_tokens': 150140.0, 'completions/mean_length': 24.95625, 'completions/min_length': 18.0, 'completions/max_length': 36.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.95625, 'completions/min_terminated_length': 18.0, 'completions/max_terminated_length': 36.2, 'rewards/score/mean': 0.9128125071525574, 'rewards/score/std': 0.22017537355422973, 'reward': 0.9128125071525574, 'reward_std': 0.0463070847094059, 'frac_reward_zero_std': 0.875, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.031469765678048135, 'epoch': 0.13}
+
+  7%|▋         | 25/374 [01:53<27:50,  4.79s/it]
+  7%|▋         | 26/374 [01:57<26:24,  4.55s/it]
+  7%|▋         | 27/374 [02:02<26:08,  4.52s/it]
+  7%|▋         | 28/374 [02:05<24:51,  4.31s/it]
+  8%|▊         | 29/374 [02:10<24:58,  4.34s/it]
+  8%|▊         | 30/374 [02:14<24:46,  4.32s/it]
+                                                
+{'loss': 0.0014, 'grad_norm': 0.0, 'learning_rate': 9.224598930481284e-06, 'num_tokens': 178860.0, 'completions/mean_length': 21.175, 'completions/min_length': 16.0, 'completions/max_length': 32.4, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 21.175, 'completions/min_terminated_length': 16.0, 'completions/max_terminated_length': 32.4, 'rewards/score/mean': 0.9690624952316285, 'rewards/score/std': 0.10156942009925843, 'reward': 0.9690624952316285, 'reward_std': 0.034934567660093306, 'frac_reward_zero_std': 0.925, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.02996521331369877, 'epoch': 0.16}
+
+  8%|▊         | 30/374 [02:14<24:46,  4.32s/it]
+  8%|▊         | 31/374 [02:19<24:50,  4.34s/it]
+  9%|▊         | 32/374 [02:23<25:01,  4.39s/it]
+  9%|▉         | 33/374 [02:28<25:46,  4.53s/it]
+  9%|▉         | 34/374 [02:32<25:43,  4.54s/it]
+  9%|▉         | 35/374 [02:37<25:30,  4.51s/it]
+                                                
+{'loss': 0.0029, 'grad_norm': 0.0, 'learning_rate': 9.090909090909091e-06, 'num_tokens': 208918.0, 'completions/mean_length': 24.38125, 'completions/min_length': 15.8, 'completions/max_length': 37.6, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.38125, 'completions/min_terminated_length': 15.8, 'completions/max_terminated_length': 37.6, 'rewards/score/mean': 0.9100000023841858, 'rewards/score/std': 0.21904472410678863, 'reward': 0.9100000023841858, 'reward_std': 0.05426203683018684, 'frac_reward_zero_std': 0.85, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.04662962332367897, 'epoch': 0.19}
+
+  9%|▉         | 35/374 [02:37<25:30,  4.51s/it]
+ 10%|▉         | 36/374 [02:41<25:14,  4.48s/it]
+ 10%|▉         | 37/374 [02:45<24:18,  4.33s/it]
+ 10%|█         | 38/374 [02:50<25:09,  4.49s/it]
+ 10%|█         | 39/374 [02:55<25:00,  4.48s/it]
+ 11%|█         | 40/374 [02:59<24:04,  4.32s/it]
+                                                
+{'loss': -0.0006, 'grad_norm': 0.0, 'learning_rate': 8.9572192513369e-06, 'num_tokens': 238798.0, 'completions/mean_length': 23.925, 'completions/min_length': 16.0, 'completions/max_length': 33.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.925, 'completions/min_terminated_length': 16.0, 'completions/max_terminated_length': 33.2, 'rewards/score/mean': 0.9521875023841858, 'rewards/score/std': 0.12306883335113525, 'reward': 0.9521875023841858, 'reward_std': 0.007954951375722885, 'frac_reward_zero_std': 0.975, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03867318667471409, 'epoch': 0.21}
+
+ 11%|█         | 40/374 [02:59<24:04,  4.32s/it]
+ 11%|█         | 41/374 [03:03<24:19,  4.38s/it]
+ 11%|█         | 42/374 [03:08<24:22,  4.40s/it]
+ 11%|█▏        | 43/374 [03:12<23:52,  4.33s/it]
+ 12%|█▏        | 44/374 [03:16<23:59,  4.36s/it]
+ 12%|█▏        | 45/374 [03:20<23:51,  4.35s/it]
+                                                
+{'loss': 0.0004, 'grad_norm': 0.0, 'learning_rate': 8.823529411764707e-06, 'num_tokens': 268768.0, 'completions/mean_length': 24.28125, 'completions/min_length': 16.2, 'completions/max_length': 34.8, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.28125, 'completions/min_terminated_length': 16.2, 'completions/max_terminated_length': 34.8, 'rewards/score/mean': 0.957812488079071, 'rewards/score/std': 0.11662375330924987, 'reward': 0.9578125, 'reward_std': 0.0275547593832016, 'frac_reward_zero_std': 0.925, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03896380253136158, 'epoch': 0.24}
+
+ 12%|█▏        | 45/374 [03:20<23:51,  4.35s/it]
+ 12%|█▏        | 46/374 [03:25<24:00,  4.39s/it]
+ 13%|█▎        | 47/374 [03:29<24:04,  4.42s/it]
+ 13%|█▎        | 48/374 [03:34<24:00,  4.42s/it]
+ 13%|█▎        | 49/374 [03:39<24:37,  4.55s/it]
+ 13%|█▎        | 50/374 [03:43<24:51,  4.60s/it]
+                                                
+{'loss': -0.0042, 'grad_norm': 1.768618106842041, 'learning_rate': 8.689839572192514e-06, 'num_tokens': 299326.0, 'completions/mean_length': 25.36875, 'completions/min_length': 16.2, 'completions/max_length': 36.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 25.36875, 'completions/min_terminated_length': 16.2, 'completions/max_terminated_length': 36.0, 'rewards/score/mean': 0.9125, 'rewards/score/std': 0.2501722931861877, 'reward': 0.9124999880790711, 'reward_std': 0.04732804670929909, 'frac_reward_zero_std': 0.875, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.06289363428950309, 'epoch': 0.27}
+
+ 13%|█▎        | 50/374 [03:43<24:51,  4.60s/it]
+ 14%|█▎        | 51/374 [03:48<24:34,  4.56s/it]
+ 14%|█▍        | 52/374 [03:52<23:36,  4.40s/it]
+ 14%|█▍        | 53/374 [03:56<23:34,  4.41s/it]
+ 14%|█▍        | 54/374 [04:01<23:05,  4.33s/it]
+ 15%|█▍        | 55/374 [04:04<22:26,  4.22s/it]
+                                                
+{'loss': -0.0008, 'grad_norm': 0.0, 'learning_rate': 8.556149732620321e-06, 'num_tokens': 329520.0, 'completions/mean_length': 24.75625, 'completions/min_length': 16.8, 'completions/max_length': 32.4, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.75625, 'completions/min_terminated_length': 16.8, 'completions/max_terminated_length': 32.4, 'rewards/score/mean': 0.9184374928474426, 'rewards/score/std': 0.1427922010421753, 'reward': 0.9184375047683716, 'reward_std': 0.03039718195796013, 'frac_reward_zero_std': 0.925, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03801297638565302, 'epoch': 0.29}
+
+ 15%|█▍        | 55/374 [04:04<22:26,  4.22s/it]
+ 15%|█▍        | 56/374 [04:08<22:01,  4.15s/it]
+ 15%|█▌        | 57/374 [04:13<22:28,  4.26s/it]
+ 16%|█▌        | 58/374 [04:17<22:41,  4.31s/it]
+ 16%|█▌        | 59/374 [04:22<22:49,  4.35s/it]
+ 16%|█▌        | 60/374 [04:26<22:54,  4.38s/it]
+                                                
+{'loss': -0.0004, 'grad_norm': 0.0, 'learning_rate': 8.42245989304813e-06, 'num_tokens': 359750.0, 'completions/mean_length': 24.49375, 'completions/min_length': 16.6, 'completions/max_length': 34.6, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.49375, 'completions/min_terminated_length': 16.6, 'completions/max_terminated_length': 34.6, 'rewards/score/mean': 0.915624988079071, 'rewards/score/std': 0.19143970608711242, 'reward': 0.915624988079071, 'reward_std': 0.010415475815534592, 'frac_reward_zero_std': 0.975, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.035323933511972425, 'epoch': 0.32}
+
+ 16%|█▌        | 60/374 [04:26<22:54,  4.38s/it]
+ 16%|█▋        | 61/374 [04:30<22:01,  4.22s/it]
+ 17%|█▋        | 62/374 [04:35<22:21,  4.30s/it]
+ 17%|█▋        | 63/374 [04:39<22:29,  4.34s/it]
+ 17%|█▋        | 64/374 [04:44<22:37,  4.38s/it]
+ 17%|█▋        | 65/374 [04:48<22:37,  4.39s/it]
+                                                
+{'loss': 0.0, 'grad_norm': 2.310053586959839, 'learning_rate': 8.288770053475937e-06, 'num_tokens': 389774.0, 'completions/mean_length': 24.275, 'completions/min_length': 16.6, 'completions/max_length': 34.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.275, 'completions/min_terminated_length': 16.6, 'completions/max_terminated_length': 34.2, 'rewards/score/mean': 0.9184374928474426, 'rewards/score/std': 0.24786460101604463, 'reward': 0.9184375047683716, 'reward_std': 0.06429561302065849, 'frac_reward_zero_std': 0.825, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03832764811813831, 'epoch': 0.35}
+
+ 17%|█▋        | 65/374 [04:48<22:37,  4.39s/it]
+ 18%|█▊        | 66/374 [04:52<22:36,  4.40s/it]
+ 18%|█▊        | 67/374 [04:57<22:29,  4.40s/it]
+ 18%|█▊        | 68/374 [05:01<22:32,  4.42s/it]
+ 18%|█▊        | 69/374 [05:05<21:47,  4.29s/it]
+ 19%|█▊        | 70/374 [05:10<22:08,  4.37s/it]
+                                                
+{'loss': -0.0001, 'grad_norm': 2.632047414779663, 'learning_rate': 8.155080213903744e-06, 'num_tokens': 419374.0, 'completions/mean_length': 23.05, 'completions/min_length': 16.2, 'completions/max_length': 34.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.05, 'completions/min_terminated_length': 16.2, 'completions/max_terminated_length': 34.2, 'rewards/score/mean': 0.9549999952316284, 'rewards/score/std': 0.1196925938129425, 'reward': 0.9550000071525574, 'reward_std': 0.01590990275144577, 'frac_reward_zero_std': 0.95, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.033379363268613814, 'epoch': 0.37}
+
+ 19%|█▊        | 70/374 [05:10<22:08,  4.37s/it]
+ 19%|█▉        | 71/374 [05:14<21:28,  4.25s/it]
+ 19%|█▉        | 72/374 [05:18<21:45,  4.32s/it]
+ 20%|█▉        | 73/374 [05:23<21:52,  4.36s/it]
+ 20%|█▉        | 74/374 [05:27<21:58,  4.40s/it]
+ 20%|██        | 75/374 [05:32<22:51,  4.59s/it]
+                                                
+{'loss': -0.0012, 'grad_norm': 2.6048247814178467, 'learning_rate': 8.02139037433155e-06, 'num_tokens': 449622.0, 'completions/mean_length': 24.625, 'completions/min_length': 17.0, 'completions/max_length': 34.6, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.625, 'completions/min_terminated_length': 17.0, 'completions/max_terminated_length': 34.6, 'rewards/score/mean': 0.9409374833106995, 'rewards/score/std': 0.15331161320209502, 'reward': 0.9409374833106995, 'reward_std': 0.019981706887483595, 'frac_reward_zero_std': 0.95, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.043901107460260394, 'epoch': 0.4}
+
+ 20%|██        | 75/374 [05:32<22:51,  4.59s/it]
+ 20%|██        | 76/374 [05:36<21:49,  4.39s/it]
+ 21%|██        | 77/374 [05:41<21:49,  4.41s/it]
+ 21%|██        | 78/374 [05:45<21:49,  4.42s/it]
+ 21%|██        | 79/374 [05:50<21:46,  4.43s/it]
+ 21%|██▏       | 80/374 [05:54<21:39,  4.42s/it]
+                                                
+{'loss': -0.001, 'grad_norm': 1.2250076532363892, 'learning_rate': 7.88770053475936e-06, 'num_tokens': 480094.0, 'completions/mean_length': 25.225, 'completions/min_length': 16.6, 'completions/max_length': 34.6, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 25.225, 'completions/min_terminated_length': 16.6, 'completions/max_terminated_length': 34.6, 'rewards/score/mean': 0.9128124833106994, 'rewards/score/std': 0.23375765681266786, 'reward': 0.9128125071525574, 'reward_std': 0.047154565900564195, 'frac_reward_zero_std': 0.875, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03822299018502236, 'epoch': 0.43}
+
+ 21%|██▏       | 80/374 [05:54<21:39,  4.42s/it]
+ 22%|██▏       | 81/374 [05:58<21:41,  4.44s/it]
+ 22%|██▏       | 82/374 [06:03<21:38,  4.45s/it]
+ 22%|██▏       | 83/374 [06:07<20:52,  4.30s/it]
+ 22%|██▏       | 84/374 [06:11<20:57,  4.34s/it]
+ 23%|██▎       | 85/374 [06:16<21:12,  4.40s/it]
+                                                
+{'loss': 0.0003, 'grad_norm': 0.0, 'learning_rate': 7.754010695187166e-06, 'num_tokens': 510542.0, 'completions/mean_length': 25.075, 'completions/min_length': 15.8, 'completions/max_length': 33.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 25.075, 'completions/min_terminated_length': 15.8, 'completions/max_terminated_length': 33.2, 'rewards/score/mean': 0.9184375047683716, 'rewards/score/std': 0.1855427771806717, 'reward': 0.9184375047683716, 'reward_std': 0.019981706887483595, 'frac_reward_zero_std': 0.95, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03755628801882267, 'epoch': 0.45}
+
+ 23%|██▎       | 85/374 [06:16<21:12,  4.40s/it]
+ 23%|██▎       | 86/374 [06:20<21:08,  4.40s/it]
+ 23%|██▎       | 87/374 [06:25<21:06,  4.41s/it]
+ 24%|██▎       | 88/374 [06:29<21:03,  4.42s/it]
+ 24%|██▍       | 89/374 [06:33<20:03,  4.22s/it]
+ 24%|██▍       | 90/374 [06:37<20:12,  4.27s/it]
+                                                
+{'loss': -0.0011, 'grad_norm': 0.0, 'learning_rate': 7.620320855614974e-06, 'num_tokens': 540678.0, 'completions/mean_length': 24.425, 'completions/min_length': 16.6, 'completions/max_length': 34.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.425, 'completions/min_terminated_length': 16.6, 'completions/max_terminated_length': 34.2, 'rewards/score/mean': 0.8678124904632568, 'rewards/score/std': 0.2158722162246704, 'reward': 0.8678124904632568, 'reward_std': 0.0641023725271225, 'frac_reward_zero_std': 0.85, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03445448391139507, 'epoch': 0.48}
+
+ 24%|██▍       | 90/374 [06:37<20:12,  4.27s/it]
+ 24%|██▍       | 91/374 [06:42<20:24,  4.33s/it]
+ 25%|██▍       | 92/374 [06:46<19:45,  4.20s/it]
+ 25%|██▍       | 93/374 [06:50<20:01,  4.28s/it]
+ 25%|██▌       | 94/374 [06:55<20:18,  4.35s/it]
+ 25%|██▌       | 95/374 [06:59<19:44,  4.25s/it]
+                                                
+{'loss': 0.0026, 'grad_norm': 0.0, 'learning_rate': 7.486631016042781e-06, 'num_tokens': 570366.0, 'completions/mean_length': 23.525, 'completions/min_length': 16.2, 'completions/max_length': 33.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.525, 'completions/min_terminated_length': 16.2, 'completions/max_terminated_length': 33.2, 'rewards/score/mean': 0.9324999928474427, 'rewards/score/std': 0.16656625866889954, 'reward': 0.9325000166893005, 'reward_std': 0.036740854382514954, 'frac_reward_zero_std': 0.9, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.10620473586022854, 'epoch': 0.51}
+
+ 25%|██▌       | 95/374 [06:59<19:44,  4.25s/it]
+ 26%|██▌       | 96/374 [07:03<19:55,  4.30s/it]
+ 26%|██▌       | 97/374 [07:08<20:09,  4.37s/it]
+ 26%|██▌       | 98/374 [07:12<20:17,  4.41s/it]
+ 26%|██▋       | 99/374 [07:17<20:25,  4.46s/it]
+ 27%|██▋       | 100/374 [07:21<20:03,  4.39s/it]
+                                                 
+{'loss': -0.0005, 'grad_norm': 0.0, 'learning_rate': 7.352941176470589e-06, 'num_tokens': 599975.0, 'completions/mean_length': 23.103125, 'completions/min_length': 15.2, 'completions/max_length': 34.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.103125, 'completions/min_terminated_length': 15.2, 'completions/max_terminated_length': 34.0, 'rewards/score/mean': 0.9349999904632569, 'rewards/score/std': 0.1600000023841858, 'reward': 0.9350000023841858, 'reward_std': 0.0247487373650074, 'frac_reward_zero_std': 0.925, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03417343646287918, 'epoch': 0.53}
+
+ 27%|██▋       | 100/374 [07:21<20:03,  4.39s/it]
+ 27%|██▋       | 101/374 [07:25<19:39,  4.32s/it]
+ 27%|██▋       | 102/374 [07:29<19:22,  4.28s/it]
+ 28%|██▊       | 103/374 [07:33<18:51,  4.17s/it]
+ 28%|██▊       | 104/374 [07:37<19:04,  4.24s/it]
+ 28%|██▊       | 105/374 [07:42<19:14,  4.29s/it]
+                                                 
+{'loss': 0.0005, 'grad_norm': 0.0, 'learning_rate': 7.219251336898396e-06, 'num_tokens': 629935.0, 'completions/mean_length': 24.1, 'completions/min_length': 15.8, 'completions/max_length': 33.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.1, 'completions/min_terminated_length': 15.8, 'completions/max_terminated_length': 33.0, 'rewards/score/mean': 0.9746874928474426, 'rewards/score/std': 0.08249999582767487, 'reward': 0.9746874928474426, 'reward_std': 0.007954951375722885, 'frac_reward_zero_std': 0.975, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03659968115389347, 'epoch': 0.56}
+
+ 28%|██▊       | 105/374 [07:42<19:14,  4.29s/it]
+ 28%|██▊       | 106/374 [07:46<19:27,  4.36s/it]
+ 29%|██▊       | 107/374 [07:50<18:52,  4.24s/it]
+ 29%|██▉       | 108/374 [07:54<18:28,  4.17s/it]
+ 29%|██▉       | 109/374 [07:58<18:05,  4.10s/it]
+ 29%|██▉       | 110/374 [08:02<17:49,  4.05s/it]
+                                                 
+{'loss': 0.0008, 'grad_norm': 0.0, 'learning_rate': 7.085561497326203e-06, 'num_tokens': 659415.0, 'completions/mean_length': 22.7, 'completions/min_length': 16.6, 'completions/max_length': 30.4, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 22.7, 'completions/min_terminated_length': 16.6, 'completions/max_terminated_length': 30.4, 'rewards/score/mean': 0.9971874952316284, 'rewards/score/std': 0.02249999940395355, 'reward': 0.9971874952316284, 'reward_std': 0.007954951375722885, 'frac_reward_zero_std': 0.975, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.04075659401714802, 'epoch': 0.59}
+
+ 29%|██▉       | 110/374 [08:02<17:49,  4.05s/it]
+ 30%|██▉       | 111/374 [08:07<18:16,  4.17s/it]
+ 30%|██▉       | 112/374 [08:11<18:34,  4.25s/it]
+ 30%|███       | 113/374 [08:16<18:48,  4.32s/it]
+ 30%|███       | 114/374 [08:20<18:54,  4.36s/it]
+ 31%|███       | 115/374 [08:25<19:00,  4.40s/it]
+                                                 
+{'loss': 0.0006, 'grad_norm': 0.0, 'learning_rate': 6.951871657754011e-06, 'num_tokens': 689535.0, 'completions/mean_length': 24.575, 'completions/min_length': 17.0, 'completions/max_length': 36.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.575, 'completions/min_terminated_length': 17.0, 'completions/max_terminated_length': 36.0, 'rewards/score/mean': 0.8621874928474427, 'rewards/score/std': 0.30097940266132356, 'reward': 0.8621874928474427, 'reward_std': 0.03797023445367813, 'frac_reward_zero_std': 0.9, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.042217639088630673, 'epoch': 0.61}
+
+ 31%|███       | 115/374 [08:25<19:00,  4.40s/it]
+ 31%|███       | 116/374 [08:29<19:00,  4.42s/it]
+ 31%|███▏      | 117/374 [08:33<18:56,  4.42s/it]
+ 32%|███▏      | 118/374 [08:38<18:53,  4.43s/it]
+ 32%|███▏      | 119/374 [08:42<18:30,  4.35s/it]
+ 32%|███▏      | 120/374 [08:47<18:33,  4.39s/it]
+                                                 
+{'loss': -0.0048, 'grad_norm': 9.693909645080566, 'learning_rate': 6.818181818181818e-06, 'num_tokens': 719422.0, 'completions/mean_length': 24.021875, 'completions/min_length': 15.0, 'completions/max_length': 35.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.021875, 'completions/min_terminated_length': 15.0, 'completions/max_terminated_length': 35.2, 'rewards/score/mean': 0.9324999928474427, 'rewards/score/std': 0.17999998927116395, 'reward': 0.9325000047683716, 'reward_std': 0.05956322252750397, 'frac_reward_zero_std': 0.85, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03601171746850014, 'epoch': 0.64}
+
+ 32%|███▏      | 120/374 [08:47<18:33,  4.39s/it]
+ 32%|███▏      | 121/374 [08:51<18:59,  4.50s/it]
+ 33%|███▎      | 122/374 [08:56<18:50,  4.49s/it]
+ 33%|███▎      | 123/374 [09:00<17:53,  4.28s/it]
+ 33%|███▎      | 124/374 [09:04<17:41,  4.24s/it]
+ 33%|███▎      | 125/374 [09:09<18:31,  4.47s/it]
+                                                 
+{'loss': 0.0019, 'grad_norm': 2.5410518646240234, 'learning_rate': 6.684491978609626e-06, 'num_tokens': 749114.0, 'completions/mean_length': 23.2375, 'completions/min_length': 15.4, 'completions/max_length': 32.8, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.2375, 'completions/min_terminated_length': 15.4, 'completions/max_terminated_length': 32.8, 'rewards/score/mean': 0.9043750047683716, 'rewards/score/std': 0.18758911788463592, 'reward': 0.9043750047683716, 'reward_std': 0.02793665826320648, 'frac_reward_zero_std': 0.925, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.035516689717769626, 'epoch': 0.67}
+
+ 33%|███▎      | 125/374 [09:09<18:31,  4.47s/it]
+ 34%|███▎      | 126/374 [09:13<17:54,  4.33s/it]
+ 34%|███▍      | 127/374 [09:17<18:03,  4.39s/it]
+ 34%|███▍      | 128/374 [09:30<27:43,  6.76s/it]
+ 34%|███▍      | 129/374 [09:33<24:06,  5.90s/it]
+ 35%|███▍      | 130/374 [09:38<22:12,  5.46s/it]
+                                                 
+{'loss': 0.03, 'grad_norm': 0.0, 'learning_rate': 6.550802139037433e-06, 'num_tokens': 778762.0, 'completions/mean_length': 23.45, 'completions/min_length': 16.4, 'completions/max_length': 51.4, 'completions/clipped_ratio': 0.003125, 'completions/mean_terminated_length': 23.119791793823243, 'completions/min_terminated_length': 16.4, 'completions/max_terminated_length': 33.0, 'rewards/score/mean': 0.9487499952316284, 'rewards/score/std': 0.14889164566993712, 'reward': 0.9487499952316284, 'reward_std': 0.01767766922712326, 'frac_reward_zero_std': 0.95, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03176438435912132, 'epoch': 0.7}
+
+ 35%|███▍      | 130/374 [09:38<22:12,  5.46s/it]
+ 35%|███▌      | 131/374 [09:42<20:53,  5.16s/it]
+ 35%|███▌      | 132/374 [09:47<20:02,  4.97s/it]
+ 36%|███▌      | 133/374 [09:51<18:34,  4.63s/it]
+ 36%|███▌      | 134/374 [09:55<17:42,  4.43s/it]
+ 36%|███▌      | 135/374 [09:59<17:40,  4.44s/it]
+                                                 
+{'loss': 0.0006, 'grad_norm': 0.0, 'learning_rate': 6.417112299465241e-06, 'num_tokens': 807938.0, 'completions/mean_length': 22.275, 'completions/min_length': 16.6, 'completions/max_length': 32.8, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 22.275, 'completions/min_terminated_length': 16.6, 'completions/max_terminated_length': 32.8, 'rewards/score/mean': 0.9631250023841857, 'rewards/score/std': 0.10780715048313141, 'reward': 0.9631250023841857, 'reward_std': 0.05172835290431976, 'frac_reward_zero_std': 0.875, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.0306816041469574, 'epoch': 0.72}
+
+ 36%|███▌      | 135/374 [09:59<17:40,  4.44s/it]
+ 36%|███▋      | 136/374 [10:04<17:38,  4.45s/it]
+ 37%|███▋      | 137/374 [10:08<17:35,  4.45s/it]
+ 37%|███▋      | 138/374 [10:13<17:34,  4.47s/it]
+ 37%|███▋      | 139/374 [10:17<17:32,  4.48s/it]
+ 37%|███▋      | 140/374 [10:21<17:24,  4.46s/it]
+                                                 
+{'loss': -0.0002, 'grad_norm': 0.0, 'learning_rate': 6.283422459893048e-06, 'num_tokens': 837478.0, 'completions/mean_length': 23.2625, 'completions/min_length': 16.0, 'completions/max_length': 36.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.2625, 'completions/min_terminated_length': 16.0, 'completions/max_terminated_length': 36.0, 'rewards/score/mean': 0.8899999737739563, 'rewards/score/std': 0.2730793446302414, 'reward': 0.8899999737739563, 'reward_std': 0.04557968899607658, 'frac_reward_zero_std': 0.875, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03964701592922211, 'epoch': 0.75}
+
+ 37%|███▋      | 140/374 [10:21<17:24,  4.46s/it]
+ 38%|███▊      | 141/374 [10:26<17:16,  4.45s/it]
+ 38%|███▊      | 142/374 [10:30<16:58,  4.39s/it]
+ 38%|███▊      | 143/374 [10:34<16:23,  4.26s/it]
+ 39%|███▊      | 144/374 [10:39<16:32,  4.31s/it]
+ 39%|███▉      | 145/374 [10:43<16:37,  4.36s/it]
+                                                 
+{'loss': 0.0013, 'grad_norm': 2.764740467071533, 'learning_rate': 6.149732620320856e-06, 'num_tokens': 867486.0, 'completions/mean_length': 24.05, 'completions/min_length': 17.0, 'completions/max_length': 34.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.05, 'completions/min_terminated_length': 17.0, 'completions/max_terminated_length': 34.2, 'rewards/score/mean': 0.9578125, 'rewards/score/std': 0.14025440216064453, 'reward': 0.9578125, 'reward_std': 0.03247580751776695, 'frac_reward_zero_std': 0.925, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.04209267646074295, 'epoch': 0.78}
+
+ 39%|███▉      | 145/374 [10:43<16:37,  4.36s/it]
+ 39%|███▉      | 146/374 [10:47<16:25,  4.32s/it]
+ 39%|███▉      | 147/374 [10:52<16:27,  4.35s/it]
+ 40%|███▉      | 148/374 [10:56<15:57,  4.24s/it]
+ 40%|███▉      | 149/374 [11:00<15:31,  4.14s/it]
+ 40%|████      | 150/374 [11:05<16:23,  4.39s/it]
+                                                 
+{'loss': -0.0064, 'grad_norm': 1.6103733777999878, 'learning_rate': 6.016042780748663e-06, 'num_tokens': 896485.0, 'completions/mean_length': 21.746875, 'completions/min_length': 14.8, 'completions/max_length': 32.4, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 21.746875, 'completions/min_terminated_length': 14.8, 'completions/max_terminated_length': 32.4, 'rewards/score/mean': 0.9690625071525574, 'rewards/score/std': 0.09463509321212768, 'reward': 0.9690625071525574, 'reward_std': 0.018370427191257477, 'frac_reward_zero_std': 0.95, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 1.9058854166418313, 'epoch': 0.8}
+
+ 40%|████      | 150/374 [11:05<16:23,  4.39s/it]
+ 40%|████      | 151/374 [11:08<15:49,  4.26s/it]
+ 41%|████      | 152/374 [11:13<16:00,  4.33s/it]
+ 41%|████      | 153/374 [11:18<16:21,  4.44s/it]
+ 41%|████      | 154/374 [11:22<15:43,  4.29s/it]
+ 41%|████▏     | 155/374 [11:26<15:47,  4.33s/it]
+                                                 
+{'loss': 0.0011, 'grad_norm': 2.2136402130126953, 'learning_rate': 5.882352941176471e-06, 'num_tokens': 925738.0, 'completions/mean_length': 22.390625, 'completions/min_length': 16.2, 'completions/max_length': 33.8, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 22.390625, 'completions/min_terminated_length': 16.2, 'completions/max_terminated_length': 33.8, 'rewards/score/mean': 0.9462499856948853, 'rewards/score/std': 0.16288173496723174, 'reward': 0.9462499976158142, 'reward_std': 0.03885411769151688, 'frac_reward_zero_std': 0.9, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03130401000380516, 'epoch': 0.83}
+
+ 41%|████▏     | 155/374 [11:26<15:47,  4.33s/it]
+ 42%|████▏     | 156/374 [11:31<15:54,  4.38s/it]
+ 42%|████▏     | 157/374 [11:35<15:51,  4.38s/it]
+ 42%|████▏     | 158/374 [11:39<15:16,  4.24s/it]
+ 43%|████▎     | 159/374 [11:43<15:22,  4.29s/it]
+ 43%|████▎     | 160/374 [11:48<15:28,  4.34s/it]
+                                                 
+{'loss': 0.0016, 'grad_norm': 3.759143352508545, 'learning_rate': 5.748663101604278e-06, 'num_tokens': 955810.0, 'completions/mean_length': 24.425, 'completions/min_length': 16.8, 'completions/max_length': 34.6, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.425, 'completions/min_terminated_length': 16.8, 'completions/max_terminated_length': 34.6, 'rewards/score/mean': 0.9128124952316284, 'rewards/score/std': 0.23236124813556672, 'reward': 0.9128124952316284, 'reward_std': 0.030397182703018187, 'frac_reward_zero_std': 0.925, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03533383309841156, 'epoch': 0.86}
+
+ 43%|████▎     | 160/374 [11:48<15:28,  4.34s/it]
+ 43%|████▎     | 161/374 [11:52<15:31,  4.37s/it]
+ 43%|████▎     | 162/374 [11:57<15:29,  4.38s/it]
+ 44%|████▎     | 163/374 [12:01<15:11,  4.32s/it]
+ 44%|████▍     | 164/374 [12:05<14:43,  4.21s/it]
+ 44%|████▍     | 165/374 [12:09<14:37,  4.20s/it]
+                                                 
+{'loss': -0.0001, 'grad_norm': 0.0, 'learning_rate': 5.614973262032086e-06, 'num_tokens': 985762.0, 'completions/mean_length': 23.975, 'completions/min_length': 16.2, 'completions/max_length': 33.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.975, 'completions/min_terminated_length': 16.2, 'completions/max_terminated_length': 33.0, 'rewards/score/mean': 0.9578125, 'rewards/score/std': 0.11662375330924987, 'reward': 0.9578125, 'reward_std': 0.018370427191257477, 'frac_reward_zero_std': 0.95, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.05095384269952774, 'epoch': 0.88}
+
+ 44%|████▍     | 165/374 [12:09<14:37,  4.20s/it]
+ 44%|████▍     | 166/374 [12:13<14:17,  4.12s/it]
+ 45%|████▍     | 167/374 [12:17<14:21,  4.16s/it]
+ 45%|████▍     | 168/374 [12:21<14:06,  4.11s/it]
+ 45%|████▌     | 169/374 [12:25<13:54,  4.07s/it]
+ 45%|████▌     | 170/374 [12:29<14:14,  4.19s/it]
+                                                 
+{'loss': 0.0, 'grad_norm': 0.0, 'learning_rate': 5.481283422459893e-06, 'num_tokens': 1014714.0, 'completions/mean_length': 21.55, 'completions/min_length': 16.6, 'completions/max_length': 30.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 21.55, 'completions/min_terminated_length': 16.6, 'completions/max_terminated_length': 30.0, 'rewards/score/mean': 1.0, 'rewards/score/std': 0.0, 'reward': 1.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03489463515579701, 'epoch': 0.91}
+
+ 45%|████▌     | 170/374 [12:29<14:14,  4.19s/it]
+ 46%|████▌     | 171/374 [12:33<13:56,  4.12s/it]
+ 46%|████▌     | 172/374 [12:38<14:13,  4.23s/it]
+ 46%|████▋     | 173/374 [12:42<14:22,  4.29s/it]
+ 47%|████▋     | 174/374 [12:47<14:31,  4.36s/it]
+ 47%|████▋     | 175/374 [12:51<14:38,  4.41s/it]
+                                                 
+{'loss': -0.0001, 'grad_norm': 0.0, 'learning_rate': 5.347593582887702e-06, 'num_tokens': 1044626.0, 'completions/mean_length': 23.975, 'completions/min_length': 17.0, 'completions/max_length': 33.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.975, 'completions/min_terminated_length': 17.0, 'completions/max_terminated_length': 33.2, 'rewards/score/mean': 0.9353124856948852, 'rewards/score/std': 0.17662374973297118, 'reward': 0.9353124976158143, 'reward_std': 0.007954951375722885, 'frac_reward_zero_std': 0.975, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.04651430174708367, 'epoch': 0.94}
+
+ 47%|████▋     | 175/374 [12:51<14:38,  4.41s/it]
+ 47%|████▋     | 176/374 [12:55<14:07,  4.28s/it]
+ 47%|████▋     | 177/374 [13:00<14:10,  4.32s/it]
+ 48%|████▊     | 178/374 [13:04<14:15,  4.37s/it]
+ 48%|████▊     | 179/374 [13:08<13:35,  4.18s/it]
+ 48%|████▊     | 180/374 [13:12<13:47,  4.27s/it]
+                                                 
+{'loss': -0.0002, 'grad_norm': 0.0, 'learning_rate': 5.213903743315508e-06, 'num_tokens': 1074754.0, 'completions/mean_length': 24.4, 'completions/min_length': 16.6, 'completions/max_length': 32.8, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.4, 'completions/min_terminated_length': 16.6, 'completions/max_terminated_length': 32.8, 'rewards/score/mean': 0.9043750047683716, 'rewards/score/std': 0.15370426177978516, 'reward': 0.9043750047683716, 'reward_std': 0.026325378566980362, 'frac_reward_zero_std': 0.925, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.0424293577671051, 'epoch': 0.96}
+
+ 48%|████▊     | 180/374 [13:12<13:47,  4.27s/it]
+ 48%|████▊     | 181/374 [13:17<13:33,  4.22s/it]
+ 49%|████▊     | 182/374 [13:21<13:42,  4.28s/it]
+ 49%|████▉     | 183/374 [13:26<13:50,  4.35s/it]
+ 49%|████▉     | 184/374 [13:30<13:52,  4.38s/it]
+ 49%|████▉     | 185/374 [13:34<13:23,  4.25s/it]
+                                                 
+{'loss': 0.0017, 'grad_norm': 0.0, 'learning_rate': 5.0802139037433165e-06, 'num_tokens': 1105000.0, 'completions/mean_length': 24.54375, 'completions/min_length': 16.4, 'completions/max_length': 33.8, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.54375, 'completions/min_terminated_length': 16.4, 'completions/max_terminated_length': 33.8, 'rewards/score/mean': 0.9462499976158142, 'rewards/score/std': 0.15982102155685424, 'reward': 0.9462499976158142, 'reward_std': 0.01925431042909622, 'frac_reward_zero_std': 0.95, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03693001382052898, 'epoch': 0.99}
+
+ 49%|████▉     | 185/374 [13:34<13:23,  4.25s/it]
+ 50%|████▉     | 186/374 [13:38<12:54,  4.12s/it]
+ 50%|█████     | 187/374 [13:42<12:53,  4.14s/it]
+ 50%|█████     | 188/374 [13:46<13:08,  4.24s/it]
+ 51%|█████     | 189/374 [13:51<13:19,  4.32s/it]
+ 51%|█████     | 190/374 [13:55<12:56,  4.22s/it]
+                                                 
+{'loss': 0.0003, 'grad_norm': 0.0, 'learning_rate': 4.9465240641711236e-06, 'num_tokens': 1134032.0, 'completions/mean_length': 21.825, 'completions/min_length': 15.4, 'completions/max_length': 32.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 21.825, 'completions/min_terminated_length': 15.4, 'completions/max_terminated_length': 32.0, 'rewards/score/mean': 0.9549999833106995, 'rewards/score/std': 0.13912375271320343, 'reward': 0.9549999952316284, 'reward_std': 0.01590990275144577, 'frac_reward_zero_std': 0.95, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.033942915871739386, 'epoch': 1.02}
+
+ 51%|█████     | 190/374 [13:55<12:56,  4.22s/it]
+ 51%|█████     | 191/374 [13:59<13:06,  4.30s/it]
+ 51%|█████▏    | 192/374 [14:04<13:09,  4.34s/it]
+ 52%|█████▏    | 193/374 [14:08<13:08,  4.36s/it]
+ 52%|█████▏    | 194/374 [14:13<13:11,  4.40s/it]
+ 52%|█████▏    | 195/374 [14:17<12:45,  4.28s/it]
+                                                 
+{'loss': 0.0004, 'grad_norm': 0.0, 'learning_rate': 4.812834224598931e-06, 'num_tokens': 1164416.0, 'completions/mean_length': 25.4, 'completions/min_length': 17.0, 'completions/max_length': 34.6, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 25.4, 'completions/min_terminated_length': 17.0, 'completions/max_terminated_length': 34.6, 'rewards/score/mean': 0.8903124928474426, 'rewards/score/std': 0.2518852293491364, 'reward': 0.8903125047683715, 'reward_std': 0.041660138964653017, 'frac_reward_zero_std': 0.9, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.04130085632205009, 'epoch': 1.04}
+
+ 52%|█████▏    | 195/374 [14:17<12:45,  4.28s/it]
+ 52%|█████▏    | 196/374 [14:21<12:49,  4.32s/it]
+ 53%|█████▎    | 197/374 [14:26<12:54,  4.37s/it]
+ 53%|█████▎    | 198/374 [14:30<12:58,  4.42s/it]
+ 53%|█████▎    | 199/374 [14:35<12:55,  4.43s/it]
+ 53%|█████▎    | 200/374 [14:40<13:19,  4.60s/it]
+                                                 
+{'loss': 0.0012, 'grad_norm': 2.1635589599609375, 'learning_rate': 4.6791443850267385e-06, 'num_tokens': 1195144.0, 'completions/mean_length': 25.825, 'completions/min_length': 16.2, 'completions/max_length': 36.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 25.825, 'completions/min_terminated_length': 16.2, 'completions/max_terminated_length': 36.0, 'rewards/score/mean': 0.9043749928474426, 'rewards/score/std': 0.261537578701973, 'reward': 0.9043750047683716, 'reward_std': 0.040430758893489835, 'frac_reward_zero_std': 0.9, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.05614429228007793, 'epoch': 1.07}
+
+ 53%|█████▎    | 200/374 [14:40<13:19,  4.60s/it]
+ 54%|█████▎    | 201/374 [14:44<13:00,  4.51s/it]
+ 54%|█████▍    | 202/374 [14:48<12:45,  4.45s/it]
+ 54%|█████▍    | 203/374 [14:52<12:26,  4.37s/it]
+ 55%|█████▍    | 204/374 [14:57<12:30,  4.42s/it]
+ 55%|█████▍    | 205/374 [15:01<12:28,  4.43s/it]
+                                                 
+{'loss': 0.0, 'grad_norm': 0.0, 'learning_rate': 4.5454545454545455e-06, 'num_tokens': 1224424.0, 'completions/mean_length': 22.325, 'completions/min_length': 16.4, 'completions/max_length': 34.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 22.325, 'completions/min_terminated_length': 16.4, 'completions/max_terminated_length': 34.0, 'rewards/score/mean': 0.9774999976158142, 'rewards/score/std': 0.059999996423721315, 'reward': 0.9774999976158142, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.034550008922815324, 'epoch': 1.1}
+
+ 55%|█████▍    | 205/374 [15:01<12:28,  4.43s/it]
+ 55%|█████▌    | 206/374 [15:05<12:01,  4.29s/it]
+ 55%|█████▌    | 207/374 [15:10<12:08,  4.36s/it]
+ 56%|█████▌    | 208/374 [15:14<12:10,  4.40s/it]
+ 56%|█████▌    | 209/374 [15:19<12:35,  4.58s/it]
+ 56%|█████▌    | 210/374 [15:23<12:01,  4.40s/it]
+                                                 
+{'loss': -0.0009, 'grad_norm': 0.0, 'learning_rate': 4.411764705882353e-06, 'num_tokens': 1253656.0, 'completions/mean_length': 22.275, 'completions/min_length': 16.6, 'completions/max_length': 33.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 22.275, 'completions/min_terminated_length': 16.6, 'completions/max_terminated_length': 33.2, 'rewards/score/mean': 0.9606250047683715, 'rewards/score/std': 0.1294843375682831, 'reward': 0.9606250047683715, 'reward_std': 0.03550971001386642, 'frac_reward_zero_std': 0.9, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03463485613465309, 'epoch': 1.12}
+
+ 56%|█████▌    | 210/374 [15:23<12:01,  4.40s/it]
+ 56%|█████▋    | 211/374 [15:28<11:58,  4.41s/it]
+ 57%|█████▋    | 212/374 [15:32<11:54,  4.41s/it]
+ 57%|█████▋    | 213/374 [15:37<11:53,  4.43s/it]
+ 57%|█████▋    | 214/374 [15:41<11:49,  4.44s/it]
+ 57%|█████▋    | 215/374 [15:46<11:48,  4.45s/it]
+                                                 
+{'loss': -0.0006, 'grad_norm': 0.0, 'learning_rate': 4.2780748663101604e-06, 'num_tokens': 1283248.0, 'completions/mean_length': 23.175, 'completions/min_length': 16.2, 'completions/max_length': 36.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.175, 'completions/min_terminated_length': 16.2, 'completions/max_terminated_length': 36.0, 'rewards/score/mean': 0.9493749856948852, 'rewards/score/std': 0.16499999165534973, 'reward': 0.9493749856948852, 'reward_std': 0.01590990275144577, 'frac_reward_zero_std': 0.95, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03498606532812119, 'epoch': 1.15}
+
+ 57%|█████▋    | 215/374 [15:46<11:48,  4.45s/it]
+ 58%|█████▊    | 216/374 [15:50<11:43,  4.45s/it]
+ 58%|█████▊    | 217/374 [16:02<17:40,  6.76s/it]
+ 58%|█████▊    | 218/374 [16:07<15:42,  6.04s/it]
+ 59%|█████▊    | 219/374 [16:10<13:59,  5.42s/it]
+ 59%|█████▉    | 220/374 [16:15<12:50,  5.00s/it]
+                                                 
+{'loss': 0.0265, 'grad_norm': 0.0, 'learning_rate': 4.144385026737968e-06, 'num_tokens': 1313158.0, 'completions/mean_length': 23.84375, 'completions/min_length': 15.8, 'completions/max_length': 51.2, 'completions/clipped_ratio': 0.003125, 'completions/mean_terminated_length': 23.524603652954102, 'completions/min_terminated_length': 15.8, 'completions/max_terminated_length': 32.0, 'rewards/score/mean': 0.9659374952316284, 'rewards/score/std': 0.0934457540512085, 'reward': 0.9659374952316284, 'reward_std': 0.0204836905002594, 'frac_reward_zero_std': 0.95, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.038060064986348154, 'epoch': 1.18}
+
+ 59%|█████▉    | 220/374 [16:15<12:50,  5.00s/it]
+ 59%|█████▉    | 221/374 [16:19<12:23,  4.86s/it]
+ 59%|█████▉    | 222/374 [16:24<12:13,  4.82s/it]
+ 60%|█████▉    | 223/374 [16:28<11:56,  4.75s/it]
+ 60%|█████▉    | 224/374 [16:33<11:38,  4.66s/it]
+ 60%|██████    | 225/374 [16:38<11:47,  4.75s/it]
+                                                 
+{'loss': -0.0003, 'grad_norm': 0.0, 'learning_rate': 4.010695187165775e-06, 'num_tokens': 1343730.0, 'completions/mean_length': 25.5125, 'completions/min_length': 16.2, 'completions/max_length': 36.8, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 25.5125, 'completions/min_terminated_length': 16.2, 'completions/max_terminated_length': 36.8, 'rewards/score/mean': 0.8956250071525573, 'rewards/score/std': 0.2811596065759659, 'reward': 0.8956250071525573, 'reward_std': 0.050880872458219525, 'frac_reward_zero_std': 0.875, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.05094269029796124, 'epoch': 1.2}
+
+ 60%|██████    | 225/374 [16:38<11:47,  4.75s/it]
+ 60%|██████    | 226/374 [16:42<11:30,  4.66s/it]
+ 61%|██████    | 227/374 [16:48<11:55,  4.87s/it]
+ 61%|██████    | 228/374 [16:52<11:35,  4.76s/it]
+ 61%|██████    | 229/374 [16:57<11:17,  4.68s/it]
+ 61%|██████▏   | 230/374 [17:01<11:06,  4.63s/it]
+                                                 
+{'loss': 0.0006, 'grad_norm': 0.0, 'learning_rate': 3.877005347593583e-06, 'num_tokens': 1374256.0, 'completions/mean_length': 25.49375, 'completions/min_length': 16.6, 'completions/max_length': 38.4, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 25.49375, 'completions/min_terminated_length': 16.6, 'completions/max_terminated_length': 38.4, 'rewards/score/mean': 0.9296874880790711, 'rewards/score/std': 0.16105843484401702, 'reward': 0.9296874880790711, 'reward_std': 0.007954951375722885, 'frac_reward_zero_std': 0.975, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03379906564950943, 'epoch': 1.23}
+
+ 61%|██████▏   | 230/374 [17:01<11:06,  4.63s/it]
+ 62%|██████▏   | 231/374 [17:05<10:35,  4.44s/it]
+ 62%|██████▏   | 232/374 [17:10<10:33,  4.46s/it]
+ 62%|██████▏   | 233/374 [17:14<10:29,  4.46s/it]
+ 63%|██████▎   | 234/374 [17:19<10:27,  4.49s/it]
+ 63%|██████▎   | 235/374 [17:23<10:21,  4.47s/it]
+                                                 
+{'loss': -0.0004, 'grad_norm': 0.0, 'learning_rate': 3.7433155080213907e-06, 'num_tokens': 1403944.0, 'completions/mean_length': 23.4, 'completions/min_length': 16.4, 'completions/max_length': 34.6, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.4, 'completions/min_terminated_length': 16.4, 'completions/max_terminated_length': 34.6, 'rewards/score/mean': 0.9409374833106995, 'rewards/score/std': 0.13162376284599303, 'reward': 0.9409375071525574, 'reward_std': 0.023864854127168655, 'frac_reward_zero_std': 0.925, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.0467912033200264, 'epoch': 1.26}
+
+ 63%|██████▎   | 235/374 [17:23<10:21,  4.47s/it]
+ 63%|██████▎   | 236/374 [17:27<09:50,  4.28s/it]
+ 63%|██████▎   | 237/374 [17:31<09:35,  4.20s/it]
+ 64%|██████▎   | 238/374 [17:35<09:44,  4.30s/it]
+ 64%|██████▍   | 239/374 [17:41<10:19,  4.59s/it]
+ 64%|██████▍   | 240/374 [17:45<10:11,  4.56s/it]
+                                                 
+{'loss': -0.0012, 'grad_norm': 0.0, 'learning_rate': 3.609625668449198e-06, 'num_tokens': 1433170.0, 'completions/mean_length': 22.30625, 'completions/min_length': 15.4, 'completions/max_length': 35.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 22.30625, 'completions/min_terminated_length': 15.4, 'completions/max_terminated_length': 35.2, 'rewards/score/mean': 0.8987500071525574, 'rewards/score/std': 0.12210038900375367, 'reward': 0.8987500071525574, 'reward_std': 0.030015283077955247, 'frac_reward_zero_std': 0.925, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.05231644436717033, 'epoch': 1.28}
+
+ 64%|██████▍   | 240/374 [17:45<10:11,  4.56s/it]
+ 64%|██████▍   | 241/374 [17:50<10:02,  4.53s/it]
+ 65%|██████▍   | 242/374 [17:54<09:54,  4.50s/it]
+ 65%|██████▍   | 243/374 [17:59<09:48,  4.50s/it]
+ 65%|██████▌   | 244/374 [18:03<09:44,  4.50s/it]
+ 66%|██████▌   | 245/374 [18:07<09:36,  4.47s/it]
+                                                 
+{'loss': -0.0002, 'grad_norm': 3.1218721866607666, 'learning_rate': 3.4759358288770056e-06, 'num_tokens': 1463258.0, 'completions/mean_length': 24.575, 'completions/min_length': 17.2, 'completions/max_length': 36.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.575, 'completions/min_terminated_length': 17.2, 'completions/max_terminated_length': 36.0, 'rewards/score/mean': 0.887499988079071, 'rewards/score/std': 0.26087325215339663, 'reward': 0.8875, 'reward_std': 0.020830951631069183, 'frac_reward_zero_std': 0.95, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.039277877658605576, 'epoch': 1.31}
+
+ 66%|██████▌   | 245/374 [18:07<09:36,  4.47s/it]
+ 66%|██████▌   | 246/374 [18:12<09:35,  4.50s/it]
+ 66%|██████▌   | 247/374 [18:16<09:27,  4.47s/it]
+ 66%|██████▋   | 248/374 [18:20<09:05,  4.33s/it]
+ 67%|██████▋   | 249/374 [18:25<09:12,  4.42s/it]
+ 67%|██████▋   | 250/374 [18:30<09:13,  4.46s/it]
+                                                 
+{'loss': -0.0009, 'grad_norm': 0.0, 'learning_rate': 3.342245989304813e-06, 'num_tokens': 1492874.0, 'completions/mean_length': 23.225, 'completions/min_length': 16.2, 'completions/max_length': 33.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.225, 'completions/min_terminated_length': 16.2, 'completions/max_terminated_length': 33.2, 'rewards/score/mean': 0.9971874952316284, 'rewards/score/std': 0.02249999940395355, 'reward': 0.9971874952316284, 'reward_std': 0.007954951375722885, 'frac_reward_zero_std': 0.975, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.04277760684490204, 'epoch': 1.34}
+
+ 67%|██████▋   | 250/374 [18:30<09:13,  4.46s/it]
+ 67%|██████▋   | 251/374 [18:33<08:44,  4.27s/it]
+ 67%|██████▋   | 252/374 [18:38<08:48,  4.33s/it]
+ 68%|██████▊   | 253/374 [18:43<09:08,  4.53s/it]
+ 68%|██████▊   | 254/374 [18:47<08:42,  4.36s/it]
+ 68%|██████▊   | 255/374 [18:51<08:42,  4.39s/it]
+                                                 
+{'loss': 0.003, 'grad_norm': 0.7279688715934753, 'learning_rate': 3.2085561497326205e-06, 'num_tokens': 1522147.0, 'completions/mean_length': 22.503125, 'completions/min_length': 16.6, 'completions/max_length': 33.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 22.503125, 'completions/min_terminated_length': 16.6, 'completions/max_terminated_length': 33.0, 'rewards/score/mean': 0.9487499833106995, 'rewards/score/std': 0.1472706288099289, 'reward': 0.9487499952316284, 'reward_std': 0.017677669413387775, 'frac_reward_zero_std': 0.925, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.030477800220251084, 'epoch': 1.36}
+
+ 68%|██████▊   | 255/374 [18:51<08:42,  4.39s/it]
+ 68%|██████▊   | 256/374 [18:55<08:28,  4.31s/it]
+ 69%|██████▊   | 257/374 [18:59<08:11,  4.20s/it]
+ 69%|██████▉   | 258/374 [19:04<08:19,  4.30s/it]
+ 69%|██████▉   | 259/374 [19:08<08:02,  4.19s/it]
+ 70%|██████▉   | 260/374 [19:12<08:07,  4.27s/it]
+                                                 
+{'loss': -0.0006, 'grad_norm': 5.063647747039795, 'learning_rate': 3.074866310160428e-06, 'num_tokens': 1551675.0, 'completions/mean_length': 22.85, 'completions/min_length': 15.8, 'completions/max_length': 32.4, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 22.85, 'completions/min_terminated_length': 15.8, 'completions/max_terminated_length': 32.4, 'rewards/score/mean': 0.9859375, 'rewards/score/std': 0.04868814945220947, 'reward': 0.9859375, 'reward_std': 0.01164485588669777, 'frac_reward_zero_std': 0.975, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.04008412919938564, 'epoch': 1.39}
+
+ 70%|██████▉   | 260/374 [19:12<08:07,  4.27s/it]
+ 70%|██████▉   | 261/374 [19:17<08:11,  4.35s/it]
+ 70%|███████   | 262/374 [19:21<08:11,  4.39s/it]
+ 70%|███████   | 263/374 [19:26<08:02,  4.35s/it]
+ 71%|███████   | 264/374 [19:29<07:38,  4.17s/it]
+ 71%|███████   | 265/374 [19:33<07:27,  4.10s/it]
+                                                 
+{'loss': 0.0003, 'grad_norm': 0.0, 'learning_rate': 2.9411764705882355e-06, 'num_tokens': 1580659.0, 'completions/mean_length': 21.7, 'completions/min_length': 16.6, 'completions/max_length': 31.8, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 21.7, 'completions/min_terminated_length': 16.6, 'completions/max_terminated_length': 31.8, 'rewards/score/mean': 0.96875, 'rewards/score/std': 0.11656625270843506, 'reward': 0.96875, 'reward_std': 0.01925431042909622, 'frac_reward_zero_std': 0.95, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03885024636983871, 'epoch': 1.42}
+
+ 71%|███████   | 265/374 [19:33<07:27,  4.10s/it]
+ 71%|███████   | 266/374 [19:38<07:35,  4.22s/it]
+ 71%|███████▏  | 267/374 [19:43<07:58,  4.47s/it]
+ 72%|███████▏  | 268/374 [19:47<07:53,  4.47s/it]
+ 72%|███████▏  | 269/374 [19:52<07:48,  4.47s/it]
+ 72%|███████▏  | 270/374 [19:56<07:30,  4.33s/it]
+                                                 
+{'loss': -0.0007, 'grad_norm': 0.0, 'learning_rate': 2.807486631016043e-06, 'num_tokens': 1611291.0, 'completions/mean_length': 25.675, 'completions/min_length': 17.4, 'completions/max_length': 36.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 25.675, 'completions/min_terminated_length': 17.4, 'completions/max_terminated_length': 36.2, 'rewards/score/mean': 0.8790624856948852, 'rewards/score/std': 0.26905072331428526, 'reward': 0.8790625095367431, 'reward_std': 0.03797023445367813, 'frac_reward_zero_std': 0.9, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03870053067803383, 'epoch': 1.44}
+
+ 72%|███████▏  | 270/374 [19:56<07:30,  4.33s/it]
+ 72%|███████▏  | 271/374 [20:00<07:22,  4.30s/it]
+ 73%|███████▎  | 272/374 [20:04<07:23,  4.35s/it]
+ 73%|███████▎  | 273/374 [20:09<07:24,  4.40s/it]
+ 73%|███████▎  | 274/374 [20:13<07:12,  4.33s/it]
+ 74%|███████▎  | 275/374 [20:18<07:30,  4.55s/it]
+                                                 
+{'loss': 0.0011, 'grad_norm': 4.333200454711914, 'learning_rate': 2.673796791443851e-06, 'num_tokens': 1641231.0, 'completions/mean_length': 24.1625, 'completions/min_length': 16.4, 'completions/max_length': 34.4, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.1625, 'completions/min_terminated_length': 16.4, 'completions/max_terminated_length': 34.4, 'rewards/score/mean': 0.8846874833106995, 'rewards/score/std': 0.23961687386035918, 'reward': 0.8846874833106995, 'reward_std': 0.02878590300679207, 'frac_reward_zero_std': 0.925, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03849239125847816, 'epoch': 1.47}
+
+ 74%|███████▎  | 275/374 [20:18<07:30,  4.55s/it]
+ 74%|███████▍  | 276/374 [20:22<07:08,  4.38s/it]
+ 74%|███████▍  | 277/374 [20:26<06:49,  4.22s/it]
+ 74%|███████▍  | 278/374 [20:31<06:52,  4.30s/it]
+ 75%|███████▍  | 279/374 [20:35<06:54,  4.36s/it]
+ 75%|███████▍  | 280/374 [20:40<06:53,  4.40s/it]
+                                                 
+{'loss': 0.0002, 'grad_norm': 1.9560210704803467, 'learning_rate': 2.5401069518716583e-06, 'num_tokens': 1671111.0, 'completions/mean_length': 23.7, 'completions/min_length': 16.6, 'completions/max_length': 32.8, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.7, 'completions/min_terminated_length': 16.6, 'completions/max_terminated_length': 32.8, 'rewards/score/mean': 0.9184374928474426, 'rewards/score/std': 0.16659177839756012, 'reward': 0.9184374928474426, 'reward_std': 0.02878590300679207, 'frac_reward_zero_std': 0.925, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.038615695759654046, 'epoch': 1.5}
+
+ 75%|███████▍  | 280/374 [20:40<06:53,  4.40s/it]
+ 75%|███████▌  | 281/374 [20:43<06:34,  4.25s/it]
+ 75%|███████▌  | 282/374 [20:47<06:23,  4.17s/it]
+ 76%|███████▌  | 283/374 [20:52<06:25,  4.23s/it]
+ 76%|███████▌  | 284/374 [20:56<06:26,  4.30s/it]
+ 76%|███████▌  | 285/374 [21:01<06:29,  4.37s/it]
+                                                 
+{'loss': -0.0006, 'grad_norm': 0.0, 'learning_rate': 2.4064171122994653e-06, 'num_tokens': 1700687.0, 'completions/mean_length': 22.95, 'completions/min_length': 16.0, 'completions/max_length': 33.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 22.95, 'completions/min_terminated_length': 16.0, 'completions/max_terminated_length': 33.2, 'rewards/score/mean': 0.9971874952316284, 'rewards/score/std': 0.02249999940395355, 'reward': 0.9971874952316284, 'reward_std': 0.007954951375722885, 'frac_reward_zero_std': 0.975, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.0358542550355196, 'epoch': 1.52}
+
+ 76%|███████▌  | 285/374 [21:01<06:29,  4.37s/it]
+ 76%|███████▋  | 286/374 [21:05<06:29,  4.42s/it]
+ 77%|███████▋  | 287/374 [21:10<06:26,  4.45s/it]
+ 77%|███████▋  | 288/374 [21:14<06:22,  4.45s/it]
+ 77%|███████▋  | 289/374 [21:19<06:20,  4.48s/it]
+ 78%|███████▊  | 290/374 [21:23<06:16,  4.48s/it]
+                                                 
+{'loss': -0.0014, 'grad_norm': 2.6617112159729004, 'learning_rate': 2.2727272727272728e-06, 'num_tokens': 1730839.0, 'completions/mean_length': 24.6, 'completions/min_length': 16.2, 'completions/max_length': 36.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.6, 'completions/min_terminated_length': 16.2, 'completions/max_terminated_length': 36.0, 'rewards/score/mean': 0.9353124976158143, 'rewards/score/std': 0.2179817497730255, 'reward': 0.9353124976158143, 'reward_std': 0.030397182703018187, 'frac_reward_zero_std': 0.925, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.048575643450021744, 'epoch': 1.55}
+
+ 78%|███████▊  | 290/374 [21:23<06:16,  4.48s/it]
+ 78%|███████▊  | 291/374 [21:28<06:12,  4.48s/it]
+ 78%|███████▊  | 292/374 [21:40<09:21,  6.84s/it]
+ 78%|███████▊  | 293/374 [21:45<08:15,  6.12s/it]
+ 79%|███████▊  | 294/374 [21:49<07:27,  5.59s/it]
+ 79%|███████▉  | 295/374 [21:54<06:57,  5.29s/it]
+                                                 
+{'loss': 0.0276, 'grad_norm': 6.612518787384033, 'learning_rate': 2.1390374331550802e-06, 'num_tokens': 1760106.0, 'completions/mean_length': 22.609375, 'completions/min_length': 16.4, 'completions/max_length': 53.0, 'completions/clipped_ratio': 0.003125, 'completions/mean_terminated_length': 22.271428680419923, 'completions/min_terminated_length': 16.4, 'completions/max_terminated_length': 33.2, 'rewards/score/mean': 0.9209375023841858, 'rewards/score/std': 0.21394208669662476, 'reward': 0.9209375023841858, 'reward_std': 0.027209261804819106, 'frac_reward_zero_std': 0.925, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.028281916677951813, 'epoch': 1.58}
+
+ 79%|███████▉  | 295/374 [21:54<06:57,  5.29s/it]
+ 79%|███████▉  | 296/374 [21:58<06:33,  5.04s/it]
+ 79%|███████▉  | 297/374 [22:03<06:15,  4.88s/it]
+ 80%|███████▉  | 298/374 [22:07<05:56,  4.69s/it]
+ 80%|███████▉  | 299/374 [22:11<05:47,  4.63s/it]
+ 80%|████████  | 300/374 [22:16<05:51,  4.75s/it]
+                                                 
+{'loss': 0.0051, 'grad_norm': 4.390357971191406, 'learning_rate': 2.0053475935828877e-06, 'num_tokens': 1790306.0, 'completions/mean_length': 24.65, 'completions/min_length': 16.8, 'completions/max_length': 35.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.65, 'completions/min_terminated_length': 16.8, 'completions/max_terminated_length': 35.2, 'rewards/score/mean': 0.9634374976158142, 'rewards/score/std': 0.1321055144071579, 'reward': 0.9634375095367431, 'reward_std': 0.03797023445367813, 'frac_reward_zero_std': 0.9, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.032632628083229066, 'epoch': 1.6}
+
+ 80%|████████  | 300/374 [22:16<05:51,  4.75s/it]
+ 80%|████████  | 301/374 [22:21<05:42,  4.69s/it]
+ 81%|████████  | 302/374 [22:25<05:34,  4.64s/it]
+ 81%|████████  | 303/374 [22:30<05:26,  4.60s/it]
+ 81%|████████▏ | 304/374 [22:34<05:09,  4.42s/it]
+ 82%|████████▏ | 305/374 [22:38<04:57,  4.31s/it]
+                                                 
+{'loss': -0.0001, 'grad_norm': 0.0, 'learning_rate': 1.8716577540106954e-06, 'num_tokens': 1820506.0, 'completions/mean_length': 24.625, 'completions/min_length': 16.6, 'completions/max_length': 33.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.625, 'completions/min_terminated_length': 16.6, 'completions/max_terminated_length': 33.2, 'rewards/score/mean': 0.957812488079071, 'rewards/score/std': 0.11662375330924987, 'reward': 0.9578125, 'reward_std': 0.02206033170223236, 'frac_reward_zero_std': 0.95, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.028540390357375146, 'epoch': 1.63}
+
+ 82%|████████▏ | 305/374 [22:38<04:57,  4.31s/it]
+ 82%|████████▏ | 306/374 [22:42<04:58,  4.39s/it]
+ 82%|████████▏ | 307/374 [22:47<04:58,  4.46s/it]
+ 82%|████████▏ | 308/374 [22:52<04:54,  4.46s/it]
+ 83%|████████▎ | 309/374 [22:56<04:49,  4.45s/it]
+ 83%|████████▎ | 310/374 [23:00<04:37,  4.33s/it]
+                                                 
+{'loss': -0.0003, 'grad_norm': 0.0, 'learning_rate': 1.7379679144385028e-06, 'num_tokens': 1850442.0, 'completions/mean_length': 23.9, 'completions/min_length': 16.0, 'completions/max_length': 34.6, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.9, 'completions/min_terminated_length': 16.0, 'completions/max_terminated_length': 34.6, 'rewards/score/mean': 0.9606250047683715, 'rewards/score/std': 0.15241381525993347, 'reward': 0.9606249928474426, 'reward_std': 0.030015283077955247, 'frac_reward_zero_std': 0.925, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.04230881631374359, 'epoch': 1.66}
+
+ 83%|████████▎ | 310/374 [23:00<04:37,  4.33s/it]
+ 83%|████████▎ | 311/374 [23:05<04:36,  4.38s/it]
+ 83%|████████▎ | 312/374 [23:09<04:35,  4.44s/it]
+ 84%|████████▎ | 313/374 [23:14<04:32,  4.46s/it]
+ 84%|████████▍ | 314/374 [23:18<04:29,  4.49s/it]
+ 84%|████████▍ | 315/374 [23:23<04:25,  4.50s/it]
+                                                 
+{'loss': 0.0019, 'grad_norm': 0.0, 'learning_rate': 1.6042780748663103e-06, 'num_tokens': 1880778.0, 'completions/mean_length': 25.15, 'completions/min_length': 16.6, 'completions/max_length': 36.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 25.15, 'completions/min_terminated_length': 16.6, 'completions/max_terminated_length': 36.0, 'rewards/score/mean': 0.9296875119209289, 'rewards/score/std': 0.20813631415367126, 'reward': 0.9296875, 'reward_std': 0.034087087213993075, 'frac_reward_zero_std': 0.925, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.035865196585655214, 'epoch': 1.68}
+
+ 84%|████████▍ | 315/374 [23:23<04:25,  4.50s/it]
+ 84%|████████▍ | 316/374 [23:27<04:20,  4.50s/it]
+ 85%|████████▍ | 317/374 [23:33<04:32,  4.78s/it]
+ 85%|████████▌ | 318/374 [23:37<04:23,  4.71s/it]
+ 85%|████████▌ | 319/374 [23:41<04:10,  4.56s/it]
+ 86%|████████▌ | 320/374 [23:46<04:06,  4.56s/it]
+                                                 
+{'loss': 0.0048, 'grad_norm': 0.0, 'learning_rate': 1.4705882352941177e-06, 'num_tokens': 1911095.0, 'completions/mean_length': 24.740625, 'completions/min_length': 16.0, 'completions/max_length': 37.8, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.740625, 'completions/min_terminated_length': 16.0, 'completions/max_terminated_length': 37.8, 'rewards/score/mean': 0.915624988079071, 'rewards/score/std': 0.21681900322437286, 'reward': 0.915624988079071, 'reward_std': 0.030015283077955247, 'frac_reward_zero_std': 0.925, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.04624001830816269, 'epoch': 1.71}
+
+ 86%|████████▌ | 320/374 [23:46<04:06,  4.56s/it]
+ 86%|████████▌ | 321/374 [23:50<03:54,  4.42s/it]
+ 86%|████████▌ | 322/374 [23:54<03:43,  4.31s/it]
+ 86%|████████▋ | 323/374 [23:59<03:42,  4.36s/it]
+ 87%|████████▋ | 324/374 [24:03<03:35,  4.31s/it]
+ 87%|████████▋ | 325/374 [24:07<03:34,  4.39s/it]
+                                                 
+{'loss': 0.0, 'grad_norm': 0.0, 'learning_rate': 1.3368983957219254e-06, 'num_tokens': 1940567.0, 'completions/mean_length': 22.775, 'completions/min_length': 15.8, 'completions/max_length': 31.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 22.775, 'completions/min_terminated_length': 15.8, 'completions/max_terminated_length': 31.0, 'rewards/score/mean': 1.0, 'rewards/score/std': 0.0, 'reward': 1.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.032892266660928725, 'epoch': 1.74}
+
+ 87%|████████▋ | 325/374 [24:07<03:34,  4.39s/it]
+ 87%|████████▋ | 326/374 [24:12<03:31,  4.41s/it]
+ 87%|████████▋ | 327/374 [24:16<03:29,  4.45s/it]
+ 88%|████████▊ | 328/374 [24:20<03:18,  4.32s/it]
+ 88%|████████▊ | 329/374 [24:24<03:09,  4.22s/it]
+ 88%|████████▊ | 330/374 [24:28<03:01,  4.12s/it]
+                                                 
+{'loss': -0.0059, 'grad_norm': 8.545953750610352, 'learning_rate': 1.2032085561497326e-06, 'num_tokens': 1970349.0, 'completions/mean_length': 23.51875, 'completions/min_length': 15.0, 'completions/max_length': 31.4, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.51875, 'completions/min_terminated_length': 15.0, 'completions/max_terminated_length': 31.4, 'rewards/score/mean': 0.9943750023841857, 'rewards/score/std': 0.031566256284713747, 'reward': 0.9943750023841857, 'reward_std': 0.01590990275144577, 'frac_reward_zero_std': 0.95, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.04938061013817787, 'epoch': 1.76}
+
+ 88%|████████▊ | 330/374 [24:28<03:01,  4.12s/it]
+ 89%|████████▊ | 331/374 [24:33<03:02,  4.25s/it]
+ 89%|████████▉ | 332/374 [24:37<03:00,  4.31s/it]
+ 89%|████████▉ | 333/374 [24:42<03:00,  4.39s/it]
+ 89%|████████▉ | 334/374 [24:46<02:56,  4.42s/it]
+ 90%|████████▉ | 335/374 [24:50<02:46,  4.28s/it]
+                                                 
+{'loss': 0.0018, 'grad_norm': 0.0, 'learning_rate': 1.0695187165775401e-06, 'num_tokens': 2000069.0, 'completions/mean_length': 23.425, 'completions/min_length': 15.6, 'completions/max_length': 34.6, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.425, 'completions/min_terminated_length': 15.6, 'completions/max_terminated_length': 34.6, 'rewards/score/mean': 0.9915624976158142, 'rewards/score/std': 0.03834756314754486, 'reward': 0.9915624976158142, 'reward_std': 0.01164485588669777, 'frac_reward_zero_std': 0.975, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.0300569761544466, 'epoch': 1.79}
+
+ 90%|████████▉ | 335/374 [24:50<02:46,  4.28s/it]
+ 90%|████████▉ | 336/374 [24:55<02:44,  4.34s/it]
+ 90%|█████████ | 337/374 [24:59<02:36,  4.23s/it]
+ 90%|█████████ | 338/374 [25:03<02:34,  4.29s/it]
+ 91%|█████████ | 339/374 [25:08<02:32,  4.36s/it]
+ 91%|█████████ | 340/374 [25:12<02:29,  4.39s/it]
+                                                 
+{'loss': 0.002, 'grad_norm': 1.7488316297531128, 'learning_rate': 9.358288770053477e-07, 'num_tokens': 2029932.0, 'completions/mean_length': 23.796875, 'completions/min_length': 16.8, 'completions/max_length': 33.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.796875, 'completions/min_terminated_length': 16.8, 'completions/max_terminated_length': 33.2, 'rewards/score/mean': 0.9493749856948852, 'rewards/score/std': 0.143827024102211, 'reward': 0.9493749856948852, 'reward_std': 0.030015283077955247, 'frac_reward_zero_std': 0.925, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.034085824713110925, 'epoch': 1.82}
+
+ 91%|█████████ | 340/374 [25:12<02:29,  4.39s/it]
+ 91%|█████████ | 341/374 [25:17<02:25,  4.40s/it]
+ 91%|█████████▏| 342/374 [25:21<02:21,  4.42s/it]
+ 92%|█████████▏| 343/374 [25:25<02:17,  4.43s/it]
+ 92%|█████████▏| 344/374 [25:30<02:10,  4.34s/it]
+ 92%|█████████▏| 345/374 [25:34<02:07,  4.40s/it]
+                                                 
+{'loss': 0.0, 'grad_norm': 0.0, 'learning_rate': 8.021390374331551e-07, 'num_tokens': 2059708.0, 'completions/mean_length': 23.625, 'completions/min_length': 16.6, 'completions/max_length': 35.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.625, 'completions/min_terminated_length': 16.6, 'completions/max_terminated_length': 35.2, 'rewards/score/mean': 0.9774999976158142, 'rewards/score/std': 0.059999996423721315, 'reward': 0.9774999976158142, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03637452647089958, 'epoch': 1.84}
+
+ 92%|█████████▏| 345/374 [25:34<02:07,  4.40s/it]
+ 93%|█████████▎| 346/374 [25:39<02:03,  4.42s/it]
+ 93%|█████████▎| 347/374 [25:43<02:00,  4.45s/it]
+ 93%|█████████▎| 348/374 [25:48<01:56,  4.46s/it]
+ 93%|█████████▎| 349/374 [25:52<01:51,  4.46s/it]
+ 94%|█████████▎| 350/374 [25:57<01:50,  4.61s/it]
+                                                 
+{'loss': 0.0, 'grad_norm': 0.0, 'learning_rate': 6.684491978609627e-07, 'num_tokens': 2089380.0, 'completions/mean_length': 23.25, 'completions/min_length': 16.2, 'completions/max_length': 36.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.25, 'completions/min_terminated_length': 16.2, 'completions/max_terminated_length': 36.0, 'rewards/score/mean': 0.9774999976158142, 'rewards/score/std': 0.059999996423721315, 'reward': 0.9774999976158142, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.030616429820656776, 'epoch': 1.87}
+
+ 94%|█████████▎| 350/374 [25:57<01:50,  4.61s/it]
+ 94%|█████████▍| 351/374 [26:02<01:45,  4.58s/it]
+ 94%|█████████▍| 352/374 [26:05<01:36,  4.39s/it]
+ 94%|█████████▍| 353/374 [26:10<01:32,  4.40s/it]
+ 95%|█████████▍| 354/374 [26:14<01:26,  4.31s/it]
+ 95%|█████████▍| 355/374 [26:18<01:22,  4.36s/it]
+                                                 
+{'loss': 0.0007, 'grad_norm': 2.279862642288208, 'learning_rate': 5.347593582887701e-07, 'num_tokens': 2119000.0, 'completions/mean_length': 23.3125, 'completions/min_length': 16.6, 'completions/max_length': 33.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 23.3125, 'completions/min_terminated_length': 16.6, 'completions/max_terminated_length': 33.2, 'rewards/score/mean': 0.9240624904632568, 'rewards/score/std': 0.18844574689865112, 'reward': 0.9240624904632568, 'reward_std': 0.01164485588669777, 'frac_reward_zero_std': 0.975, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.030128184333443643, 'epoch': 1.9}
+
+ 95%|█████████▍| 355/374 [26:18<01:22,  4.36s/it]
+ 95%|█████████▌| 356/374 [26:23<01:18,  4.39s/it]
+ 95%|█████████▌| 357/374 [26:27<01:13,  4.30s/it]
+ 96%|█████████▌| 358/374 [26:31<01:07,  4.19s/it]
+ 96%|█████████▌| 359/374 [26:35<01:01,  4.13s/it]
+ 96%|█████████▋| 360/374 [26:39<00:59,  4.23s/it]
+                                                 
+{'loss': 0.0009, 'grad_norm': 0.0, 'learning_rate': 4.0106951871657757e-07, 'num_tokens': 2148584.0, 'completions/mean_length': 22.975, 'completions/min_length': 17.0, 'completions/max_length': 31.8, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 22.975, 'completions/min_terminated_length': 17.0, 'completions/max_terminated_length': 31.8, 'rewards/score/mean': 0.9662500023841858, 'rewards/score/std': 0.1039154976606369, 'reward': 0.9662500023841858, 'reward_std': 0.012026755511760712, 'frac_reward_zero_std': 0.975, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03908579871058464, 'epoch': 1.93}
+
+ 96%|█████████▋| 360/374 [26:39<00:59,  4.23s/it]
+ 97%|█████████▋| 361/374 [26:44<00:55,  4.27s/it]
+ 97%|█████████▋| 362/374 [26:48<00:49,  4.14s/it]
+ 97%|█████████▋| 363/374 [26:52<00:45,  4.15s/it]
+ 97%|█████████▋| 364/374 [26:56<00:42,  4.24s/it]
+ 98%|█████████▊| 365/374 [27:01<00:38,  4.32s/it]
+                                                 
+{'loss': -0.0001, 'grad_norm': 0.0, 'learning_rate': 2.6737967914438503e-07, 'num_tokens': 2178768.0, 'completions/mean_length': 24.525, 'completions/min_length': 16.2, 'completions/max_length': 33.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.525, 'completions/min_terminated_length': 16.2, 'completions/max_terminated_length': 33.0, 'rewards/score/mean': 0.971875, 'rewards/score/std': 0.09156625270843506, 'reward': 0.971875, 'reward_std': 0.010415475815534592, 'frac_reward_zero_std': 0.975, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.03407246135175228, 'epoch': 1.95}
+
+ 98%|█████████▊| 365/374 [27:01<00:38,  4.32s/it]
+ 98%|█████████▊| 366/374 [27:05<00:34,  4.37s/it]
+ 98%|█████████▊| 367/374 [27:10<00:30,  4.40s/it]
+ 98%|█████████▊| 368/374 [27:14<00:25,  4.25s/it]
+ 99%|█████████▊| 369/374 [27:18<00:21,  4.32s/it]
+ 99%|█████████▉| 370/374 [27:23<00:17,  4.38s/it]
+                                                 
+{'loss': -0.0007, 'grad_norm': 0.0, 'learning_rate': 1.3368983957219251e-07, 'num_tokens': 2208958.0, 'completions/mean_length': 24.64375, 'completions/min_length': 17.0, 'completions/max_length': 34.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.64375, 'completions/min_terminated_length': 17.0, 'completions/max_terminated_length': 34.2, 'rewards/score/mean': 0.9775000095367432, 'rewards/score/std': 0.08703570961952209, 'reward': 0.9775000095367432, 'reward_std': 0.038352133333683015, 'frac_reward_zero_std': 0.9, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.04243960306048393, 'epoch': 1.98}
+
+ 99%|█████████▉| 370/374 [27:23<00:17,  4.38s/it]
+ 99%|█████████▉| 371/374 [27:27<00:13,  4.40s/it]
+ 99%|█████████▉| 372/374 [27:31<00:08,  4.41s/it]
+100%|█████████▉| 373/374 [27:36<00:04,  4.45s/it]
+100%|██████████| 374/374 [27:41<00:00,  4.64s/it]
+                                                 
+{'train_runtime': 1661.5866, 'train_samples_per_second': 14.406, 'train_steps_per_second': 0.225, 'train_loss': 0.0012529642320935922, 'num_tokens': 2233150.0, 'completions/mean_length': 24.71875, 'completions/min_length': 16.75, 'completions/max_length': 36.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 24.71875, 'completions/min_terminated_length': 16.75, 'completions/max_terminated_length': 36.0, 'rewards/score/mean': 0.9578125029802322, 'rewards/score/std': 0.12989437207579613, 'reward': 0.9578125029802322, 'reward_std': 0.01503344438970089, 'frac_reward_zero_std': 0.96875, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'kl': 0.045364243909716606, 'epoch': 2.0}
+
+100%|██████████| 374/374 [27:41<00:00,  4.64s/it]
+100%|██████████| 374/374 [27:41<00:00,  4.44s/it]
+{
+  "stage": "grpo",
+  "task": "T41",
+  "steps": 374,
+  "seed": 42,
+  "trainable_parameters": 549888,
+  "gpu": "NVIDIA L4",
+  "precision": "bf16",
+  "seconds": 1662.1158266440034,
+  "peak_allocated_gib": 4.572434902191162,
+  "prompt": "one_step_per_line",
+  "reward_arm": "reference",
+  "initial_adapter_sha256": "292c65bb09b3a5ee305f6fd659dac367edf7501d4e96b5779298759d7b3a769f",
+  "pool_size": 1500,
+  "learning_rate": 1e-05,
+  "prompt_groups": 2992,
+  "distinct_training_ids": 1500,
+  "groups_by_difficulty": {
+    "medium": 996,
+    "hard": 998,
+    "easy": 998
+  },
+  "mixed_reward_groups": 208,
+  "mixed_reward_fraction": 0.06951871657754011,
+  "groups_with_correct_answer": 2876,
+  "sampled_completions": 23936,
+  "generated_tokens": 569606,
+  "checkpoints": [
+    "step-0025",
+    "step-0050",
+    "step-0075",
+    "step-0100",
+    "step-0125",
+    "step-0150",
+    "step-0175",
+    "step-0200",
+    "step-0225",
+    "step-0250",
+    "step-0275",
+    "step-0300",
+    "step-0325",
+    "step-0350",
+    "step-0374"
+  ]
+}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796415661.582803  311940 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796415661.654563  311940 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796415664.834343  311940 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796415664.834853  311940 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Saved 300 greedy predictions (auto, 128 new tokens) to /content/drive/MyDrive/DL_Project2/result/evaluations/holdout/12-04-14-52_A_baseline-optimization-T41-fromT39-targeted-low42/grpo/step-0025/predictions.csv
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796415753.353764  312388 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796415753.424635  312388 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796415756.590735  312388 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796415756.591276  312388 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Saved 300 greedy predictions (auto, 128 new tokens) to /content/drive/MyDrive/DL_Project2/result/evaluations/holdout/12-04-14-52_A_baseline-optimization-T41-fromT39-targeted-low42/grpo/step-0050/predictions.csv
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796415844.776705  312825 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796415844.849865  312825 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796415848.001090  312825 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796415848.001623  312825 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Saved 300 greedy predictions (auto, 128 new tokens) to /content/drive/MyDrive/DL_Project2/result/evaluations/holdout/12-04-14-52_A_baseline-optimization-T41-fromT39-targeted-low42/grpo/step-0075/predictions.csv
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796415937.037070  313266 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796415937.108003  313266 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796415940.277783  313266 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796415940.278413  313266 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Saved 300 greedy predictions (auto, 128 new tokens) to /content/drive/MyDrive/DL_Project2/result/evaluations/holdout/12-04-14-52_A_baseline-optimization-T41-fromT39-targeted-low42/grpo/step-0100/predictions.csv
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416029.189975  313704 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416029.260599  313704 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416032.427729  313704 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416032.428243  313704 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Saved 300 greedy predictions (auto, 128 new tokens) to /content/drive/MyDrive/DL_Project2/result/evaluations/holdout/12-04-14-52_A_baseline-optimization-T41-fromT39-targeted-low42/grpo/step-0125/predictions.csv
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416123.091268  314149 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416123.164004  314149 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416126.324694  314149 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416126.325316  314149 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Saved 300 greedy predictions (auto, 128 new tokens) to /content/drive/MyDrive/DL_Project2/result/evaluations/holdout/12-04-14-52_A_baseline-optimization-T41-fromT39-targeted-low42/grpo/step-0150/predictions.csv
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416214.396313  314588 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416214.464704  314588 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416217.619847  314588 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416217.620356  314588 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Saved 300 greedy predictions (auto, 128 new tokens) to /content/drive/MyDrive/DL_Project2/result/evaluations/holdout/12-04-14-52_A_baseline-optimization-T41-fromT39-targeted-low42/grpo/step-0175/predictions.csv
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416305.607350  315026 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416305.679960  315026 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416308.858168  315026 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416308.858789  315026 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Saved 300 greedy predictions (auto, 128 new tokens) to /content/drive/MyDrive/DL_Project2/result/evaluations/holdout/12-04-14-52_A_baseline-optimization-T41-fromT39-targeted-low42/grpo/step-0200/predictions.csv
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416398.567642  315471 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416398.639706  315471 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416401.772178  315471 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416401.772686  315471 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Saved 300 greedy predictions (auto, 128 new tokens) to /content/drive/MyDrive/DL_Project2/result/evaluations/holdout/12-04-14-52_A_baseline-optimization-T41-fromT39-targeted-low42/grpo/step-0225/predictions.csv
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416490.373912  315908 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416490.445767  315908 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416493.602646  315908 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416493.603253  315908 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Saved 300 greedy predictions (auto, 128 new tokens) to /content/drive/MyDrive/DL_Project2/result/evaluations/holdout/12-04-14-52_A_baseline-optimization-T41-fromT39-targeted-low42/grpo/step-0250/predictions.csv
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416582.478966  316349 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416582.550774  316349 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416585.696165  316349 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416585.696803  316349 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Saved 300 greedy predictions (auto, 128 new tokens) to /content/drive/MyDrive/DL_Project2/result/evaluations/holdout/12-04-14-52_A_baseline-optimization-T41-fromT39-targeted-low42/grpo/step-0275/predictions.csv
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416674.481891  316790 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416674.554704  316790 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416677.703286  316790 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416677.703812  316790 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Saved 300 greedy predictions (auto, 128 new tokens) to /content/drive/MyDrive/DL_Project2/result/evaluations/holdout/12-04-14-52_A_baseline-optimization-T41-fromT39-targeted-low42/grpo/step-0300/predictions.csv
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416765.529899  317221 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416765.600881  317221 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416768.778386  317221 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416768.778897  317221 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Saved 300 greedy predictions (auto, 128 new tokens) to /content/drive/MyDrive/DL_Project2/result/evaluations/holdout/12-04-14-52_A_baseline-optimization-T41-fromT39-targeted-low42/grpo/step-0325/predictions.csv
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416856.966588  317662 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416857.037489  317662 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416860.229589  317662 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416860.230256  317662 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Saved 300 greedy predictions (auto, 128 new tokens) to /content/drive/MyDrive/DL_Project2/result/evaluations/holdout/12-04-14-52_A_baseline-optimization-T41-fromT39-targeted-low42/grpo/step-0350/predictions.csv
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416951.982035  318111 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416952.052443  318111 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796416955.254352  318111 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796416955.254998  318111 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Saved 300 greedy predictions (auto, 128 new tokens) to /content/drive/MyDrive/DL_Project2/result/evaluations/holdout/12-04-14-52_A_baseline-optimization-T41-fromT39-targeted-low42/grpo/step-0374/predictions.csv
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796417046.291279  318560 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796417046.362663  318560 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796417049.541971  318560 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796417049.542484  318560 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Saved 300 greedy predictions (auto, 128 new tokens) to /content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-04-14-52_A_baseline-optimization-T41-fromT39-targeted-low42/predictions.csv

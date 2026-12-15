@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "run_id": "12-04-23-25_C_sft-grpo-T47-fromT45-clean-full1800",
+  "kind": "training",
+  "group": "C",
+  "task": "T47",
+  "started_at": "2026-12-04T23:25:01.709024-05:00",
+  "from_task": "T45",
+  "seed": 42,
+  "source_run": null,
+  "controls": [],
+  "control_seeds": {},
+  "pending_control_tasks": [
+    "T45"
+  ],
+  "notebook_feature": "",
+  "change": "clean-full1800",
+  "parameter_overrides": {},
+  "settings": {
+    "sft_epochs": 1,
+    "steps": 450,
+    "rank": 1,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 3e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 16,
+    "accumulation": 8,
+    "group_size": 16,
+    "temperature": 1.0,
+    "beta": 0.0,
+    "training_tokens": 128,
+    "reward": "starter",
+    "sampling": "shuffled",
+    "prompt": "one_step_per_line",
+    "greedy_tokens": 128,
+    "max_prompt_length": 256,
+    "loss_type": "bnpo",
+    "epsilon_high": 0.28,
+    "scale_rewards": true,
+    "mask_truncated": false,
+    "pool": "full_all",
+    "passes": 2,
+    "save_every": 25,
+    "mlp_rank": 2
+  },
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "sft_run": "12-04-23-25_C_sft-grpo-T47-fromT45-clean-full1800",
+  "sft_settings": {
+    "epochs": 1,
+    "optimizer": "adamw_torch",
+    "lr": 2.5e-05,
+    "scheduler": "linear",
+    "warmup_steps": 0,
+    "microbatch": 8,
+    "accumulation": 1,
+    "effective_batch": 8,
+    "targets": "1,792 verbatim full-train model traces filtered strictly by train.csv final answer + surface format (zero intermediate Python arithmetic; 292 DD * DD - DD partial products + 1,500 other five templates)",
+    "updates": 224,
+    "examples": 1792
+  },
+  "sft_corpus": {
+    "examples": 1792,
+    "sha256": "33ee233bc689e6c1d6e3add3ad7b6191731937702b95b9a7f9abd22e470df45c",
+    "filter_policy": "final_answer_only_plus_surface_format",
+    "by_template": {
+      "DD + DD": 300,
+      "DD - DD": 300,
+      "DD * D": 300,
+      "DD + D * D": 300,
+      "(DD - DD) * D": 300,
+      "DD * DD - DD": 292
+    },
+    "by_source": {
+      "12-04-05-10_D_grpo-reward-sampling-T35-fromT21-binary/holdout/step-0374": 1,
+      "12-04-12-42_C_sft-grpo-T40-fromT39-partials/grpo": 993,
+      "12-04-12-42_C_sft-grpo-T40-fromT39-partials/holdout/step-0050": 1,
+      "12-04-12-42_C_sft-grpo-T40-fromT39-partials/holdout/step-0075": 1,
+      "12-04-12-42_C_sft-grpo-T40-fromT39-partials/holdout/step-0100": 1,
+      "12-04-12-42_C_sft-grpo-T40-fromT39-partials/holdout/step-0125": 1,
+      "12-04-12-42_C_sft-grpo-T40-fromT39-partials/holdout/step-0175": 1,
+      "12-04-12-42_C_sft-grpo-T40-fromT39-partials/holdout/step-0225": 1,
+      "12-04-12-42_C_sft-grpo-T40-fromT39-partials/holdout/step-0275": 2,
+      "12-04-12-42_C_sft-grpo-T40-fromT39-partials/holdout/step-0374": 288,
+      "12-04-12-42_C_sft-grpo-T40-fromT39-partials/sft-examples": 480,
+      "12-04-16-20_C_sft-grpo-T45-fromT40-expanded-partials/grpo": 22
+    },
+    "source_file": "/content/drive/MyDrive/DL_Project2/result/manifests/t47_clean_full1800_partials.jsonl"
+  },
+  "reward_arm": "reference",
+  "predict_scripts": {
+    "evaluations/validation/12-04-23-25_C_sft-grpo-T47-fromT45-clean-full1800/sft/predictions.csv": "configs/12-04-23-25_C_sft-grpo-T47-fromT45-clean-full1800/group_model.py",
+    "evaluations/validation/12-04-23-25_C_sft-grpo-T47-fromT45-clean-full1800/predictions.csv": "configs/12-04-23-25_C_sft-grpo-T47-fromT45-clean-full1800/group_model.py"
+  },
+  "stages": [
+    {
+      "stage": "grpo",
+      "pool": {
+        "pool": 1800
+      },
+      "planned_steps": 450,
+      "steps": 450,
+      "prompt_groups": 3600,
+      "mixed_reward_groups": 158,
+      "mixed_reward_fraction": 0.04388888888888889,
+      "groups_with_correct_answer": 3566
+    }
+  ],
+  "selected_checkpoint": {
+    "stage": "grpo",
+    "checkpoint": "step-0450",
+    "path": "/content/drive/MyDrive/DL_Project2/result/checkpoints/12-04-23-25_C_sft-grpo-T47-fromT45-clean-full1800/grpo/step-0450",
+    "rule": "final annealed checkpoint (full 1,800 train pool; no holdout)"
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-04-23-25_C_sft-grpo-T47-fromT45-clean-full1800/predictions.csv",
+  "error_traces": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-04-23-25_C_sft-grpo-T47-fromT45-clean-full1800/predictions.errors.json"
+}

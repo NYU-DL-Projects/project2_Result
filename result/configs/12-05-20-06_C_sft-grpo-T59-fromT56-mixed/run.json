@@ -1,0 +1,215 @@
+{
+  "run_id": "12-05-20-06_C_sft-grpo-T59-fromT56-mixed",
+  "parent": "12-05-17-30_C_sft-grpo-T56-fromT48-equations",
+  "checkpoint": "step-0100",
+  "source_hashes": {
+    "adapter_config.json": "0da756273f6767829fd3b776a8071722eb6e0c11c758862269539c8e65bf0b25",
+    "adapter_model.safetensors": "7bed763c9bb06d2cdbbf7daa5986933be02c5c331636ab20e2757980fcbe227f"
+  },
+  "source_draws": "12-05-18-53_F_prompt-generation-Q19-fromT56-products-g32-hot",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "seed": 42,
+  "prompt": "Calculate {expression}. Use standard order of operations. Write one or more calculation lines. Write each operation as number operator number = number. Use one equation per line. On a separate last line write FINAL: followed by the integer answer. To multiply two two-digit numbers, split the second number into tens and ones, multiply by each part, then add the partial products.",
+  "settings": {
+    "epochs": 1,
+    "lr": 1.5e-05,
+    "batch": 8,
+    "max_new_tokens": 128,
+    "grpo_steps": 0
+  },
+  "fit": {
+    "targeted": {
+      "steps": 25,
+      "seconds": 11.581670714998836,
+      "parameters": 549888,
+      "examples": 194,
+      "hashes": {
+        "adapter_config.json": "0c0ba4badbce3165c2a95694a6dea3ee831530d3451a9211623be44a28e687ed",
+        "adapter_model.safetensors": "f55a674c9fe4c05b86a92b78df9702937c2876dc454e3f3ddc84255f9d4cfb07"
+      }
+    },
+    "uniform": {
+      "steps": 25,
+      "seconds": 9.595769472000029,
+      "parameters": 549888,
+      "examples": 194,
+      "hashes": {
+        "adapter_config.json": "0c0ba4badbce3165c2a95694a6dea3ee831530d3451a9211623be44a28e687ed",
+        "adapter_model.safetensors": "8bee17ad88876373fbdb8dadf6c0943e3300a7d4cf140f4ea1f78082bfd23ed6"
+      }
+    }
+  },
+  "metrics": {
+    "targeted": {
+      "all": {
+        "rows": 300,
+        "correct": 280,
+        "accuracy": 0.9333333333333333,
+        "invalid": 0,
+        "valid_wrong": 20,
+        "wrong_42": 0
+      },
+      "easy": {
+        "rows": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "medium": {
+        "rows": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "hard": {
+        "rows": 100,
+        "correct": 80,
+        "accuracy": 0.8,
+        "invalid": 0,
+        "valid_wrong": 20,
+        "wrong_42": 0
+      },
+      "templates": {
+        "DD + DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD - DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD + D * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "(DD - DD) * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * DD - DD": {
+          "rows": 50,
+          "correct": 30,
+          "accuracy": 0.6,
+          "invalid": 0,
+          "valid_wrong": 20,
+          "wrong_42": 0
+        }
+      }
+    },
+    "uniform": {
+      "all": {
+        "rows": 300,
+        "correct": 280,
+        "accuracy": 0.9333333333333333,
+        "invalid": 0,
+        "valid_wrong": 20,
+        "wrong_42": 0
+      },
+      "easy": {
+        "rows": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "medium": {
+        "rows": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "hard": {
+        "rows": 100,
+        "correct": 80,
+        "accuracy": 0.8,
+        "invalid": 0,
+        "valid_wrong": 20,
+        "wrong_42": 0
+      },
+      "templates": {
+        "DD + DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD - DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD + D * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "(DD - DD) * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * DD - DD": {
+          "rows": 50,
+          "correct": 30,
+          "accuracy": 0.6,
+          "invalid": 0,
+          "valid_wrong": 20,
+          "wrong_42": 0
+        }
+      }
+    }
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-06T01:09:14.535013+00:00"
+}

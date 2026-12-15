@@ -1,0 +1,311 @@
+{
+  "run_id": "12-06-05-13_D_grpo-reward-sampling-T68-fromT62-miss-rank",
+  "gpu": "NVIDIA L4",
+  "parent": "12-05-20-44_D_grpo-reward-sampling-T60-fromT56-capped-error",
+  "source": "capped/step-0075",
+  "source_hashes": {
+    "adapter_config.json": "e010dd7899fbef51f246a64004cca910c88fbbe255bf4bfb8ab2ea125a7cbca3",
+    "adapter_model.safetensors": "23e2c2ec91b72e7e0c6199303d5fea783b755ca661af8ea719ce6ce860bd1449"
+  },
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "prompt": "Calculate {expression}. Use standard order of operations. Write one or more calculation lines. Write each operation as number operator number = number. Use one equation per line. On a separate last line write FINAL: followed by the integer answer. To multiply two two-digit numbers, split the second number into tens and ones, multiply by each part, then add the partial products.",
+  "steps_per_arm": 125,
+  "train_seed": 42,
+  "selection_seed": 6801,
+  "group_size": 8,
+  "learning_rate": 1e-05,
+  "beta": 0,
+  "temperature": 1.0,
+  "max_new_tokens": 128,
+  "rank_strength": 0.25,
+  "loss_type": "bnpo",
+  "selected_template_counts": {
+    "DD * D": 50,
+    "DD * DD - DD": 250,
+    "(DD - DD) * D": 50,
+    "DD - DD": 50,
+    "DD + DD": 50,
+    "DD + D * D": 50
+  },
+  "fit": {
+    "control": {
+      "seconds": 449.11674759400194,
+      "parameters": 549888,
+      "updates": 125,
+      "hashes": {
+        "adapter_config.json": "57f10f902b75dbf80a7621d9f324850cf540af5606fe006b34f0ab858fa21b47",
+        "adapter_model.safetensors": "8370bed3461cc96826fb3f46e7faa8e1b0f2247a764b3619d5073704aef04464"
+      }
+    },
+    "rank": {
+      "seconds": 449.88002122000034,
+      "parameters": 549888,
+      "updates": 125,
+      "hashes": {
+        "adapter_config.json": "57f10f902b75dbf80a7621d9f324850cf540af5606fe006b34f0ab858fa21b47",
+        "adapter_model.safetensors": "a1fc2649e1a9f09f2e09f78fa461b2350ee900717c9bc7b6668d5fde390ecf6b"
+      }
+    }
+  },
+  "metrics": {
+    "holdout": {
+      "parent": {
+        "all": {
+          "rows": 300,
+          "correct": 281,
+          "accuracy": 0.9366666666666666,
+          "invalid": 0,
+          "valid_wrong": 19,
+          "wrong_42": 0
+        },
+        "easy": {
+          "rows": 100,
+          "correct": 100,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "medium": {
+          "rows": 100,
+          "correct": 100,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "hard": {
+          "rows": 100,
+          "correct": 81,
+          "accuracy": 0.81,
+          "invalid": 0,
+          "valid_wrong": 19,
+          "wrong_42": 0
+        },
+        "templates": {
+          "DD + DD": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD - DD": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD + D * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "(DD - DD) * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD * DD - DD": {
+            "rows": 50,
+            "correct": 31,
+            "accuracy": 0.62,
+            "invalid": 0,
+            "valid_wrong": 19,
+            "wrong_42": 0
+          }
+        }
+      },
+      "control": {
+        "all": {
+          "rows": 300,
+          "correct": 281,
+          "accuracy": 0.9366666666666666,
+          "invalid": 0,
+          "valid_wrong": 19,
+          "wrong_42": 0
+        },
+        "easy": {
+          "rows": 100,
+          "correct": 100,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "medium": {
+          "rows": 100,
+          "correct": 100,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "hard": {
+          "rows": 100,
+          "correct": 81,
+          "accuracy": 0.81,
+          "invalid": 0,
+          "valid_wrong": 19,
+          "wrong_42": 0
+        },
+        "templates": {
+          "DD + DD": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD - DD": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD + D * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "(DD - DD) * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD * DD - DD": {
+            "rows": 50,
+            "correct": 31,
+            "accuracy": 0.62,
+            "invalid": 0,
+            "valid_wrong": 19,
+            "wrong_42": 0
+          }
+        }
+      },
+      "rank": {
+        "all": {
+          "rows": 300,
+          "correct": 279,
+          "accuracy": 0.93,
+          "invalid": 0,
+          "valid_wrong": 21,
+          "wrong_42": 0
+        },
+        "easy": {
+          "rows": 100,
+          "correct": 100,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "medium": {
+          "rows": 100,
+          "correct": 100,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "hard": {
+          "rows": 100,
+          "correct": 79,
+          "accuracy": 0.79,
+          "invalid": 0,
+          "valid_wrong": 21,
+          "wrong_42": 0
+        },
+        "templates": {
+          "DD + DD": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD - DD": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD + D * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "(DD - DD) * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD * DD - DD": {
+            "rows": 50,
+            "correct": 29,
+            "accuracy": 0.58,
+            "invalid": 0,
+            "valid_wrong": 21,
+            "wrong_42": 0
+          }
+        }
+      }
+    },
+    "validation": {}
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-06T10:32:24.503614+00:00",
+  "groups_generated": 500,
+  "selected": "parent"
+}

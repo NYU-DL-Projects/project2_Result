@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "run_id": "12-09-19-15_F_prompt-generation-Q01-fromT127-greedy-test",
+  "kind": "evaluation",
+  "group": "F",
+  "task": "Q01",
+  "started_at": "2026-12-09T19:15:30.695531-05:00",
+  "from_task": "T127",
+  "seed": 42,
+  "source_run": "12-09-18-57_E_training-curriculum-T127-fromT124-focused-correctness",
+  "controls": [],
+  "control_seeds": {},
+  "pending_control_tasks": [],
+  "notebook_feature": "",
+  "change": "greedy-test",
+  "parameter_overrides": {},
+  "settings": null,
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "predict_scripts": {
+    "evaluations/validation/12-09-19-15_F_prompt-generation-Q01-fromT127-greedy-test/dtype-bf16/predictions.csv": "configs/12-09-18-57_E_training-curriculum-T127-fromT124-focused-correctness/group_model.py",
+    "evaluations/validation/12-09-19-15_F_prompt-generation-Q01-fromT127-greedy-test/dtype-fp16/predictions.csv": "configs/12-09-18-57_E_training-curriculum-T127-fromT124-focused-correctness/group_model.py",
+    "evaluations/test/12-09-19-15_F_prompt-generation-Q01-fromT127-greedy-test/12-09-19-15_F_prompt-generation-Q01-fromT127-greedy-test_submission.csv": "configs/12-09-18-57_E_training-curriculum-T127-fromT124-focused-correctness/group_model.py"
+  },
+  "dtype_check": {
+    "reference": "bf16",
+    "fp16_degrades": false,
+    "inference_dtype_without_bf16": "fp16",
+    "validation": {
+      "bf16": {
+        "accuracy": 0.99,
+        "correct": 297,
+        "invalid": 0
+      },
+      "fp16": {
+        "accuracy": 0.99,
+        "correct": 297,
+        "invalid": 0
+      }
+    },
+    "fp16_versus_reference": {
+      "corrected": 0,
+      "newly_missed": 0,
+      "mcnemar_p_value": 1.0
+    }
+  },
+  "export_dtype": "auto",
+  "inference_dtype_without_bf16": "fp16",
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/test/12-09-19-15_F_prompt-generation-Q01-fromT127-greedy-test/12-09-19-15_F_prompt-generation-Q01-fromT127-greedy-test_submission.csv"
+}

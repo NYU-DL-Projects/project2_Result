@@ -1,0 +1,28 @@
+{
+  "split": "validation",
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-12-08-09_F_prompt-generation-Q31-fromT133-dtype-check/fp16/predictions.csv",
+  "total": 300,
+  "errors": 1,
+  "by_template": {
+    "DD + DD": 0,
+    "DD - DD": 0,
+    "DD * D": 1,
+    "DD + D * D": 0,
+    "(DD - DD) * D": 0,
+    "DD * DD - DD": 0
+  },
+  "examples": [
+    {
+      "id": "validation_0057",
+      "template": "DD * D",
+      "difficulty": "medium",
+      "expression": "28 * 7",
+      "gold": 196,
+      "prediction": 296,
+      "invalid": false,
+      "tokens": 27,
+      "finished": true,
+      "completion": "28 * 7 = 140 + 56 = 296\nFINAL: 296"
+    }
+  ]
+}

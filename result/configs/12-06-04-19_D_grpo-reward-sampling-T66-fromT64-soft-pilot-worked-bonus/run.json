@@ -1,0 +1,66 @@
+{
+  "run_id": "12-06-04-19_D_grpo-reward-sampling-T66-fromT64-soft-pilot-worked-bonus",
+  "gpu": "NVIDIA L4",
+  "parents": {
+    "soft-gate": "12-06-03-28_C_sft-grpo-T64-fromT63-matched-warmup-soft-gate",
+    "final-placement": "12-06-02-32_C_sft-grpo-T64-fromT63-matched-warmup-final-placement"
+  },
+  "parent_weights": {
+    "soft-gate": "08ef3ba9a2799e1ccba3e4b5194d3b00c62673283b16bcaed224d23a7360b986",
+    "final-placement": "92aa8e459c122eb088bee3c2397d29c63e4930edfa02d557899666087dd2cb29"
+  },
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "seed": 42,
+  "selection_seed": 6601,
+  "group_size": 8,
+  "steps": 30,
+  "questions_per_update": 4,
+  "learning_rate": 1e-05,
+  "beta": 0,
+  "max_new_tokens": 128,
+  "outcome_uniform_group_weight": 0.25,
+  "metrics": {
+    "final-placement": {
+      "exact": 24,
+      "worked_exact": 8,
+      "worked": 19,
+      "parsed": 50,
+      "missing": 0,
+      "visible_exact": 24,
+      "linked_exact": 24
+    },
+    "soft-gate": {
+      "exact": 29,
+      "worked_exact": 16,
+      "worked": 36,
+      "parsed": 50,
+      "missing": 0,
+      "visible_exact": 29,
+      "linked_exact": 29
+    },
+    "step-0030": {
+      "exact": 29,
+      "worked_exact": 28,
+      "worked": 48,
+      "parsed": 50,
+      "missing": 0,
+      "visible_exact": 29,
+      "linked_exact": 29
+    }
+  },
+  "change": "worked-bonus",
+  "correct_work_reward": 1.1,
+  "comparison_run": "12-06-04-03_D_grpo-reward-sampling-T66-fromT64-soft-pilot",
+  "stage": "complete",
+  "updated_at": "2026-12-06T09:27:20.785067+00:00",
+  "groups_generated": 120,
+  "fit": {
+    "seconds": 315.45145012300054,
+    "parameters": 549888,
+    "updates": 30,
+    "hashes": {
+      "adapter_config.json": "366e6bc96aa16e9d84e9b1b6a8b57b632620b9db31e88f7f704be27d49c7bcc3",
+      "adapter_model.safetensors": "41c04a3a8fe03e9743614f6e0daecdc277cacf3fa47d8811f5787cfa0ed99ea5"
+    }
+  }
+}

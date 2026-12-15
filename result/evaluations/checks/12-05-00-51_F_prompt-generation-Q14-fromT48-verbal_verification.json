@@ -1,0 +1,107 @@
+{
+  "run_id": "12-05-00-51_F_prompt-generation-Q14-fromT48-verbal",
+  "source_run": "12-04-23-31_C_sft-grpo-T48-fromT35-chain",
+  "source_hashes": {
+    "adapter_config.json": "52fcb6f0ebee4e3074d6c47375eec540d4e3342391bf5be6136c3222a8020f93",
+    "adapter_model.safetensors": "78db1fc5b09926734375dcf9d23244ee92209da14414620843360730fede8723"
+  },
+  "measured": {
+    "holdout": {
+      "metrics": {
+        "all": {
+          "rows": 300,
+          "correct": 108,
+          "accuracy": 0.36,
+          "invalid": 3,
+          "valid_wrong": 189,
+          "wrong_42": 2
+        },
+        "easy": {
+          "rows": 100,
+          "correct": 30,
+          "accuracy": 0.3,
+          "invalid": 2,
+          "valid_wrong": 68,
+          "wrong_42": 0
+        },
+        "medium": {
+          "rows": 100,
+          "correct": 15,
+          "accuracy": 0.15,
+          "invalid": 1,
+          "valid_wrong": 84,
+          "wrong_42": 1
+        },
+        "hard": {
+          "rows": 100,
+          "correct": 63,
+          "accuracy": 0.63,
+          "invalid": 0,
+          "valid_wrong": 37,
+          "wrong_42": 1
+        },
+        "templates": {
+          "DD + DD": {
+            "rows": 50,
+            "correct": 3,
+            "accuracy": 0.06,
+            "invalid": 1,
+            "valid_wrong": 46,
+            "wrong_42": 0
+          },
+          "DD - DD": {
+            "rows": 50,
+            "correct": 27,
+            "accuracy": 0.54,
+            "invalid": 1,
+            "valid_wrong": 22,
+            "wrong_42": 0
+          },
+          "DD * D": {
+            "rows": 50,
+            "correct": 1,
+            "accuracy": 0.02,
+            "invalid": 1,
+            "valid_wrong": 48,
+            "wrong_42": 1
+          },
+          "DD + D * D": {
+            "rows": 50,
+            "correct": 14,
+            "accuracy": 0.28,
+            "invalid": 0,
+            "valid_wrong": 36,
+            "wrong_42": 0
+          },
+          "(DD - DD) * D": {
+            "rows": 50,
+            "correct": 37,
+            "accuracy": 0.74,
+            "invalid": 0,
+            "valid_wrong": 13,
+            "wrong_42": 1
+          },
+          "DD * DD - DD": {
+            "rows": 50,
+            "correct": 26,
+            "accuracy": 0.52,
+            "invalid": 0,
+            "valid_wrong": 24,
+            "wrong_42": 0
+          }
+        }
+      },
+      "corrections": 1,
+      "regressions": 168,
+      "four_equations": 0,
+      "four_equations_correct": 0,
+      "hard_at_cap": 0
+    }
+  },
+  "files_sha256": {
+    "evaluations/holdout/12-05-00-51_F_prompt-generation-Q14-fromT48-verbal/metrics.json": "27d41230bfd8103aaed16bbcd8bdc5aeb49cc35d2d3379061981eaa4620a4d9f",
+    "evaluations/holdout/12-05-00-51_F_prompt-generation-Q14-fromT48-verbal/predictions.jsonl": "ea5c346599a03bae929850adee2625bcdc07ad7d34bcabcc6d32878c827e8a54",
+    "evaluations/holdout/12-05-00-51_F_prompt-generation-Q14-fromT48-verbal/predictions.csv": "5b31cb7f41c94273b09dc06e9cdaba2e5a842b4cac154f6e2dbd4b9b6eb0f31e",
+    "configs/12-05-00-51_F_prompt-generation-Q14-fromT48-verbal/run.json": "20d7ebccc10f2fdeb6526fe5afbd3c9586a85266da02fce4f2ec8eb772885dd4"
+  }
+}

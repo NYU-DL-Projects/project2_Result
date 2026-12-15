@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "run_id": "12-09-20-52_E_training-curriculum-T129-fromT121-subtract-focus",
+  "kind": "training",
+  "group": "E",
+  "task": "T129",
+  "started_at": "2026-12-09T20:52:11.915258-05:00",
+  "from_task": "T121",
+  "seed": 42,
+  "source_run": "12-09-03-23_C_sft-grpo-T121-fromT115-recollected",
+  "controls": [
+    "12-09-03-23_C_sft-grpo-T121-fromT115-recollected",
+    "12-09-10-08_C_sft-grpo-T124-fromT121-unscaled-correctness"
+  ],
+  "control_seeds": {
+    "12-09-03-23_C_sft-grpo-T121-fromT115-recollected": 42,
+    "12-09-10-08_C_sft-grpo-T124-fromT121-unscaled-correctness": 42
+  },
+  "pending_control_tasks": [
+    "T129"
+  ],
+  "notebook_feature": "",
+  "change": "subtract-focus",
+  "parameter_overrides": {},
+  "settings": {
+    "sft_epochs": 1,
+    "steps": 200,
+    "rank": 1,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 3e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 16,
+    "accumulation": 8,
+    "group_size": 16,
+    "temperature": 1.0,
+    "beta": 0.0,
+    "training_tokens": 128,
+    "reward": "correctness",
+    "sampling": "shuffled",
+    "prompt": "one_step_per_line",
+    "greedy_tokens": 128,
+    "max_prompt_length": 256,
+    "loss_type": "bnpo",
+    "epsilon_high": 0.28,
+    "scale_rewards": false,
+    "mask_truncated": false,
+    "pool": "full_all",
+    "passes": 0,
+    "save_every": 25,
+    "mlp_rank": 2
+  },
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "sft_run": "12-09-03-23_C_sft-grpo-T121-fromT115-recollected",
+  "initial_sft_run": "12-09-03-23_C_sft-grpo-T121-fromT115-recollected",
+  "reward_arm": "reference",
+  "prompt_order_seed": 42,
+  "sft_adapter_file_sha256": "0041e3a3b070e8d1ed83c59e8ee2c1527d3c73405a71636d970d561b5c1f038b",
+  "sampling_design": {
+    "multiply_subtract": 300,
+    "multiply_subtract_passes": 4,
+    "other_questions": 400,
+    "slots_per_update": {
+      "multiply_subtract": 6,
+      "other": 2
+    },
+    "updates": 200
+  },
+  "stages": [
+    {
+      "stage": "grpo",
+      "pool": {
+        "pool": 1800
+      },
+      "planned_steps": 200,
+      "steps": 200,
+      "prompt_groups": 1600,
+      "mixed_reward_groups": 201,
+      "mixed_reward_fraction": 0.125625,
+      "groups_with_correct_answer": 1573
+    }
+  ],
+  "selected_checkpoint": {
+    "stage": "grpo",
+    "checkpoint": "step-0200",
+    "path": "/content/drive/MyDrive/DL_Project2/result/checkpoints/12-09-20-52_E_training-curriculum-T129-fromT121-subtract-focus/grpo/step-0200",
+    "rule": "final annealed checkpoint (full 1,800 train pool; no holdout)"
+  },
+  "predict_scripts": {
+    "evaluations/validation/12-09-20-52_E_training-curriculum-T129-fromT121-subtract-focus/predictions.csv": "configs/12-09-20-52_E_training-curriculum-T129-fromT121-subtract-focus/group_model.py"
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-09-20-52_E_training-curriculum-T129-fromT121-subtract-focus/predictions.csv",
+  "error_traces": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-09-20-52_E_training-curriculum-T129-fromT121-subtract-focus/predictions.errors.json"
+}

@@ -1,0 +1,60 @@
+{
+  "run_id": "12-05-01-29_F_prompt-generation-Q15-fromT48-worksheet",
+  "source": "12-04-23-31_C_sft-grpo-T48-fromT35-chain",
+  "source_hashes": {
+    "adapter_config.json": "52fcb6f0ebee4e3074d6c47375eec540d4e3342391bf5be6136c3222a8020f93",
+    "adapter_model.safetensors": "78db1fc5b09926734375dcf9d23244ee92209da14414620843360730fede8723"
+  },
+  "gpu": "NVIDIA L4",
+  "eligible_training_questions": 48,
+  "excluded_holdout": true,
+  "completions": 768,
+  "prompts": {
+    "original": "Calculate {expression}. Use standard order of operations. Write one operation per line, with no other text. To multiply two two-digit numbers, split the second number into tens and ones, multiply by each part, then add the partial products. The last line must be FINAL: followed by the integer answer.",
+    "longhand": "Solve {expression}. Use ordinary arithmetic. When multiplying two two-digit numbers, show the tens product and the ones product on separate lines, add them, then finish the question. Use one line per operation. End with FINAL: and the integer answer.",
+    "headings": "Problem: {expression}. For a two-digit by two-digit multiplication, write a short worksheet. Label the equations Tens product, Ones product, Sum, and Remaining operation. For other questions, use only the operations given. Write FINAL: and the integer answer on the last line.",
+    "distribute": "Calculate {expression}. Work step by step. For two-digit multiplication, write the second factor in expanded form yourself. Apply the distributive property on separate equation lines, combine the products, and finish any remaining operation. End with FINAL: followed by the integer answer."
+  },
+  "metrics": {
+    "original": {
+      "hard_correct": 57,
+      "other_correct": 96,
+      "hard_linked": 0,
+      "hard_linked_correct": 0,
+      "linked_correct_questions": 0,
+      "invalid": 0
+    },
+    "longhand": {
+      "hard_correct": 56,
+      "other_correct": 90,
+      "hard_linked": 0,
+      "hard_linked_correct": 0,
+      "linked_correct_questions": 0,
+      "invalid": 4
+    },
+    "headings": {
+      "hard_correct": 0,
+      "other_correct": 0,
+      "hard_linked": 0,
+      "hard_linked_correct": 0,
+      "linked_correct_questions": 0,
+      "invalid": 190
+    },
+    "distribute": {
+      "hard_correct": 5,
+      "other_correct": 22,
+      "hard_linked": 0,
+      "hard_linked_correct": 0,
+      "linked_correct_questions": 0,
+      "invalid": 159
+    }
+  },
+  "eligible": [],
+  "artifacts_sha256": {
+    "evaluations/train/12-05-01-29_F_prompt-generation-Q15-fromT48-worksheet/headings.jsonl": "f7841cf3cbbc7dc20dea7509aa59df8b090de2fd5b2e024f96e9635913501268",
+    "evaluations/train/12-05-01-29_F_prompt-generation-Q15-fromT48-worksheet/distribute.jsonl": "d199552506a1e376a4b4ec86081f890b0d9b65254e3df69d5d1c60b8ed88cc2b",
+    "evaluations/train/12-05-01-29_F_prompt-generation-Q15-fromT48-worksheet/original.jsonl": "9e4c73c291ddd49579a35b1006b305af22e7b90d5cce31cec94b537709c7b0fd",
+    "evaluations/train/12-05-01-29_F_prompt-generation-Q15-fromT48-worksheet/longhand.jsonl": "14579582db10a701eb15ba166147e6dc5a1cc0b7d3e0a822ae1f1d49f1f0d560",
+    "configs/12-05-01-29_F_prompt-generation-Q15-fromT48-worksheet/run.json": "5d2104abe50792b3b1c3c91f4acb17535a5b2a1c6eec384745551c0573a0e811"
+  }
+}

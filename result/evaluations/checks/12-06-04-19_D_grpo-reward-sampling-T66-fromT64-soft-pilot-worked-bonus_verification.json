@@ -1,0 +1,172 @@
+{
+  "run_id": "12-06-04-19_D_grpo-reward-sampling-T66-fromT64-soft-pilot-worked-bonus",
+  "gpu": "NVIDIA L4",
+  "trainable_parameters": 549888,
+  "updates": 30,
+  "training_seconds": 315.45145012300054,
+  "parents": {
+    "soft-gate": "12-06-03-28_C_sft-grpo-T64-fromT63-matched-warmup-soft-gate",
+    "final-placement": "12-06-02-32_C_sft-grpo-T64-fromT63-matched-warmup-final-placement"
+  },
+  "parent_weight_sha256": {
+    "soft-gate": "08ef3ba9a2799e1ccba3e4b5194d3b00c62673283b16bcaed224d23a7360b986",
+    "final-placement": "92aa8e459c122eb088bee3c2397d29c63e4930edfa02d557899666087dd2cb29"
+  },
+  "drive_endpoint_weight_sha256": "41c04a3a8fe03e9743614f6e0daecdc277cacf3fa47d8811f5787cfa0ed99ea5",
+  "selected_distinct_training_expressions": 120,
+  "eligible_multiply_subtract_expressions": 248,
+  "excluded_trace_examples": 63,
+  "overlap_with_holdout": 0,
+  "training_rollouts": 960,
+  "training_group_outcomes": {
+    "mixed": 87,
+    "all_wrong": 32,
+    "all_correct": 1
+  },
+  "training_group_signals": {
+    "mixed_exact": 87,
+    "structure_only": 33
+  },
+  "training_reward_histogram": {
+    "0.0": 217,
+    "0.05": 1,
+    "0.1": 188,
+    "0.15": 1,
+    "0.2": 257,
+    "0.25": 9,
+    "1.0": 145,
+    "1.1": 142
+  },
+  "greedy_holdout_n": 50,
+  "greedy": {
+    "final-placement": {
+      "exact": 24,
+      "worked_exact": 8,
+      "worked": 19,
+      "parsed": 50,
+      "missing": 0,
+      "visible_exact": 24,
+      "linked_exact": 24
+    },
+    "soft-gate": {
+      "exact": 29,
+      "worked_exact": 16,
+      "worked": 36,
+      "parsed": 50,
+      "missing": 0,
+      "visible_exact": 29,
+      "linked_exact": 29
+    },
+    "step-0030": {
+      "exact": 29,
+      "worked_exact": 28,
+      "worked": 48,
+      "parsed": 50,
+      "missing": 0,
+      "visible_exact": 29,
+      "linked_exact": 29
+    }
+  },
+  "paired_endpoint_vs": {
+    "final-placement": {
+      "exact": {
+        "gained": 10,
+        "lost": 5,
+        "unchanged": 35
+      },
+      "worked_exact": {
+        "gained": 25,
+        "lost": 5,
+        "unchanged": 20
+      },
+      "visible_exact": {
+        "gained": 10,
+        "lost": 5,
+        "unchanged": 35
+      },
+      "linked_exact": {
+        "gained": 10,
+        "lost": 5,
+        "unchanged": 35
+      }
+    },
+    "soft-gate": {
+      "exact": {
+        "gained": 3,
+        "lost": 3,
+        "unchanged": 44
+      },
+      "worked_exact": {
+        "gained": 15,
+        "lost": 3,
+        "unchanged": 32
+      },
+      "visible_exact": {
+        "gained": 3,
+        "lost": 3,
+        "unchanged": 44
+      },
+      "linked_exact": {
+        "gained": 3,
+        "lost": 3,
+        "unchanged": 44
+      }
+    },
+    "original_step_30": {
+      "exact": {
+        "gained": 2,
+        "lost": 3,
+        "unchanged": 45
+      },
+      "worked_exact": {
+        "gained": 21,
+        "lost": 0,
+        "unchanged": 29
+      },
+      "visible_exact": {
+        "gained": 2,
+        "lost": 3,
+        "unchanged": 45
+      },
+      "linked_exact": {
+        "gained": 2,
+        "lost": 3,
+        "unchanged": 45
+      }
+    }
+  },
+  "decoding": "Single greedy completion per expression per checkpoint, maximum 128 new tokens.",
+  "worked_exact_definition": "A parsed final that matches the provided label, preceded by 1\u20134 syntactic equation steps. Equality signs on a syntax-valid chained line count separately. Intermediate values are not scored.",
+  "sha256": {
+    "configs/12-06-04-19_D_grpo-reward-sampling-T66-fromT64-soft-pilot-worked-bonus/questions.json": "db94860bd3d6a7e8d60e408b24c2ff25727416e6aa42ef4c7e7c8c345a5c2ceb",
+    "configs/12-06-04-19_D_grpo-reward-sampling-T66-fromT64-soft-pilot-worked-bonus/run.json": "b6cb4ecc0ef90a600910cf0bf48a90d4156b084c1dc8035f5a620fece2122e7a",
+    "evaluations/holdout/12-06-04-19_D_grpo-reward-sampling-T66-fromT64-soft-pilot-worked-bonus/final-placement/predictions.csv": "abea2ea1ded19dd38bdfc9fdb86583e112cd1b91fb67750849ea9b6ffa44ff40",
+    "evaluations/holdout/12-06-04-19_D_grpo-reward-sampling-T66-fromT64-soft-pilot-worked-bonus/final-placement/predictions.jsonl": "0cb9bb86aa75b48df03e7593568cf865041560968ebc553ff1c5904f9dc27f8d",
+    "evaluations/holdout/12-06-04-19_D_grpo-reward-sampling-T66-fromT64-soft-pilot-worked-bonus/soft-gate/predictions.csv": "3503925a0ac27e935e1194b0b2dbf5eefc518536c285adc1b13f3824a96cba19",
+    "evaluations/holdout/12-06-04-19_D_grpo-reward-sampling-T66-fromT64-soft-pilot-worked-bonus/soft-gate/predictions.jsonl": "1ac8630fe166ecac36477a554ae88d2624259b51e544d3461f849c9a8d5cfc24",
+    "evaluations/holdout/12-06-04-19_D_grpo-reward-sampling-T66-fromT64-soft-pilot-worked-bonus/step-0030/predictions.csv": "92303c8edac24ca1db2ff113191ee2768bf52d8bfa1eec0219c2e7107caa6fb2",
+    "evaluations/holdout/12-06-04-19_D_grpo-reward-sampling-T66-fromT64-soft-pilot-worked-bonus/step-0030/predictions.jsonl": "a67e0bb0e9cc251bf7a52a90de0db9e215ba5eb9d05281ed70121a360b3c620e",
+    "logs/12-06-04-19_D_grpo-reward-sampling-T66-fromT64-soft-pilot-worked-bonus/groups.jsonl": "f314fc60f3e91be9c98ea01e32617486ed85fc144d2b92a11c532439f050934c"
+  },
+  "comparison_run": "12-06-04-03_D_grpo-reward-sampling-T66-fromT64-soft-pilot",
+  "original_step_30": {
+    "exact": 30,
+    "worked_exact": 7,
+    "worked": 8,
+    "parsed": 50,
+    "missing": 0,
+    "visible_exact": 30,
+    "linked_exact": 30
+  },
+  "correct_work_reward": 1.1,
+  "same_training_question_order_per_update": true,
+  "identical_first_update_texts_out_of_32": 32,
+  "replayed_parents_identical_texts_out_of_50": {
+    "final-placement": 50,
+    "soft-gate": 50
+  },
+  "groups_with_both_correct_forms": 53,
+  "training_questions_and_exclusions_identical": true,
+  "visible_definition": "One to four equation steps including binary equations embedded in inline or display math and prose. For each line take the larger of parsed standalone steps and matched binary equations.",
+  "linked_definition": "A written multiplication of the original two factors followed by a subtraction that reuses its written product and the original subtrahend and ends at the parsed final. Only text linkage is checked."
+}

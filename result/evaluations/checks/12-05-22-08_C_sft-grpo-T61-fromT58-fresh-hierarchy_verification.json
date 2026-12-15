@@ -1,0 +1,320 @@
+{
+  "run_id": "12-05-22-08_C_sft-grpo-T61-fromT58-fresh-hierarchy",
+  "gpu": "NVIDIA L4",
+  "training_questions": 1500,
+  "base_draws": 12000,
+  "base_final_correct_finished_relaxed_coverage": {
+    "DD + DD": 0,
+    "DD - DD": 0,
+    "DD * D": 0,
+    "DD + D * D": 0,
+    "(DD - DD) * D": 1,
+    "DD * DD - DD": 0
+  },
+  "base_paid_tiers": {
+    "DD * DD - DD": {
+      "0.0": 1979,
+      "0.1": 19,
+      "1.0": 2
+    },
+    "DD + D * D": {
+      "0.0": 1957,
+      "0.1": 23,
+      "1.0": 20
+    },
+    "DD - DD": {
+      "0.0": 1963,
+      "0.1": 31,
+      "1.0": 5,
+      "0.2": 1
+    },
+    "DD + DD": {
+      "0.0": 1972,
+      "0.1": 26,
+      "1.0": 1,
+      "0.2": 1
+    },
+    "DD * D": {
+      "0.0": 1963,
+      "0.1": 28,
+      "1.0": 8,
+      "0.2": 1
+    },
+    "(DD - DD) * D": {
+      "0.0": 1924,
+      "0.1": 42,
+      "1.0": 34
+    }
+  },
+  "stage": "failed",
+  "grpo_updates": 0,
+  "error": "ValueError('Insufficient fresh demonstrations: fewer than 30 distinct expressions in a template')",
+  "non_checkpoint_artifacts_sha256": {
+    "run.json": "5a205486db3285b9077171cfe0bd2adf8082b24d3947655d5892dd0d8d87d1cb",
+    "training_ids.json": "92bbf4ee9c7d9d25244faaa66736b13ef5ae4ca75ed1d79d22101e744e4ad791",
+    "base-draws.jsonl": "a86d8fd653d2fd972ad92607fceee98acacfee48039ce5b4e8aa673843e431b3"
+  },
+  "base_diagnostic": {
+    "all": {
+      "draws": 12000,
+      "unfinished": 7147,
+      "has_equation_line": 2875,
+      "any_equals": 11043,
+      "finished": 4853,
+      "any_final_text": 719,
+      "parseable_final": 242,
+      "correct_final": 70,
+      "finished_correct_final": 65,
+      "finished_correct_with_equation_line": 31,
+      "relaxed_format": 4,
+      "correct_format": 1,
+      "eligible": 1
+    },
+    "DD * DD - DD": {
+      "draws": 2000,
+      "unfinished": 1450,
+      "has_equation_line": 365,
+      "any_equals": 1890,
+      "finished": 550,
+      "parseable_final": 21,
+      "any_final_text": 59,
+      "correct_final": 2,
+      "finished_correct_final": 2
+    },
+    "DD + D * D": {
+      "draws": 2000,
+      "finished": 1120,
+      "any_final_text": 207,
+      "any_equals": 1773,
+      "unfinished": 880,
+      "parseable_final": 43,
+      "has_equation_line": 525,
+      "correct_final": 20,
+      "finished_correct_final": 17,
+      "finished_correct_with_equation_line": 5
+    },
+    "DD - DD": {
+      "draws": 2000,
+      "unfinished": 1361,
+      "has_equation_line": 555,
+      "any_equals": 1799,
+      "finished": 639,
+      "parseable_final": 37,
+      "any_final_text": 95,
+      "correct_final": 5,
+      "finished_correct_final": 5,
+      "finished_correct_with_equation_line": 3,
+      "relaxed_format": 1
+    },
+    "DD + DD": {
+      "draws": 2000,
+      "unfinished": 1414,
+      "any_equals": 1780,
+      "has_equation_line": 412,
+      "finished": 586,
+      "any_final_text": 86,
+      "parseable_final": 28,
+      "correct_final": 1,
+      "finished_correct_final": 1,
+      "relaxed_format": 1
+    },
+    "DD * D": {
+      "draws": 2000,
+      "unfinished": 1380,
+      "has_equation_line": 245,
+      "any_equals": 1837,
+      "finished": 620,
+      "any_final_text": 96,
+      "parseable_final": 37,
+      "correct_final": 8,
+      "finished_correct_final": 7,
+      "finished_correct_with_equation_line": 4,
+      "relaxed_format": 1
+    },
+    "(DD - DD) * D": {
+      "draws": 2000,
+      "unfinished": 662,
+      "any_equals": 1964,
+      "finished": 1338,
+      "has_equation_line": 773,
+      "parseable_final": 76,
+      "any_final_text": 176,
+      "correct_final": 34,
+      "finished_correct_final": 33,
+      "finished_correct_with_equation_line": 19,
+      "relaxed_format": 1,
+      "correct_format": 1,
+      "eligible": 1
+    }
+  },
+  "distinct_base_ids": {
+    "all": {
+      "draws": 1500,
+      "unfinished": 1485,
+      "has_equation_line": 1288,
+      "any_equals": 1500,
+      "finished": 1435,
+      "any_final_text": 559,
+      "parseable_final": 220,
+      "correct_final": 68,
+      "finished_correct_final": 63,
+      "finished_correct_with_equation_line": 30,
+      "relaxed_format": 4,
+      "correct_format": 1,
+      "eligible": 1
+    },
+    "DD * DD - DD": {
+      "draws": 250,
+      "unfinished": 250,
+      "has_equation_line": 206,
+      "any_equals": 250,
+      "finished": 228,
+      "parseable_final": 21,
+      "any_final_text": 53,
+      "correct_final": 2,
+      "finished_correct_final": 2
+    },
+    "DD + D * D": {
+      "draws": 250,
+      "finished": 250,
+      "any_final_text": 141,
+      "any_equals": 250,
+      "unfinished": 248,
+      "parseable_final": 41,
+      "has_equation_line": 225,
+      "correct_final": 20,
+      "finished_correct_final": 17,
+      "finished_correct_with_equation_line": 5
+    },
+    "DD - DD": {
+      "draws": 250,
+      "unfinished": 250,
+      "has_equation_line": 233,
+      "any_equals": 250,
+      "finished": 240,
+      "parseable_final": 34,
+      "any_final_text": 76,
+      "correct_final": 5,
+      "finished_correct_final": 5,
+      "finished_correct_with_equation_line": 3,
+      "relaxed_format": 1
+    },
+    "DD + DD": {
+      "draws": 250,
+      "unfinished": 249,
+      "any_equals": 250,
+      "has_equation_line": 212,
+      "finished": 232,
+      "any_final_text": 73,
+      "parseable_final": 25,
+      "correct_final": 1,
+      "finished_correct_final": 1,
+      "relaxed_format": 1
+    },
+    "DD * D": {
+      "draws": 250,
+      "unfinished": 250,
+      "has_equation_line": 170,
+      "any_equals": 250,
+      "finished": 235,
+      "any_final_text": 86,
+      "parseable_final": 32,
+      "correct_final": 8,
+      "finished_correct_final": 7,
+      "finished_correct_with_equation_line": 4,
+      "relaxed_format": 1
+    },
+    "(DD - DD) * D": {
+      "draws": 250,
+      "unfinished": 238,
+      "any_equals": 250,
+      "finished": 250,
+      "has_equation_line": 242,
+      "parseable_final": 67,
+      "any_final_text": 130,
+      "correct_final": 32,
+      "finished_correct_final": 31,
+      "finished_correct_with_equation_line": 18,
+      "relaxed_format": 1,
+      "correct_format": 1,
+      "eligible": 1
+    }
+  },
+  "representative_base_draws": {
+    "truncated": [
+      {
+        "id": "train_0000",
+        "expression": "33 * 50 - 83",
+        "text": "The multiplication can be calculated as follows:\n\n33 x 50 = (30 + 3) x 100 = 30 x 100 + 3 x 100 = 3000 + 300 = 3300\n\nSubtracting 83 from this gives:\n\n3300 - 83 = 3217\n\nTherefore, the final result is 3217.\n\nFinal_calculation: 33 x 50 - 83 = 3300 - 83 = (30"
+      },
+      {
+        "id": "train_0000",
+        "expression": "33 * 50 - 83",
+        "text": "To calculate \\(33 \\times 50 - 83\\), we first perform the multiplications separately.\n\nMultiplying \\(33\\) and \\(50\\):\n\\[33 \\times 50 = 1650.\\]\n\nThis is because:\n- \\(33\\) multiplied by \\(10\\) (the thousands place) gives \\(330\\),\n- \\(33\\) multiplied by \\(1\\) (the units place) gives \\(33\\).\n\nNow, to find \\(1650 - 83\\), subtract the smaller product from the larger product:\n\\[165"
+      },
+      {
+        "id": "train_0000",
+        "expression": "33 * 50 - 83",
+        "text": "To solve \\(33 \\times 50 - 83\\) using the method of splitting into tens and ones and multiplying by each part, we proceed as follows:\n\n1. Split the given numbers:\n   - The first two digits are 33.\n   - The subtrahend is 83.\n\n2. Multiply 33 by 8 (from the left):\n   \\[\n   33 \\times 8 = (30 + 3) \\times 8 = 30 \\times 8 + 3 \\times 8 = 240 + 24 = "
+      }
+    ],
+    "finished_invalid": [
+      {
+        "id": "train_0000",
+        "expression": "33 * 50 - 83",
+        "text": "1195"
+      },
+      {
+        "id": "train_0000",
+        "expression": "33 * 50 - 83",
+        "text": "To calculate \\( 33 \\times 50 - 83 \\), we first perform the multiplications separately:\n\n\\[ 33 \\times 50 = 1650 \\]\n\nNow, subtract 83 from the product:\n\n\\[ 1650 - 83 = 1567 \\]\n\nSo, the final result is \\( 1567 \\)."
+      },
+      {
+        "id": "train_0001",
+        "expression": "54 + 5 * 9",
+        "text": "To calculate \\( 54 + 5 \\times 9 \\):\n\nFirst, perform the multiplication:\n\n\\[ 5 \\times 9 = 45 \\]\n\nNext, add the result to the remaining two digits (54) at the end:\n\n\\[ 54 + 45 = 99 \\]\n\nSo, the final result is:\n\nFINAL: **99**"
+      }
+    ],
+    "other": [
+      {
+        "id": "train_0001",
+        "expression": "54 + 5 * 9",
+        "text": "To solve \\( 54 \\times (9 + 5) \\), we first directly calculate the value inside the parentheses:\n\n\\[\n9 + 5 = 14\n\\]\n\nNow, we multiply this sum by the remaining number \\( 54 \\):\n\n\\[\n54 \\times 14 = 756\n\\]\n\nThe final result is:\n\nFINAL: 756"
+      },
+      {
+        "id": "train_0004",
+        "expression": "40 - 36",
+        "text": "172 (original number) x (first split number)\n= 17 × 2 + 17 × 1 (divide first split number by 10)\n= 34 + 17\n= 51\n\nFINAL: 51"
+      },
+      {
+        "id": "train_0029",
+        "expression": "(64 - 36) * 3",
+        "text": "(64 - 36) = 28 \nEach division has a power of 10 on top:\n- First division column:\n  (64 ÷ 10) * (64 / 10)\n  = 64 * 6\n- Second division column:\n  (36 ÷ 10) * (64 − 36)\n  = 96 · 18\n-product division \n\nAddition:\n= 28 + 72  \nFINAL: 100"
+      }
+    ],
+    "correct_rejected": [
+      {
+        "id": "train_0038",
+        "expression": "11 + 3 * 5",
+        "text": "To solve \\(11 + 3 \\times 5\\), follow these steps:\n\n1. Multiply \\(3\\) by \\(5\\):\n   \\[\n   3 \\times 5 = 15\n   \\]\n\n2. Then add \\(11\\) to the product obtained:\n   \\[\n   11 + 15 = 26\n   \\]\n\nTherefore, the final result is:\nFINAL: 26"
+      },
+      {
+        "id": "train_0040",
+        "expression": "(50 - 46) * 8",
+        "text": "To calculate \\(50 - 46\\) as given, we first perform the subtraction:\n\n\\[50 - 46 = 4\\]\n\nNow, to find the final result (integer), we apply the correct order of operations here:\n\n\\[4 \\times 8 = 32\\]\n\nFinal answer:\nFINAL: 32"
+      },
+      {
+        "id": "train_0072",
+        "expression": "(90 - 58) * 8",
+        "text": "The calculation is as follows:\n\n(90 - 58) * 8\n\nFirst, perform the subtraction inside the parentheses:\n90 - 58 = 32\n\nNow consider the result from the first step:\n32 * 8\n\nTo multiply 32 by 8:\n32 * 8 = 256\n\nTherefore, the final computation gives us:\n\nFinal: 256"
+      }
+    ],
+    "eligible": [
+      {
+        "id": "train_1459",
+        "expression": "(95 - 52) * 6",
+        "text": "(95 - 52) * 6 = 43 * 6 = 258 \nFINAL: 258"
+      }
+    ]
+  }
+}

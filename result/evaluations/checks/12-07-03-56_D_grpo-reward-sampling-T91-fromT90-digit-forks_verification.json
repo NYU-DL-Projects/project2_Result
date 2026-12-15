@@ -1,0 +1,103 @@
+{
+  "run_id": "12-07-03-56_D_grpo-reward-sampling-T91-fromT90-digit-forks",
+  "source": "12-07-03-35_D_grpo-reward-sampling-T90-fromT89-linked-outcomes",
+  "source_hashes": {
+    "adapter_config.json": "e762994a1b46c892fc85d93eafb2052454191c624a970ac25daf108e9dcc143b",
+    "adapter_model.safetensors": "0b77fcbea99153304c4fbf15948ffa9bc970e43fb498a9389bc3700e5227af38"
+  },
+  "gpu": "NVIDIA L4",
+  "gate": {
+    "groups": 48,
+    "draws": 384,
+    "changed_draws": 0,
+    "changed_preference_groups": 0,
+    "meaningful_groups": 0,
+    "exact_priority_violations": 0,
+    "seed": 8513,
+    "branch_sampling": {
+      "zero_guided": {
+        "events": 192,
+        "sum_native_probability": 191.94322633743286,
+        "sum_sampling_probability": 187.0994131565094
+      },
+      "zero_native": {
+        "events": 192,
+        "sum_native_probability": 191.94322633743286,
+        "sum_sampling_probability": 191.94322633743286
+      },
+      "equals": {
+        "events": 379,
+        "sum_native_probability": 378.669880092144,
+        "sum_sampling_probability": 367.57339358329773
+      },
+      "space": {
+        "events": 372,
+        "sum_native_probability": 371.99985456466675,
+        "sum_sampling_probability": 367.3867263197899
+      }
+    },
+    "contrast_groups": 4,
+    "correct_linked_questions": 48,
+    "credited_draws": 26,
+    "debited_draws": 5,
+    "diffuse_positions": 442,
+    "fork_positions": 31,
+    "passed": false
+  },
+  "layout": {
+    "exact": 367,
+    "full": 0,
+    "tens_first": 371,
+    "tens_prefix": 379,
+    "both": 373,
+    "linked": 372,
+    "linked_exact": 366,
+    "tens_wrong": 6
+  },
+  "distinct": {
+    "exact": 48,
+    "full": 0,
+    "tens_first": 48,
+    "tens_prefix": 48,
+    "both": 48,
+    "linked": 48,
+    "linked_exact": 48,
+    "tens_wrong": 5
+  },
+  "examples": {
+    "linked": {
+      "q": "58 * 97 - 75",
+      "t": "58 * 90 = 5220\n58 * 7 = 406\n5220 + 406 = 5626\n5626 - 75 = 5551\nFINAL: 5551",
+      "correct": true
+    },
+    "other": {
+      "q": "11 * 89 - 65",
+      "t": "11 * 80 + 65 = 880 + 65 = 945\n945 - 65 = 880\nFINAL: 880",
+      "correct": false
+    },
+    "both": {
+      "q": "39 * 88 - 70",
+      "t": "39 * 8 = 312\n39 * 80 = 3120\n312 + 70 = 382\n382 - 70 = 312\nFINAL: 312",
+      "correct": false
+    }
+  },
+  "draws_sha256": "c1971756f39c536b5ff6aeba725e83a6cdf679db5cd4290d07f44bf37b2bc0b9",
+  "drive_manifest": {
+    "configs/12-07-03-56_D_grpo-reward-sampling-T91-fromT90-digit-forks/run.json": {
+      "id": "1ylVJzBveRnAQV95nw4IhbO4yX7V1OjJu",
+      "size": 6074,
+      "sha256": "a219ceda743ae057a5887a1e17fd3c0aece6ee60e563451d29ac4fe4ebd75157"
+    },
+    "configs/12-07-03-56_D_grpo-reward-sampling-T91-fromT90-digit-forks/questions.json": {
+      "id": "1hQ3hY_R70C5x_2XcBE6-RUkz5dtxTuld",
+      "size": 7599,
+      "sha256": "e20b4465d28410a54864b4126ae6c54a5123f389e323e7288138220c210da889"
+    },
+    "logs/12-07-03-56_D_grpo-reward-sampling-T91-fromT90-digit-forks/frozen-screen.jsonl": {
+      "id": "1gNIkjVHvL51qBynWAGG7cOxMl9YB5Tyb",
+      "size": 48708,
+      "sha256": "c1971756f39c536b5ff6aeba725e83a6cdf679db5cd4290d07f44bf37b2bc0b9"
+    }
+  },
+  "training_updates": 0
+}

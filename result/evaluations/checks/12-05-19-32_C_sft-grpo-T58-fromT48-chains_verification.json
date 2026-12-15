@@ -1,0 +1,137 @@
+{
+  "run_id": "12-05-19-32_C_sft-grpo-T58-fromT48-chains",
+  "status": "complete",
+  "verified_at": "2026-12-05T19:41:47.089191-05:00",
+  "source": "12-04-23-31_C_sft-grpo-T48-fromT35-chain",
+  "checkpoint": "structure/step-0150",
+  "gpu": "NVIDIA L4",
+  "matched": 421,
+  "changed_by_template": {
+    "(DD - DD) * D": 58,
+    "DD * DD - DD": 60,
+    "DD * D": 3,
+    "DD + D * D": 1
+  },
+  "fit": {
+    "strict": {
+      "steps": 106,
+      "seconds": 40.30604283499997
+    },
+    "relaxed": {
+      "steps": 106,
+      "seconds": 38.81478867899932
+    }
+  },
+  "scores": {
+    "holdout": {
+      "strict": {
+        "overall": 250,
+        "hard_correct": 26,
+        "product_only_wrong": 9,
+        "strict": 210,
+        "relaxed": 270,
+        "chained": 60,
+        "invalid": 26
+      },
+      "relaxed": {
+        "overall": 271,
+        "hard_correct": 23,
+        "product_only_wrong": 7,
+        "strict": 156,
+        "relaxed": 298,
+        "chained": 142,
+        "invalid": 2
+      },
+      "strict-prompt-relaxed": {
+        "overall": 276,
+        "hard_correct": 28,
+        "product_only_wrong": 0,
+        "strict": 199,
+        "relaxed": 296,
+        "chained": 97,
+        "invalid": 1
+      },
+      "relaxed-prompt-strict": {
+        "overall": 272,
+        "hard_correct": 26,
+        "product_only_wrong": 0,
+        "strict": 149,
+        "relaxed": 300,
+        "chained": 151,
+        "invalid": 0
+      }
+    }
+  },
+  "gate_passed": false,
+  "paired": {
+    "all": {
+      "gains": 26,
+      "losses": 5,
+      "exact_p": 0.00019219517707824707
+    },
+    "multiply_subtract": {
+      "gains": 1,
+      "losses": 4,
+      "exact_p": 0.375
+    }
+  },
+  "control_identical_completions_to_T56": 284,
+  "source_hashes": {
+    "adapter_config.json": "52fcb6f0ebee4e3074d6c47375eec540d4e3342391bf5be6136c3222a8020f93",
+    "adapter_model.safetensors": "78db1fc5b09926734375dcf9d23244ee92209da14414620843360730fede8723"
+  },
+  "worker_sha256": "b9fb66c82572a9c64102a92511b05776c93516bc64b8ee97c254d24327580924",
+  "executed_notebook_sha256": "7a6fb01e46250464f7c7ee87882bcca139a3fe26d37eeb1c893cba99db09b9ee",
+  "payload_sha256": {
+    "configs/12-05-19-32_C_sft-grpo-T58-fromT48-chains/paired.json": "ad44279121f7c18737651a34b56aaf50d629d0980381a8c297cbebb989e00445",
+    "configs/12-05-19-32_C_sft-grpo-T58-fromT48-chains/run.json": "6130983c8c94e7c19b5699e4557ffb01136fa0c18d8f52e51d81f42454871c72",
+    "configs/12-05-19-32_C_sft-grpo-T58-fromT48-chains/training_ids.json": "92bbf4ee9c7d9d25244faaa66736b13ef5ae4ca75ed1d79d22101e744e4ad791",
+    "logs/12-05-19-32_C_sft-grpo-T58-fromT48-chains/sft-relaxed.jsonl": "5bc4384395f431384aa7da9f66e909112f9d7abc6c300f290cfd8ff799e22b49",
+    "logs/12-05-19-32_C_sft-grpo-T58-fromT48-chains/sft-strict.jsonl": "3fe234b52457fd12a83cf6f1927277b0fcc932afcaa1710724e32a5b79b8fe36",
+    "evaluations/holdout/12-05-19-32_C_sft-grpo-T58-fromT48-chains/relaxed/metrics.json": "1f704fd8a9d9c6e4d5b2f93aa3bf35e7713e392e45da4fcbab9d78b5c2a900f6",
+    "evaluations/holdout/12-05-19-32_C_sft-grpo-T58-fromT48-chains/relaxed/predictions.csv": "6f9f299daaca74a6a29b28af45650c6d8e7b9d2b5afa105d9310dfccd415393b",
+    "evaluations/holdout/12-05-19-32_C_sft-grpo-T58-fromT48-chains/relaxed/predictions.jsonl": "75813a6d968b4cb600bacbeba7f6a35f05136a07263edbdce71931cd409043ee",
+    "evaluations/holdout/12-05-19-32_C_sft-grpo-T58-fromT48-chains/relaxed-prompt-strict/metrics.json": "e928df12066d8c47e81b5833cfc3b855da0934fdd517dce4ba3de3352311a68f",
+    "evaluations/holdout/12-05-19-32_C_sft-grpo-T58-fromT48-chains/relaxed-prompt-strict/predictions.csv": "87d1d36cc463eba8d50d6208a45a6870bf0ad9a5453e034552f044652f03883a",
+    "evaluations/holdout/12-05-19-32_C_sft-grpo-T58-fromT48-chains/relaxed-prompt-strict/predictions.jsonl": "567f8381f90472a8d1350a30d4561a8322302d38fda7637d4b7129ac1aac8ffa",
+    "evaluations/holdout/12-05-19-32_C_sft-grpo-T58-fromT48-chains/strict/metrics.json": "f5022e12c782b0a7fc9b97b389686f1822d930e4ee56c38b6ae56487fbc852f3",
+    "evaluations/holdout/12-05-19-32_C_sft-grpo-T58-fromT48-chains/strict/predictions.csv": "8552baf7e2bedb14b7a1fb59179c62d17731de40ab521e20e8b382c9e71d4ff0",
+    "evaluations/holdout/12-05-19-32_C_sft-grpo-T58-fromT48-chains/strict/predictions.jsonl": "5ecc93f9baadfae82a3f8728435f1e9a94703c04469aceb85d1abb1dc057feed",
+    "evaluations/holdout/12-05-19-32_C_sft-grpo-T58-fromT48-chains/strict-prompt-relaxed/metrics.json": "f8ecf139ca8363c3d61a301faf388417f7cec42e5619eae2131151edbb022cd6",
+    "evaluations/holdout/12-05-19-32_C_sft-grpo-T58-fromT48-chains/strict-prompt-relaxed/predictions.csv": "cee4f25fa0393732ada1bf8b1d0b94b2ac5afab2b6c60f8ce038bb4a1f97cc4e",
+    "evaluations/holdout/12-05-19-32_C_sft-grpo-T58-fromT48-chains/strict-prompt-relaxed/predictions.jsonl": "0cf4ccae33cefdf6fae3b63b96b60b3d9d9789b8d2da9e53e3283061a848ab1e"
+  },
+  "product_only_wrong": "Wrong final repeats the model\u2019s own written direct product and no subtraction of the original subtrahend appears. Expected intermediate arithmetic is never computed.",
+  "native_holdout_by_template": {
+    "DD + DD": {
+      "strict": 50,
+      "relaxed": 50,
+      "invalid_to_correct": 0
+    },
+    "DD - DD": {
+      "strict": 50,
+      "relaxed": 49,
+      "invalid_to_correct": 0
+    },
+    "DD * D": {
+      "strict": 50,
+      "relaxed": 50,
+      "invalid_to_correct": 0
+    },
+    "DD + D * D": {
+      "strict": 50,
+      "relaxed": 50,
+      "invalid_to_correct": 0
+    },
+    "(DD - DD) * D": {
+      "strict": 24,
+      "relaxed": 49,
+      "invalid_to_correct": 25
+    },
+    "DD * DD - DD": {
+      "strict": 26,
+      "relaxed": 23,
+      "invalid_to_correct": 0
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "run_id": "12-07-03-07_D_grpo-reward-sampling-T88-fromT87-tens-place",
+  "parent": "12-07-02-47_D_grpo-reward-sampling-T87-fromT86-opening-credit",
+  "source": "first-choice/step-0030",
+  "source_hashes": {
+    "adapter_config.json": "7423000fd04d671c89c5a3c4434c01b6506cc7edfc7a89b5953e5cbdfb5a191b",
+    "adapter_model.safetensors": "c5a65429773645dc47e4853ae41cac339ae5efb9e6b0a5d150833c81957fe3ca"
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "parent_training_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "question_seed": 8801,
+  "train_seed": 223,
+  "counts": {
+    "DD + DD": 12,
+    "DD - DD": 12,
+    "DD * D": 12,
+    "DD + D * D": 12,
+    "(DD - DD) * D": 12,
+    "DD * DD - DD": 60
+  },
+  "arms": [
+    "control",
+    "tens-place"
+  ],
+  "steps": 30,
+  "group_size": 8,
+  "temperature": 1,
+  "beta": 0,
+  "learning_rate": 1e-05,
+  "max_prompt_length": 512,
+  "longest_prompt": 269,
+  "max_new_tokens": 128,
+  "train_guidance": "On multiply–subtract prompts with a nonzero ones digit in the second factor, when the model writes a first product up to one multiplier digit, divide the zero token's log odds by eight and add 2.5. Apply the same transformation to the following equals delimiter and space. Preserve every alternative.",
+  "decoding": "unconstrained single-pass greedy",
+  "protocol": "Both arms retain T87's 16-fold opening decision credit and 2.00 reward for an exact nontrivial linked split. For wrong finals only, the treatment scores -0.75 when a written product with the original first factor and the bare tens digit is followed by a product with that factor and the ones digit, with no tens-place product anywhere. Either operand order is accepted. Every intermediate result is treated as text. The penalty also covers a zero ones digit. Training guidance continues to apply only to a nonzero ones digit. Screen 16 fresh G8 training groups before optimization. Require at least four groups with a demoted draw losing at least 0.10 scaled advantage, one changed within-group preference and zero incorrect-final priority violations. Compare 300 unconstrained greedy outputs, nontrivial linked split coverage and final accuracy on the 47 eligible hard questions, and guided retention on 16 training reference expressions excluded from updates. Confirm a development score above 282/300 once on official validation. Choose by overall accuracy, correct linked finals, hard accuracy and control in that order.",
+  "fit": {},
+  "metrics": {},
+  "target": {},
+  "retention_run": "12-07-02-26_D_grpo-reward-sampling-T85-fromT84-branch-odds",
+  "retention": {},
+  "stage": "screened-out",
+  "updated_at": "2026-12-07T08:08:05.540800+00:00",
+  "reward_screen": {
+    "groups": 16,
+    "draws": 128,
+    "changed_draws": 5,
+    "changed_preference_groups": 2,
+    "meaningful_groups": 0,
+    "exact_priority_violations": 0,
+    "seed": 8513,
+    "branch_sampling": {
+      "zero": {
+        "events": 126,
+        "sum_native_probability": 79.8705370426178,
+        "sum_sampling_probability": 116.9615951180458
+      },
+      "equals": {
+        "events": 119,
+        "sum_native_probability": 41.90103669464588,
+        "sum_sampling_probability": 109.25932890176773
+      },
+      "space": {
+        "events": 107,
+        "sum_native_probability": 106.99848067760468,
+        "sum_sampling_probability": 104.93528461456299
+      }
+    },
+    "passed": false,
+    "demotion_groups": 3
+  }
+}

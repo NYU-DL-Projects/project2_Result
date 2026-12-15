@@ -1,0 +1,337 @@
+{
+  "run_id": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+  "task": "T23",
+  "from_task": "T00",
+  "seed": 42,
+  "baseline": "12-03-19-48_A_baseline-optimization-T00-fromT00-grpo-r8",
+  "server": "P2-T00",
+  "helpers_revision": "5f2e113e1ccb3217d283174b3f2320b13962b740",
+  "validation": {
+    "all": {
+      "rows": 300,
+      "correct": 147,
+      "accuracy": 0.49,
+      "invalid": 1,
+      "valid_wrong": 152,
+      "wrong_42": 1
+    },
+    "easy": {
+      "rows": 100,
+      "correct": 96,
+      "accuracy": 0.96,
+      "invalid": 1,
+      "valid_wrong": 3,
+      "wrong_42": 0
+    },
+    "medium": {
+      "rows": 100,
+      "correct": 48,
+      "accuracy": 0.48,
+      "invalid": 0,
+      "valid_wrong": 52,
+      "wrong_42": 1
+    },
+    "hard": {
+      "rows": 100,
+      "correct": 3,
+      "accuracy": 0.03,
+      "invalid": 0,
+      "valid_wrong": 97,
+      "wrong_42": 0
+    },
+    "templates": {
+      "DD + DD": {
+        "rows": 50,
+        "correct": 49,
+        "accuracy": 0.98,
+        "invalid": 0,
+        "valid_wrong": 1,
+        "wrong_42": 0
+      },
+      "DD - DD": {
+        "rows": 50,
+        "correct": 47,
+        "accuracy": 0.94,
+        "invalid": 1,
+        "valid_wrong": 2,
+        "wrong_42": 0
+      },
+      "DD * D": {
+        "rows": 50,
+        "correct": 46,
+        "accuracy": 0.92,
+        "invalid": 0,
+        "valid_wrong": 4,
+        "wrong_42": 1
+      },
+      "DD + D * D": {
+        "rows": 50,
+        "correct": 2,
+        "accuracy": 0.04,
+        "invalid": 0,
+        "valid_wrong": 48,
+        "wrong_42": 0
+      },
+      "(DD - DD) * D": {
+        "rows": 50,
+        "correct": 2,
+        "accuracy": 0.04,
+        "invalid": 0,
+        "valid_wrong": 48,
+        "wrong_42": 0
+      },
+      "DD * DD - DD": {
+        "rows": 50,
+        "correct": 1,
+        "accuracy": 0.02,
+        "invalid": 0,
+        "valid_wrong": 49,
+        "wrong_42": 0
+      }
+    }
+  },
+  "paired_vs_T00": {
+    "corrected": 8,
+    "newly_missed": 3,
+    "corrected_ids": [
+      "validation_0010",
+      "validation_0037",
+      "validation_0054",
+      "validation_0135",
+      "validation_0209",
+      "validation_0251",
+      "validation_0256",
+      "validation_0287"
+    ],
+    "newly_missed_ids": [
+      "validation_0073",
+      "validation_0191",
+      "validation_0214"
+    ],
+    "delta_percentage_points": 1.6666666666666667,
+    "mcnemar_p_value": 0.2265625
+  },
+  "grpo": {
+    "stage": "grpo",
+    "task": "T23",
+    "steps": 150,
+    "seed": 42,
+    "trainable_parameters": 549888,
+    "gpu": "NVIDIA L4",
+    "seconds": 366.9318169319995,
+    "peak_allocated_gib": 1.1832709312438965,
+    "prompt": "starter",
+    "pool_size": 1800,
+    "learning_rate": 1e-05,
+    "prompt_groups": 300,
+    "distinct_training_ids": 300,
+    "groups_by_difficulty": {
+      "hard": 102,
+      "easy": 97,
+      "medium": 101
+    },
+    "mixed_reward_groups": 44,
+    "mixed_reward_fraction": 0.14666666666666667,
+    "groups_with_correct_answer": 144,
+    "sampled_completions": 1200,
+    "generated_tokens": 8385
+  },
+  "greedy_protocol": {
+    "prompt": "starter",
+    "max_new_tokens": 64,
+    "num_beams": 1,
+    "do_sample": false
+  },
+  "non_weight_artifacts": [
+    {
+      "id": "1xM1uVO063KqcPAY17eVhFdJD3w9iJO41",
+      "path": "result/configs/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/baseline.py",
+      "folder_id": "1Jc5XbBTN46JJ3q7iD5hHxLDhPmk6wV15",
+      "run": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+      "sha256": "a2c29325d8790dc055e6b4c9f8eba487816b46cc3073794dec1ffdea1bcc1284",
+      "bytes": 5573,
+      "url": "https://drive.google.com/file/d/1xM1uVO063KqcPAY17eVhFdJD3w9iJO41/view?usp=drivesdk"
+    },
+    {
+      "id": "1NLIOGnbyI0y0nW_-GLqiumpn89m6VP9p",
+      "path": "result/configs/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/commands.jsonl",
+      "folder_id": "1Jc5XbBTN46JJ3q7iD5hHxLDhPmk6wV15",
+      "run": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+      "sha256": "a38bb3077f0d3a6e2bfbc6d7031556eb564cf8ab2edfa9ccfc896b51712051ee",
+      "bytes": 1098,
+      "url": "https://drive.google.com/file/d/1NLIOGnbyI0y0nW_-GLqiumpn89m6VP9p/view?usp=drivesdk"
+    },
+    {
+      "id": "1SyIH02w5zjCgaHKRKk2RVXz-FTCtNDA_",
+      "path": "result/configs/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/group_model.py",
+      "folder_id": "1Jc5XbBTN46JJ3q7iD5hHxLDhPmk6wV15",
+      "run": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+      "sha256": "0d1be8166b4d934dc6739bb574f8fca94df14531eca8cf37e2bdddc7af5796b5",
+      "bytes": 25455,
+      "url": "https://drive.google.com/file/d/1SyIH02w5zjCgaHKRKk2RVXz-FTCtNDA_/view?usp=drivesdk"
+    },
+    {
+      "id": "1YA4zqOUoKIfgg9aBPIetD7M8vvNMEg_S",
+      "path": "result/configs/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/group_recipes.py",
+      "folder_id": "1Jc5XbBTN46JJ3q7iD5hHxLDhPmk6wV15",
+      "run": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+      "sha256": "f1f4580a63046d3fa13c315fec179c575c44eef4d59d9d1c158086ed301cfb73",
+      "bytes": 23276,
+      "url": "https://drive.google.com/file/d/1YA4zqOUoKIfgg9aBPIetD7M8vvNMEg_S/view?usp=drivesdk"
+    },
+    {
+      "id": "1JGTssBIgCuhC7OJ_yBTGDf3T_1BazefX",
+      "path": "result/configs/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/group_workflow.py",
+      "folder_id": "1Jc5XbBTN46JJ3q7iD5hHxLDhPmk6wV15",
+      "run": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+      "sha256": "cb59c82f4202623e0e8b9f218c1a3739f31080be3116bbcb7085b414181fefee",
+      "bytes": 42806,
+      "url": "https://drive.google.com/file/d/1JGTssBIgCuhC7OJ_yBTGDf3T_1BazefX/view?usp=drivesdk"
+    },
+    {
+      "id": "1fUo8TCWwGPrGZDY7jrGRNkQVo3HWHRQP",
+      "path": "result/configs/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/requirements.txt",
+      "folder_id": "1Jc5XbBTN46JJ3q7iD5hHxLDhPmk6wV15",
+      "run": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+      "sha256": "20d0643050fe6ed5b33c2bd7cc4187245ab1df8c3c05faacbac313843bd73df9",
+      "bytes": 80,
+      "url": "https://drive.google.com/file/d/1fUo8TCWwGPrGZDY7jrGRNkQVo3HWHRQP/view?usp=drivesdk"
+    },
+    {
+      "id": "1Qt68pj9gdFjLMEJNJhYiMvkgSzQ5lLB1",
+      "path": "result/configs/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/reward.py",
+      "folder_id": "1Jc5XbBTN46JJ3q7iD5hHxLDhPmk6wV15",
+      "run": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+      "sha256": "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db",
+      "bytes": 1425,
+      "url": "https://drive.google.com/file/d/1Qt68pj9gdFjLMEJNJhYiMvkgSzQ5lLB1/view?usp=drivesdk"
+    },
+    {
+      "id": "1A4OxH8kvorGrKA9TKG4mcWcXp-hwEZ7a",
+      "path": "result/configs/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/run.json",
+      "folder_id": "1Jc5XbBTN46JJ3q7iD5hHxLDhPmk6wV15",
+      "run": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+      "sha256": "c0185418dcb836d94c26533655e3a4fef6bf348515bca5d4f33729ac249a9aae",
+      "bytes": 1678,
+      "url": "https://drive.google.com/file/d/1A4OxH8kvorGrKA9TKG4mcWcXp-hwEZ7a/view?usp=drivesdk"
+    },
+    {
+      "id": "1qNgnHLzpC2VaJp5fVjGeccZyP7CnfRHe",
+      "path": "result/evaluations/validation/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/controls/12-03-19-48_A_baseline-optimization-T00-fromT00-grpo-r8/training-effect.json",
+      "folder_id": "1iOf1nI5LNWjX7nxSpAhXkJGpgKZsCr07",
+      "run": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+      "sha256": "9575ec1888171c67ef7e29a99cadf4075b1400e6048635d259eb8961474f1ee8",
+      "bytes": 738,
+      "url": "https://drive.google.com/file/d/1qNgnHLzpC2VaJp5fVjGeccZyP7CnfRHe/view?usp=drivesdk"
+    },
+    {
+      "id": "1nbQ-5QCfd5kmykIHY7P-0S9_IZ-1cvda",
+      "path": "result/evaluations/validation/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/predictions.csv",
+      "folder_id": "1H_RA7CRSCjJ7Cbv_CLz7sEKwtofnOhQj",
+      "run": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+      "sha256": "e869b04fc01cb12f3ef226a913dab0d48b141e3bff803e76fa54f6a221822ec2",
+      "bytes": 6181,
+      "url": "https://drive.google.com/file/d/1nbQ-5QCfd5kmykIHY7P-0S9_IZ-1cvda/view?usp=drivesdk"
+    },
+    {
+      "id": "1TCJ_U8vO2QBbLde5uM4_4wLwqb5rbgek",
+      "path": "result/evaluations/validation/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/predictions.jsonl",
+      "folder_id": "1H_RA7CRSCjJ7Cbv_CLz7sEKwtofnOhQj",
+      "run": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+      "sha256": "f81fe064dd727544946d628d820d8600e047693c29e213a0b46fc77d496090ff",
+      "bytes": 31114,
+      "url": "https://drive.google.com/file/d/1TCJ_U8vO2QBbLde5uM4_4wLwqb5rbgek/view?usp=drivesdk"
+    },
+    {
+      "id": "1WAt_BSe-J3fesJybldC5bxz63HsOrmkK",
+      "path": "result/evaluations/validation/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/predictions.metrics.json",
+      "folder_id": "1H_RA7CRSCjJ7Cbv_CLz7sEKwtofnOhQj",
+      "run": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+      "sha256": "afcd0a321f831570dfb810a16ae2125a41b02fab8e0952f8de6eefbde62d86d9",
+      "bytes": 1480,
+      "url": "https://drive.google.com/file/d/1WAt_BSe-J3fesJybldC5bxz63HsOrmkK/view?usp=drivesdk"
+    },
+    {
+      "id": "16qT23gLrXUz1HCpdmhat9Jx3jpHkTlwQ",
+      "path": "result/logs/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/console.log",
+      "folder_id": "1GKJQs11Q3uZQRyfi3nXzG64Fh-Dkqlb4",
+      "run": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+      "sha256": "6f038cc8fb4fb212fe6b199354bfc540b39ac6fcc5c1a2573b49f9e3d1eb7123",
+      "bytes": 43893,
+      "url": "https://drive.google.com/file/d/16qT23gLrXUz1HCpdmhat9Jx3jpHkTlwQ/view?usp=drivesdk"
+    },
+    {
+      "id": "173pZAu-rOd09GRh5FbifJfNIfcWRUsi-",
+      "path": "result/logs/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/grpo/groups.jsonl",
+      "folder_id": "1vyAxDD1zEAuou5TZ9hmBMxfIXLTJulOb",
+      "run": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+      "sha256": "fb01ff69e3a4f85e21578a94a64c57e1b6894a8d1d4d6c9ede9b464137645068",
+      "bytes": 53514,
+      "url": "https://drive.google.com/file/d/173pZAu-rOd09GRh5FbifJfNIfcWRUsi-/view?usp=drivesdk"
+    },
+    {
+      "id": "1dWs2M7liTnTMTL8t5zTrQsxeT4-oqd8w",
+      "path": "result/logs/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/grpo/history.json",
+      "folder_id": "1vyAxDD1zEAuou5TZ9hmBMxfIXLTJulOb",
+      "run": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+      "sha256": "bb9d3a162842fe3b41eedeb43d920c23969bfab4fcfabfd30ae2426dd8820c16",
+      "bytes": 25991,
+      "url": "https://drive.google.com/file/d/1dWs2M7liTnTMTL8t5zTrQsxeT4-oqd8w/view?usp=drivesdk"
+    },
+    {
+      "id": "1IZQugF6fmwu0hnAgK_egud05EKDryeJu",
+      "path": "result/logs/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/grpo/history.jsonl",
+      "folder_id": "1vyAxDD1zEAuou5TZ9hmBMxfIXLTJulOb",
+      "run": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+      "sha256": "08aba3c4724c7930b975e67990626e589ed42b997698fcf6dc84855d36fffb34",
+      "bytes": 22863,
+      "url": "https://drive.google.com/file/d/1IZQugF6fmwu0hnAgK_egud05EKDryeJu/view?usp=drivesdk"
+    },
+    {
+      "id": "19sY2jZrKl6r_5fN4enR9x1LU3FO9Mtck",
+      "path": "result/logs/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/grpo/stats.json",
+      "folder_id": "1vyAxDD1zEAuou5TZ9hmBMxfIXLTJulOb",
+      "run": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+      "sha256": "5195a4dd457273d21582f39352022f184d339d801fd4347dcf5df27d55892c98",
+      "bytes": 584,
+      "url": "https://drive.google.com/file/d/19sY2jZrKl6r_5fN4enR9x1LU3FO9Mtck/view?usp=drivesdk"
+    },
+    {
+      "id": "16GRVoiHkvyKUmO33lMzFyvbtocJXV21L",
+      "path": "result/logs/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/reward.png",
+      "folder_id": "1GKJQs11Q3uZQRyfi3nXzG64Fh-Dkqlb4",
+      "run": "12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1",
+      "sha256": "4d928dbd5260d0cad601aaa0fb04f6707cbdc33656e4830fef09f3fb9150d994",
+      "bytes": 87691,
+      "url": "https://drive.google.com/file/d/16GRVoiHkvyKUmO33lMzFyvbtocJXV21L/view?usp=drivesdk"
+    },
+    {
+      "path": "result/configs/12-04-00-26_B_lora-allocation-T23-fromT00-alllinear-r1/B_lora-allocation-T23-fromT00.ipynb",
+      "folder_id": "1Jc5XbBTN46JJ3q7iD5hHxLDhPmk6wV15",
+      "id": "1N-y5CmOp70Y3pKcvTiX6y9kBvHRlsBfJ",
+      "url": "https://drive.google.com/file/d/1N-y5CmOp70Y3pKcvTiX6y9kBvHRlsBfJ/view?usp=drivesdk",
+      "sha256": "4c219f3d251393a760c80699a350d146138bc9a0702327d74287ff4538cfffde",
+      "bytes": 136251
+    }
+  ],
+  "drive_adapter_metadata": {
+    "adapter": {
+      "folder_id": "1kUNGPtd9S1kcCdmbcDe2Bc0Azh0xJgZl",
+      "files": [
+        {
+          "id": "1_IlFVKZOKHfMqdps2hs93q-9Ehpe2NJo",
+          "name": "adapter_config.json",
+          "bytes": 857,
+          "drive_reported_sha256": "7a563bd96aa38ad0f258ce7eeb588bf847cf18e22fcb1ee30cfc7e824d8e0588"
+        },
+        {
+          "id": "1CjdYVQq1Sezl5zBmnlV6ZNjeh1cEo9iz",
+          "name": "adapter_model.safetensors",
+          "bytes": 2242680,
+          "drive_reported_sha256": "f09823c4507538cab3e38f0add127f00aa79bcb83f874089c47deb4a11c380ba"
+        }
+      ]
+    }
+  },
+  "checked_at": "2026-12-04T00:34:41-05:00"
+}

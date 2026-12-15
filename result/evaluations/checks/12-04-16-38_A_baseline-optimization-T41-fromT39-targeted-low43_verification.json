@@ -1,0 +1,462 @@
+{
+  "task": "T41",
+  "run_id": "12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43",
+  "source_run": "12-04-11-14_C_sft-grpo-T38-fromT36-targeted",
+  "seed": 43,
+  "change": "targeted-low43",
+  "learning_rate": 1e-05,
+  "validation": {
+    "all": {
+      "rows": 300,
+      "correct": 278,
+      "accuracy": 0.9266666666666666,
+      "invalid": 0,
+      "valid_wrong": 22,
+      "wrong_42": 0
+    },
+    "easy": {
+      "rows": 100,
+      "correct": 99,
+      "accuracy": 0.99,
+      "invalid": 0,
+      "valid_wrong": 1,
+      "wrong_42": 0
+    },
+    "medium": {
+      "rows": 100,
+      "correct": 98,
+      "accuracy": 0.98,
+      "invalid": 0,
+      "valid_wrong": 2,
+      "wrong_42": 0
+    },
+    "hard": {
+      "rows": 100,
+      "correct": 81,
+      "accuracy": 0.81,
+      "invalid": 0,
+      "valid_wrong": 19,
+      "wrong_42": 0
+    },
+    "templates": {
+      "DD + DD": {
+        "rows": 50,
+        "correct": 49,
+        "accuracy": 0.98,
+        "invalid": 0,
+        "valid_wrong": 1,
+        "wrong_42": 0
+      },
+      "DD - DD": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD * D": {
+        "rows": 50,
+        "correct": 48,
+        "accuracy": 0.96,
+        "invalid": 0,
+        "valid_wrong": 2,
+        "wrong_42": 0
+      },
+      "DD + D * D": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "(DD - DD) * D": {
+        "rows": 50,
+        "correct": 49,
+        "accuracy": 0.98,
+        "invalid": 0,
+        "valid_wrong": 1,
+        "wrong_42": 0
+      },
+      "DD * DD - DD": {
+        "rows": 50,
+        "correct": 32,
+        "accuracy": 0.64,
+        "invalid": 0,
+        "valid_wrong": 18,
+        "wrong_42": 0
+      }
+    }
+  },
+  "by_holdout_checkpoint": {
+    "step-0025": [
+      277,
+      31
+    ],
+    "step-0050": [
+      275,
+      29
+    ],
+    "step-0075": [
+      277,
+      30
+    ],
+    "step-0100": [
+      274,
+      26
+    ],
+    "step-0125": [
+      279,
+      31
+    ],
+    "step-0150": [
+      277,
+      29
+    ],
+    "step-0175": [
+      276,
+      29
+    ],
+    "step-0200": [
+      277,
+      30
+    ],
+    "step-0225": [
+      278,
+      31
+    ],
+    "step-0250": [
+      278,
+      31
+    ],
+    "step-0275": [
+      276,
+      29
+    ],
+    "step-0300": [
+      278,
+      30
+    ],
+    "step-0325": [
+      278,
+      30
+    ],
+    "step-0350": [
+      278,
+      30
+    ],
+    "step-0374": [
+      278,
+      31
+    ]
+  },
+  "selected": {
+    "stage": "grpo",
+    "checkpoint": "step-0125",
+    "path": "/content/drive/MyDrive/DL_Project2/result/checkpoints/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0125",
+    "all": 0.93,
+    "easy": 1.0,
+    "medium": 0.99,
+    "hard": 0.8,
+    "correct": 279,
+    "invalid": 0
+  },
+  "grpo_seconds": 1668.983545064999,
+  "checks": {
+    "hash_verified_history_completed_from_companion_json": [],
+    "sha_verified_payloads": 70,
+    "groups": 2992,
+    "draws": 23936,
+    "holdout_overlap": 0,
+    "matches_reference_prompt_order": true,
+    "matches_saved_sft_initialization": true,
+    "paired_against_12-04-11-14_C_sft-grpo-T38-fromT36-targeted": {
+      "corrected": 3,
+      "newly_missed": 6,
+      "mcnemar_p_value": 0.5078125
+    }
+  },
+  "nonweight_sha256": {
+    "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/A_baseline-optimization-T41-fromT39.ipynb": [
+      296569,
+      "93a97d08c50377519f9f8c9223e8f587254f0d6247989e679b842260e078c60a"
+    ],
+    "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/baseline.py": [
+      5573,
+      "a2c29325d8790dc055e6b4c9f8eba487816b46cc3073794dec1ffdea1bcc1284"
+    ],
+    "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/commands.jsonl": [
+      11285,
+      "03ec6e8489eb2defd1d4c75b97298242d7255837fe702f9919b7fde3f8daa555"
+    ],
+    "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/group_model.py": [
+      34332,
+      "bdaaf7834b8f9771fb01e0d38c16dcb9cc79c8af8706b11dd24c719276f69239"
+    ],
+    "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/group_recipes.py": [
+      36821,
+      "65b95bee93c869cd68b17bba478fc50c21a35833d70987c245088c14d6836d5d"
+    ],
+    "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/group_workflow.py": [
+      69318,
+      "3859a92eacb66c0375db7433625e5129ff4e9097af8542751cfe656a236575e7"
+    ],
+    "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/holdout.json": [
+      5456,
+      "67d05bb936721d931bf1ccd5833d38904e742191253a83956c530a28f8f2fa0d"
+    ],
+    "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/partial_product_traces.py": [
+      9706,
+      "aeb0857081d025588c5def9e048672ec5aac7647f4f1ff9f39a5084b4a13767e"
+    ],
+    "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/pool-outside-holdout.json": [
+      24003,
+      "92bbf4ee9c7d9d25244faaa66736b13ef5ae4ca75ed1d79d22101e744e4ad791"
+    ],
+    "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/requirements.txt": [
+      80,
+      "20d0643050fe6ed5b33c2bd7cc4187245ab1df8c3c05faacbac313843bd73df9"
+    ],
+    "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/reward.py": [
+      1425,
+      "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db"
+    ],
+    "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/run.json": [
+      6206,
+      "a4b5df35d9ba2a5ffb70ba42930b1826e90fce26bc62dee93d32e81366bc435c"
+    ],
+    "logs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/console.log": [
+      203009,
+      "e219fb5e3bf5599a2ce1a5623c13fe59f537f978744741be429f6eec02e5cd15"
+    ],
+    "logs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/groups.jsonl": [
+      3975062,
+      "37e09a89d0fd5f29bce07ec3f928a6aca3dca175e27c0d1c9aa05c5190ec0ae5"
+    ],
+    "logs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/history.json": [
+      64531,
+      "b9c8ca9040456cd98b7d88399fd189459d224f43428f286370d7d832a52d0c80"
+    ],
+    "logs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/history.jsonl": [
+      56795,
+      "dde90e200d1c455ea9edf2e0132154b756d1a9cbee0419dc817fe5347e2cba8e"
+    ],
+    "logs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/stats.json": [
+      1027,
+      "df934fd5d618bc81164deeb63df975673dda684b3b86bc5ab8c4b5e4f7a301cb"
+    ],
+    "logs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/reward.png": [
+      85417,
+      "58a313634afafebc39e96e1b7a2d1c70cf5c329c9f074241a366d4fe1b13ea57"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0025/predictions.csv": [
+      4695,
+      "3cd598106bbf9330de14f91151c71d3aa43ded2dbc14798d84a9e72295ab84b6"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0025/predictions.jsonl": [
+      36260,
+      "e3c962bf7a54a3a335b2763293c1d3f32a70ff5aeac0cd8a874731de9f7ef1db"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0025/predictions.metrics.json": [
+      1491,
+      "f7509f008cf5eb550408038df7c498cfba0b25c02edca90ca2d13eec1a17b393"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0050/predictions.csv": [
+      4695,
+      "62b439eade87c37cf46be2a640c2b4bdf2af1c98534e62ce9ac9cc81252a0650"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0050/predictions.jsonl": [
+      36260,
+      "5940aa452eb7905e91238410dba99efb776941b15681307d1035f6ec46392917"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0050/predictions.metrics.json": [
+      1492,
+      "6f74024feeb39f8e461c07a1bc31c097c2452cb5270ebcbe2654ea181ae8c096"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0075/predictions.csv": [
+      4695,
+      "eb9d82810c46e6be9c7597d3ae5f08551c3e5eebb3fa19609378d7e864fc3064"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0075/predictions.jsonl": [
+      36260,
+      "1751d14aec6f4371c1b0e78d9eaccfca2b822cdefb90c412da14670ebe62bd03"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0075/predictions.metrics.json": [
+      1491,
+      "8738dda649bf206e2824530d22f71f362678bd52867a5e3859c7359159da7816"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0100/predictions.csv": [
+      4694,
+      "d0d57f69cbacb54f340a4bcf6289ebb31ec2d5e653dfe49c4069e3483f3877e9"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0100/predictions.jsonl": [
+      36255,
+      "f494c827586595302b2f0e26d7adf42ad012bad93ccee8d397b6669b664b342f"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0100/predictions.metrics.json": [
+      1491,
+      "1badb75d9e22d1d29a4bebe07449c9410fecc81132f7f01d41263ccc311a14b0"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0125/predictions.csv": [
+      4695,
+      "849fb1cb6d3345e54744acf8ef198e01ca8e53668706d54f5ee2ae9986d45fe4"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0125/predictions.jsonl": [
+      36260,
+      "3d1caf3cd35c3e2c83b3e342531e6fbd6ccf90d89cece224fe5a3cfa5fc8ef07"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0125/predictions.metrics.json": [
+      1476,
+      "a0da88564900e2feea6282d4ac56401bcaa573a8bf04a5f71f3efd0e8b1a513a"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0150/predictions.csv": [
+      4695,
+      "e2d1113c33989ca951949fe0184df9f2e8614a249a4ef1ad5697b2d63b305274"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0150/predictions.jsonl": [
+      36260,
+      "f74dd38f8c59a74eae307aa5d1ab9c71376ee01407d576f28c8506c939fcdb56"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0150/predictions.metrics.json": [
+      1491,
+      "9c3056ffcda4e2ea49555147dbfd62bbcab269cad6f2aff5ff9323b0bc17e162"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0175/predictions.csv": [
+      4695,
+      "919bd2abe6383c6acf8c71e1a52a559edeccd3d0f81f737621af07075c55ab41"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0175/predictions.jsonl": [
+      36260,
+      "fc965f8f0b88cd8b13b65e49d85073f4cb86fe19b41a4fa3cccf524b0216c08d"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0175/predictions.metrics.json": [
+      1478,
+      "1fb35a98bdf832381c5b3615e1b647487cc133064dba47d1d368b5f8b147efae"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0200/predictions.csv": [
+      4695,
+      "60a66f8e3a142021ab345ffa27ba59256dd03a54e7cbff10d07a3c57f56f346f"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0200/predictions.jsonl": [
+      36260,
+      "74fb3930b450a11b14915695b353b6e6789b635537f4b3e68265f49d8c3a3ca0"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0200/predictions.metrics.json": [
+      1491,
+      "8738dda649bf206e2824530d22f71f362678bd52867a5e3859c7359159da7816"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0225/predictions.csv": [
+      4695,
+      "2f17b1eae0c9dfaa13e6f0efce7ebc362910211ecd715bb1c0867d5c0fc47226"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0225/predictions.jsonl": [
+      36260,
+      "1e93ff16105484d2b0c3c891b7d0ea0bb92d3c69a79fb55e7c20c924c613dcb9"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0225/predictions.metrics.json": [
+      1491,
+      "4d4d6df0011ff45edbdaa8cba66ef6432477602f4cfcb7e459338e2094de1dff"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0250/predictions.csv": [
+      4695,
+      "37d2cbc1f11f463fc87b1f442e3f9faf18a75e80887016b643d48eb5196b4a6d"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0250/predictions.jsonl": [
+      36260,
+      "478e0a5540cb25e3c937562bc351300b0e7628660e905a9e1111321ee92ec69e"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0250/predictions.metrics.json": [
+      1491,
+      "4d4d6df0011ff45edbdaa8cba66ef6432477602f4cfcb7e459338e2094de1dff"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0275/predictions.csv": [
+      4695,
+      "e1340bb372eae79cb4c6ec2cd57fa84761603c698cc04f2c34abeeb66f4f5f98"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0275/predictions.jsonl": [
+      36260,
+      "ae5039493fccb9d66da6695e3363b0450017a977e2e8fe393d2851247c9207ac"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0275/predictions.metrics.json": [
+      1478,
+      "1fb35a98bdf832381c5b3615e1b647487cc133064dba47d1d368b5f8b147efae"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0300/predictions.csv": [
+      4695,
+      "218d08b3adaa6d15d1b6cb611f6c2b787ab02b93b92731ba3f7061e1fad10cc1"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0300/predictions.jsonl": [
+      36260,
+      "a9c9b59abd3196dddba7ea94366d5c28201813eafecfdb2c4a5a0b7ba37db533"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0300/predictions.metrics.json": [
+      1490,
+      "16c3e5552d9eea6fdbea89cd602059b721c6dfca6e9f9f085ad9db869510a96f"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0325/predictions.csv": [
+      4695,
+      "e57c0e11fced7a94e1692d1fd10beb979667f2918ee1036ae68df21228138be3"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0325/predictions.jsonl": [
+      36260,
+      "f573ea5bf3f09f97984fe3195a2170f87805d26b6726703622070bf260c7e44b"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0325/predictions.metrics.json": [
+      1490,
+      "16c3e5552d9eea6fdbea89cd602059b721c6dfca6e9f9f085ad9db869510a96f"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0350/predictions.csv": [
+      4695,
+      "1ee977714ab89b1913ac28af7a5a09565dfeb7df2b894216894be78d94a50318"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0350/predictions.jsonl": [
+      36260,
+      "71a36fe6231c63de110e6fa8f9cd295784d580b5db84ac690d45b1fd0c4e1735"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0350/predictions.metrics.json": [
+      1490,
+      "16c3e5552d9eea6fdbea89cd602059b721c6dfca6e9f9f085ad9db869510a96f"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0374/predictions.csv": [
+      4695,
+      "0ebc3e333316c6cd06381072ca62d41e5043ff7d203eddae556123aa74e024ef"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0374/predictions.jsonl": [
+      36260,
+      "577e3f66f5362e388056caade57cf32f407b0cdb618b37ae57a6f9d6fa1b7945"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0374/predictions.metrics.json": [
+      1491,
+      "4d4d6df0011ff45edbdaa8cba66ef6432477602f4cfcb7e459338e2094de1dff"
+    ],
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/selection.json": [
+      5673,
+      "86ec69e764d6da61054a80a42f175a8d228e45a886684cc7ec11f15e1e7ba6fa"
+    ],
+    "evaluations/validation/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/controls/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/training-effect.json": [
+      674,
+      "43782d4d3e1ea897927da0f02d14e7c70aa561fe4b5aa08edd595e0523ae4bcc"
+    ],
+    "evaluations/validation/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/predictions.csv": [
+      6213,
+      "be5b1efa9a83ec435344930a694a114f4946eb9a96a355359471d717eed2c729"
+    ],
+    "evaluations/validation/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/predictions.errors.json": [
+      7404,
+      "6a2ac7d6dd4bfe86d3228903191e730922b76c0f45bef3d642ca3fae069f87e8"
+    ],
+    "evaluations/validation/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/predictions.errors.jsonl": [
+      5453,
+      "74a92aab5477134191a8810b9c6d068b32d367f192d36f833d7bb0706036c31b"
+    ],
+    "evaluations/validation/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/predictions.jsonl": [
+      37823,
+      "8b077f56efb9bb7f56df725496669a0cb7e2a26e98a8255894d185c43c1bd60e"
+    ],
+    "evaluations/validation/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/predictions.metrics.json": [
+      1492,
+      "ab7205fba98025825b287050a876d33fc095d4bcb01dc1f1104c54894d223899"
+    ]
+  }
+}

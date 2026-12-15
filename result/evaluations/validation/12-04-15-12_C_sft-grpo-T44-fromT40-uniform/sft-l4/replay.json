@@ -1,0 +1,37 @@
+{
+  "run_id": "12-04-15-12_C_sft-grpo-T44-fromT40-uniform",
+  "training_hardware": "Apple M4 Pro (MPS)",
+  "inference_gpu": "NVIDIA L4",
+  "score": 296,
+  "rows": 300,
+  "invalid": 0,
+  "mps_validation": 299,
+  "paired": {
+    "corrected": 0,
+    "newly_missed": 3,
+    "corrected_ids": [],
+    "newly_missed_ids": [
+      "validation_0095",
+      "validation_0105",
+      "validation_0191"
+    ],
+    "mcnemar_p_value": 0.25
+  },
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "transformers": "4.52.4",
+  "peft": "0.15.2",
+  "bfloat16": true,
+  "batch_size": 8,
+  "max_new_tokens": 128,
+  "greedy": true,
+  "adapter_sha256": "36cba319c989cd56982db6c1b27d45c14117245517747f0487924ee463b34da3",
+  "script_sha256": "10d3ef8ee746ffce2c5208c76706feda2b3453ef123e8820fae69a095ce8cc3c",
+  "output_sha256": {
+    "predictions.csv": "d72bac85e7394e50a230b0e889410cea13161b081e442dcc6176ddb3795964b7",
+    "predictions.jsonl": "94a1169bdfe74f0767c167375d0bc705ee86bb49238b697ab6fdda04c03fcdd1",
+    "metrics.json": "d02a603d54ea15970f036dbdc26451cd50ded8b860fc38213c33ec09822e253b"
+  },
+  "time_seconds": 139.72583322699938,
+  "finished": "2026-12-04T17:34:07.053357-05:00"
+}

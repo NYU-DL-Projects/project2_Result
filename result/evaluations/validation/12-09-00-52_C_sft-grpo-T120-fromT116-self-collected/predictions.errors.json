@@ -1,0 +1,40 @@
+{
+  "split": "validation",
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-09-00-52_C_sft-grpo-T120-fromT116-self-collected/predictions.csv",
+  "total": 300,
+  "errors": 2,
+  "by_template": {
+    "DD + DD": 0,
+    "DD - DD": 0,
+    "DD * D": 0,
+    "DD + D * D": 0,
+    "(DD - DD) * D": 0,
+    "DD * DD - DD": 2
+  },
+  "examples": [
+    {
+      "id": "validation_0068",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "27 * 56 - 19",
+      "gold": 1493,
+      "prediction": 1503,
+      "invalid": false,
+      "tokens": 91,
+      "finished": true,
+      "completion": "27 * 50 = 1350\n27 * 6 = 162\n1350 + 162 = 1512\n1512 - 100 = 1412\n100 - 19 = 81\n1412 + 81 = 1503\nFINAL: 1503"
+    },
+    {
+      "id": "validation_0160",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "19 * 31 - 69",
+      "gold": 520,
+      "prediction": 510,
+      "invalid": false,
+      "tokens": 81,
+      "finished": true,
+      "completion": "19 * 30 = 570\n19 * 1 = 19\n570 + 19 = 589\n589 - 100 = 489\n100 - 69 = 31\n489 + 31 = 510\nFINAL: 510"
+    }
+  ]
+}

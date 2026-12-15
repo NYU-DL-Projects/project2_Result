@@ -1,0 +1,85 @@
+{
+  "task": "T57",
+  "run_id": "12-05-18-26_D_grpo-reward-sampling-T57-fromT56-product",
+  "verified_at": "2026-12-05T18:41:56.176292-05:00",
+  "gpu": "NVIDIA L4",
+  "parent": "12-05-17-30_C_sft-grpo-T56-fromT48-equations",
+  "checkpoint": "step-0100",
+  "source_sha256": "7bed763c9bb06d2cdbbf7daa5986933be02c5c331636ab20e2757980fcbe227f",
+  "trainable_parameters": 549888,
+  "schedule_sha256": "7bb93e14305fd7cc38169cbda31e341d27dbd8e6dedf2d1c9ed8b0990dac07de",
+  "budget_per_arm": {
+    "updates": 75,
+    "groups": 600,
+    "draws": 4800
+  },
+  "first_batch_summary_match": true,
+  "train_seconds": {
+    "control": 357.696971157,
+    "weighted": 358.66377317800016
+  },
+  "groups": {
+    "control": {
+      "groups": 600,
+      "hard_groups": 300,
+      "hard_mixed": 84,
+      "hard_marked": 2394,
+      "hard_draws": 2400
+    },
+    "weighted": {
+      "groups": 600,
+      "hard_groups": 300,
+      "hard_mixed": 91,
+      "hard_marked": 2395,
+      "hard_draws": 2400
+    }
+  },
+  "scores": {
+    "holdout": {
+      "control": {
+        "correct": 279,
+        "hard": 29,
+        "strict": 252,
+        "capped": 0
+      },
+      "weighted": {
+        "correct": 279,
+        "hard": 29,
+        "strict": 252,
+        "capped": 0
+      }
+    }
+  },
+  "selected": null,
+  "paired": {
+    "holdout": {
+      "control_vs_parent": {
+        "corrected": 3,
+        "lost": 1
+      },
+      "weighted_vs_parent": {
+        "corrected": 5,
+        "lost": 3
+      },
+      "weighted_vs_control": {
+        "corrected": 2,
+        "lost": 2
+      }
+    }
+  },
+  "artifacts_sha256": {
+    "configs/12-05-18-26_D_grpo-reward-sampling-T57-fromT56-product/run.json": "859120fb9a04dbf5e4f33512aefa807de1d9cbc10ad6bb22fff6f7213f9db85a",
+    "configs/12-05-18-26_D_grpo-reward-sampling-T57-fromT56-product/schedule.json": "7bb93e14305fd7cc38169cbda31e341d27dbd8e6dedf2d1c9ed8b0990dac07de",
+    "evaluations/holdout/12-05-18-26_D_grpo-reward-sampling-T57-fromT56-product/control/metrics.json": "13c570ec1ac0161999470e907d7fcaeca270662740df2715aa79fa1d5f4430f5",
+    "evaluations/holdout/12-05-18-26_D_grpo-reward-sampling-T57-fromT56-product/control/predictions.csv": "de186f463fc6c6a93005aea5be43b24964fbd866df05d781f6e9b94c48963e04",
+    "evaluations/holdout/12-05-18-26_D_grpo-reward-sampling-T57-fromT56-product/control/predictions.jsonl": "61dc575cd7f72ce41988a20c65a5be0478ce21007f3c52e59dee1581ffcd1a02",
+    "evaluations/holdout/12-05-18-26_D_grpo-reward-sampling-T57-fromT56-product/weighted/metrics.json": "13c570ec1ac0161999470e907d7fcaeca270662740df2715aa79fa1d5f4430f5",
+    "evaluations/holdout/12-05-18-26_D_grpo-reward-sampling-T57-fromT56-product/weighted/predictions.csv": "c84a18e31a154ef32d9da993ffbe738eff474296e4b8da7c9fc6954dfe930a81",
+    "evaluations/holdout/12-05-18-26_D_grpo-reward-sampling-T57-fromT56-product/weighted/predictions.jsonl": "daea34c05e8e1d9a7a7cf10abd8a7be28681b1dbd07c114a349c240e27aec104",
+    "logs/12-05-18-26_D_grpo-reward-sampling-T57-fromT56-product/control-groups.jsonl": "d0db63364faf695b4675cf1dfecfb80e408cc587af936e2edc7567ad84e4dd12",
+    "logs/12-05-18-26_D_grpo-reward-sampling-T57-fromT56-product/control-training.jsonl": "e657b7622fe93505cb07d5ba7f52f19506df8e2cce73a93e31d33ddf09e231e4",
+    "logs/12-05-18-26_D_grpo-reward-sampling-T57-fromT56-product/weighted-groups.jsonl": "d77387b93a71674b82834fab6c220827a8156ff3994920c11a8bc576bb403fc8",
+    "logs/12-05-18-26_D_grpo-reward-sampling-T57-fromT56-product/weighted-training.jsonl": "2daa7cc75e6da5f1e3f4527578cb6f3edf70ddb902efeeadfe868a05a8c34f4c"
+  },
+  "worker_sha256": "1d38e016b5fcfbca25925e32d9aa4224efe330426b13509b74706d46083c8c15"
+}

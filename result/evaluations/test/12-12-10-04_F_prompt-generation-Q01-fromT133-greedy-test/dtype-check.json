@@ -1,0 +1,22 @@
+{
+  "reference": "bf16",
+  "fp16_degrades": false,
+  "inference_dtype_without_bf16": "fp16",
+  "validation": {
+    "bf16": {
+      "accuracy": 0.9966666666666667,
+      "correct": 299,
+      "invalid": 0
+    },
+    "fp16": {
+      "accuracy": 1.0,
+      "correct": 300,
+      "invalid": 0
+    }
+  },
+  "fp16_versus_reference": {
+    "corrected": 1,
+    "newly_missed": 0,
+    "mcnemar_p_value": 1.0
+  }
+}

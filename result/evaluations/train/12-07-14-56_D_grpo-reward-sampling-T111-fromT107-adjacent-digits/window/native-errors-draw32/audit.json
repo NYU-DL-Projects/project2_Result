@@ -1,0 +1,36 @@
+{
+  "run": "12-07-14-56_D_grpo-reward-sampling-T111-fromT107-adjacent-digits",
+  "arm": "window",
+  "actors": [
+    [
+      "12-07-13-56_D_grpo-reward-sampling-T109-fromT107-protect-decisions",
+      "protected"
+    ],
+    [
+      "12-07-14-56_D_grpo-reward-sampling-T111-fromT107-adjacent-digits",
+      "window"
+    ]
+  ],
+  "questions": [
+    "13 * 21 - 74",
+    "30 * 96 - 79",
+    "31 * 70 - 74",
+    "36 * 53 - 69"
+  ],
+  "union_size": 11,
+  "limit": 4,
+  "gpu": "NVIDIA L4",
+  "draws": 32,
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "hashes": {
+    "adapter_config.json": "e72d829441a1a65c421283fce31eb7ec06d90005f4eb7193fb2728bc7934ea36",
+    "adapter_model.safetensors": "889bb26238b854be1d48f4fadd6294f34c636947a32e5b055d71f0085678ce8a"
+  },
+  "sha256": "47749d9fc8ece32a56794d3fbdf68f2b41155eb15e9779db3303b69f9f0485e2",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": 0,
+  "repetition_penalty": 1.1,
+  "max_new_tokens": 128,
+  "seconds": 16.375362930994015
+}

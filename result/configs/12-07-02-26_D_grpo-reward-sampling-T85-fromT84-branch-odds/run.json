@@ -1,0 +1,70 @@
+{
+  "run_id": "12-07-02-26_D_grpo-reward-sampling-T85-fromT84-branch-odds",
+  "parent": "12-07-02-09_D_grpo-reward-sampling-T84-fromT83-first-branch",
+  "source": "soft-control/step-0030",
+  "source_hashes": {
+    "adapter_config.json": "49f372d442df3068f49813d1560125e4996e00b72bed52cc3cdec4c6a9c79d4d",
+    "adapter_model.safetensors": "585807a174d05fead2bcb4d0f710744b9bea5871621f93268a020083465e29fa"
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "parent_training_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "question_seed": 8501,
+  "train_seed": 211,
+  "counts": {
+    "DD + DD": 12,
+    "DD - DD": 12,
+    "DD * D": 12,
+    "DD + D * D": 12,
+    "(DD - DD) * D": 12,
+    "DD * DD - DD": 60
+  },
+  "arms": [
+    "odds-control",
+    "split-credit"
+  ],
+  "steps": 30,
+  "group_size": 8,
+  "temperature": 1,
+  "beta": 0,
+  "learning_rate": 1e-05,
+  "max_prompt_length": 512,
+  "longest_prompt": 269,
+  "max_new_tokens": 128,
+  "train_guidance": "On multiply–subtract prompts with a nonzero ones digit in the second factor, when the model writes a first product up to one multiplier digit, divide the zero token's log odds by eight and add 2.5. Apply the same transformation to the following equals delimiter and space. Preserve every alternative.",
+  "decoding": "unconstrained single-pass greedy",
+  "protocol": "Both arms share the same sampling distribution at initialization and the same prompts, questions, update budget and source checkpoint. Record guidance activations and native and guided token probabilities. Only the second arm awards additional source-digit and written-layout credit for a first tens equation or a pair of partial-product equations. Both retain 1.40 for a correct linked split. Greedy decoding is unconstrained. If either endpoint exceeds the earlier GRPO development high of 282/300, confirm the higher-scoring endpoint once on official validation. Break ties by multiply–subtract accuracy, then choose the control.",
+  "fit": {},
+  "metrics": {},
+  "target": {},
+  "stage": "screened-out",
+  "updated_at": "2026-12-07T07:27:21.342054+00:00",
+  "reward_screen": {
+    "groups": 16,
+    "draws": 128,
+    "changed_draws": 53,
+    "changed_preference_groups": 5,
+    "meaningful_groups": 3,
+    "exact_priority_violations": 0,
+    "seed": 8513,
+    "branch_sampling": {
+      "zero": {
+        "events": 127,
+        "sum_native_probability": 3.5497228678682546e-07,
+        "sum_sampling_probability": 63.25311267375946
+      },
+      "equals": {
+        "events": 62,
+        "sum_native_probability": 12.683650769293308,
+        "sum_sampling_probability": 56.44396781921387
+      },
+      "space": {
+        "events": 57,
+        "sum_native_probability": 56.99986159801483,
+        "sum_sampling_probability": 56.14193922281265
+      }
+    },
+    "passed": false
+  }
+}

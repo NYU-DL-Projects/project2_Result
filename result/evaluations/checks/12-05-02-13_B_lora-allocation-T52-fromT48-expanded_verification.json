@@ -1,0 +1,241 @@
+{
+  "run_id": "12-05-02-13_B_lora-allocation-T52-fromT48-expanded",
+  "verified_at": "2026-12-05T07:39:01.374516+00:00",
+  "source_run": "12-04-23-31_C_sft-grpo-T48-fromT35-chain",
+  "source_checkpoint": "structure/step-0150",
+  "source_hashes": {
+    "adapter_config.json": "52fcb6f0ebee4e3074d6c47375eec540d4e3342391bf5be6136c3222a8020f93",
+    "adapter_model.safetensors": "78db1fc5b09926734375dcf9d23244ee92209da14414620843360730fede8723"
+  },
+  "gpu": "NVIDIA L4",
+  "trainable_parameters": 964608,
+  "training_ids": 1500,
+  "holdout_ids_disjoint": true,
+  "training_schedule_verified": true,
+  "prompt": "Calculate {expression}. Use standard order of operations. Write one operation per line, with no other text. To multiply two two-digit numbers, split the second number into tens and ones, multiply by each part, then add the partial products. The last line must be FINAL: followed by the integer answer.",
+  "training": {
+    "step": 225,
+    "train_runtime": 1107.075,
+    "train_samples_per_second": 13.007,
+    "train_steps_per_second": 0.203,
+    "total_flos": 0.0,
+    "train_loss": 0.003287342386320233,
+    "epoch": 1.2032085561497325
+  },
+  "groups": {
+    "groups": 1800,
+    "draws": 14400,
+    "unique_questions": 1150,
+    "correct_draws": 11760,
+    "invalid_draws": 25,
+    "mixed_final_groups": 256,
+    "format_counts": {
+      "1": 4136,
+      "3": 6119,
+      "2": 4120,
+      "0": 25
+    },
+    "four_line_correct": 0
+  },
+  "multiply_subtract_groups": {
+    "groups": 900,
+    "draws": 7200,
+    "unique_questions": 250,
+    "correct_draws": 4635,
+    "invalid_draws": 8,
+    "mixed_final_groups": 237,
+    "format_counts": {
+      "1": 2483,
+      "0": 8,
+      "3": 4701,
+      "2": 8
+    },
+    "four_line_correct": 0
+  },
+  "holdout_candidates": {
+    "75": {
+      "total": 277,
+      "multiply_subtract": 28
+    },
+    "150": {
+      "total": 276,
+      "multiply_subtract": 27
+    },
+    "225": {
+      "total": 279,
+      "multiply_subtract": 30
+    }
+  },
+  "selected_step": 225,
+  "initialization": {
+    "expanded_mlp": 72,
+    "unchanged_attention": 96,
+    "extra_columns_zero": true,
+    "parent_scaling_preserved": true,
+    "trainable": 964608,
+    "probe_ids": [
+      "train_0003",
+      "train_0002",
+      "train_0011",
+      "train_0001",
+      "train_0015",
+      "train_0000"
+    ],
+    "max_next_logit_difference": 0.625,
+    "greedy_next_token_agreement": 6
+  },
+  "holdout_gate": {
+    "overall": 281,
+    "multiply_subtract": 32
+  },
+  "holdout": {
+    "metrics": {
+      "all": {
+        "rows": 300,
+        "correct": 279,
+        "accuracy": 0.93,
+        "invalid": 0,
+        "valid_wrong": 21,
+        "wrong_42": 0
+      },
+      "easy": {
+        "rows": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "medium": {
+        "rows": 100,
+        "correct": 99,
+        "accuracy": 0.99,
+        "invalid": 0,
+        "valid_wrong": 1,
+        "wrong_42": 0
+      },
+      "hard": {
+        "rows": 100,
+        "correct": 80,
+        "accuracy": 0.8,
+        "invalid": 0,
+        "valid_wrong": 20,
+        "wrong_42": 0
+      },
+      "templates": {
+        "DD + DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD - DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * D": {
+          "rows": 50,
+          "correct": 49,
+          "accuracy": 0.98,
+          "invalid": 0,
+          "valid_wrong": 1,
+          "wrong_42": 0
+        },
+        "DD + D * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "(DD - DD) * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * DD - DD": {
+          "rows": 50,
+          "correct": 30,
+          "accuracy": 0.6,
+          "invalid": 0,
+          "valid_wrong": 20,
+          "wrong_42": 0
+        }
+      }
+    },
+    "paired_T50": {
+      "corrected": 4,
+      "newly_missed": 3,
+      "corrected_ids": [
+        "train_0313",
+        "train_0828",
+        "train_1261",
+        "train_1283"
+      ],
+      "newly_missed_ids": [
+        "train_0582",
+        "train_1139",
+        "train_1342"
+      ],
+      "delta_percentage_points": 0.3333333333333333,
+      "mcnemar_p_value": 1.0
+    },
+    "paired": {
+      "corrected": 6,
+      "newly_missed": 2,
+      "corrected_ids": [
+        "train_0313",
+        "train_0828",
+        "train_0974",
+        "train_1261",
+        "train_1283",
+        "train_1458"
+      ],
+      "newly_missed_ids": [
+        "train_1139",
+        "train_1708"
+      ],
+      "delta_percentage_points": 1.3333333333333333,
+      "mcnemar_p_value": 0.2890625
+    },
+    "format": {
+      "multiply_subtract_formats": {
+        "3": 50
+      },
+      "hard_unfinished": 0
+    },
+    "parent_format": {
+      "multiply_subtract_formats": {
+        "1": 50
+      },
+      "hard_unfinished": 0
+    }
+  },
+  "artifact_sha256": {
+    "configs/12-05-02-13_B_lora-allocation-T52-fromT48-expanded/initialization_failure.json": "9a33d431a167717f415b6a35a2d52c5e4f943fae3d0a61e77ee40f3abccb1f39",
+    "configs/12-05-02-13_B_lora-allocation-T52-fromT48-expanded/run.json": "15affe41900643f91d31a88a51c5e54c8d6e482f72df6bbe7ec225eba1270eb6",
+    "configs/12-05-02-13_B_lora-allocation-T52-fromT48-expanded/schedule.json": "91555f98431a59e6532598635f6ecfbd361b1ed6e5e33480a95f13f8d1359e0a",
+    "configs/12-05-02-13_B_lora-allocation-T52-fromT48-expanded/training_ids.json": "92bbf4ee9c7d9d25244faaa66736b13ef5ae4ca75ed1d79d22101e744e4ad791",
+    "evaluations/holdout/12-05-02-13_B_lora-allocation-T52-fromT48-expanded/step-0075/metrics.json": "89ee4a420806d73f432712bf2e706e069ebfdb393cf359b5fdbf2ee0a861577e",
+    "evaluations/holdout/12-05-02-13_B_lora-allocation-T52-fromT48-expanded/step-0075/predictions.csv": "e1a8ac75b94ef55596c0281efdc88fda308b21802305e778c9ef0ee8b670bc34",
+    "evaluations/holdout/12-05-02-13_B_lora-allocation-T52-fromT48-expanded/step-0075/predictions.jsonl": "7c2d3fab0f9d856a62f96ec7ae3f0eae3e6d2937364a60e819319598a0b9b756",
+    "evaluations/holdout/12-05-02-13_B_lora-allocation-T52-fromT48-expanded/step-0150/metrics.json": "6be9ab56f046a3ad4edc44dc611f3c3990d63f01c7703cf76d214c03ea0d9ff9",
+    "evaluations/holdout/12-05-02-13_B_lora-allocation-T52-fromT48-expanded/step-0150/predictions.csv": "54b5455e74fb5ba0d3b96d3c395f4bc335f098c086d90075dca4b47512879e2c",
+    "evaluations/holdout/12-05-02-13_B_lora-allocation-T52-fromT48-expanded/step-0150/predictions.jsonl": "77525b187a183d1ad10a9ce916e790fd64fd4e09982fa4800a8249e6df06c7ea",
+    "evaluations/holdout/12-05-02-13_B_lora-allocation-T52-fromT48-expanded/step-0225/metrics.json": "3c3c752c5df10753447ff0abd12445c8c135b5241ca95a7c49c1ddd0de4a7b4f",
+    "evaluations/holdout/12-05-02-13_B_lora-allocation-T52-fromT48-expanded/step-0225/predictions.csv": "87838d9908302a4670e1b42d15e372fce98a51f72ce95607227e0a7570411671",
+    "evaluations/holdout/12-05-02-13_B_lora-allocation-T52-fromT48-expanded/step-0225/predictions.jsonl": "479d8a78786b2f998cc8240d796de863fec5003bc2d59378d29e728b4d790d51",
+    "logs/12-05-02-13_B_lora-allocation-T52-fromT48-expanded/groups.json": "35c7aa57ab86f35e2b419ef548720f7e50d7bed22e48d4268a340b6b7ab829db",
+    "logs/12-05-02-13_B_lora-allocation-T52-fromT48-expanded/history.jsonl": "a18f8a02705bf0f49fe92aee7e19afaefddf604dbdbe677b8230824005768360"
+  }
+}

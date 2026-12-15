@@ -1,0 +1,582 @@
+{
+  "T111/first": {
+    "first_error": {
+      "malformed final or trace": 1,
+      "subtraction": 8,
+      "split operands": 1
+    },
+    "examples": [
+      {
+        "expression": "15 * 66 - 81",
+        "prediction": -999999,
+        "label": 909,
+        "stage": "malformed final or trace"
+      },
+      {
+        "expression": "30 * 96 - 79",
+        "prediction": 2701,
+        "label": 2801,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "36 * 53 - 69",
+        "prediction": 1849,
+        "label": 1839,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "26 * 47 - 30",
+        "prediction": 1292,
+        "label": 1192,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "52 * 59 - 93",
+        "prediction": 3075,
+        "label": 2975,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "28 * 51 - 31",
+        "prediction": 1407,
+        "label": 1397,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "35 * 58 - 41",
+        "prediction": 2089,
+        "label": 1989,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "38 * 54 - 32",
+        "prediction": 2016,
+        "label": 2020,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "31 * 70 - 74",
+        "prediction": 2313,
+        "label": 2096,
+        "stage": "split operands"
+      },
+      {
+        "expression": "13 * 21 - 74",
+        "prediction": 209,
+        "label": 199,
+        "stage": "subtraction"
+      }
+    ]
+  },
+  "T111/window": {
+    "first_error": {
+      "malformed final or trace": 1,
+      "subtraction": 5,
+      "split operands": 1
+    },
+    "examples": [
+      {
+        "expression": "15 * 66 - 81",
+        "prediction": -999999,
+        "label": 909,
+        "stage": "malformed final or trace"
+      },
+      {
+        "expression": "30 * 96 - 79",
+        "prediction": 2701,
+        "label": 2801,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "36 * 53 - 69",
+        "prediction": 1849,
+        "label": 1839,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "38 * 54 - 32",
+        "prediction": 2016,
+        "label": 2020,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "31 * 70 - 74",
+        "prediction": 2313,
+        "label": 2096,
+        "stage": "split operands"
+      },
+      {
+        "expression": "13 * 21 - 74",
+        "prediction": 209,
+        "label": 199,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "73 * 84 - 67",
+        "prediction": 5465,
+        "label": 6065,
+        "stage": "subtraction"
+      }
+    ]
+  },
+  "T112/ordinary": {
+    "first_error": {
+      "subtraction": 9,
+      "addition": 2
+    },
+    "examples": [
+      {
+        "expression": "30 * 96 - 79",
+        "prediction": 2701,
+        "label": 2801,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "36 * 53 - 69",
+        "prediction": 1849,
+        "label": 1839,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "52 * 59 - 93",
+        "prediction": 3075,
+        "label": 2975,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "28 * 51 - 31",
+        "prediction": 1407,
+        "label": 1397,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "16 * 69 - 52",
+        "prediction": 952,
+        "label": 1052,
+        "stage": "addition"
+      },
+      {
+        "expression": "35 * 58 - 41",
+        "prediction": 2089,
+        "label": 1989,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "38 * 54 - 32",
+        "prediction": 2016,
+        "label": 2020,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "16 * 69 - 87",
+        "prediction": 917,
+        "label": 1017,
+        "stage": "addition"
+      },
+      {
+        "expression": "13 * 21 - 74",
+        "prediction": 209,
+        "label": 199,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "73 * 84 - 67",
+        "prediction": 5465,
+        "label": 6065,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "18 * 36 - 18",
+        "prediction": 620,
+        "label": 630,
+        "stage": "subtraction"
+      }
+    ]
+  },
+  "T112/guard-kl": {
+    "first_error": {
+      "subtraction": 8
+    },
+    "examples": [
+      {
+        "expression": "30 * 96 - 79",
+        "prediction": 2701,
+        "label": 2801,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "36 * 53 - 69",
+        "prediction": 1849,
+        "label": 1839,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "26 * 47 - 30",
+        "prediction": 1292,
+        "label": 1192,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "52 * 59 - 93",
+        "prediction": 3075,
+        "label": 2975,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "28 * 51 - 31",
+        "prediction": 1407,
+        "label": 1397,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "35 * 58 - 41",
+        "prediction": 2089,
+        "label": 1989,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "13 * 21 - 74",
+        "prediction": 209,
+        "label": 199,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "73 * 84 - 67",
+        "prediction": 5465,
+        "label": 6065,
+        "stage": "subtraction"
+      }
+    ]
+  },
+  "T113/equal": {
+    "first_error": {
+      "malformed final or trace": 1,
+      "subtraction": 10,
+      "first partial product": 2,
+      "split operands": 1
+    },
+    "examples": [
+      {
+        "expression": "15 * 66 - 81",
+        "prediction": -999999,
+        "label": 909,
+        "stage": "malformed final or trace"
+      },
+      {
+        "expression": "30 * 96 - 79",
+        "prediction": 2701,
+        "label": 2801,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "36 * 53 - 69",
+        "prediction": 1849,
+        "label": 1839,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "34 * 60 - 28",
+        "prediction": 1912,
+        "label": 2012,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "13 * 80 - 75",
+        "prediction": 885,
+        "label": 965,
+        "stage": "first partial product"
+      },
+      {
+        "expression": "52 * 59 - 93",
+        "prediction": 3075,
+        "label": 2975,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "22 * 24 - 32",
+        "prediction": 506,
+        "label": 496,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "28 * 51 - 31",
+        "prediction": 1497,
+        "label": 1397,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "35 * 58 - 41",
+        "prediction": 2089,
+        "label": 1989,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "79 * 93 - 55",
+        "prediction": 7192,
+        "label": 7292,
+        "stage": "first partial product"
+      },
+      {
+        "expression": "31 * 70 - 74",
+        "prediction": 2313,
+        "label": 2096,
+        "stage": "split operands"
+      },
+      {
+        "expression": "13 * 21 - 74",
+        "prediction": 209,
+        "label": 199,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "73 * 84 - 67",
+        "prediction": 5465,
+        "label": 6065,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "41 * 57 - 43",
+        "prediction": 2394,
+        "label": 2294,
+        "stage": "subtraction"
+      }
+    ]
+  },
+  "T113/shared": {
+    "first_error": {
+      "subtraction": 12,
+      "first partial product": 2,
+      "split operands": 1
+    },
+    "examples": [
+      {
+        "expression": "30 * 96 - 79",
+        "prediction": 2701,
+        "label": 2801,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "36 * 53 - 69",
+        "prediction": 1849,
+        "label": 1839,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "34 * 60 - 28",
+        "prediction": 1912,
+        "label": 2012,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "52 * 59 - 93",
+        "prediction": 3075,
+        "label": 2975,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "34 * 96 - 70",
+        "prediction": 3294,
+        "label": 3194,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "22 * 24 - 32",
+        "prediction": 506,
+        "label": 496,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "28 * 51 - 31",
+        "prediction": 1497,
+        "label": 1397,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "35 * 58 - 41",
+        "prediction": 2089,
+        "label": 1989,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "79 * 93 - 55",
+        "prediction": 7192,
+        "label": 7292,
+        "stage": "first partial product"
+      },
+      {
+        "expression": "31 * 70 - 74",
+        "prediction": 2313,
+        "label": 2096,
+        "stage": "split operands"
+      },
+      {
+        "expression": "14 * 60 - 31",
+        "prediction": 689,
+        "label": 809,
+        "stage": "first partial product"
+      },
+      {
+        "expression": "69 * 99 - 29",
+        "prediction": 6792,
+        "label": 6802,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "13 * 21 - 74",
+        "prediction": 209,
+        "label": 199,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "73 * 84 - 67",
+        "prediction": 5465,
+        "label": 6065,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "41 * 57 - 43",
+        "prediction": 2394,
+        "label": 2294,
+        "stage": "subtraction"
+      }
+    ]
+  },
+  "T114/equal": {
+    "first_error": {
+      "malformed final or trace": 2,
+      "subtraction": 8,
+      "split operands": 1
+    },
+    "examples": [
+      {
+        "expression": "15 * 66 - 81",
+        "prediction": -999999,
+        "label": 909,
+        "stage": "malformed final or trace"
+      },
+      {
+        "expression": "30 * 96 - 79",
+        "prediction": 2701,
+        "label": 2801,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "36 * 53 - 69",
+        "prediction": 1849,
+        "label": 1839,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "34 * 60 - 28",
+        "prediction": 1912,
+        "label": 2012,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "28 * 51 - 31",
+        "prediction": 1407,
+        "label": 1397,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "38 * 54 - 32",
+        "prediction": 2016,
+        "label": 2020,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "31 * 70 - 74",
+        "prediction": 2313,
+        "label": 2096,
+        "stage": "split operands"
+      },
+      {
+        "expression": "23 * 67 - 55",
+        "prediction": -999999,
+        "label": 1486,
+        "stage": "malformed final or trace"
+      },
+      {
+        "expression": "13 * 21 - 74",
+        "prediction": 209,
+        "label": 199,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "73 * 84 - 67",
+        "prediction": 5465,
+        "label": 6065,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "18 * 36 - 18",
+        "prediction": 620,
+        "label": 630,
+        "stage": "subtraction"
+      }
+    ]
+  },
+  "T114/native": {
+    "first_error": {
+      "subtraction": 7,
+      "split operands": 1,
+      "malformed final or trace": 1
+    },
+    "examples": [
+      {
+        "expression": "30 * 96 - 79",
+        "prediction": 2701,
+        "label": 2801,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "36 * 53 - 69",
+        "prediction": 1849,
+        "label": 1839,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "34 * 60 - 28",
+        "prediction": 1912,
+        "label": 2012,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "52 * 59 - 93",
+        "prediction": 3075,
+        "label": 2975,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "28 * 51 - 31",
+        "prediction": 1407,
+        "label": 1397,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "31 * 70 - 74",
+        "prediction": 2313,
+        "label": 2096,
+        "stage": "split operands"
+      },
+      {
+        "expression": "23 * 67 - 55",
+        "prediction": -999999,
+        "label": 1486,
+        "stage": "malformed final or trace"
+      },
+      {
+        "expression": "13 * 21 - 74",
+        "prediction": 209,
+        "label": 199,
+        "stage": "subtraction"
+      },
+      {
+        "expression": "73 * 84 - 67",
+        "prediction": 5465,
+        "label": 6065,
+        "stage": "subtraction"
+      }
+    ]
+  }
+}

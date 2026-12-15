@@ -1,0 +1,102 @@
+{
+  "run_id": "12-06-04-03_D_grpo-reward-sampling-T66-fromT64-soft-pilot",
+  "gpu": "NVIDIA L4",
+  "trainable_parameters": 549888,
+  "updates": 30,
+  "training_seconds": 315.5618710630006,
+  "parents": {
+    "soft-gate": "12-06-03-28_C_sft-grpo-T64-fromT63-matched-warmup-soft-gate",
+    "final-placement": "12-06-02-32_C_sft-grpo-T64-fromT63-matched-warmup-final-placement"
+  },
+  "parent_weight_sha256": {
+    "soft-gate": "08ef3ba9a2799e1ccba3e4b5194d3b00c62673283b16bcaed224d23a7360b986",
+    "final-placement": "92aa8e459c122eb088bee3c2397d29c63e4930edfa02d557899666087dd2cb29"
+  },
+  "drive_endpoint_weight_sha256": "328816b573651d644407d74053eb27620861a317e0d66def037909ea7e9eedaf",
+  "selected_distinct_training_expressions": 120,
+  "eligible_multiply_subtract_expressions": 248,
+  "excluded_trace_examples": 63,
+  "overlap_with_holdout": 0,
+  "training_rollouts": 960,
+  "training_group_outcomes": {
+    "mixed": 86,
+    "all_wrong": 32,
+    "all_correct": 2
+  },
+  "training_group_signals": {
+    "mixed_exact": 86,
+    "structure_only": 32,
+    "identical_reward": 2
+  },
+  "training_reward_histogram": {
+    "0.0": 202,
+    "0.05": 3,
+    "0.1": 202,
+    "0.2": 253,
+    "0.25": 14,
+    "1.0": 286
+  },
+  "greedy_holdout_n": 50,
+  "greedy": {
+    "final-placement": {
+      "exact": 24,
+      "worked_exact": 8,
+      "worked": 19,
+      "parsed": 50,
+      "missing": 0
+    },
+    "soft-gate": {
+      "exact": 29,
+      "worked_exact": 16,
+      "worked": 36,
+      "parsed": 50,
+      "missing": 0
+    },
+    "step-0030": {
+      "exact": 30,
+      "worked_exact": 7,
+      "worked": 8,
+      "parsed": 50,
+      "missing": 0
+    }
+  },
+  "paired_endpoint_vs": {
+    "final-placement": {
+      "exact": {
+        "gained": 8,
+        "lost": 2,
+        "unchanged": 40
+      },
+      "worked_exact": {
+        "gained": 5,
+        "lost": 6,
+        "unchanged": 39
+      }
+    },
+    "soft-gate": {
+      "exact": {
+        "gained": 2,
+        "lost": 1,
+        "unchanged": 47
+      },
+      "worked_exact": {
+        "gained": 4,
+        "lost": 13,
+        "unchanged": 33
+      }
+    }
+  },
+  "decoding": "Single greedy completion per expression per checkpoint, maximum 128 new tokens.",
+  "worked_exact_definition": "A parsed final that matches the provided label, preceded by 1\u20134 syntactic equation steps. Equality signs on a syntax-valid chained line count separately. Intermediate values are not scored.",
+  "sha256": {
+    "configs/12-06-04-03_D_grpo-reward-sampling-T66-fromT64-soft-pilot/questions.json": "db94860bd3d6a7e8d60e408b24c2ff25727416e6aa42ef4c7e7c8c345a5c2ceb",
+    "configs/12-06-04-03_D_grpo-reward-sampling-T66-fromT64-soft-pilot/run.json": "827043e12adeb5e9ef7415aa08b1156315d74ea71c6c043cdbec713fec677c27",
+    "evaluations/holdout/12-06-04-03_D_grpo-reward-sampling-T66-fromT64-soft-pilot/final-placement/predictions.csv": "abea2ea1ded19dd38bdfc9fdb86583e112cd1b91fb67750849ea9b6ffa44ff40",
+    "evaluations/holdout/12-06-04-03_D_grpo-reward-sampling-T66-fromT64-soft-pilot/final-placement/predictions.jsonl": "0cb9bb86aa75b48df03e7593568cf865041560968ebc553ff1c5904f9dc27f8d",
+    "evaluations/holdout/12-06-04-03_D_grpo-reward-sampling-T66-fromT64-soft-pilot/soft-gate/predictions.csv": "3503925a0ac27e935e1194b0b2dbf5eefc518536c285adc1b13f3824a96cba19",
+    "evaluations/holdout/12-06-04-03_D_grpo-reward-sampling-T66-fromT64-soft-pilot/soft-gate/predictions.jsonl": "1ac8630fe166ecac36477a554ae88d2624259b51e544d3461f849c9a8d5cfc24",
+    "evaluations/holdout/12-06-04-03_D_grpo-reward-sampling-T66-fromT64-soft-pilot/step-0030/predictions.csv": "8f6f1d377c9f88aacf72e8491c835f01c2a4fbab3b2416f420e5f75e0ec14f46",
+    "evaluations/holdout/12-06-04-03_D_grpo-reward-sampling-T66-fromT64-soft-pilot/step-0030/predictions.jsonl": "6c4fde7ba36d054938e511cd4c31f1dbd20a7d232ab9fe7c80f9fc5df32d5886",
+    "logs/12-06-04-03_D_grpo-reward-sampling-T66-fromT64-soft-pilot/groups.jsonl": "f1f668d56b7c8baecd48278f882043625c807d4aadbe586d800694d790c58b7b"
+  }
+}

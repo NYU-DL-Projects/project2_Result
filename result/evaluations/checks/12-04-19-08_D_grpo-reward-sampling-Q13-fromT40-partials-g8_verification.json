@@ -1,0 +1,36 @@
+{
+  "run_id": "12-04-19-08_D_grpo-reward-sampling-Q13-fromT40-partials-g8",
+  "verified_at": "2026-12-04T19:10:54.256555-05:00",
+  "scored_split": "T40 eligible training pool only",
+  "steps_trained": 0,
+  "checked": [
+    "Matched the frozen adapter hash and original non-holdout training pool.",
+    "Recomputed course-parsed final answers and both partial products from all 2,000 saved completions. Confirmed eight sequential draws on each of 250 distinct training IDs and zero holdout overlap.",
+    "Matched every independently recomputed per-question count and the primary summary to the L4 outputs. Verified local copies against Drive."
+  ],
+  "primary_mixed_questions": 26,
+  "eligible_questions": 250,
+  "questions_with_at_least_two_verified_draws": 225,
+  "mixed_questions_with_a_valid_numeric_error": 25,
+  "all_eight_prefixes_correct_and_mixed": 24,
+  "wrong_finals_after_two_correct_products": {
+    "total": 145,
+    "wrong_full_product_at_addition_line": 62,
+    "wrong_subtraction_after_correct_full_product": 80,
+    "skipped_subtraction": 1,
+    "diverged_from_operations_after_the_two_products": 1,
+    "malformed_final_after_correct_equations": 1
+  },
+  "incorrect_finals_by_group_type": {
+    "among_26_mixed_questions": 50,
+    "among_12_wrong_only_questions": 95
+  },
+  "sha256": {
+    "result/configs/12-04-19-08_D_grpo-reward-sampling-Q13-fromT40-partials-g8/protocol.json": "74f30076877e411af0ad754d83afc0da9d79b800b8aeb2af74db240ef900aa06",
+    "result/configs/12-04-19-08_D_grpo-reward-sampling-Q13-fromT40-partials-g8/pool.json": "c09325c93a0c6f017be524f88664385246e86c90889d3aa5e2f1a16199353f4e",
+    "result/configs/12-04-19-08_D_grpo-reward-sampling-Q13-fromT40-partials-g8/frozen_partial_groups.py": "913477ccb52c843aef599a4cc0d0ce89564e99cc23aeb01cb957dbe09205a1e2",
+    "result/evaluations/train/12-04-19-08_D_grpo-reward-sampling-Q13-fromT40-partials-g8/completions.jsonl": "ad74ba8633bd67afb3ca7d54b747cb66279810f4c85962ae5beef31acd6de496",
+    "result/evaluations/train/12-04-19-08_D_grpo-reward-sampling-Q13-fromT40-partials-g8/groups.csv": "74f9afd242744a217ff7a241ffdeee7ca82de15272adef0a22c7bcc0b7ce9b81",
+    "result/evaluations/train/12-04-19-08_D_grpo-reward-sampling-Q13-fromT40-partials-g8/summary.json": "d243b792f61fa456216cf559ba302e6cd37ba1afeb3a6ac0cc13c8b21fa60431"
+  }
+}

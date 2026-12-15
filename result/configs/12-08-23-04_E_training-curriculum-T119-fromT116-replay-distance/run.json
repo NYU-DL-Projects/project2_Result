@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "run_id": "12-08-23-04_E_training-curriculum-T119-fromT116-replay-distance",
+  "kind": "training",
+  "group": "E",
+  "task": "T119",
+  "started_at": "2026-12-08T23:04:37.720774-05:00",
+  "from_task": "T116",
+  "seed": 42,
+  "source_run": "12-07-23-36_C_sft-grpo-T116-fromT61-seed43",
+  "controls": [
+    "12-07-23-36_C_sft-grpo-T116-fromT61-seed43"
+  ],
+  "control_seeds": {
+    "12-07-23-36_C_sft-grpo-T116-fromT61-seed43": 43
+  },
+  "pending_control_tasks": [
+    "T119"
+  ],
+  "notebook_feature": "",
+  "change": "replay-distance",
+  "parameter_overrides": {},
+  "settings": {
+    "sft_epochs": 1,
+    "steps": 100,
+    "rank": 1,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 1e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 16,
+    "accumulation": 8,
+    "group_size": 16,
+    "temperature": 1.0,
+    "beta": 0.0,
+    "training_tokens": 128,
+    "reward": "wrong_group_distance",
+    "sampling": "shuffled",
+    "prompt": "one_step_per_line",
+    "greedy_tokens": 128,
+    "max_prompt_length": 256,
+    "loss_type": "bnpo",
+    "epsilon_high": 0.28,
+    "scale_rewards": false,
+    "mask_truncated": false,
+    "pool": "full_all",
+    "passes": 0,
+    "save_every": 25,
+    "mlp_rank": 2
+  },
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "reward_arm": "reference",
+  "parent_adapter_file_sha256": "23ff77902270c0b937e82926f0dd3358262cc2ab31aaebf200b6896b264c2127",
+  "sampling_design": {
+    "source": "12-07-23-36_C_sft-grpo-T116-fromT61-seed43",
+    "ms_focus": 126,
+    "ms_focus_pass2": 49,
+    "ms_anchor": 174,
+    "other_focus": 43,
+    "other_focus_pass2": 13,
+    "other_anchor": 1457,
+    "slots_per_update": {
+      "ms_focus": 4,
+      "ms_anchor": 2,
+      "other_focus": 1,
+      "other_anchor": 1
+    },
+    "updates": 100
+  },
+  "stages": [
+    {
+      "stage": "grpo",
+      "pool": {
+        "pool": 1800
+      },
+      "planned_steps": 100,
+      "steps": 100,
+      "prompt_groups": 800,
+      "mixed_reward_groups": 70,
+      "mixed_reward_fraction": 0.0875,
+      "groups_with_correct_answer": 772
+    }
+  ],
+  "selected_checkpoint": {
+    "stage": "grpo",
+    "checkpoint": "step-0100",
+    "path": "/content/drive/MyDrive/DL_Project2/result/checkpoints/12-08-23-04_E_training-curriculum-T119-fromT116-replay-distance/grpo/step-0100",
+    "rule": "final annealed checkpoint (full 1,800 train pool; no holdout)"
+  },
+  "predict_scripts": {
+    "evaluations/validation/12-08-23-04_E_training-curriculum-T119-fromT116-replay-distance/predictions.csv": "configs/12-08-23-04_E_training-curriculum-T119-fromT116-replay-distance/group_model.py"
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-08-23-04_E_training-curriculum-T119-fromT116-replay-distance/predictions.csv",
+  "error_traces": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-08-23-04_E_training-curriculum-T119-fromT116-replay-distance/predictions.errors.json"
+}

@@ -1,0 +1,353 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796348560.364418   17583 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796348560.426219   17583 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796348563.784931   17583 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796348563.785445   17583 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Trainable LoRA parameters: 540,672
+No label_names provided for model class `PeftModelForCausalLM`. Since `PeftModel` hides base models input arguments, if label_names is not given, label_names can't be set automatically within `Trainer`. Note that empty label_names list will be used instead.
+
+  0%|          | 0/150 [00:00<?, ?it/s]`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+
+  1%|          | 1/150 [00:07<18:09,  7.31s/it]
+  1%|▏         | 2/150 [00:12<14:34,  5.91s/it]
+  2%|▏         | 3/150 [00:14<09:50,  4.02s/it]
+  3%|▎         | 4/150 [00:16<08:18,  3.41s/it]
+  3%|▎         | 5/150 [00:18<06:47,  2.81s/it]
+                                               
+{'loss': 0.0, 'grad_norm': 3.1830830574035645, 'learning_rate': 1.9466666666666668e-05, 'num_tokens': 3409.0, 'completions/mean_length': 12.325, 'completions/min_length': 6.0, 'completions/max_length': 32.6, 'completions/clipped_ratio': 0.075, 'completions/mean_terminated_length': 8.132143020629883, 'completions/min_terminated_length': 6.0, 'completions/max_terminated_length': 15.2, 'rewards/score/mean': 0.43499999642372134, 'rewards/score/std': 0.49184643626213076, 'reward': 0.4349999904632568, 'reward_std': 0.2115470055490732, 'frac_reward_zero_std': 0.2, 'kl': 0.0011522764340043067, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.01}
+
+  3%|▎         | 5/150 [00:18<06:47,  2.81s/it]
+  4%|▍         | 6/150 [00:23<08:23,  3.50s/it]
+  5%|▍         | 7/150 [00:24<07:02,  2.95s/it]
+  5%|▌         | 8/150 [00:28<07:34,  3.20s/it]
+  6%|▌         | 9/150 [00:30<06:30,  2.77s/it]
+  7%|▋         | 10/150 [00:35<08:01,  3.44s/it]
+                                                
+{'loss': 0.0, 'grad_norm': 1.920894980430603, 'learning_rate': 1.88e-05, 'num_tokens': 6816.0, 'completions/mean_length': 12.275, 'completions/min_length': 6.0, 'completions/max_length': 37.6, 'completions/clipped_ratio': 0.075, 'completions/mean_terminated_length': 7.960714340209961, 'completions/min_terminated_length': 6.0, 'completions/max_terminated_length': 15.0, 'rewards/score/mean': 0.23750000149011613, 'rewards/score/std': 0.28023829460144045, 'reward': 0.23750000745058059, 'reward_std': 0.1704700518399477, 'frac_reward_zero_std': 0.5, 'kl': 0.001531804290425498, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.01}
+
+  7%|▋         | 10/150 [00:35<08:01,  3.44s/it]
+  7%|▋         | 11/150 [00:37<07:01,  3.03s/it]
+  8%|▊         | 12/150 [00:39<06:33,  2.85s/it]
+  9%|▊         | 13/150 [00:44<07:47,  3.41s/it]
+  9%|▉         | 14/150 [00:46<06:31,  2.88s/it]
+ 10%|█         | 15/150 [00:49<06:52,  3.05s/it]
+                                                
+{'loss': 0.0, 'grad_norm': 1.1415092945098877, 'learning_rate': 1.8133333333333335e-05, 'num_tokens': 10136.0, 'completions/mean_length': 10.0, 'completions/min_length': 6.2, 'completions/max_length': 28.6, 'completions/clipped_ratio': 0.025, 'completions/mean_terminated_length': 8.682143020629884, 'completions/min_terminated_length': 6.2, 'completions/max_terminated_length': 21.0, 'rewards/score/mean': 0.27000000029802323, 'rewards/score/std': 0.21219639629125595, 'reward': 0.27000000029802323, 'reward_std': 0.11999999061226845, 'frac_reward_zero_std': 0.6, 'kl': 0.0015280730007361854, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.02}
+
+ 10%|█         | 15/150 [00:49<06:52,  3.05s/it]
+ 11%|█         | 16/150 [00:51<06:00,  2.69s/it]
+ 11%|█▏        | 17/150 [00:53<05:44,  2.59s/it]
+ 12%|█▏        | 18/150 [00:57<06:13,  2.83s/it]
+ 13%|█▎        | 19/150 [00:59<06:02,  2.77s/it]
+ 13%|█▎        | 20/150 [01:04<07:26,  3.44s/it]
+                                                
+{'loss': 0.0, 'grad_norm': 1.3790557384490967, 'learning_rate': 1.7466666666666667e-05, 'num_tokens': 13451.0, 'completions/mean_length': 10.475, 'completions/min_length': 5.8, 'completions/max_length': 29.2, 'completions/clipped_ratio': 0.025, 'completions/mean_terminated_length': 9.210714340209961, 'completions/min_terminated_length': 5.8, 'completions/max_terminated_length': 26.0, 'rewards/score/mean': 0.5125000059604645, 'rewards/score/std': 0.40637309551239015, 'reward': 0.5125, 'reward_std': 0.3027350246906281, 'frac_reward_zero_std': 0.3, 'kl': 0.002400090322771575, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.02}
+
+ 13%|█▎        | 20/150 [01:04<07:26,  3.44s/it]
+ 14%|█▍        | 21/150 [01:07<07:01,  3.27s/it]
+ 15%|█▍        | 22/150 [01:10<06:23,  3.00s/it]
+ 15%|█▌        | 23/150 [01:12<05:52,  2.77s/it]
+ 16%|█▌        | 24/150 [01:14<05:10,  2.47s/it]
+ 17%|█▋        | 25/150 [01:15<04:41,  2.25s/it]
+                                                
+{'loss': 0.0001, 'grad_norm': 0.014091866090893745, 'learning_rate': 1.6800000000000002e-05, 'num_tokens': 16683.0, 'completions/mean_length': 7.7, 'completions/min_length': 5.4, 'completions/max_length': 14.6, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 7.7, 'completions/min_terminated_length': 5.4, 'completions/max_terminated_length': 14.6, 'rewards/score/mean': 0.33750000447034834, 'rewards/score/std': 0.18325399607419968, 'reward': 0.33750000447034834, 'reward_std': 0.06077350303530693, 'frac_reward_zero_std': 0.7, 'kl': 0.003584944162867032, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.03}
+
+ 17%|█▋        | 25/150 [01:15<04:41,  2.25s/it]
+ 17%|█▋        | 26/150 [01:18<05:00,  2.42s/it]
+ 18%|█▊        | 27/150 [01:20<04:33,  2.22s/it]
+ 19%|█▊        | 28/150 [01:25<06:16,  3.09s/it]
+ 19%|█▉        | 29/150 [01:27<05:22,  2.66s/it]
+ 20%|██        | 30/150 [01:29<05:09,  2.58s/it]
+                                                
+{'loss': 0.0001, 'grad_norm': 0.006148672662675381, 'learning_rate': 1.6133333333333334e-05, 'num_tokens': 19887.0, 'completions/mean_length': 8.9, 'completions/min_length': 6.0, 'completions/max_length': 23.8, 'completions/clipped_ratio': 0.025, 'completions/mean_terminated_length': 7.535714340209961, 'completions/min_terminated_length': 6.0, 'completions/max_terminated_length': 14.8, 'rewards/score/mean': 0.7400000095367432, 'rewards/score/std': 0.2582526445388794, 'reward': 0.7400000095367432, 'reward_std': 0.14999999888241292, 'frac_reward_zero_std': 0.6, 'kl': 0.0031483503291383384, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.03}
+
+ 20%|██        | 30/150 [01:29<05:09,  2.58s/it]
+ 21%|██        | 31/150 [01:31<04:36,  2.33s/it]
+ 21%|██▏       | 32/150 [01:33<04:29,  2.29s/it]
+ 22%|██▏       | 33/150 [01:35<04:11,  2.15s/it]
+ 23%|██▎       | 34/150 [01:37<03:56,  2.04s/it]
+ 23%|██▎       | 35/150 [01:39<03:46,  1.97s/it]
+                                                
+{'loss': 0.0, 'grad_norm': 2.960488796234131, 'learning_rate': 1.546666666666667e-05, 'num_tokens': 23114.0, 'completions/mean_length': 6.975, 'completions/min_length': 5.8, 'completions/max_length': 9.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 6.975, 'completions/min_terminated_length': 5.8, 'completions/max_terminated_length': 9.0, 'rewards/score/mean': 0.25500000417232516, 'rewards/score/std': 0.19644397124648094, 'reward': 0.25500000417232516, 'reward_std': 0.04999999888241291, 'frac_reward_zero_std': 0.8, 'kl': 0.0018605797435157002, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.04}
+
+ 23%|██▎       | 35/150 [01:39<03:46,  1.97s/it]
+ 24%|██▍       | 36/150 [01:40<03:35,  1.89s/it]
+ 25%|██▍       | 37/150 [01:43<03:56,  2.10s/it]
+ 25%|██▌       | 38/150 [01:45<04:05,  2.19s/it]
+ 26%|██▌       | 39/150 [01:47<03:47,  2.05s/it]
+ 27%|██▋       | 40/150 [01:49<03:58,  2.17s/it]
+                                                
+{'loss': 0.0001, 'grad_norm': 1.2018332481384277, 'learning_rate': 1.48e-05, 'num_tokens': 26278.0, 'completions/mean_length': 7.6, 'completions/min_length': 6.4, 'completions/max_length': 14.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 7.6, 'completions/min_terminated_length': 6.4, 'completions/max_terminated_length': 14.2, 'rewards/score/mean': 0.5900000035762787, 'rewards/score/std': 0.35576292872428894, 'reward': 0.5900000035762787, 'reward_std': 0.09690415449440479, 'frac_reward_zero_std': 0.7, 'kl': 0.007118991266179364, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.04}
+
+ 27%|██▋       | 40/150 [01:49<03:58,  2.17s/it]
+ 27%|██▋       | 41/150 [01:54<05:27,  3.00s/it]
+ 28%|██▊       | 42/150 [01:56<04:45,  2.64s/it]
+ 29%|██▊       | 43/150 [01:58<04:14,  2.37s/it]
+ 29%|██▉       | 44/150 [02:00<03:52,  2.19s/it]
+ 30%|███       | 45/150 [02:02<03:55,  2.24s/it]
+                                                
+{'loss': 0.0001, 'grad_norm': 0.00814750324934721, 'learning_rate': 1.4133333333333334e-05, 'num_tokens': 29542.0, 'completions/mean_length': 8.7, 'completions/min_length': 6.2, 'completions/max_length': 20.8, 'completions/clipped_ratio': 0.025, 'completions/mean_terminated_length': 7.282142925262451, 'completions/min_terminated_length': 6.2, 'completions/max_terminated_length': 9.6, 'rewards/score/mean': 0.4575000017881393, 'rewards/score/std': 0.00707106813788414, 'reward': 0.4575000017881393, 'reward_std': 0.005000000074505806, 'frac_reward_zero_std': 0.9, 'kl': 0.004180597446975298, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.05}
+
+ 30%|███       | 45/150 [02:02<03:55,  2.24s/it]
+ 31%|███       | 46/150 [02:04<03:37,  2.09s/it]
+ 31%|███▏      | 47/150 [02:06<03:44,  2.18s/it]
+ 32%|███▏      | 48/150 [02:08<03:45,  2.21s/it]
+ 33%|███▎      | 49/150 [02:10<03:30,  2.08s/it]
+ 33%|███▎      | 50/150 [02:12<03:17,  1.98s/it]
+                                                
+{'loss': 0.0001, 'grad_norm': 0.0007817592122592032, 'learning_rate': 1.3466666666666668e-05, 'num_tokens': 32670.0, 'completions/mean_length': 6.9, 'completions/min_length': 5.8, 'completions/max_length': 11.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 6.9, 'completions/min_terminated_length': 5.8, 'completions/max_terminated_length': 11.2, 'rewards/score/mean': 0.6825000002980233, 'rewards/score/std': 0.18432923555374145, 'reward': 0.6825000002980233, 'reward_std': 0.05499999523162842, 'frac_reward_zero_std': 0.9, 'kl': 0.00872289895924041, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.06}
+
+ 33%|███▎      | 50/150 [02:12<03:17,  1.98s/it]
+ 34%|███▍      | 51/150 [02:14<03:08,  1.90s/it]
+ 35%|███▍      | 52/150 [02:16<03:04,  1.89s/it]
+ 35%|███▌      | 53/150 [02:18<03:07,  1.94s/it]
+ 36%|███▌      | 54/150 [02:19<02:59,  1.87s/it]
+ 37%|███▋      | 55/150 [02:21<03:07,  1.97s/it]
+                                                
+{'loss': 0.0001, 'grad_norm': 2.151273488998413, 'learning_rate': 1.2800000000000001e-05, 'num_tokens': 35886.0, 'completions/mean_length': 6.9, 'completions/min_length': 6.0, 'completions/max_length': 10.4, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 6.9, 'completions/min_terminated_length': 6.0, 'completions/max_terminated_length': 10.4, 'rewards/score/mean': 0.2475000023841858, 'rewards/score/std': 0.08703994601964951, 'reward': 0.2475000023841858, 'reward_std': 0.06500000022351742, 'frac_reward_zero_std': 0.6, 'kl': 0.006405085415462963, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.06}
+
+ 37%|███▋      | 55/150 [02:21<03:07,  1.97s/it]
+ 37%|███▋      | 56/150 [02:23<02:56,  1.88s/it]
+ 38%|███▊      | 57/150 [02:26<03:19,  2.15s/it]
+ 39%|███▊      | 58/150 [02:28<03:07,  2.04s/it]
+ 39%|███▉      | 59/150 [02:29<02:57,  1.95s/it]
+ 40%|████      | 60/150 [02:32<03:17,  2.20s/it]
+                                                
+{'loss': 0.0002, 'grad_norm': 2.434816360473633, 'learning_rate': 1.2133333333333335e-05, 'num_tokens': 39053.0, 'completions/mean_length': 7.275, 'completions/min_length': 6.0, 'completions/max_length': 14.4, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 7.275, 'completions/min_terminated_length': 6.0, 'completions/max_terminated_length': 14.4, 'rewards/score/mean': 0.612500011920929, 'rewards/score/std': 0.4584559500217438, 'reward': 0.612500011920929, 'reward_std': 0.055000000074505805, 'frac_reward_zero_std': 0.8, 'kl': 0.010658562619937584, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.07}
+
+ 40%|████      | 60/150 [02:32<03:17,  2.20s/it]
+ 41%|████      | 61/150 [02:34<03:00,  2.03s/it]
+ 41%|████▏     | 62/150 [02:36<02:50,  1.93s/it]
+ 42%|████▏     | 63/150 [02:37<02:44,  1.89s/it]
+ 43%|████▎     | 64/150 [02:39<02:36,  1.82s/it]
+ 43%|████▎     | 65/150 [02:43<03:27,  2.44s/it]
+                                                
+{'loss': 0.0001, 'grad_norm': 0.5504043698310852, 'learning_rate': 1.1466666666666668e-05, 'num_tokens': 42213.0, 'completions/mean_length': 7.2, 'completions/min_length': 5.8, 'completions/max_length': 14.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 7.2, 'completions/min_terminated_length': 5.8, 'completions/max_terminated_length': 14.2, 'rewards/score/mean': 0.7950000047683716, 'rewards/score/std': 0.1916828215122223, 'reward': 0.7950000047683716, 'reward_std': 0.05, 'frac_reward_zero_std': 0.9, 'kl': 0.004478715124423616, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.07}
+
+ 43%|████▎     | 65/150 [02:43<03:27,  2.44s/it]
+ 44%|████▍     | 66/150 [02:45<03:07,  2.23s/it]
+ 45%|████▍     | 67/150 [02:46<02:52,  2.08s/it]
+ 45%|████▌     | 68/150 [02:48<02:44,  2.01s/it]
+ 46%|████▌     | 69/150 [02:50<02:35,  1.92s/it]
+ 47%|████▋     | 70/150 [02:52<02:28,  1.85s/it]
+                                                
+{'loss': 0.0001, 'grad_norm': 0.020493926480412483, 'learning_rate': 1.0800000000000002e-05, 'num_tokens': 45377.0, 'completions/mean_length': 6.3, 'completions/min_length': 5.6, 'completions/max_length': 7.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 6.3, 'completions/min_terminated_length': 5.6, 'completions/max_terminated_length': 7.0, 'rewards/score/mean': 0.45750000029802323, 'rewards/score/std': 0.38239309191703796, 'reward': 0.45750000029802323, 'reward_std': 0.09190415441989899, 'frac_reward_zero_std': 0.8, 'kl': 0.005746750406979117, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.08}
+
+ 47%|████▋     | 70/150 [02:52<02:28,  1.85s/it]
+ 47%|████▋     | 71/150 [02:53<02:23,  1.81s/it]
+ 48%|████▊     | 72/150 [02:56<02:45,  2.12s/it]
+ 49%|████▊     | 73/150 [02:58<02:34,  2.01s/it]
+ 49%|████▉     | 74/150 [03:00<02:30,  1.98s/it]
+ 50%|█████     | 75/150 [03:02<02:22,  1.91s/it]
+                                                
+{'loss': 0.0002, 'grad_norm': 2.011901378631592, 'learning_rate': 1.0133333333333335e-05, 'num_tokens': 48595.0, 'completions/mean_length': 7.35, 'completions/min_length': 6.0, 'completions/max_length': 11.8, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 7.35, 'completions/min_terminated_length': 6.0, 'completions/max_terminated_length': 11.8, 'rewards/score/mean': 0.4325000047683716, 'rewards/score/std': 0.33079426512122156, 'reward': 0.4325000047683716, 'reward_std': 0.14499999769032001, 'frac_reward_zero_std': 0.6, 'kl': 0.010402744266320952, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.08}
+
+ 50%|█████     | 75/150 [03:02<02:22,  1.91s/it]
+ 51%|█████     | 76/150 [03:04<02:28,  2.00s/it]
+ 51%|█████▏    | 77/150 [03:06<02:32,  2.10s/it]
+ 52%|█████▏    | 78/150 [03:08<02:20,  1.96s/it]
+ 53%|█████▎    | 79/150 [03:09<02:14,  1.89s/it]
+ 53%|█████▎    | 80/150 [03:14<03:16,  2.80s/it]
+                                                
+{'loss': 0.0003, 'grad_norm': 1.5784050226211548, 'learning_rate': 9.466666666666667e-06, 'num_tokens': 51817.0, 'completions/mean_length': 8.45, 'completions/min_length': 6.4, 'completions/max_length': 20.8, 'completions/clipped_ratio': 0.025, 'completions/mean_terminated_length': 7.0214286804199215, 'completions/min_terminated_length': 6.4, 'completions/max_terminated_length': 9.8, 'rewards/score/mean': 0.5175000071525574, 'rewards/score/std': 0.11179312318563461, 'reward': 0.5175000011920929, 'reward_std': 0.06500000134110451, 'frac_reward_zero_std': 0.6, 'kl': 0.013143028650665656, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.09}
+
+ 53%|█████▎    | 80/150 [03:14<03:16,  2.80s/it]
+ 54%|█████▍    | 81/150 [03:16<02:50,  2.48s/it]
+ 55%|█████▍    | 82/150 [03:18<02:33,  2.25s/it]
+ 55%|█████▌    | 83/150 [03:20<02:22,  2.13s/it]
+ 56%|█████▌    | 84/150 [03:22<02:14,  2.04s/it]
+ 57%|█████▋    | 85/150 [03:24<02:18,  2.13s/it]
+                                                
+{'loss': 0.0002, 'grad_norm': 0.028209760785102844, 'learning_rate': 8.8e-06, 'num_tokens': 54980.0, 'completions/mean_length': 6.875, 'completions/min_length': 6.0, 'completions/max_length': 9.6, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 6.875, 'completions/min_terminated_length': 6.0, 'completions/max_terminated_length': 9.6, 'rewards/score/mean': 0.6625000059604644, 'rewards/score/std': 0.2726967096328735, 'reward': 0.6625000059604644, 'reward_std': 0.09696152210235595, 'frac_reward_zero_std': 0.8, 'kl': 0.009170591323345434, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.09}
+
+ 57%|█████▋    | 85/150 [03:24<02:18,  2.13s/it]
+ 57%|█████▋    | 86/150 [03:26<02:09,  2.02s/it]
+ 58%|█████▊    | 87/150 [03:27<02:01,  1.93s/it]
+ 59%|█████▊    | 88/150 [03:29<01:57,  1.89s/it]
+ 59%|█████▉    | 89/150 [03:31<01:51,  1.83s/it]
+ 60%|██████    | 90/150 [03:33<01:47,  1.79s/it]
+                                                
+{'loss': 0.0001, 'grad_norm': 0.013552944175899029, 'learning_rate': 8.133333333333334e-06, 'num_tokens': 58151.0, 'completions/mean_length': 6.275, 'completions/min_length': 5.6, 'completions/max_length': 6.8, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 6.275, 'completions/min_terminated_length': 5.6, 'completions/max_terminated_length': 6.8, 'rewards/score/mean': 0.37000000178813935, 'rewards/score/std': 0.26286166310310366, 'reward': 0.37000000178813935, 'reward_std': 0.1039230465888977, 'frac_reward_zero_std': 0.8, 'kl': 0.006831001455429942, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.1}
+
+ 60%|██████    | 90/150 [03:33<01:47,  1.79s/it]
+ 61%|██████    | 91/150 [03:34<01:43,  1.75s/it]
+ 61%|██████▏   | 92/150 [03:36<01:40,  1.74s/it]
+ 62%|██████▏   | 93/150 [03:38<01:38,  1.73s/it]
+ 63%|██████▎   | 94/150 [03:39<01:37,  1.74s/it]
+ 63%|██████▎   | 95/150 [03:42<01:45,  1.92s/it]
+                                                
+{'loss': 0.0002, 'grad_norm': 2.4641056060791016, 'learning_rate': 7.4666666666666675e-06, 'num_tokens': 61332.0, 'completions/mean_length': 6.825, 'completions/min_length': 6.4, 'completions/max_length': 9.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 6.825, 'completions/min_terminated_length': 6.4, 'completions/max_terminated_length': 9.0, 'rewards/score/mean': 0.4375000029802322, 'rewards/score/std': 0.2560677111148834, 'reward': 0.4375000029802322, 'reward_std': 0.0449999988079071, 'frac_reward_zero_std': 0.9, 'kl': 0.012428448133869096, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.11}
+
+ 63%|██████▎   | 95/150 [03:42<01:45,  1.92s/it]
+ 64%|██████▍   | 96/150 [03:43<01:40,  1.85s/it]
+ 65%|██████▍   | 97/150 [03:45<01:36,  1.82s/it]
+ 65%|██████▌   | 98/150 [03:47<01:33,  1.79s/it]
+ 66%|██████▌   | 99/150 [03:49<01:31,  1.79s/it]
+ 67%|██████▋   | 100/150 [03:50<01:28,  1.77s/it]
+                                                 
+{'loss': 0.0001, 'grad_norm': 0.04793398082256317, 'learning_rate': 6.800000000000001e-06, 'num_tokens': 64529.0, 'completions/mean_length': 6.625, 'completions/min_length': 6.2, 'completions/max_length': 7.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 6.625, 'completions/min_terminated_length': 6.2, 'completions/max_terminated_length': 7.2, 'rewards/score/mean': 0.32499999850988387, 'rewards/score/std': 0.1795378565788269, 'reward': 0.32499999850988387, 'reward_std': 0.05196152329444885, 'frac_reward_zero_std': 0.9, 'kl': 0.006473034026566893, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.11}
+
+ 67%|██████▋   | 100/150 [03:50<01:28,  1.77s/it]
+ 67%|██████▋   | 101/150 [03:52<01:26,  1.77s/it]
+ 68%|██████▊   | 102/150 [03:54<01:23,  1.75s/it]
+ 69%|██████▊   | 103/150 [03:56<01:21,  1.74s/it]
+ 69%|██████▉   | 104/150 [03:57<01:19,  1.73s/it]
+ 70%|███████   | 105/150 [03:59<01:17,  1.72s/it]
+                                                 
+{'loss': 0.0002, 'grad_norm': 0.018407970666885376, 'learning_rate': 6.133333333333334e-06, 'num_tokens': 67690.0, 'completions/mean_length': 6.425, 'completions/min_length': 6.2, 'completions/max_length': 6.8, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 6.425, 'completions/min_terminated_length': 6.2, 'completions/max_terminated_length': 6.8, 'rewards/score/mean': 0.45750000774860383, 'rewards/score/std': 0.18862762451171874, 'reward': 0.45750000774860383, 'reward_std': 0.0949999988079071, 'frac_reward_zero_std': 0.8, 'kl': 0.010158616915578022, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.12}
+
+ 70%|███████   | 105/150 [03:59<01:17,  1.72s/it]
+ 71%|███████   | 106/150 [04:02<01:36,  2.20s/it]
+ 71%|███████▏  | 107/150 [04:05<01:36,  2.24s/it]
+ 72%|███████▏  | 108/150 [04:06<01:27,  2.09s/it]
+ 73%|███████▎  | 109/150 [04:09<01:28,  2.17s/it]
+ 73%|███████▎  | 110/150 [04:14<01:59,  2.99s/it]
+                                                 
+{'loss': 0.0005, 'grad_norm': 0.7941277623176575, 'learning_rate': 5.466666666666667e-06, 'num_tokens': 70962.0, 'completions/mean_length': 9.4, 'completions/min_length': 6.2, 'completions/max_length': 28.6, 'completions/clipped_ratio': 0.025, 'completions/mean_terminated_length': 7.960714340209961, 'completions/min_terminated_length': 6.2, 'completions/max_terminated_length': 17.2, 'rewards/score/mean': 0.4525000095367432, 'rewards/score/std': 0.20945930927991868, 'reward': 0.4525000095367432, 'reward_std': 0.015000000223517418, 'frac_reward_zero_std': 0.7, 'kl': 0.03227777221472934, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.12}
+
+ 73%|███████▎  | 110/150 [04:14<01:59,  2.99s/it]
+ 74%|███████▍  | 111/150 [04:15<01:41,  2.61s/it]
+ 75%|███████▍  | 112/150 [04:18<01:39,  2.63s/it]
+ 75%|███████▌  | 113/150 [04:20<01:26,  2.34s/it]
+ 76%|███████▌  | 114/150 [04:23<01:39,  2.77s/it]
+ 77%|███████▋  | 115/150 [04:25<01:25,  2.44s/it]
+                                                 
+{'loss': 0.0001, 'grad_norm': 0.0012230243301019073, 'learning_rate': 4.800000000000001e-06, 'num_tokens': 74163.0, 'completions/mean_length': 7.425, 'completions/min_length': 5.6, 'completions/max_length': 17.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 7.425, 'completions/min_terminated_length': 5.6, 'completions/max_terminated_length': 17.2, 'rewards/score/mean': 0.4550000086426735, 'rewards/score/std': 0.20238824114203452, 'reward': 0.4550000086426735, 'reward_std': 0.010000000149011612, 'frac_reward_zero_std': 0.8, 'kl': 0.004851143626729027, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.13}
+
+ 77%|███████▋  | 115/150 [04:25<01:25,  2.44s/it]
+ 77%|███████▋  | 116/150 [04:27<01:15,  2.21s/it]
+ 78%|███████▊  | 117/150 [04:29<01:07,  2.05s/it]
+ 79%|███████▊  | 118/150 [04:30<01:02,  1.97s/it]
+ 79%|███████▉  | 119/150 [04:35<01:27,  2.83s/it]
+ 80%|████████  | 120/150 [04:37<01:14,  2.48s/it]
+                                                 
+{'loss': 0.0003, 'grad_norm': 0.03706231340765953, 'learning_rate': 4.133333333333333e-06, 'num_tokens': 77326.0, 'completions/mean_length': 7.475, 'completions/min_length': 5.6, 'completions/max_length': 17.8, 'completions/clipped_ratio': 0.025, 'completions/mean_terminated_length': 6.057142925262451, 'completions/min_terminated_length': 5.6, 'completions/max_terminated_length': 6.6, 'rewards/score/mean': 0.6600000083446502, 'rewards/score/std': 0.275006628036499, 'reward': 0.6600000083446502, 'reward_std': 0.10196152329444885, 'frac_reward_zero_std': 0.8, 'kl': 0.018787613528547808, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.13}
+
+ 80%|████████  | 120/150 [04:37<01:14,  2.48s/it]
+ 81%|████████  | 121/150 [04:38<01:05,  2.25s/it]
+ 81%|████████▏ | 122/150 [04:40<00:59,  2.12s/it]
+ 82%|████████▏ | 123/150 [04:42<00:53,  1.99s/it]
+ 83%|████████▎ | 124/150 [04:44<00:49,  1.90s/it]
+ 83%|████████▎ | 125/150 [04:46<00:46,  1.88s/it]
+                                                 
+{'loss': 0.0002, 'grad_norm': 2.7449936866760254, 'learning_rate': 3.4666666666666672e-06, 'num_tokens': 80513.0, 'completions/mean_length': 6.775, 'completions/min_length': 6.4, 'completions/max_length': 7.6, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 6.775, 'completions/min_terminated_length': 6.4, 'completions/max_terminated_length': 7.6, 'rewards/score/mean': 0.4100000083446503, 'rewards/score/std': 0.38086015209555624, 'reward': 0.4100000083446503, 'reward_std': 0.05999999530613422, 'frac_reward_zero_std': 0.8, 'kl': 0.012109226308530197, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.14}
+
+ 83%|████████▎ | 125/150 [04:46<00:46,  1.88s/it]
+ 84%|████████▍ | 126/150 [04:47<00:43,  1.83s/it]
+ 85%|████████▍ | 127/150 [04:49<00:40,  1.77s/it]
+ 85%|████████▌ | 128/150 [04:51<00:38,  1.76s/it]
+ 86%|████████▌ | 129/150 [04:52<00:36,  1.75s/it]
+ 87%|████████▋ | 130/150 [04:54<00:35,  1.78s/it]
+                                                 
+{'loss': 0.0001, 'grad_norm': 0.021575938910245895, 'learning_rate': 2.8000000000000003e-06, 'num_tokens': 83675.0, 'completions/mean_length': 6.45, 'completions/min_length': 6.2, 'completions/max_length': 7.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 6.45, 'completions/min_terminated_length': 6.2, 'completions/max_terminated_length': 7.0, 'rewards/score/mean': 0.3925000086426735, 'rewards/score/std': 0.3689107596874237, 'reward': 0.3925000086426735, 'reward_std': 0.18696151971817015, 'frac_reward_zero_std': 0.6, 'kl': 0.004274692316539585, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.14}
+
+ 87%|████████▋ | 130/150 [04:54<00:35,  1.78s/it]
+ 87%|████████▋ | 131/150 [04:56<00:34,  1.80s/it]
+ 88%|████████▊ | 132/150 [04:58<00:32,  1.78s/it]
+ 89%|████████▊ | 133/150 [04:59<00:30,  1.77s/it]
+ 89%|████████▉ | 134/150 [05:01<00:28,  1.76s/it]
+ 90%|█████████ | 135/150 [05:03<00:26,  1.75s/it]
+                                                 
+{'loss': 0.0002, 'grad_norm': 0.013414599932730198, 'learning_rate': 2.133333333333334e-06, 'num_tokens': 86870.0, 'completions/mean_length': 6.575, 'completions/min_length': 5.8, 'completions/max_length': 7.2, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 6.575, 'completions/min_terminated_length': 5.8, 'completions/max_terminated_length': 7.2, 'rewards/score/mean': 0.3700000077486038, 'rewards/score/std': 0.2886421501636505, 'reward': 0.3700000077486038, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'kl': 0.010901141446083784, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.15}
+
+ 90%|█████████ | 135/150 [05:03<00:26,  1.75s/it]
+ 91%|█████████ | 136/150 [05:05<00:24,  1.77s/it]
+ 91%|█████████▏| 137/150 [05:07<00:22,  1.76s/it]
+ 92%|█████████▏| 138/150 [05:09<00:22,  1.90s/it]
+ 93%|█████████▎| 139/150 [05:10<00:20,  1.85s/it]
+ 93%|█████████▎| 140/150 [05:12<00:18,  1.81s/it]
+                                                 
+{'loss': 0.0001, 'grad_norm': 0.006211394909769297, 'learning_rate': 1.4666666666666669e-06, 'num_tokens': 90049.0, 'completions/mean_length': 6.575, 'completions/min_length': 6.0, 'completions/max_length': 9.0, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 6.575, 'completions/min_terminated_length': 6.0, 'completions/max_terminated_length': 9.0, 'rewards/score/mean': 0.41250001192092894, 'rewards/score/std': 0.37903702482581136, 'reward': 0.41250001192092894, 'reward_std': 0.05696152336895466, 'frac_reward_zero_std': 0.8, 'kl': 0.0037773320742417126, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.16}
+
+ 93%|█████████▎| 140/150 [05:12<00:18,  1.81s/it]
+ 94%|█████████▍| 141/150 [05:14<00:16,  1.79s/it]
+ 95%|█████████▍| 142/150 [05:16<00:14,  1.77s/it]
+ 95%|█████████▌| 143/150 [05:17<00:12,  1.75s/it]
+ 96%|█████████▌| 144/150 [05:20<00:11,  1.91s/it]
+ 97%|█████████▋| 145/150 [05:21<00:09,  1.85s/it]
+                                                 
+{'loss': 0.0002, 'grad_norm': 4.8576507568359375, 'learning_rate': 8.000000000000001e-07, 'num_tokens': 93208.0, 'completions/mean_length': 6.675, 'completions/min_length': 6.0, 'completions/max_length': 8.8, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 6.675, 'completions/min_terminated_length': 6.0, 'completions/max_terminated_length': 8.8, 'rewards/score/mean': 0.4125000134110451, 'rewards/score/std': 0.3748550295829773, 'reward': 0.4125000134110451, 'reward_std': 0.05696152336895466, 'frac_reward_zero_std': 0.8, 'kl': 0.008836143801454454, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.16}
+
+ 97%|█████████▋| 145/150 [05:21<00:09,  1.85s/it]
+ 97%|█████████▋| 146/150 [05:23<00:07,  1.87s/it]
+ 98%|█████████▊| 147/150 [05:25<00:05,  1.82s/it]
+ 99%|█████████▊| 148/150 [05:27<00:03,  1.78s/it]
+ 99%|█████████▉| 149/150 [05:28<00:01,  1.75s/it]
+100%|██████████| 150/150 [05:30<00:00,  1.73s/it]
+                                                 
+{'loss': 0.0002, 'grad_norm': 0.0127630103379488, 'learning_rate': 1.3333333333333336e-07, 'num_tokens': 96360.0, 'completions/mean_length': 6.4, 'completions/min_length': 5.8, 'completions/max_length': 7.8, 'completions/clipped_ratio': 0.0, 'completions/mean_terminated_length': 6.4, 'completions/min_terminated_length': 5.8, 'completions/max_terminated_length': 7.8, 'rewards/score/mean': 0.6825000002980233, 'rewards/score/std': 0.2305643379688263, 'reward': 0.6825000002980233, 'reward_std': 0.0949999988079071, 'frac_reward_zero_std': 0.8, 'kl': 0.013442734628915787, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.17}
+
+100%|██████████| 150/150 [05:30<00:00,  1.73s/it]
+                                                 
+{'train_runtime': 330.5382, 'train_samples_per_second': 3.63, 'train_steps_per_second': 0.454, 'train_loss': 0.00014417956039930384, 'epoch': 0.17}
+
+100%|██████████| 150/150 [05:30<00:00,  1.73s/it]
+100%|██████████| 150/150 [05:30<00:00,  2.20s/it]
+{
+  "stage": "grpo",
+  "steps": 150,
+  "seed": 42,
+  "trainable_parameters": 540672,
+  "gpu": "NVIDIA L4",
+  "seconds": 331.0456093509997,
+  "peak_allocated_gib": 1.183133602142334,
+  "prompt_groups": 300,
+  "distinct_training_ids": 300,
+  "groups_by_difficulty": {
+    "hard": 102,
+    "easy": 97,
+    "medium": 101
+  },
+  "mixed_reward_groups": 82,
+  "groups_with_correct_answer": 146,
+  "sampled_completions": 1200,
+  "generated_tokens": 9284
+}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796348915.744545   19193 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796348915.804433   19193 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796348918.928044   19193 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796348918.928573   19193 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Saved 300 greedy predictions to /content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-03-20-42_B_lora-allocation-T04-fromT01-qkvo-r4-a8/predictions.csv

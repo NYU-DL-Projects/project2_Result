@@ -1,0 +1,171 @@
+{
+  "run_id": "12-05-16-44_F_prompt-generation-Q18-fromT48-equations-final-line",
+  "stage": "verified",
+  "gpu": "NVIDIA L4",
+  "source": "12-04-23-31_C_sft-grpo-T48-fromT35-chain",
+  "checkpoint": "structure/step-0150",
+  "adapter_sha256": "78db1fc5b09926734375dcf9d23244ee92209da14414620843360730fede8723",
+  "metrics": {
+    "original": {
+      "all": {
+        "correct": 144,
+        "valid_final": 180,
+        "all_lines": 72,
+        "formatted_lines": 90,
+        "working_lines": 198,
+        "both": 0,
+        "rows": 180
+      },
+      "hard": {
+        "correct": 54,
+        "valid_final": 90,
+        "all_lines": 0,
+        "formatted_lines": 0,
+        "working_lines": 90,
+        "both": 0,
+        "rows": 90
+      }
+    },
+    "revised": {
+      "all": {
+        "correct": 14,
+        "valid_final": 19,
+        "all_lines": 0,
+        "formatted_lines": 0,
+        "working_lines": 534,
+        "both": 0,
+        "rows": 180
+      },
+      "hard": {
+        "correct": 0,
+        "valid_final": 4,
+        "all_lines": 0,
+        "formatted_lines": 0,
+        "working_lines": 321,
+        "both": 0,
+        "rows": 90
+      }
+    }
+  },
+  "paired": {
+    "all": {
+      "correct": {
+        "gains": 0,
+        "losses": 130
+      },
+      "all_lines": {
+        "gains": 0,
+        "losses": 72
+      },
+      "both": {
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "hard": {
+      "correct": {
+        "gains": 0,
+        "losses": 54
+      },
+      "all_lines": {
+        "gains": 0,
+        "losses": 0
+      },
+      "both": {
+        "gains": 0,
+        "losses": 0
+      }
+    }
+  },
+  "capped": {
+    "original": 0,
+    "revised": 92
+  },
+  "source_file_sha256": {
+    "configs/12-05-16-44_F_prompt-generation-Q18-fromT48-equations-final-line/run.json": "b86136657e8d93e6e1dadc7bb79d88875f705da70fe8c8e3ad305f75dcc969ee",
+    "evaluations/train/12-05-16-44_F_prompt-generation-Q18-fromT48-equations-final-line/original/predictions.csv": "26962ba84766f15fd1548f1ed8728d2d8f657115414d334d52410a2a6489f469",
+    "evaluations/train/12-05-16-44_F_prompt-generation-Q18-fromT48-equations-final-line/original/predictions.jsonl": "255a73977b60d1087e43f47aff0baa3104b9c9684e391f6454bb64565e4bbc31",
+    "evaluations/train/12-05-16-44_F_prompt-generation-Q18-fromT48-equations-final-line/revised/predictions.csv": "aaed416bc6e74ea9910f9e02da7a15776fb94c2578fc853590eedc9c8c72d802",
+    "evaluations/train/12-05-16-44_F_prompt-generation-Q18-fromT48-equations-final-line/revised/predictions.jsonl": "19bb525a13e4d08412492067e3517db259421fddbf33f5acb1da3673248eac00"
+  },
+  "previous_run": "12-05-16-33_F_prompt-generation-Q18-fromT48-equations",
+  "previous_template_to_revised_accuracy": {
+    "gains": 6,
+    "losses": 68
+  },
+  "control_replay_identical_completions": 180,
+  "revised_invalid_diagnostic": {
+    "invalid": 161,
+    "inline_final": {
+      "n": 6,
+      "value_correct": 3
+    },
+    "any_final_word": 78,
+    "integer_only": {}
+  },
+  "common_revised_output_shapes": [
+    [
+      "<inline-formulanotranslateoperatornotation-->\nFINAL:N\n</inline-formula>",
+      16
+    ],
+    [
+      "<NN>*N=N*N=N\nFINAL:N",
+      8
+    ],
+    [
+      "<inline-formulanot\"displaystyle\"><mml:mathxmlns:mml=\"http://www.wN.org/N/Math/MathML\"><mml:msub><mml:mrow><mml:mrow><mi>n</mi></mrow></mml:mrow><mml:mrow><mn>N</mn></mrow></mml:mrow><mml:mrow><mo>=</mo><mml:mrow><mml:mrow><mml:mrow><mi>n</mi><mo>-</mo><mn>N</mn></mrow></mml:m",
+      7
+    ],
+    [
+      "<inline-formulanot\"displayed\">\n<mathxmlns=\"http://www.wN.org/N/Math/MathML\"display=\"block\">\n<semantics><msub><mi>result</mi><mn>N</mn></msub><annotation-xmlencoding=\"UTFN\"><mfencedopen=\"[\"close=\"]\"><mrow><msup><mi>N</mi><mn>N</mn></msup><mo>-</mo><msup><mn>N</mn><mn>N</mn></msup></mfenced></annotation-xml></sem",
+      3
+    ],
+    [
+      "<N>*<N>=<N>\nFINAL:<N>*<N>=<N>",
+      3
+    ],
+    [
+      "<N>-<N>=<N>\nFINAL:<N>-<N>",
+      3
+    ],
+    [
+      "<inline-formulanotranslateoperatordefinition>\n<equationxmlns=\"http://www.wN.org/N/Math/MathML\">\n<mathxmlns=\"http://www.wN.org/N/Math/MathML\">\n<semantics>\n<mrow>\n<mi>N</mi>\n<mo>&#xN;</mo>\n<mn>N</mn>\n<mo>-</mo>\n<mn>N</mn>\n</mrow>\n<annotation-xmlencoding=\"UTFN\"highlight=\"forbidden",
+      3
+    ],
+    [
+      "<inline-formulanotranslateoperatornotation-->\nFINAL:(N*N-N)\n</inline-formula>\n\nN*N-N=N-N=N",
+      3
+    ],
+    [
+      "<inline-formulanot\"displayed\">\n<mathxmlns=\"http://www.wN.org/N/Math/MathML\"display=\"block\">\n<semantics><styletype=\"text/css\"><spanstyle=\"font-family:'MicrosoftYaHei';font-size:Npx;color:#NFF;\">inline-formula{display:block;}</span></style><mrow><mi>N</mi><mo>&#xN;</mo><mstyle><mspacewidth=\"N.Nem\"height=\"N.Nex\"/></mstyle><mo>&",
+      2
+    ],
+    [
+      "<N>*<N>=<N>\nFINAL:<N>*<N>",
+      2
+    ]
+  ],
+  "markup_diagnostic": {
+    "original": {
+      "angle_bracket": 0,
+      "inline_formula_tag": 0,
+      "mathml_or_inline_formula": 0,
+      "mathml_url_or_math_tag": 0,
+      "both_terms_after_stripping_tags": 0
+    },
+    "first_template": {
+      "angle_bracket": 0,
+      "inline_formula_tag": 0,
+      "mathml_or_inline_formula": 0,
+      "mathml_url_or_math_tag": 0,
+      "both_terms_after_stripping_tags": 0
+    },
+    "revised": {
+      "angle_bracket": 179,
+      "inline_formula_tag": 132,
+      "mathml_or_inline_formula": 132,
+      "mathml_url_or_math_tag": 96,
+      "both_terms_after_stripping_tags": 0
+    }
+  }
+}

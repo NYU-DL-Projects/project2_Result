@@ -1,0 +1,1006 @@
+{
+  "run_id": "12-04-23-31_C_sft-grpo-T48-fromT35-chain",
+  "device": "NVIDIA L4",
+  "source_run": "12-04-04-16_D_grpo-reward-sampling-T35-fromT21-reference",
+  "source_step": 225,
+  "parent_sha256": {
+    "adapter_config.json": "6d73077269f71384a8cfe188f8896e96ad1ad5e03e802fd6a7c5fdd6e624a423",
+    "adapter_model.safetensors": "5d51cc61582319f8da4002ebc96f152b74038677d61a9df596d0344a319082d4"
+  },
+  "shared_sha256": {
+    "adapter_config.json": "52fcb6f0ebee4e3074d6c47375eec540d4e3342391bf5be6136c3222a8020f93",
+    "adapter_model.safetensors": "d30c8a7e9d6aba4d8ebc3331d5a52046e903c392255415888afa4338c732f92e"
+  },
+  "status": "completed both arms",
+  "arms": {
+    "shared": {
+      "holdout": {
+        "verified": {
+          "all": {
+            "rows": 300,
+            "correct": 247,
+            "accuracy": 0.8233333333333334,
+            "invalid": 0,
+            "valid_wrong": 53,
+            "wrong_42": 0
+          },
+          "easy": {
+            "rows": 100,
+            "correct": 71,
+            "accuracy": 0.71,
+            "invalid": 0,
+            "valid_wrong": 29,
+            "wrong_42": 0
+          },
+          "medium": {
+            "rows": 100,
+            "correct": 99,
+            "accuracy": 0.99,
+            "invalid": 0,
+            "valid_wrong": 1,
+            "wrong_42": 0
+          },
+          "hard": {
+            "rows": 100,
+            "correct": 77,
+            "accuracy": 0.77,
+            "invalid": 0,
+            "valid_wrong": 23,
+            "wrong_42": 0
+          },
+          "templates": {
+            "DD + DD": {
+              "rows": 50,
+              "correct": 49,
+              "accuracy": 0.98,
+              "invalid": 0,
+              "valid_wrong": 1,
+              "wrong_42": 0
+            },
+            "DD - DD": {
+              "rows": 50,
+              "correct": 22,
+              "accuracy": 0.44,
+              "invalid": 0,
+              "valid_wrong": 28,
+              "wrong_42": 0
+            },
+            "DD * D": {
+              "rows": 50,
+              "correct": 49,
+              "accuracy": 0.98,
+              "invalid": 0,
+              "valid_wrong": 1,
+              "wrong_42": 0
+            },
+            "DD + D * D": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "(DD - DD) * D": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD * DD - DD": {
+              "rows": 50,
+              "correct": 27,
+              "accuracy": 0.54,
+              "invalid": 0,
+              "valid_wrong": 23,
+              "wrong_42": 0
+            }
+          },
+          "two_operation_structure_counts": {
+            "1": 106,
+            "2": 44
+          }
+        },
+        "level_counts_by_two_operation_template": {
+          "DD + D * D": {
+            "1": 50
+          },
+          "(DD - DD) * D": {
+            "1": 6,
+            "2": 44
+          },
+          "DD * DD - DD": {
+            "1": 50
+          }
+        }
+      },
+      "validation": {
+        "verified": {
+          "all": {
+            "rows": 300,
+            "correct": 245,
+            "accuracy": 0.8166666666666667,
+            "invalid": 1,
+            "valid_wrong": 54,
+            "wrong_42": 0
+          },
+          "easy": {
+            "rows": 100,
+            "correct": 70,
+            "accuracy": 0.7,
+            "invalid": 1,
+            "valid_wrong": 29,
+            "wrong_42": 0
+          },
+          "medium": {
+            "rows": 100,
+            "correct": 94,
+            "accuracy": 0.94,
+            "invalid": 0,
+            "valid_wrong": 6,
+            "wrong_42": 0
+          },
+          "hard": {
+            "rows": 100,
+            "correct": 81,
+            "accuracy": 0.81,
+            "invalid": 0,
+            "valid_wrong": 19,
+            "wrong_42": 0
+          },
+          "templates": {
+            "DD + DD": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD - DD": {
+              "rows": 50,
+              "correct": 20,
+              "accuracy": 0.4,
+              "invalid": 1,
+              "valid_wrong": 29,
+              "wrong_42": 0
+            },
+            "DD * D": {
+              "rows": 50,
+              "correct": 44,
+              "accuracy": 0.88,
+              "invalid": 0,
+              "valid_wrong": 6,
+              "wrong_42": 0
+            },
+            "DD + D * D": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "(DD - DD) * D": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD * DD - DD": {
+              "rows": 50,
+              "correct": 31,
+              "accuracy": 0.62,
+              "invalid": 0,
+              "valid_wrong": 19,
+              "wrong_42": 0
+            }
+          },
+          "two_operation_structure_counts": {
+            "1": 103,
+            "2": 47
+          }
+        },
+        "level_counts_by_two_operation_template": {
+          "DD + D * D": {
+            "1": 50
+          },
+          "(DD - DD) * D": {
+            "2": 47,
+            "1": 3
+          },
+          "DD * DD - DD": {
+            "1": 50
+          }
+        }
+      },
+      "history_rows": 13,
+      "final_trainer_log": {
+        "step": 60,
+        "train_runtime": 21.9959,
+        "train_samples_per_second": 21.822,
+        "train_steps_per_second": 2.728,
+        "total_flos": 138383868672000.0,
+        "train_loss": 0.0035440832129097545,
+        "epoch": 1.0
+      },
+      "initialization": {
+        "source": "/content/drive/MyDrive/DL_Project2/result/checkpoints/12-04-04-16_D_grpo-reward-sampling-T35-fromT21-reference/grpo/step-0225",
+        "source_hashes": {
+          "adapter_config.json": "6d73077269f71384a8cfe188f8896e96ad1ad5e03e802fd6a7c5fdd6e624a423",
+          "adapter_model.safetensors": "5d51cc61582319f8da4002ebc96f152b74038677d61a9df596d0344a319082d4"
+        },
+        "trainable_sha256": "0607952fdadfbdb0934ca03f03db04816912468445b764ffe3483be4a94ca0ae",
+        "trainable_parameters": 549888
+      },
+      "verified_at": "2026-12-05T04:44:19.547480+00:00"
+    },
+    "reference": {
+      "holdout": {
+        "verified": {
+          "all": {
+            "rows": 300,
+            "correct": 276,
+            "accuracy": 0.92,
+            "invalid": 0,
+            "valid_wrong": 24,
+            "wrong_42": 0
+          },
+          "easy": {
+            "rows": 100,
+            "correct": 100,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "medium": {
+            "rows": 100,
+            "correct": 100,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "hard": {
+            "rows": 100,
+            "correct": 76,
+            "accuracy": 0.76,
+            "invalid": 0,
+            "valid_wrong": 24,
+            "wrong_42": 0
+          },
+          "templates": {
+            "DD + DD": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD - DD": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD * D": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD + D * D": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "(DD - DD) * D": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD * DD - DD": {
+              "rows": 50,
+              "correct": 26,
+              "accuracy": 0.52,
+              "invalid": 0,
+              "valid_wrong": 24,
+              "wrong_42": 0
+            }
+          },
+          "two_operation_structure_counts": {
+            "1": 100,
+            "2": 50
+          }
+        },
+        "level_counts_by_two_operation_template": {
+          "DD + D * D": {
+            "1": 50
+          },
+          "(DD - DD) * D": {
+            "2": 50
+          },
+          "DD * DD - DD": {
+            "1": 50
+          }
+        },
+        "paired_vs_shared": {
+          "reference": "evaluations/holdout/12-04-23-31_C_sft-grpo-T48-fromT35-chain/shared/predictions.csv",
+          "candidate": "evaluations/holdout/12-04-23-31_C_sft-grpo-T48-fromT35-chain/reference/predictions.csv",
+          "corrected": 32,
+          "newly_missed": 3,
+          "corrected_ids": [
+            "train_0068",
+            "train_0087",
+            "train_0094",
+            "train_0227",
+            "train_0279",
+            "train_0325",
+            "train_0347",
+            "train_0397",
+            "train_0580",
+            "train_0753",
+            "train_0755",
+            "train_0784",
+            "train_0891",
+            "train_0895",
+            "train_0928",
+            "train_1099",
+            "train_1179",
+            "train_1212",
+            "train_1254",
+            "train_1295",
+            "train_1314",
+            "train_1388",
+            "train_1445",
+            "train_1472",
+            "train_1477",
+            "train_1501",
+            "train_1568",
+            "train_1600",
+            "train_1659",
+            "train_1663",
+            "train_1688",
+            "train_1730"
+          ],
+          "newly_missed_ids": [
+            "train_0974",
+            "train_1283",
+            "train_1288"
+          ],
+          "delta_percentage_points": 9.666666666666666,
+          "mcnemar_p_value": 4.176981747150421e-07
+        }
+      },
+      "validation": {
+        "verified": {
+          "all": {
+            "rows": 300,
+            "correct": 280,
+            "accuracy": 0.9333333333333333,
+            "invalid": 0,
+            "valid_wrong": 20,
+            "wrong_42": 0
+          },
+          "easy": {
+            "rows": 100,
+            "correct": 100,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "medium": {
+            "rows": 100,
+            "correct": 98,
+            "accuracy": 0.98,
+            "invalid": 0,
+            "valid_wrong": 2,
+            "wrong_42": 0
+          },
+          "hard": {
+            "rows": 100,
+            "correct": 82,
+            "accuracy": 0.82,
+            "invalid": 0,
+            "valid_wrong": 18,
+            "wrong_42": 0
+          },
+          "templates": {
+            "DD + DD": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD - DD": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD * D": {
+              "rows": 50,
+              "correct": 48,
+              "accuracy": 0.96,
+              "invalid": 0,
+              "valid_wrong": 2,
+              "wrong_42": 0
+            },
+            "DD + D * D": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "(DD - DD) * D": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD * DD - DD": {
+              "rows": 50,
+              "correct": 32,
+              "accuracy": 0.64,
+              "invalid": 0,
+              "valid_wrong": 18,
+              "wrong_42": 0
+            }
+          },
+          "two_operation_structure_counts": {
+            "1": 100,
+            "2": 50
+          }
+        },
+        "level_counts_by_two_operation_template": {
+          "DD + D * D": {
+            "1": 50
+          },
+          "(DD - DD) * D": {
+            "2": 50
+          },
+          "DD * DD - DD": {
+            "1": 50
+          }
+        },
+        "paired_vs_shared": {
+          "reference": "evaluations/validation/12-04-23-31_C_sft-grpo-T48-fromT35-chain/shared/predictions.csv",
+          "candidate": "evaluations/validation/12-04-23-31_C_sft-grpo-T48-fromT35-chain/reference/predictions.csv",
+          "corrected": 39,
+          "newly_missed": 4,
+          "corrected_ids": [
+            "validation_0000",
+            "validation_0002",
+            "validation_0009",
+            "validation_0010",
+            "validation_0023",
+            "validation_0035",
+            "validation_0036",
+            "validation_0056",
+            "validation_0063",
+            "validation_0065",
+            "validation_0070",
+            "validation_0077",
+            "validation_0081",
+            "validation_0089",
+            "validation_0100",
+            "validation_0106",
+            "validation_0133",
+            "validation_0146",
+            "validation_0164",
+            "validation_0168",
+            "validation_0169",
+            "validation_0180",
+            "validation_0182",
+            "validation_0189",
+            "validation_0200",
+            "validation_0203",
+            "validation_0206",
+            "validation_0213",
+            "validation_0214",
+            "validation_0220",
+            "validation_0223",
+            "validation_0246",
+            "validation_0248",
+            "validation_0250",
+            "validation_0252",
+            "validation_0282",
+            "validation_0292",
+            "validation_0296",
+            "validation_0297"
+          ],
+          "newly_missed_ids": [
+            "validation_0068",
+            "validation_0191",
+            "validation_0238",
+            "validation_0244"
+          ],
+          "delta_percentage_points": 11.666666666666666,
+          "mcnemar_p_value": 3.1081526685738936e-08
+        }
+      },
+      "rollouts": {
+        "groups": 1200,
+        "draws": 9600,
+        "reward_counts": {
+          "1.0": 8851,
+          "0.1": 728,
+          "0.0": 21
+        },
+        "connected_levels": {
+          "1": 3213,
+          "2": 1584,
+          "0": 4803
+        }
+      },
+      "history_rows": 31,
+      "final_trainer_log": {
+        "step": 150,
+        "train_runtime": 695.4143,
+        "train_samples_per_second": 13.805,
+        "train_steps_per_second": 0.216,
+        "total_flos": 0.0,
+        "train_loss": 0.0010829164770742258,
+        "epoch": 0.8021390374331551
+      },
+      "initialization": {
+        "source": "/content/drive/MyDrive/DL_Project2/result/checkpoints/12-04-23-31_C_sft-grpo-T48-fromT35-chain/shared-sft",
+        "source_hashes": {
+          "adapter_config.json": "52fcb6f0ebee4e3074d6c47375eec540d4e3342391bf5be6136c3222a8020f93",
+          "adapter_model.safetensors": "d30c8a7e9d6aba4d8ebc3331d5a52046e903c392255415888afa4338c732f92e"
+        },
+        "trainable_sha256": "525e80e429984f9068c3c0b6205323d916c40d32eb2ee8d76d3bb18fed32026c",
+        "trainable_parameters": 549888
+      },
+      "verified_at": "2026-12-05T04:57:54.374885+00:00"
+    },
+    "structure": {
+      "holdout": {
+        "verified": {
+          "all": {
+            "rows": 300,
+            "correct": 275,
+            "accuracy": 0.9166666666666666,
+            "invalid": 0,
+            "valid_wrong": 25,
+            "wrong_42": 0
+          },
+          "easy": {
+            "rows": 100,
+            "correct": 100,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "medium": {
+            "rows": 100,
+            "correct": 99,
+            "accuracy": 0.99,
+            "invalid": 0,
+            "valid_wrong": 1,
+            "wrong_42": 0
+          },
+          "hard": {
+            "rows": 100,
+            "correct": 76,
+            "accuracy": 0.76,
+            "invalid": 0,
+            "valid_wrong": 24,
+            "wrong_42": 0
+          },
+          "templates": {
+            "DD + DD": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD - DD": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD * D": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD + D * D": {
+              "rows": 50,
+              "correct": 49,
+              "accuracy": 0.98,
+              "invalid": 0,
+              "valid_wrong": 1,
+              "wrong_42": 0
+            },
+            "(DD - DD) * D": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD * DD - DD": {
+              "rows": 50,
+              "correct": 26,
+              "accuracy": 0.52,
+              "invalid": 0,
+              "valid_wrong": 24,
+              "wrong_42": 0
+            }
+          },
+          "two_operation_structure_counts": {
+            "1": 100,
+            "2": 50
+          }
+        },
+        "level_counts_by_two_operation_template": {
+          "DD + D * D": {
+            "1": 50
+          },
+          "(DD - DD) * D": {
+            "2": 50
+          },
+          "DD * DD - DD": {
+            "1": 50
+          }
+        },
+        "paired_vs_shared": {
+          "reference": "evaluations/holdout/12-04-23-31_C_sft-grpo-T48-fromT35-chain/shared/predictions.csv",
+          "candidate": "evaluations/holdout/12-04-23-31_C_sft-grpo-T48-fromT35-chain/structure/predictions.csv",
+          "corrected": 33,
+          "newly_missed": 5,
+          "corrected_ids": [
+            "train_0068",
+            "train_0087",
+            "train_0094",
+            "train_0227",
+            "train_0279",
+            "train_0325",
+            "train_0347",
+            "train_0397",
+            "train_0580",
+            "train_0753",
+            "train_0755",
+            "train_0784",
+            "train_0891",
+            "train_0895",
+            "train_0928",
+            "train_1099",
+            "train_1179",
+            "train_1212",
+            "train_1254",
+            "train_1295",
+            "train_1314",
+            "train_1388",
+            "train_1445",
+            "train_1472",
+            "train_1477",
+            "train_1501",
+            "train_1568",
+            "train_1600",
+            "train_1659",
+            "train_1663",
+            "train_1688",
+            "train_1708",
+            "train_1730"
+          ],
+          "newly_missed_ids": [
+            "train_0974",
+            "train_1261",
+            "train_1283",
+            "train_1288",
+            "train_1458"
+          ],
+          "delta_percentage_points": 9.333333333333334,
+          "mcnemar_p_value": 4.255962267052382e-06
+        },
+        "paired_vs_reference": {
+          "reference": "evaluations/holdout/12-04-23-31_C_sft-grpo-T48-fromT35-chain/reference/predictions.csv",
+          "candidate": "evaluations/holdout/12-04-23-31_C_sft-grpo-T48-fromT35-chain/structure/predictions.csv",
+          "corrected": 1,
+          "newly_missed": 2,
+          "corrected_ids": [
+            "train_1708"
+          ],
+          "newly_missed_ids": [
+            "train_1261",
+            "train_1458"
+          ],
+          "delta_percentage_points": -0.3333333333333333,
+          "mcnemar_p_value": 1.0
+        }
+      },
+      "validation": {
+        "verified": {
+          "all": {
+            "rows": 300,
+            "correct": 283,
+            "accuracy": 0.9433333333333334,
+            "invalid": 0,
+            "valid_wrong": 17,
+            "wrong_42": 0
+          },
+          "easy": {
+            "rows": 100,
+            "correct": 100,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "medium": {
+            "rows": 100,
+            "correct": 99,
+            "accuracy": 0.99,
+            "invalid": 0,
+            "valid_wrong": 1,
+            "wrong_42": 0
+          },
+          "hard": {
+            "rows": 100,
+            "correct": 84,
+            "accuracy": 0.84,
+            "invalid": 0,
+            "valid_wrong": 16,
+            "wrong_42": 0
+          },
+          "templates": {
+            "DD + DD": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD - DD": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD * D": {
+              "rows": 50,
+              "correct": 49,
+              "accuracy": 0.98,
+              "invalid": 0,
+              "valid_wrong": 1,
+              "wrong_42": 0
+            },
+            "DD + D * D": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "(DD - DD) * D": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD * DD - DD": {
+              "rows": 50,
+              "correct": 34,
+              "accuracy": 0.68,
+              "invalid": 0,
+              "valid_wrong": 16,
+              "wrong_42": 0
+            }
+          },
+          "two_operation_structure_counts": {
+            "1": 99,
+            "2": 50,
+            "0": 1
+          }
+        },
+        "level_counts_by_two_operation_template": {
+          "DD + D * D": {
+            "1": 50
+          },
+          "(DD - DD) * D": {
+            "2": 50
+          },
+          "DD * DD - DD": {
+            "1": 49,
+            "0": 1
+          }
+        },
+        "paired_vs_shared": {
+          "reference": "evaluations/validation/12-04-23-31_C_sft-grpo-T48-fromT35-chain/shared/predictions.csv",
+          "candidate": "evaluations/validation/12-04-23-31_C_sft-grpo-T48-fromT35-chain/structure/predictions.csv",
+          "corrected": 40,
+          "newly_missed": 2,
+          "corrected_ids": [
+            "validation_0000",
+            "validation_0002",
+            "validation_0009",
+            "validation_0010",
+            "validation_0023",
+            "validation_0035",
+            "validation_0036",
+            "validation_0056",
+            "validation_0063",
+            "validation_0065",
+            "validation_0070",
+            "validation_0077",
+            "validation_0081",
+            "validation_0089",
+            "validation_0100",
+            "validation_0106",
+            "validation_0133",
+            "validation_0146",
+            "validation_0164",
+            "validation_0168",
+            "validation_0169",
+            "validation_0180",
+            "validation_0182",
+            "validation_0189",
+            "validation_0200",
+            "validation_0203",
+            "validation_0206",
+            "validation_0211",
+            "validation_0213",
+            "validation_0214",
+            "validation_0220",
+            "validation_0223",
+            "validation_0246",
+            "validation_0248",
+            "validation_0250",
+            "validation_0252",
+            "validation_0282",
+            "validation_0292",
+            "validation_0296",
+            "validation_0297"
+          ],
+          "newly_missed_ids": [
+            "validation_0003",
+            "validation_0268"
+          ],
+          "delta_percentage_points": 12.666666666666666,
+          "mcnemar_p_value": 4.1109160520136356e-10
+        },
+        "paired_vs_reference": {
+          "reference": "evaluations/validation/12-04-23-31_C_sft-grpo-T48-fromT35-chain/reference/predictions.csv",
+          "candidate": "evaluations/validation/12-04-23-31_C_sft-grpo-T48-fromT35-chain/structure/predictions.csv",
+          "corrected": 5,
+          "newly_missed": 2,
+          "corrected_ids": [
+            "validation_0068",
+            "validation_0191",
+            "validation_0211",
+            "validation_0238",
+            "validation_0244"
+          ],
+          "newly_missed_ids": [
+            "validation_0003",
+            "validation_0268"
+          ],
+          "delta_percentage_points": 1.0,
+          "mcnemar_p_value": 0.453125
+        }
+      },
+      "rollouts": {
+        "groups": 1200,
+        "draws": 9600,
+        "reward_counts": {
+          "1.0": 8790,
+          "0.15": 743,
+          "0.1": 47,
+          "0.0": 16,
+          "0.2": 4
+        },
+        "connected_levels": {
+          "1": 3215,
+          "2": 1576,
+          "0": 4809
+        }
+      },
+      "history_rows": 31,
+      "final_trainer_log": {
+        "step": 150,
+        "train_runtime": 702.4931,
+        "train_samples_per_second": 13.666,
+        "train_steps_per_second": 0.214,
+        "total_flos": 0.0,
+        "train_loss": 0.0019535877974703906,
+        "epoch": 0.8021390374331551
+      },
+      "initialization": {
+        "source": "/content/drive/MyDrive/DL_Project2/result/checkpoints/12-04-23-31_C_sft-grpo-T48-fromT35-chain/shared-sft",
+        "source_hashes": {
+          "adapter_config.json": "52fcb6f0ebee4e3074d6c47375eec540d4e3342391bf5be6136c3222a8020f93",
+          "adapter_model.safetensors": "d30c8a7e9d6aba4d8ebc3331d5a52046e903c392255415888afa4338c732f92e"
+        },
+        "trainable_sha256": "525e80e429984f9068c3c0b6205323d916c40d32eb2ee8d76d3bb18fed32026c",
+        "trainable_parameters": 549888
+      },
+      "verified_at": "2026-12-05T05:12:20.122213+00:00"
+    }
+  },
+  "files_sha256": {
+    "configs/12-04-23-31_C_sft-grpo-T48-fromT35-chain/run.json": "4abc8d41837be420e231fa815dfc604126cb7b43517ec6c5f856cc4531cdc68c",
+    "configs/12-04-23-31_C_sft-grpo-T48-fromT35-chain/training_ids.json": "92bbf4ee9c7d9d25244faaa66736b13ef5ae4ca75ed1d79d22101e744e4ad791",
+    "evaluations/holdout/12-04-23-31_C_sft-grpo-T48-fromT35-chain/reference/metrics.json": "63bc421b7056060c639f7aad4ffe9f3ed401b84a887327860f7057678000107b",
+    "evaluations/holdout/12-04-23-31_C_sft-grpo-T48-fromT35-chain/reference/predictions.csv": "935b02cf14768e93193ce4449a45941f15b192574f63ffa2819adb9397ea3ee5",
+    "evaluations/holdout/12-04-23-31_C_sft-grpo-T48-fromT35-chain/reference/predictions.jsonl": "2f2f084401c985380288cda1bfaae85f8b327c4f7f9e858e7273324bbfd23c7f",
+    "evaluations/holdout/12-04-23-31_C_sft-grpo-T48-fromT35-chain/shared/metrics.json": "2f1c037b65402ea6cd118feb93851cc6a90cd3d32e17e27daa66ba20ca840b27",
+    "evaluations/holdout/12-04-23-31_C_sft-grpo-T48-fromT35-chain/shared/predictions.csv": "35479cf2b921714579b4101b0c21dc898dd35ec638b7e3c1fab667e0e8ab4ab8",
+    "evaluations/holdout/12-04-23-31_C_sft-grpo-T48-fromT35-chain/shared/predictions.jsonl": "da9618213ee85aa6f545088a47a5b3f9f3ed3b97985264d79022a6dcc8cbe49b",
+    "evaluations/holdout/12-04-23-31_C_sft-grpo-T48-fromT35-chain/structure/metrics.json": "823133c57b156f3a03ccf0f281f776daacabbd49da56daab2803415ffea76b27",
+    "evaluations/holdout/12-04-23-31_C_sft-grpo-T48-fromT35-chain/structure/predictions.csv": "9e30bbf7dcb9d8fc6b1ee75840bab766049bb1fd32d4dfb3a59cc82ff5c934c7",
+    "evaluations/holdout/12-04-23-31_C_sft-grpo-T48-fromT35-chain/structure/predictions.jsonl": "9d041f29bf30d09e01c30af75eafb79a91dc42e4369ba9f10ef32c746c3055d6",
+    "evaluations/train/12-04-23-31_C_sft-grpo-T48-fromT35-chain/completions.jsonl": "b4767c01c692f0d8b11e1a7c266d762d2d4b2e5ff6d1c7400bb231456f38a4a5",
+    "evaluations/train/12-04-23-31_C_sft-grpo-T48-fromT35-chain/sft_examples.json": "d862e49efe65446ca7448562d8f0fc9227049723fbeab3b95f83eecfea57fb66",
+    "evaluations/validation/12-04-23-31_C_sft-grpo-T48-fromT35-chain/reference/metrics.json": "d48229b25910520ee32dfdb9d53dc64d22e3cdf478767f7435b6102fb76b5574",
+    "evaluations/validation/12-04-23-31_C_sft-grpo-T48-fromT35-chain/reference/predictions.csv": "cd09c3d01d41023f5b89cc29735ef939a76c20a60258389b78e8f2505f20d9cf",
+    "evaluations/validation/12-04-23-31_C_sft-grpo-T48-fromT35-chain/reference/predictions.jsonl": "35955f9e071dab78138170c51b358997c03c755eec383ac72bc89fe6dd6aa17d",
+    "evaluations/validation/12-04-23-31_C_sft-grpo-T48-fromT35-chain/shared/metrics.json": "6eb83afb8814b58355058c0f03361aa0b9c54cf7a548620d55b83ad67e189d52",
+    "evaluations/validation/12-04-23-31_C_sft-grpo-T48-fromT35-chain/shared/predictions.csv": "3bf3c9bc89251ee55df7650189c3e4ae20b96b4a1f7c48d564e6182c40c4cebe",
+    "evaluations/validation/12-04-23-31_C_sft-grpo-T48-fromT35-chain/shared/predictions.jsonl": "1214051b2ae730f4b38969dae64f2d0e5d6b70ca723ed8836993b254bcab2267",
+    "evaluations/validation/12-04-23-31_C_sft-grpo-T48-fromT35-chain/structure/metrics.json": "ea17570ef6d6c39fce1da21e6e3f9afaf0734f3113cb248328a05e56091f9328",
+    "evaluations/validation/12-04-23-31_C_sft-grpo-T48-fromT35-chain/structure/predictions.csv": "f227e2a2e346d32f85dbca8890e8ad135c411a1335dd64a5beb1ba1a9bbb9812",
+    "evaluations/validation/12-04-23-31_C_sft-grpo-T48-fromT35-chain/structure/predictions.jsonl": "c3dec17d18d09a178964033d2f46ea08d709eb317dc55f2e2ff1a6dcc3dd8c98",
+    "logs/12-04-23-31_C_sft-grpo-T48-fromT35-chain/reference/groups.json": "3dbe0e1ac16c9e7dc0e5a3fd187ca5450000524c88a5a5e1aad3110475487133",
+    "logs/12-04-23-31_C_sft-grpo-T48-fromT35-chain/reference/history.jsonl": "2c597dc0709cbb74b79ff0dea78faae3e6c3c4c3c9cf9fb6c7beef4935acfdf5",
+    "logs/12-04-23-31_C_sft-grpo-T48-fromT35-chain/reference/initialization.json": "46005f1e9a4164cd772a3ba60725fe0dfea91bcc8efd3c3c8a8bb3be81bb69c0",
+    "logs/12-04-23-31_C_sft-grpo-T48-fromT35-chain/shared/history.jsonl": "739815abf3fcfffd40c1de71d8dfd1d9c5fd1a6c54c27c91ed4dbc55df76cbfc",
+    "logs/12-04-23-31_C_sft-grpo-T48-fromT35-chain/shared/initialization.json": "49d8a2fc192fa4a92260fb0d11fb6d1fea262ee514c84303d4872aca39e9bec1",
+    "logs/12-04-23-31_C_sft-grpo-T48-fromT35-chain/structure/groups.json": "dca34ff07970bc34540fe75c05688963dfa2152d81856845d12aea05f0811120",
+    "logs/12-04-23-31_C_sft-grpo-T48-fromT35-chain/structure/history.jsonl": "7976876b8c67b699131e274ab7cc18a1da63d368957ad378007249750fef9bcb",
+    "logs/12-04-23-31_C_sft-grpo-T48-fromT35-chain/structure/initialization.json": "46005f1e9a4164cd772a3ba60725fe0dfea91bcc8efd3c3c8a8bb3be81bb69c0"
+  },
+  "sampling": {
+    "training_ids": 1500,
+    "draws": 6000,
+    "draws_per_id": 4,
+    "supervised_rows": 480,
+    "per_template": 80
+  },
+  "stop_rule": {
+    "prior_distinct_qualifier": "T45 step 374, 298/300 on L4",
+    "triggered": false
+  }
+}

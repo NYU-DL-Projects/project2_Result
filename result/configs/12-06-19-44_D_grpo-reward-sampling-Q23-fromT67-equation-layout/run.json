@@ -1,0 +1,99 @@
+{
+  "run_id": "12-06-19-44_D_grpo-reward-sampling-Q23-fromT67-equation-layout",
+  "parent": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "reference": "12-06-17-26_D_grpo-reward-sampling-Q21-fromT67-staged-split",
+  "reference_sha256": "ba3815480e333b0f518d7d538a7ef9a5ffd939451c8325f0294d8c3689f7390e",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "seed": 119,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": null,
+  "draws": 8,
+  "max_new_tokens": 128,
+  "prompt": "Calculate {expression}. Use standard order of operations. Return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "separators": [
+    " * ",
+    " = ",
+    "\n",
+    " * ",
+    " = ",
+    "\n",
+    " + ",
+    " = ",
+    "\n",
+    " - ",
+    " = ",
+    "\nFINAL: "
+  ],
+  "threshold": 30,
+  "ordinary": {
+    "draws": 1984,
+    "counts": {
+      "finished": 1087,
+      "layout": 0,
+      "both": 15,
+      "added": 11,
+      "subtracted": 5,
+      "linked": 1,
+      "joint": 1,
+      "correct": 144,
+      "invalid": 1038,
+      "capped": 897
+    },
+    "distinct": {
+      "finished": 245,
+      "layout": 0,
+      "both": 15,
+      "added": 11,
+      "subtracted": 5,
+      "linked": 1,
+      "joint": 1,
+      "correct": 91,
+      "invalid": 248,
+      "capped": 245
+    },
+    "joint_expressions": [
+      "36 * 50 - 41"
+    ]
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-07T00:48:15.099439+00:00",
+  "completed_expressions": 248,
+  "layout": {
+    "draws": 1984,
+    "counts": {
+      "finished": 1370,
+      "layout": 1372,
+      "both": 0,
+      "added": 0,
+      "subtracted": 0,
+      "linked": 0,
+      "joint": 0,
+      "correct": 4,
+      "invalid": 715,
+      "capped": 614
+    },
+    "distinct": {
+      "finished": 246,
+      "layout": 246,
+      "both": 0,
+      "added": 0,
+      "subtracted": 0,
+      "linked": 0,
+      "joint": 0,
+      "correct": 4,
+      "invalid": 192,
+      "capped": 185
+    },
+    "joint_expressions": []
+  },
+  "finished_joint": 0,
+  "matched": 0,
+  "gate_passed": false
+}

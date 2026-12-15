@@ -1,0 +1,54 @@
+{
+  "run": "12-07-15-32_D_grpo-reward-sampling-T114-fromT113-native-ambiguity",
+  "arm": "native",
+  "hashes": {
+    "adapter_config.json": "3f4f2e607a36d1d2ea4592ecb5ae681f06e6850558ee17f935ab2747d540160e",
+    "adapter_model.safetensors": "144127b6eecfd04c941b09457574aa75cd957c62e3996e0440531449591709d4"
+  },
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "total": 1500,
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "batch_size": 48,
+  "decode": "unconstrained greedy, bf16, 128 new tokens, base generation configuration",
+  "repetition_penalty": 1.1,
+  "fitting": [
+    1475,
+    1484
+  ],
+  "template_fitting": {
+    "DD + DD": [
+      250,
+      250
+    ],
+    "DD - DD": [
+      250,
+      250
+    ],
+    "DD * D": [
+      250,
+      250
+    ],
+    "DD + D * D": [
+      250,
+      250
+    ],
+    "(DD - DD) * D": [
+      250,
+      250
+    ],
+    "DD * DD - DD": [
+      225,
+      234
+    ]
+  },
+  "reserved": [
+    16,
+    16
+  ],
+  "all_nondev": [
+    1491,
+    1500
+  ],
+  "seconds": 83.57
+}

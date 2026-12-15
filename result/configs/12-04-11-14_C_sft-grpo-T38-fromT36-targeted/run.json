@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "run_id": "12-04-11-14_C_sft-grpo-T38-fromT36-targeted",
+  "kind": "training",
+  "group": "C",
+  "task": "T38",
+  "started_at": "2026-12-04T11:14:07.366379-05:00",
+  "from_task": "T36",
+  "seed": 42,
+  "source_run": "12-04-07-52_D_grpo-reward-sampling-T36-fromT21-provided-label",
+  "controls": [
+    "12-04-04-16_D_grpo-reward-sampling-T35-fromT21-reference",
+    "12-04-10-15_C_sft-grpo-T38-fromT36-uniform"
+  ],
+  "control_seeds": {
+    "12-04-04-16_D_grpo-reward-sampling-T35-fromT21-reference": 42,
+    "12-04-10-15_C_sft-grpo-T38-fromT36-uniform": 42
+  },
+  "pending_control_tasks": [],
+  "notebook_feature": "",
+  "change": "targeted",
+  "parameter_overrides": {},
+  "settings": {
+    "sft_epochs": 1,
+    "steps": 374,
+    "rank": 1,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 3e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 16,
+    "accumulation": 4,
+    "group_size": 8,
+    "temperature": 1.0,
+    "beta": 0.0,
+    "training_tokens": 128,
+    "reward": "starter",
+    "sampling": "shuffled",
+    "prompt": "one_step_per_line",
+    "greedy_tokens": 128,
+    "max_prompt_length": 256,
+    "loss_type": "bnpo",
+    "epsilon_high": 0.28,
+    "scale_rewards": true,
+    "mask_truncated": false,
+    "pool": "outside_holdout",
+    "passes": 2,
+    "save_every": 25,
+    "mlp_rank": null
+  },
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "sft_run": "12-04-11-14_C_sft-grpo-T38-fromT36-targeted",
+  "sft_settings": {
+    "epochs": 1,
+    "optimizer": "adamw_torch",
+    "lr": 2.5e-05,
+    "scheduler": "linear",
+    "warmup_steps": 0,
+    "microbatch": 8,
+    "accumulation": 1,
+    "effective_batch": 8,
+    "targets": "verbatim checked T36 training rollout, one per question, followed by EOS",
+    "updates": 60,
+    "examples": 480
+  },
+  "holdout": {
+    "file": "holdout.json",
+    "seed": 2026,
+    "per_template": 50,
+    "size": 300
+  },
+  "sft_corpus": {
+    "arm": "targeted",
+    "eligible_rows": 1447,
+    "eligible_multiply_subtract": 197,
+    "unique_rows": 480,
+    "by_shape": {
+      "DD + D * D": 64,
+      "DD * D": 69,
+      "DD * DD - DD": 160,
+      "DD - DD": 71,
+      "(DD - DD) * D": 55,
+      "DD + DD": 61
+    },
+    "cap_per_question": 1,
+    "overlap_with_holdout": 0
+  },
+  "reward_arm": "reference",
+  "predict_scripts": {
+    "evaluations/validation/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/sft/predictions.csv": "configs/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/group_model.py",
+    "evaluations/holdout/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/sft/predictions.csv": "configs/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/group_model.py",
+    "evaluations/holdout/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/grpo/step-0025/predictions.csv": "configs/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/group_model.py",
+    "evaluations/holdout/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/grpo/step-0050/predictions.csv": "configs/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/group_model.py",
+    "evaluations/holdout/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/grpo/step-0075/predictions.csv": "configs/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/group_model.py",
+    "evaluations/holdout/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/grpo/step-0100/predictions.csv": "configs/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/group_model.py",
+    "evaluations/holdout/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/grpo/step-0125/predictions.csv": "configs/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/group_model.py",
+    "evaluations/holdout/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/grpo/step-0150/predictions.csv": "configs/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/group_model.py",
+    "evaluations/holdout/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/grpo/step-0175/predictions.csv": "configs/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/group_model.py",
+    "evaluations/holdout/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/grpo/step-0200/predictions.csv": "configs/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/group_model.py",
+    "evaluations/holdout/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/grpo/step-0225/predictions.csv": "configs/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/group_model.py",
+    "evaluations/holdout/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/grpo/step-0250/predictions.csv": "configs/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/group_model.py",
+    "evaluations/holdout/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/grpo/step-0275/predictions.csv": "configs/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/group_model.py",
+    "evaluations/holdout/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/grpo/step-0300/predictions.csv": "configs/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/group_model.py",
+    "evaluations/holdout/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/grpo/step-0325/predictions.csv": "configs/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/group_model.py",
+    "evaluations/holdout/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/grpo/step-0350/predictions.csv": "configs/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/group_model.py",
+    "evaluations/holdout/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/grpo/step-0374/predictions.csv": "configs/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/group_model.py",
+    "evaluations/validation/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/predictions.csv": "configs/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/group_model.py"
+  },
+  "stages": [
+    {
+      "stage": "grpo",
+      "pool": {
+        "pool": 1500
+      },
+      "planned_steps": 374,
+      "steps": 374,
+      "prompt_groups": 2992,
+      "mixed_reward_groups": 201,
+      "mixed_reward_fraction": 0.06717914438502674,
+      "groups_with_correct_answer": 2858
+    }
+  ],
+  "selected_checkpoint": {
+    "stage": "grpo",
+    "checkpoint": "step-0374",
+    "path": "/content/drive/MyDrive/DL_Project2/result/checkpoints/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/grpo/step-0374",
+    "all": 0.9233333333333333,
+    "easy": 1.0,
+    "medium": 0.99,
+    "hard": 0.78,
+    "correct": 277,
+    "invalid": 0
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/predictions.csv",
+  "error_traces": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-04-11-14_C_sft-grpo-T38-fromT36-targeted/predictions.errors.json"
+}

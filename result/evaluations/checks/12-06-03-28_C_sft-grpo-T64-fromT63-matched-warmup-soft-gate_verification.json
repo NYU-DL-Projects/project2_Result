@@ -1,0 +1,738 @@
+{
+  "run_id": "12-06-03-28_C_sft-grpo-T64-fromT63-matched-warmup-soft-gate",
+  "comparison_run": "12-06-02-32_C_sft-grpo-T64-fromT63-matched-warmup-final-placement",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "train_seed": 42,
+  "probe_seed": 6442,
+  "matched_init_sha256": "f5903836d3a33bb2bd4462dd1bb4efae2762dc3c719f1d269f8eaa95f34affe7",
+  "trainable_parameters": 549888,
+  "training_expressions": 1500,
+  "updates_each": 376,
+  "training_seconds": 283.2671,
+  "matched_source_expressions": 63,
+  "equals_examples": 61,
+  "multiply_subtract_examples": 2,
+  "holdout_expressions": 50,
+  "draws_per_expression": 8,
+  "comparisons": {
+    "final-placement": {
+      "sampling": {
+        "draws": 400,
+        "questions": 50,
+        "per_draw": {
+          "parsed": 238,
+          "correct": 63,
+          "linked": 3,
+          "linked_correct": 2,
+          "linked_products": 0,
+          "linked_with_prose": 15,
+          "linked_correct_with_prose": 9
+        },
+        "any_of_eight": {
+          "parsed": 50,
+          "correct": 30,
+          "linked": 3,
+          "linked_correct": 2,
+          "linked_products": 0,
+          "linked_with_prose": 15,
+          "linked_correct_with_prose": 9
+        }
+      },
+      "format": {
+        "work_and_final": 235,
+        "equals_and_final": 151,
+        "work_and_correct": 63,
+        "equals_and_correct": 61,
+        "completed": 381,
+        "below_band": 11,
+        "within_band": 230,
+        "above_band": 159,
+        "max_text_tokens": 128,
+        "median_text_tokens": 59.5,
+        "p90_text_tokens": 108
+      },
+      "questions_with_work": 50,
+      "questions_with_equals": 50,
+      "working_line_counts": {
+        "with_parseable_final": {
+          "two_or_more": 144,
+          "one": 91,
+          "zero": 3
+        },
+        "all_completions": {
+          "two_or_more": 254,
+          "one": 142,
+          "zero": 4
+        },
+        "equals_lines_with_parseable_final": {
+          "two_or_more": 81,
+          "one": 70,
+          "zero": 87
+        }
+      },
+      "questions_with_two_plus_lines_and_parseable_final": 50,
+      "two_plus_lines_and_correct": 61,
+      "max_working_lines_with_parseable_final": 10,
+      "unparseable_by_reason": {
+        "invalid_last_line": 52,
+        "missing_marker": 100,
+        "multiple_markers": 10
+      },
+      "exact_literal_format": 236,
+      "invalid_marker_then_integer_on_next_line": 2,
+      "split_integer_matches_label": 2,
+      "equation_steps_before_valid_final": {
+        "at_least_one": 65,
+        "one_to_four": 65,
+        "more_than_four": 0,
+        "one_to_four_and_correct": 20,
+        "equations_only_one_to_four": 23
+      },
+      "invalid_with_earlier_valid_final": 27
+    },
+    "equation-gate": {
+      "sampling": {
+        "draws": 400,
+        "questions": 50,
+        "per_draw": {
+          "parsed": 203,
+          "correct": 69,
+          "linked": 3,
+          "linked_correct": 1,
+          "linked_products": 0,
+          "linked_with_prose": 7,
+          "linked_correct_with_prose": 3
+        },
+        "any_of_eight": {
+          "parsed": 50,
+          "correct": 30,
+          "linked": 3,
+          "linked_correct": 1,
+          "linked_products": 0,
+          "linked_with_prose": 7,
+          "linked_correct_with_prose": 3
+        }
+      },
+      "format": {
+        "work_and_final": 201,
+        "equals_and_final": 171,
+        "work_and_correct": 69,
+        "equals_and_correct": 67,
+        "completed": 342,
+        "below_band": 3,
+        "within_band": 142,
+        "above_band": 255,
+        "max_text_tokens": 128,
+        "median_text_tokens": 88.0,
+        "p90_text_tokens": 128
+      },
+      "questions_with_work": 50,
+      "questions_with_equals": 50,
+      "working_line_counts": {
+        "with_parseable_final": {
+          "two_or_more": 151,
+          "one": 50,
+          "zero": 2
+        },
+        "all_completions": {
+          "two_or_more": 335,
+          "one": 61,
+          "zero": 4
+        },
+        "equals_lines_with_parseable_final": {
+          "two_or_more": 123,
+          "one": 48,
+          "zero": 32
+        }
+      },
+      "questions_with_two_plus_lines_and_parseable_final": 50,
+      "two_plus_lines_and_correct": 66,
+      "max_working_lines_with_parseable_final": 10,
+      "unparseable_by_reason": {
+        "missing_marker": 166,
+        "invalid_last_line": 30,
+        "multiple_markers": 1
+      },
+      "exact_literal_format": 192,
+      "invalid_marker_then_integer_on_next_line": 0,
+      "split_integer_matches_label": 0,
+      "equation_steps_before_valid_final": {
+        "at_least_one": 64,
+        "one_to_four": 64,
+        "more_than_four": 0,
+        "one_to_four_and_correct": 20,
+        "equations_only_one_to_four": 23
+      },
+      "invalid_with_earlier_valid_final": 15
+    },
+    "soft-gate": {
+      "sampling": {
+        "draws": 400,
+        "questions": 50,
+        "per_draw": {
+          "parsed": 219,
+          "correct": 61,
+          "linked": 1,
+          "linked_correct": 0,
+          "linked_products": 0,
+          "linked_with_prose": 15,
+          "linked_correct_with_prose": 7
+        },
+        "any_of_eight": {
+          "parsed": 50,
+          "correct": 32,
+          "linked": 1,
+          "linked_correct": 0,
+          "linked_products": 0,
+          "linked_with_prose": 13,
+          "linked_correct_with_prose": 5
+        }
+      },
+      "format": {
+        "work_and_final": 216,
+        "equals_and_final": 166,
+        "work_and_correct": 61,
+        "equals_and_correct": 61,
+        "completed": 357,
+        "below_band": 6,
+        "within_band": 185,
+        "above_band": 209,
+        "max_text_tokens": 128,
+        "median_text_tokens": 77.0,
+        "p90_text_tokens": 128
+      },
+      "questions_with_work": 50,
+      "questions_with_equals": 50,
+      "working_line_counts": {
+        "with_parseable_final": {
+          "two_or_more": 153,
+          "one": 63,
+          "zero": 3
+        },
+        "all_completions": {
+          "two_or_more": 301,
+          "one": 95,
+          "zero": 4
+        },
+        "equals_lines_with_parseable_final": {
+          "two_or_more": 113,
+          "zero": 53,
+          "one": 53
+        }
+      },
+      "questions_with_two_plus_lines_and_parseable_final": 50,
+      "two_plus_lines_and_correct": 60,
+      "max_working_lines_with_parseable_final": 8,
+      "unparseable_by_reason": {
+        "missing_marker": 134,
+        "invalid_last_line": 43,
+        "multiple_markers": 4
+      },
+      "exact_literal_format": 211,
+      "invalid_marker_then_integer_on_next_line": 2,
+      "split_integer_matches_label": 1,
+      "equation_steps_before_valid_final": {
+        "at_least_one": 80,
+        "one_to_four": 80,
+        "more_than_four": 0,
+        "one_to_four_and_correct": 24,
+        "equations_only_one_to_four": 18
+      },
+      "invalid_with_earlier_valid_final": 24
+    }
+  },
+  "paired_counts_by_expression": {
+    "correct": {
+      "more": 14,
+      "same": 23,
+      "fewer": 13,
+      "newly_covered": 6,
+      "lost_coverage": 4
+    },
+    "parsed": {
+      "more": 17,
+      "same": 11,
+      "fewer": 22,
+      "newly_covered": 0,
+      "lost_coverage": 0
+    },
+    "work": {
+      "more": 18,
+      "same": 9,
+      "fewer": 23,
+      "newly_covered": 0,
+      "lost_coverage": 0
+    },
+    "joint": {
+      "more": 13,
+      "same": 26,
+      "fewer": 11,
+      "newly_covered": 11,
+      "lost_coverage": 10
+    },
+    "missing": {
+      "more": 26,
+      "same": 15,
+      "fewer": 9,
+      "newly_covered": 5,
+      "lost_coverage": 0
+    }
+  },
+  "sha256": {
+    "configs/12-06-03-28_C_sft-grpo-T64-fromT63-matched-warmup-soft-gate/questions.json": "b5fab7e5c111fdf62e545f54a36429c2fc268c346fb91f80e0e05bb009bb2709",
+    "configs/12-06-03-28_C_sft-grpo-T64-fromT63-matched-warmup-soft-gate/run.json": "964fd15b65599f4b77f8ec882599091d3c001e181b4870adb0d177b544707cd6",
+    "configs/12-06-03-28_C_sft-grpo-T64-fromT63-matched-warmup-soft-gate/structure.json": "b71a48f5ef67f6e17064b167415e1034591fdf34e79f726d73bac4787a253b72",
+    "logs/12-06-03-28_C_sft-grpo-T64-fromT63-matched-warmup-soft-gate/soft-gate.jsonl": "5c5f1b7143be65ab316d8a7e98f2cbb8bc8fa77ebb1b5c2549f899d7f6608925"
+  },
+  "by_question_changes": {
+    "train_0055": {
+      "missing": 1,
+      "joint": 0,
+      "correct": 0
+    },
+    "train_0112": {
+      "missing": 0,
+      "joint": 0,
+      "correct": 0
+    },
+    "train_0114": {
+      "missing": 0,
+      "joint": 1,
+      "correct": 1
+    },
+    "train_0118": {
+      "missing": -1,
+      "joint": 0,
+      "correct": 0
+    },
+    "train_0175": {
+      "missing": 1,
+      "joint": -1,
+      "correct": -1
+    },
+    "train_0211": {
+      "missing": 2,
+      "joint": 0,
+      "correct": 0
+    },
+    "train_0219": {
+      "missing": 2,
+      "joint": 0,
+      "correct": -2
+    },
+    "train_0227": {
+      "missing": 2,
+      "joint": 0,
+      "correct": 0
+    },
+    "train_0313": {
+      "missing": 0,
+      "joint": 0,
+      "correct": 0
+    },
+    "train_0316": {
+      "missing": 1,
+      "joint": 1,
+      "correct": 1
+    },
+    "train_0351": {
+      "missing": 1,
+      "joint": -1,
+      "correct": 1
+    },
+    "train_0385": {
+      "missing": 2,
+      "joint": 0,
+      "correct": 0
+    },
+    "train_0387": {
+      "missing": -2,
+      "joint": 0,
+      "correct": 0
+    },
+    "train_0490": {
+      "missing": -1,
+      "joint": 1,
+      "correct": 4
+    },
+    "train_0533": {
+      "missing": 0,
+      "joint": 1,
+      "correct": 1
+    },
+    "train_0582": {
+      "missing": 0,
+      "joint": 0,
+      "correct": 0
+    },
+    "train_0666": {
+      "missing": 0,
+      "joint": 0,
+      "correct": 0
+    },
+    "train_0730": {
+      "missing": 1,
+      "joint": 1,
+      "correct": -1
+    },
+    "train_0810": {
+      "missing": 0,
+      "joint": 0,
+      "correct": 0
+    },
+    "train_0816": {
+      "missing": -1,
+      "joint": 0,
+      "correct": 0
+    },
+    "train_0828": {
+      "missing": -1,
+      "joint": 0,
+      "correct": 1
+    },
+    "train_0861": {
+      "missing": 1,
+      "joint": 0,
+      "correct": 1
+    },
+    "train_0901": {
+      "missing": -1,
+      "joint": -1,
+      "correct": -1
+    },
+    "train_0926": {
+      "missing": 1,
+      "joint": 0,
+      "correct": 0
+    },
+    "train_0930": {
+      "missing": 2,
+      "joint": 1,
+      "correct": 1
+    },
+    "train_0942": {
+      "missing": 3,
+      "joint": 1,
+      "correct": 1
+    },
+    "train_0960": {
+      "missing": 1,
+      "joint": 1,
+      "correct": -1
+    },
+    "train_0967": {
+      "missing": 2,
+      "joint": -1,
+      "correct": -1
+    },
+    "train_0968": {
+      "missing": 4,
+      "joint": -1,
+      "correct": -2
+    },
+    "train_0974": {
+      "missing": 2,
+      "joint": -2,
+      "correct": -3
+    },
+    "train_1015": {
+      "missing": 0,
+      "joint": 2,
+      "correct": 1
+    },
+    "train_1058": {
+      "missing": 3,
+      "joint": 0,
+      "correct": 0
+    },
+    "train_1081": {
+      "missing": 0,
+      "joint": 0,
+      "correct": 0
+    },
+    "train_1112": {
+      "missing": 0,
+      "joint": 2,
+      "correct": 0
+    },
+    "train_1158": {
+      "missing": 1,
+      "joint": 0,
+      "correct": -1
+    },
+    "train_1229": {
+      "missing": 2,
+      "joint": 0,
+      "correct": 0
+    },
+    "train_1269": {
+      "missing": 2,
+      "joint": 0,
+      "correct": 0
+    },
+    "train_1283": {
+      "missing": -1,
+      "joint": 0,
+      "correct": 0
+    },
+    "train_1288": {
+      "missing": 2,
+      "joint": -1,
+      "correct": -1
+    },
+    "train_1289": {
+      "missing": 0,
+      "joint": 1,
+      "correct": 1
+    },
+    "train_1314": {
+      "missing": 0,
+      "joint": 1,
+      "correct": 1
+    },
+    "train_1342": {
+      "missing": 0,
+      "joint": -1,
+      "correct": -3
+    },
+    "train_1453": {
+      "missing": -3,
+      "joint": -1,
+      "correct": 0
+    },
+    "train_1458": {
+      "missing": 3,
+      "joint": -1,
+      "correct": -1
+    },
+    "train_1580": {
+      "missing": 1,
+      "joint": -1,
+      "correct": -2
+    },
+    "train_1609": {
+      "missing": 0,
+      "joint": 0,
+      "correct": 1
+    },
+    "train_1708": {
+      "missing": 2,
+      "joint": 0,
+      "correct": 0
+    },
+    "train_1761": {
+      "missing": 0,
+      "joint": 2,
+      "correct": 0
+    },
+    "train_1786": {
+      "missing": -1,
+      "joint": 0,
+      "correct": 2
+    },
+    "train_1795": {
+      "missing": 1,
+      "joint": 0,
+      "correct": 0
+    }
+  },
+  "hard_gate_comparison_run": "12-06-03-09_C_sft-grpo-T64-fromT63-matched-warmup-equation-gate",
+  "hard_gate_draw_sha256": "3fce6da73815ac79e654bfb7e355bc02868882642c25a04f5147732251ec8ecb",
+  "boundary_unlikelihood": {
+    "coefficient": 0.1,
+    "question_count": 1500,
+    "sites_per_epoch": {
+      "": 3000,
+      ":": 1500
+    },
+    "candidate_tokens": {
+      "": 200,
+      ":": 7
+    },
+    "normalize": "sum over boundary sites, mean over questions"
+  },
+  "final_placement": {
+    "coefficient": 0.1,
+    "marker_ids": [
+      98848,
+      25
+    ],
+    "sites_per_epoch": {
+      "start": 1500,
+      "before-equation": 48,
+      "budget": 14,
+      "budget-before-equation": 21
+    },
+    "max_steps": 4,
+    "max_work_tokens": 72,
+    "source_draws": 63,
+    "early_coefficient": 0.1,
+    "before_equation_coefficient": 0.05,
+    "after_equation_coefficient": 0.1
+  },
+  "late_prefix_features": {
+    "two_late_boundaries": 1,
+    "late_with_equation": 14,
+    "late_with_four_or_more": 0
+  },
+  "training_site_audit": {
+    "baseline_sites": {
+      "start": 1500,
+      "before-equation": 48,
+      "budget": 34
+    },
+    "hard_gate_sites": {
+      "start": 1500,
+      "before-equation": 48,
+      "budget": 14
+    },
+    "sites": {
+      "start": 1500,
+      "before-equation": 48,
+      "budget": 14,
+      "budget-before-equation": 21
+    },
+    "reason": {
+      "two_late_boundaries": 1,
+      "late_with_equation": 14,
+      "late_with_four_or_more": 0
+    }
+  },
+  "sampled_placement_metrics": {
+    "final-placement": {
+      "first_marker_without_any_work": 3,
+      "first_marker_without_equation": 227,
+      "first_marker_after_72_work_tokens": 75,
+      "first_marker_after_four_steps": 0,
+      "missing_line_marker": 100,
+      "mean_output_tokens": 60.155,
+      "median_output_tokens": 59.5,
+      "at_least_eight_tokens": 389
+    },
+    "equation-gate": {
+      "first_marker_without_any_work": 2,
+      "first_marker_without_equation": 152,
+      "first_marker_after_72_work_tokens": 103,
+      "first_marker_after_four_steps": 0,
+      "missing_line_marker": 166,
+      "mean_output_tokens": 79.4225,
+      "median_output_tokens": 88.0,
+      "at_least_eight_tokens": 397
+    },
+    "soft-gate": {
+      "first_marker_without_any_work": 3,
+      "first_marker_without_equation": 177,
+      "first_marker_after_72_work_tokens": 98,
+      "first_marker_after_four_steps": 0,
+      "missing_line_marker": 134,
+      "mean_output_tokens": 71.1875,
+      "median_output_tokens": 77.0,
+      "at_least_eight_tokens": 394
+    }
+  },
+  "control_placement": {
+    "coefficient": 0.1,
+    "marker_ids": [
+      98848,
+      25
+    ],
+    "sites_per_epoch": {
+      "start": 1500,
+      "before-equation": 48,
+      "budget": 34
+    },
+    "max_steps": 4,
+    "max_work_tokens": 72,
+    "source_draws": 63
+  },
+  "length_audit_tokenizer_sha256": "5eee858c5123a4279c3e1f7b81247343f356ac767940b2692a928ad929543214",
+  "baseline_draw_sha256": "bbc96856575593c9f618d16c2f5b1e2f249d79113a04289a185adead23e7e7da",
+  "metric_definitions": {
+    "missing": "No line begins with a FINAL: marker, allowing case and whitespace per the course parser. Bad final lines and duplicate markers are separate categories.",
+    "joint": "One to four equation steps before a course-parseable final equal to the supplied label, divided by all 400 draws.",
+    "exact": "Course-parseable final equal to the supplied label, divided by all 400 draws."
+  },
+  "terminal_eos_multiplier_both_arms": 1,
+  "equation_outcomes": {
+    "final-placement": {
+      "draws_with_equations_and_correct": 20,
+      "draws_with_one_to_four_equations_before_valid_final": 65,
+      "draws": 400,
+      "conditional_accuracy": 0.3076923076923077,
+      "joint_frequency": 0.05,
+      "overall_exact_accuracy": 0.1575,
+      "questions_with_equations": 38,
+      "questions_with_joint_hit": 17
+    },
+    "equation-gate": {
+      "draws_with_equations_and_correct": 20,
+      "draws_with_one_to_four_equations_before_valid_final": 64,
+      "draws": 400,
+      "conditional_accuracy": 0.3125,
+      "joint_frequency": 0.05,
+      "overall_exact_accuracy": 0.1725,
+      "questions_with_equations": 38,
+      "questions_with_joint_hit": 15
+    },
+    "soft-gate": {
+      "draws_with_equations_and_correct": 24,
+      "draws_with_one_to_four_equations_before_valid_final": 80,
+      "draws": 400,
+      "conditional_accuracy": 0.3,
+      "joint_frequency": 0.06,
+      "overall_exact_accuracy": 0.1525,
+      "questions_with_equations": 44,
+      "questions_with_joint_hit": 18
+    }
+  },
+  "adapter_weights_identical": false,
+  "trailing_text_detail": {
+    "final-placement": {
+      "invalid_after_previously_parseable_line": 27,
+      "of_those_earlier_final_correct": 2,
+      "additional_same_line_whitespace_then_text": 4
+    },
+    "equation-gate": {
+      "invalid_after_previously_parseable_line": 15,
+      "of_those_earlier_final_correct": 4,
+      "additional_same_line_whitespace_then_text": 1
+    },
+    "soft-gate": {
+      "invalid_after_previously_parseable_line": 24,
+      "of_those_earlier_final_correct": 6,
+      "additional_same_line_whitespace_then_text": 1
+    }
+  },
+  "comparison_band": [
+    8,
+    72
+  ],
+  "control_boundary_unlikelihood": {
+    "coefficient": 0.1,
+    "question_count": 1500,
+    "sites_per_epoch": {
+      "": 3000,
+      ":": 1500
+    },
+    "candidate_tokens": {
+      "": 200,
+      ":": 7
+    },
+    "normalize": "sum over boundary sites, mean over questions"
+  },
+  "equation_steps_definition": "For a course-parseable final, accept preceding calculation lines with the existing relaxed_trace arithmetic-syntax parser. Count equality signs on accepted lines as steps, including chained equalities. Other prose lines contribute zero. No intermediate arithmetic is evaluated.",
+  "adapter_configs_equal_after_sorting_target_modules": true,
+  "setup_cells_identical_to_control": [
+    3,
+    4
+  ],
+  "sampling_settings": {
+    "seed": 6442,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "max_new_tokens": 128,
+    "draws_per_expression": 8
+  }
+}

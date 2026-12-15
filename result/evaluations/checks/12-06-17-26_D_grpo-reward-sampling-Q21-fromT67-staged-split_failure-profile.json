@@ -1,0 +1,67 @@
+{
+  "onepass": {
+    "counts": {
+      "two written products absent": 1885,
+      "ones pair, invalid final": 51,
+      "linked split, wrong final": 18,
+      "two products without a standalone ones operand": 25,
+      "ones pair, incomplete structural link": 5
+    },
+    "examples": {
+      "two written products absent": {
+        "q": "10 * 23 - 81",
+        "draw": 0,
+        "completion": "To calculate 10 * 23 - 81, we follow these steps:\n\n1. First, write the multiplication equations:\n   10 * 23 = 230\n   81\n\n2. Next, combine these parts into the full equation:\n   230 - 81 = 249\n\n3. Now, do the subtraction:\nFINAL: 249"
+      },
+      "ones pair, invalid final": {
+        "q": "10 * 53 - 37",
+        "draw": 0,
+        "completion": "Let's solve this step by step:\n1. Write a multiplication equation for the first factor (10) times the tens part of the second factor (53).\n   10 * 5 = 50\n2. Write a multiplication equation for the same first factor (10) times the ones part of the second factor (37).\n   10 * 3 = 30\n3. Write the addition equation that combines the two partial products:\n   50 + 30 = 80\n4. Use the combined product to do the subtraction in the original expression:\n   "
+      },
+      "linked split, wrong final": {
+        "q": "12 * 28 - 16",
+        "draw": 5,
+        "completion": "First, write a multiplication equation for the first factor times the tens part of the second factor:\n12 * 2 = 24\n\nNext, write a multiplication equation for the same first factor times the ones part of the second factor:\n12 * 8 = 96\n\nThen write the addition equation that combines the two partial products you wrote:\n24 + 96 = 120\n\nFinally, use the combined product to do the subtraction in the original expression:\n120 - 16 = 104\n\nFINAL: 104"
+      },
+      "two products without a standalone ones operand": {
+        "q": "12 * 48 - 43",
+        "draw": 4,
+        "completion": "We start with the given expression:\n12 * 48 - 43\n\nStep 1: Multiply the first factor (12) by the tens part of the second factor (48).\n12 * 40 = 480\n\nStep 2: Multiply the same first factor (12) by the ones part of the second factor (43).\n12 * 4 = 48\n\nStep 3: Combine the two partial products.\n480 + 48 = 528\n\nStep 4: Subtract 43 from the combined product.\n528"
+      },
+      "ones pair, incomplete structural link": {
+        "q": "24 * 83 - 14",
+        "draw": 7,
+        "completion": "To calculate 24 * 83 - 14, we can follow these steps:\n\n1. Multiply 24 by the tens part of 83:\n   24 * 8 = 192\n\n2. Multiply 24 by the ones part of 83:\n   24 * 3 = 72\n\n3. Combine the two partial products:\n   192 + 72 = 264\n\n4. Subtract 14 from the combined product:\n   264 - 14 = 250\n\nFINAL: 2"
+      }
+    }
+  },
+  "staged": {
+    "counts": {
+      "two written products absent": 1981,
+      "two products without a standalone ones operand": 2,
+      "ones pair, incomplete structural link": 1
+    },
+    "examples": {
+      "two written products absent": {
+        "q": "10 * 23 - 81",
+        "draw": 0,
+        "completion": "To calculate 10 * 23 - 81, you should first perform the multiplication:\n10 * 23 = 230\nTo calculate 10 * 23 - 81, you should first perform the multiplication:\n10 * 23 = 230\n10 * 23 = 230\n81 - 230 = -109\n230 - 81 = 149\nFINAL: 149"
+      },
+      "two products without a standalone ones operand": {
+        "q": "23 * 44 - 58",
+        "draw": 0,
+        "completion": "23 * 44 - 58 = (23 * 40) - 58 = 920 - 58\n23 * 44 - 58 = (23 * 45) - 58 = 1035 - 5\n23 * 44 - 58 = 1035 - 5 + 23 *\n3283 + 23 * 44 - 58 = 23 * 44 + 19 + 23 * 44 - 58"
+      },
+      "ones pair, incomplete structural link": {
+        "q": "47 * 71 - 33",
+        "draw": 5,
+        "completion": "To calculate 47 * 71 - 33, use 47 as the tens part of the second factor and 71 as the\nTo calculate 47 * 71 - 33, you would use:\n47 * (11 - 1) - 33\nTo combine the two partial products:\n(47 * 11) - (47 * 1) -\n47×11 - 47×1 -33 = 517 - 47 - 33 = 447\nFINAL: 447"
+      }
+    },
+    "original_full_product_equation": {
+      "first_turn_full_product": 203,
+      "second_turn_full_product": 142,
+      "both_turns_full_product": 35
+    }
+  }
+}

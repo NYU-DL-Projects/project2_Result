@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "run_id": "12-12-01-56_C_sft-grpo-T131-fromT00-traces-seed43",
+  "kind": "training",
+  "group": "C",
+  "task": "T131",
+  "started_at": "2026-12-12T01:56:20.060786-05:00",
+  "from_task": "T00",
+  "seed": 43,
+  "source_run": null,
+  "controls": [
+    "12-09-20-52_E_training-curriculum-T129-fromT121-subtract-focus",
+    "12-11-23-57_C_sft-grpo-T131-fromT00-script-traces"
+  ],
+  "control_seeds": {
+    "12-09-20-52_E_training-curriculum-T129-fromT121-subtract-focus": 42,
+    "12-11-23-57_C_sft-grpo-T131-fromT00-script-traces": 42
+  },
+  "pending_control_tasks": [
+    "T132"
+  ],
+  "notebook_feature": "",
+  "change": "traces-seed43",
+  "parameter_overrides": {},
+  "settings": {
+    "sft_epochs": 2,
+    "steps": 240,
+    "rank": 1,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 3e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 16,
+    "accumulation": 8,
+    "group_size": 16,
+    "temperature": 1.0,
+    "beta": 0.0,
+    "training_tokens": 128,
+    "reward": "script_borrow_hundred",
+    "sampling": "shuffled",
+    "prompt": "one_step_per_line",
+    "greedy_tokens": 128,
+    "max_prompt_length": 256,
+    "loss_type": "bnpo",
+    "epsilon_high": 0.28,
+    "scale_rewards": false,
+    "mask_truncated": false,
+    "pool": "full_all",
+    "passes": 0,
+    "save_every": 60,
+    "mlp_rank": 2
+  },
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "sft_run": "12-12-01-56_C_sft-grpo-T131-fromT00-traces-seed43",
+  "sft_settings": {
+    "epochs": 2,
+    "optimizer": "adamw_torch",
+    "lr": 2.5e-05,
+    "scheduler": "linear",
+    "warmup_steps": 0,
+    "microbatch": 8,
+    "accumulation": 1,
+    "effective_batch": 8,
+    "targets": "a script-written solution for every train.csv question (course staff, 2026-12-11): products split by the multiplicand's tens and ones on one line; DD * DD - DD ends by borrowing a hundred from the product; final answer checked against the label with the course parser"
+  },
+  "sft_corpus": {
+    "format": "borrow-hundred",
+    "examples": 1800,
+    "by_template": {
+      "DD + DD": 300,
+      "DD - DD": 300,
+      "DD * D": 300,
+      "DD + D * D": 300,
+      "(DD - DD) * D": 300,
+      "DD * DD - DD": 300
+    },
+    "label_checked": "course parse_answer equals the train.csv answer for every example"
+  },
+  "reward_arm": "reference",
+  "predict_scripts": {
+    "evaluations/validation/12-12-01-56_C_sft-grpo-T131-fromT00-traces-seed43/sft/predictions.csv": "configs/12-12-01-56_C_sft-grpo-T131-fromT00-traces-seed43/group_model.py",
+    "evaluations/validation/12-12-01-56_C_sft-grpo-T131-fromT00-traces-seed43/predictions.csv": "configs/12-12-01-56_C_sft-grpo-T131-fromT00-traces-seed43/group_model.py"
+  },
+  "format_adoption": {
+    "sft": {
+      "format": "borrow-hundred",
+      "by_template": {
+        "DD + DD": {
+          "rows": 50,
+          "in_shape": 50,
+          "exact": 50,
+          "invalid": 0
+        },
+        "DD - DD": {
+          "rows": 50,
+          "in_shape": 50,
+          "exact": 50,
+          "invalid": 0
+        },
+        "DD * D": {
+          "rows": 50,
+          "in_shape": 50,
+          "exact": 50,
+          "invalid": 0
+        },
+        "DD + D * D": {
+          "rows": 50,
+          "in_shape": 50,
+          "exact": 50,
+          "invalid": 0
+        },
+        "(DD - DD) * D": {
+          "rows": 50,
+          "in_shape": 50,
+          "exact": 50,
+          "invalid": 0
+        },
+        "DD * DD - DD": {
+          "rows": 50,
+          "in_shape": 49,
+          "exact": 49,
+          "invalid": 0
+        }
+      },
+      "hard_in_shape": 49,
+      "hard_rows": 50,
+      "invalid": 0,
+      "truncated": 0
+    },
+    "final": {
+      "format": "borrow-hundred",
+      "by_template": {
+        "DD + DD": {
+          "rows": 50,
+          "in_shape": 50,
+          "exact": 50,
+          "invalid": 0
+        },
+        "DD - DD": {
+          "rows": 50,
+          "in_shape": 50,
+          "exact": 50,
+          "invalid": 0
+        },
+        "DD * D": {
+          "rows": 50,
+          "in_shape": 50,
+          "exact": 50,
+          "invalid": 0
+        },
+        "DD + D * D": {
+          "rows": 50,
+          "in_shape": 50,
+          "exact": 50,
+          "invalid": 0
+        },
+        "(DD - DD) * D": {
+          "rows": 50,
+          "in_shape": 50,
+          "exact": 50,
+          "invalid": 0
+        },
+        "DD * DD - DD": {
+          "rows": 50,
+          "in_shape": 49,
+          "exact": 48,
+          "invalid": 0
+        }
+      },
+      "hard_in_shape": 49,
+      "hard_rows": 50,
+      "invalid": 0,
+      "truncated": 0
+    }
+  },
+  "sampling_design": {
+    "slots_per_update": {
+      "DD * DD - DD": 5,
+      "DD * D": 1,
+      "(DD - DD) * D": 1,
+      "other": 1
+    },
+    "updates": 240,
+    "multiply_subtract_passes": 4,
+    "distinct_questions": 1020
+  },
+  "stages": [
+    {
+      "stage": "grpo",
+      "pool": {
+        "pool": 1800
+      },
+      "planned_steps": 240,
+      "steps": 240,
+      "prompt_groups": 1920,
+      "mixed_reward_groups": 191,
+      "mixed_reward_fraction": 0.09947916666666666,
+      "groups_with_correct_answer": 1890
+    }
+  ],
+  "selected_checkpoint": {
+    "stage": "grpo",
+    "checkpoint": "step-0240",
+    "path": "/content/drive/MyDrive/DL_Project2/result/checkpoints/12-12-01-56_C_sft-grpo-T131-fromT00-traces-seed43/grpo/step-0240",
+    "rule": "final annealed checkpoint (full 1,800 train pool; no holdout)"
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-12-01-56_C_sft-grpo-T131-fromT00-traces-seed43/predictions.csv",
+  "error_traces": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-12-01-56_C_sft-grpo-T131-fromT00-traces-seed43/predictions.errors.json"
+}

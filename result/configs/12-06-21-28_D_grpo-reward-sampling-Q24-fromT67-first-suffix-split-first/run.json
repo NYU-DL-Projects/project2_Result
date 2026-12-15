@@ -1,0 +1,146 @@
+{
+  "run_id": "12-06-21-28_D_grpo-reward-sampling-Q24-fromT67-first-suffix-split-first",
+  "parent": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "reference": "12-06-17-26_D_grpo-reward-sampling-Q21-fromT67-staged-split",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "seed": 119,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": null,
+  "draws": 8,
+  "max_new_tokens": 128,
+  "change": "split-first",
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line. To multiply two two-digit numbers, split the first number into tens and ones, multiply by each part, then add the partial products.",
+  "threshold": 30,
+  "stage": "complete",
+  "updated_at": "2026-12-07T02:35:07.642290+00:00",
+  "arm": "trailing-zero",
+  "completed_expressions": 248,
+  "metrics": {
+    "free-digit": {
+      "all": {
+        "draws": 1984,
+        "counts": {
+          "finished": 1935,
+          "layout": 0,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 985,
+          "invalid": 84,
+          "capped": 49
+        },
+        "distinct": {
+          "finished": 248,
+          "layout": 0,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 182,
+          "invalid": 60,
+          "capped": 39
+        },
+        "joint_expressions": []
+      },
+      "neither_ends_zero": {
+        "draws": 1640,
+        "counts": {
+          "finished": 1598,
+          "layout": 0,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 696,
+          "invalid": 73,
+          "capped": 42
+        },
+        "distinct": {
+          "finished": 205,
+          "layout": 0,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 140,
+          "invalid": 52,
+          "capped": 34
+        },
+        "joint_expressions": []
+      }
+    },
+    "trailing-zero": {
+      "all": {
+        "draws": 1984,
+        "counts": {
+          "finished": 1940,
+          "layout": 0,
+          "both": 7,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 165,
+          "invalid": 101,
+          "capped": 44
+        },
+        "distinct": {
+          "finished": 248,
+          "layout": 0,
+          "both": 6,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 41,
+          "invalid": 75,
+          "capped": 38
+        },
+        "joint_expressions": []
+      },
+      "neither_ends_zero": {
+        "draws": 1640,
+        "counts": {
+          "finished": 1613,
+          "layout": 0,
+          "both": 7,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 17,
+          "invalid": 79,
+          "capped": 27
+        },
+        "distinct": {
+          "finished": 205,
+          "layout": 0,
+          "both": 6,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 17,
+          "invalid": 57,
+          "capped": 23
+        },
+        "joint_expressions": []
+      }
+    }
+  },
+  "finished_joint": 0,
+  "matched": 0,
+  "gate_passed": false
+}

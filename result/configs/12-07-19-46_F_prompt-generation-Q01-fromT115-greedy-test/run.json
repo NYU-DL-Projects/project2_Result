@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "run_id": "12-07-19-46_F_prompt-generation-Q01-fromT115-greedy-test",
+  "kind": "evaluation",
+  "group": "F",
+  "task": "Q01",
+  "started_at": "2026-12-07T19:46:12.585027-05:00",
+  "from_task": "T115",
+  "seed": 42,
+  "source_run": "12-07-19-23_E_training-curriculum-T115-fromT61-focused-replay",
+  "controls": [],
+  "control_seeds": {},
+  "pending_control_tasks": [],
+  "notebook_feature": "",
+  "change": "greedy-test",
+  "parameter_overrides": {},
+  "settings": null,
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "predict_scripts": {
+    "evaluations/validation/12-07-19-46_F_prompt-generation-Q01-fromT115-greedy-test/dtype-fp32/predictions.csv": "configs/12-07-19-23_E_training-curriculum-T115-fromT61-focused-replay/group_model.py",
+    "evaluations/validation/12-07-19-46_F_prompt-generation-Q01-fromT115-greedy-test/dtype-fp16/predictions.csv": "configs/12-07-19-23_E_training-curriculum-T115-fromT61-focused-replay/group_model.py",
+    "evaluations/test/12-07-19-46_F_prompt-generation-Q01-fromT115-greedy-test/12-07-19-46_F_prompt-generation-Q01-fromT115-greedy-test_submission.csv": "configs/12-07-19-23_E_training-curriculum-T115-fromT61-focused-replay/group_model.py"
+  },
+  "dtype_check": {
+    "reference": "fp32",
+    "fp16_degrades": true,
+    "inference_dtype_without_bf16": "fp32",
+    "validation": {
+      "fp32": {
+        "accuracy": 0.9833333333333333,
+        "correct": 295,
+        "invalid": 0
+      },
+      "fp16": {
+        "accuracy": 0.98,
+        "correct": 294,
+        "invalid": 0
+      }
+    },
+    "fp16_versus_reference": {
+      "corrected": 0,
+      "newly_missed": 1,
+      "mcnemar_p_value": 1.0
+    }
+  },
+  "export_dtype": "fp32",
+  "inference_dtype_without_bf16": "fp32",
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/test/12-07-19-46_F_prompt-generation-Q01-fromT115-greedy-test/12-07-19-46_F_prompt-generation-Q01-fromT115-greedy-test_submission.csv"
+}

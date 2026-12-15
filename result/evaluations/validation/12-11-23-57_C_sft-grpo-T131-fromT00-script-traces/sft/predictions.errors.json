@@ -1,0 +1,40 @@
+{
+  "split": "validation",
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-11-23-57_C_sft-grpo-T131-fromT00-script-traces/sft/predictions.csv",
+  "total": 300,
+  "errors": 2,
+  "by_template": {
+    "DD + DD": 0,
+    "DD - DD": 0,
+    "DD * D": 0,
+    "DD + D * D": 0,
+    "(DD - DD) * D": 0,
+    "DD * DD - DD": 2
+  },
+  "examples": [
+    {
+      "id": "validation_0106",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "21 * 62 - 88",
+      "gold": 1214,
+      "prediction": 1114,
+      "invalid": false,
+      "tokens": 106,
+      "finished": true,
+      "completion": "21 * 60 = 1200 + 60 = 1260\n21 * 2 = 40 + 2 = 42\n1260 + 42 = 1202\n1202 = 1100 + 102\n102 - 88 = 14\n1100 + 14 = 1114\nFINAL: 1114"
+    },
+    {
+      "id": "validation_0248",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "70 * 87 - 34",
+      "gold": 6056,
+      "prediction": 5876,
+      "invalid": false,
+      "tokens": 121,
+      "finished": true,
+      "completion": "70 * 80 = 5600\n70 * 7 = 490\n5600 + 490 = 6090\n6090 = 6100 - 90\n6100 - 90 = 5910\n5910 = 5800 + 110\n110 - 34 = 76\n5800 + 76 = 5876\nFINAL: 5876"
+    }
+  ]
+}

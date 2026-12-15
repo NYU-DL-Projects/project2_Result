@@ -1,0 +1,73 @@
+{
+  "run_id": "12-07-08-25_D_grpo-reward-sampling-T99-fromT95-anchor-branches",
+  "source": "12-07-04-44_D_grpo-reward-sampling-T95-fromT92-unanimous-opening",
+  "gpu": "NVIDIA L4",
+  "source_hashes": {
+    "adapter_config.json": "e2036aa9ea55c0de141f5facf9a81ec633a450c4c1be9aa4a9e82adf494e4a87",
+    "adapter_model.safetensors": "1faec67d19cc39d44b50d5583e43c71d575f8c305e30a6ce605649678486f607"
+  },
+  "historical_log_hashes": {
+    "12-07-03-35_D_grpo-reward-sampling-T90-fromT89-linked-outcomes/control.jsonl": "3dc15bfcb5660f4340891c1af1e3bd9ca38a9a1a3c3bc65b06b13851a9951510",
+    "12-07-04-04_D_grpo-reward-sampling-T92-fromT90-history-forks/fork.jsonl": "9aa21993fdf45897f5b7597105bcdbfaa1ce462a444ab7cf5f7501f9cd13dd88",
+    "12-07-04-44_D_grpo-reward-sampling-T95-fromT92-unanimous-opening/ordinary.jsonl": "b3460423bdf30616a26435234fec5770cbce841d256406dede21fe3eeb11508a",
+    "12-07-04-44_D_grpo-reward-sampling-T95-fromT92-unanimous-opening/conditional.jsonl": "fe23210de17dd4bc47bfe43be5097b5ceb4065c83d1913f47bed27a12f5cd86a",
+    "12-07-07-15_D_grpo-reward-sampling-T97-fromT92-error-exploration/ordinary.jsonl": "4affae28fb4cf449e0d72e5899286a92d00b2cd1afaaa9d1992f96b901d66662",
+    "12-07-07-15_D_grpo-reward-sampling-T97-fromT92-error-exploration/rival.jsonl": "c70845f876e736f15024a7750f6f6c07f329a88dc9fe0494042a2c82e5b61307"
+  },
+  "gate": {
+    "groups": 32,
+    "draws": 256,
+    "changed_draws": 0,
+    "changed_preference_groups": 0,
+    "meaningful_groups": 0,
+    "exact_priority_violations": 0,
+    "seed": 8513,
+    "branch_sampling": {
+      "sampler": "unmodified model distribution"
+    },
+    "per_batch_seed": 9907,
+    "anchor_screen": {
+      "material": 2,
+      "positive": 12,
+      "negative": 4,
+      "positions": 16,
+      "questions": 32,
+      "material_templates": [
+        "DD * D"
+      ]
+    },
+    "passed": false
+  },
+  "frozen_sha256": "7b9948b7cbb7754465944729be545a736fc03017a6da0948a7a5f66dfb35aaf3",
+  "drive_manifest": {
+    "logs/12-07-08-25_D_grpo-reward-sampling-T99-fromT95-anchor-branches/frozen-screen.jsonl": {
+      "id": "1_ttdLHaxBw9oAPTUtfPRgcZdDIqT6LZt",
+      "size": 48392,
+      "sha256": "7b9948b7cbb7754465944729be545a736fc03017a6da0948a7a5f66dfb35aaf3"
+    },
+    "configs/12-07-08-25_D_grpo-reward-sampling-T99-fromT95-anchor-branches/run.json": {
+      "id": "1O0k6Xq5c9GnALPUxLGp7XHMIdzK7kxEa",
+      "size": 5901,
+      "sha256": "8fd57235c1ae3ff6fcd4426d3bbab328e92dc3a35234baf5d5599db968e4ce9f"
+    },
+    "configs/12-07-08-25_D_grpo-reward-sampling-T99-fromT95-anchor-branches/questions.json": {
+      "id": "16ftBjzHjvxx6ChhSFjJpyzc7Nb8_pqqy",
+      "size": 8319,
+      "sha256": "ed495eb7d7892cc19abe47cadd70cb05e3c636bfceb64d7c2270775f56a24951"
+    }
+  },
+  "training_updates": 0,
+  "training_failure_analysis": {
+    "draws": 256,
+    "correct": 252,
+    "unanimously_correct": 30,
+    "wrong_finals": {
+      "57 * 8": {
+        "468": 3
+      },
+      "82 * 2": {
+        "244": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "run_id": "12-05-23-17_C_sft-grpo-T64-fromT63-matched-warmup",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "source_draws": "12-05-22-08_C_sft-grpo-T61-fromT58-fresh-hierarchy",
+  "source_sha256": "a86d8fd653d2fd972ad92607fceee98acacfee48039ce5b4e8aa673843e431b3",
+  "train_seed": 42,
+  "probe_seed": 6442,
+  "training_questions": 1500,
+  "structure_examples": 18,
+  "linked_examples": 12,
+  "fit": {
+    "final-only": {
+      "initial_sha256": "f5903836d3a33bb2bd4462dd1bb4efae2762dc3c719f1d269f8eaa95f34affe7",
+      "parameters": 549888,
+      "updates": 376,
+      "seconds": 142.3957,
+      "hashes": {
+        "adapter_config.json": "2aec260628e39e58e027a60c1b914c6f3a7aac709854fb0166d02f0fc50c5706",
+        "adapter_model.safetensors": "b616249719896f6b53c4c490fe0c6a3e04f047f2312fb48d2deb7bb3b4b6bf12"
+      }
+    },
+    "final-plus-structure": {
+      "initial_sha256": "f5903836d3a33bb2bd4462dd1bb4efae2762dc3c719f1d269f8eaa95f34affe7",
+      "parameters": 549888,
+      "updates": 376,
+      "seconds": 145.2696,
+      "hashes": {
+        "adapter_config.json": "2aec260628e39e58e027a60c1b914c6f3a7aac709854fb0166d02f0fc50c5706",
+        "adapter_model.safetensors": "9232811e769144132d42210403bcdce25534375f6c5620ff5631c02c8013ee76"
+      }
+    }
+  },
+  "probe": {
+    "final-only": {
+      "draws": 400,
+      "questions": 50,
+      "per_draw": {
+        "parsed": 394,
+        "correct": 8,
+        "linked": 0,
+        "linked_correct": 0,
+        "linked_products": 0,
+        "linked_with_prose": 0,
+        "linked_correct_with_prose": 0
+      },
+      "any_of_eight": {
+        "parsed": 50,
+        "correct": 7,
+        "linked": 0,
+        "linked_correct": 0,
+        "linked_products": 0,
+        "linked_with_prose": 0,
+        "linked_correct_with_prose": 0
+      }
+    },
+    "final-plus-structure": {
+      "draws": 400,
+      "questions": 50,
+      "per_draw": {
+        "parsed": 393,
+        "correct": 2,
+        "linked": 0,
+        "linked_correct": 0,
+        "linked_products": 0,
+        "linked_with_prose": 0,
+        "linked_correct_with_prose": 0
+      },
+      "any_of_eight": {
+        "parsed": 50,
+        "correct": 2,
+        "linked": 0,
+        "linked_correct": 0,
+        "linked_products": 0,
+        "linked_with_prose": 0,
+        "linked_correct_with_prose": 0
+      }
+    }
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-06T04:22:59.079914+00:00"
+}

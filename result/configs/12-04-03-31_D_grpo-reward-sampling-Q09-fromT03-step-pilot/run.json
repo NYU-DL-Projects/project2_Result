@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "run_id": "12-04-03-31_D_grpo-reward-sampling-Q09-fromT03-step-pilot",
+  "kind": "evaluation",
+  "group": "D",
+  "task": "Q09",
+  "started_at": "2026-12-04T03:31:33.693200-05:00",
+  "from_task": "T03",
+  "seed": 42,
+  "source_run": "12-03-23-22_C_sft-grpo-T03-fromT00-sft2-grpo150",
+  "controls": [],
+  "control_seeds": {},
+  "pending_control_tasks": [],
+  "notebook_feature": "",
+  "change": "step-pilot",
+  "parameter_overrides": {},
+  "settings": null,
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 64,
+  "sft_run": "12-03-23-22_C_sft-grpo-T03-fromT00-sft2-grpo150",
+  "reward_arm": "step-pilot",
+  "pilot": {
+    "exact": {
+      "groups": 60,
+      "mixed": 47,
+      "additional_mixed": 0,
+      "qualifying_wrong": 2,
+      "order": 4,
+      "provided": 2
+    },
+    "order": {
+      "groups": 60,
+      "mixed": 47,
+      "additional_mixed": 0,
+      "qualifying_wrong": 2,
+      "order": 4,
+      "provided": 2
+    },
+    "provided-label": {
+      "groups": 60,
+      "mixed": 47,
+      "additional_mixed": 0,
+      "qualifying_wrong": 2,
+      "order": 4,
+      "provided": 2
+    },
+    "units-digit": {
+      "groups": 60,
+      "mixed": 48,
+      "additional_mixed": 1,
+      "qualifying_wrong": 2,
+      "order": 4,
+      "provided": 2
+    }
+  },
+  "predict_scripts": {
+    "evaluations/validation/12-04-03-31_D_grpo-reward-sampling-Q09-fromT03-step-pilot/predictions.csv": "configs/12-04-03-31_D_grpo-reward-sampling-Q09-fromT03-step-pilot/group_model.py"
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-04-03-31_D_grpo-reward-sampling-Q09-fromT03-step-pilot/predictions.csv"
+}

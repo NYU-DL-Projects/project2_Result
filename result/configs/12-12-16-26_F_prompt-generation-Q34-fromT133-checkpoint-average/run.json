@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "run_id": "12-12-16-26_F_prompt-generation-Q34-fromT133-checkpoint-average",
+  "kind": "evaluation",
+  "group": "F",
+  "task": "Q34",
+  "started_at": "2026-12-12T16:26:09.866853-05:00",
+  "from_task": "T133",
+  "seed": 43,
+  "source_run": "12-12-08-44_C_sft-grpo-T133-fromT00-stable-seed43",
+  "controls": [],
+  "control_seeds": {},
+  "pending_control_tasks": [],
+  "notebook_feature": "",
+  "change": "checkpoint-average",
+  "parameter_overrides": {},
+  "settings": null,
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "predict_scripts": {
+    "evaluations/validation/12-12-16-26_F_prompt-generation-Q34-fromT133-checkpoint-average/averaged/predictions.csv": "configs/12-12-16-26_F_prompt-generation-Q34-fromT133-checkpoint-average/group_model.py"
+  },
+  "checkpoint_average": {
+    "samples": 16,
+    "temperature": 1.0,
+    "repetition_penalty": 1.0,
+    "sampling_seed": 42,
+    "max_new_tokens": 128,
+    "prompt": "one_step_per_line",
+    "gpu": "NVIDIA L4",
+    "precision": "bf16",
+    "adapters": {
+      "averaged": {
+        "adapter": "checkpoints/12-12-16-26_F_prompt-generation-Q34-fromT133-checkpoint-average/averaged",
+        "adapter_sha256": "ff594c51e52b3c1589a99716417ec8802e0a5375266c1c33e0f3770e303378f2",
+        "pass_rate": 0.9897916666666666,
+        "standard_error": 0.004509627665921779,
+        "all_correct": 291,
+        "below_half": 3,
+        "invalid": 0,
+        "finished": 1.0,
+        "templates": {
+          "DD + DD": 1.0,
+          "DD - DD": 1.0,
+          "DD * D": 1.0,
+          "DD + D * D": 1.0,
+          "(DD - DD) * D": 0.99875,
+          "DD * DD - DD": 0.94
+        }
+      }
+    },
+    "checkpoints": [
+      "step-0180",
+      "step-0240",
+      "step-0300"
+    ],
+    "greedy": {
+      "rows": 300,
+      "correct": 299,
+      "accuracy": 0.9966666666666667,
+      "invalid": 0,
+      "valid_wrong": 1,
+      "wrong_42": 0
+    }
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-12-16-26_F_prompt-generation-Q34-fromT133-checkpoint-average/averaged/predictions.csv",
+  "error_traces": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-12-16-26_F_prompt-generation-Q34-fromT133-checkpoint-average/averaged/predictions.errors.json"
+}

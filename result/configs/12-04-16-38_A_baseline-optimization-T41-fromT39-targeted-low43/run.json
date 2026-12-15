@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "run_id": "12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43",
+  "kind": "training",
+  "group": "A",
+  "task": "T41",
+  "started_at": "2026-12-04T16:38:32.616286-05:00",
+  "from_task": "T39",
+  "seed": 43,
+  "source_run": "12-04-11-14_C_sft-grpo-T38-fromT36-targeted",
+  "controls": [
+    "12-04-11-14_C_sft-grpo-T38-fromT36-targeted"
+  ],
+  "control_seeds": {
+    "12-04-11-14_C_sft-grpo-T38-fromT36-targeted": 42
+  },
+  "pending_control_tasks": [],
+  "notebook_feature": "",
+  "change": "targeted-low43",
+  "parameter_overrides": {
+    "lr": 1e-05
+  },
+  "settings": {
+    "sft_epochs": 1,
+    "steps": 374,
+    "rank": 1,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 1e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 16,
+    "accumulation": 4,
+    "group_size": 8,
+    "temperature": 1.0,
+    "beta": 0.0,
+    "training_tokens": 128,
+    "reward": "starter",
+    "sampling": "shuffled",
+    "prompt": "one_step_per_line",
+    "greedy_tokens": 128,
+    "max_prompt_length": 256,
+    "loss_type": "bnpo",
+    "epsilon_high": 0.28,
+    "scale_rewards": true,
+    "mask_truncated": false,
+    "pool": "outside_holdout",
+    "passes": 2,
+    "save_every": 25,
+    "mlp_rank": null
+  },
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "sft_run": "12-04-11-14_C_sft-grpo-T38-fromT36-targeted",
+  "initial_sft_run": "12-04-11-14_C_sft-grpo-T38-fromT36-targeted",
+  "reward_arm": "reference",
+  "prompt_order_seed": 42,
+  "sft_adapter_file_sha256": "eb9f30802f5a539d3d2298d097e4598524383d0e3e314857725b990019801080",
+  "holdout": {
+    "file": "holdout.json",
+    "seed": 2026,
+    "per_template": 50,
+    "size": 300
+  },
+  "stages": [
+    {
+      "stage": "grpo",
+      "pool": {
+        "pool": 1500
+      },
+      "planned_steps": 374,
+      "steps": 374,
+      "prompt_groups": 2992,
+      "mixed_reward_groups": 206,
+      "mixed_reward_fraction": 0.06885026737967914,
+      "groups_with_correct_answer": 2884
+    }
+  ],
+  "predict_scripts": {
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0025/predictions.csv": "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/group_model.py",
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0050/predictions.csv": "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/group_model.py",
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0075/predictions.csv": "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/group_model.py",
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0100/predictions.csv": "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/group_model.py",
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0125/predictions.csv": "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/group_model.py",
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0150/predictions.csv": "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/group_model.py",
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0175/predictions.csv": "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/group_model.py",
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0200/predictions.csv": "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/group_model.py",
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0225/predictions.csv": "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/group_model.py",
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0250/predictions.csv": "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/group_model.py",
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0275/predictions.csv": "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/group_model.py",
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0300/predictions.csv": "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/group_model.py",
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0325/predictions.csv": "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/group_model.py",
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0350/predictions.csv": "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/group_model.py",
+    "evaluations/holdout/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0374/predictions.csv": "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/group_model.py",
+    "evaluations/validation/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/predictions.csv": "configs/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/group_model.py"
+  },
+  "selected_checkpoint": {
+    "stage": "grpo",
+    "checkpoint": "step-0125",
+    "path": "/content/drive/MyDrive/DL_Project2/result/checkpoints/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/grpo/step-0125",
+    "all": 0.93,
+    "easy": 1.0,
+    "medium": 0.99,
+    "hard": 0.8,
+    "correct": 279,
+    "invalid": 0
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/predictions.csv",
+  "error_traces": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43/predictions.errors.json"
+}

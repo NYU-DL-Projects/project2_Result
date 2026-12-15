@@ -1,0 +1,80 @@
+{
+  "run_id": "12-05-23-43_C_sft-grpo-T64-fromT63-matched-warmup-one-line",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "source_draws": "12-05-22-08_C_sft-grpo-T61-fromT58-fresh-hierarchy",
+  "source_sha256": "a86d8fd653d2fd972ad92607fceee98acacfee48039ce5b4e8aa673843e431b3",
+  "train_seed": 42,
+  "probe_seed": 6442,
+  "training_questions": 1500,
+  "structure_examples": 63,
+  "fit": {
+    "one-line": {
+      "initial_sha256": "f5903836d3a33bb2bd4462dd1bb4efae2762dc3c719f1d269f8eaa95f34affe7",
+      "parameters": 549888,
+      "updates": 376,
+      "seconds": 144.9139,
+      "hashes": {
+        "adapter_config.json": "1ae180bff30a6be96a9421f531014a9e545097738f2a53d43e60669f386e0ad2",
+        "adapter_model.safetensors": "7ad1ec5a924d5e233b91d6ab822d251dc8d70388f306288d4fede27d14eb7cd9"
+      }
+    }
+  },
+  "probe": {
+    "one-line": {
+      "draws": 400,
+      "questions": 50,
+      "per_draw": {
+        "parsed": 337,
+        "correct": 4,
+        "linked": 0,
+        "linked_correct": 0,
+        "linked_products": 0,
+        "linked_with_prose": 0,
+        "linked_correct_with_prose": 0
+      },
+      "any_of_eight": {
+        "parsed": 50,
+        "correct": 4,
+        "linked": 0,
+        "linked_correct": 0,
+        "linked_products": 0,
+        "linked_with_prose": 0,
+        "linked_correct_with_prose": 0
+      }
+    }
+  },
+  "comparison_run": "12-05-23-17_C_sft-grpo-T64-fromT63-matched-warmup",
+  "equals_examples": 61,
+  "stage": "complete",
+  "updated_at": "2026-12-06T04:46:48.873048+00:00",
+  "format": {
+    "one-line": {
+      "work_and_final": 21,
+      "equals_and_final": 13,
+      "work_and_correct": 1,
+      "equals_and_correct": 1,
+      "completed": 397,
+      "median_text_tokens": 7.0,
+      "p90_text_tokens": 8
+    },
+    "final-only": {
+      "work_and_final": 0,
+      "equals_and_final": 0,
+      "work_and_correct": 0,
+      "equals_and_correct": 0,
+      "completed": 400,
+      "median_text_tokens": 7.0,
+      "p90_text_tokens": 7
+    },
+    "final-plus-structure": {
+      "work_and_final": 0,
+      "equals_and_final": 0,
+      "work_and_correct": 0,
+      "equals_and_correct": 0,
+      "completed": 399,
+      "median_text_tokens": 7.0,
+      "p90_text_tokens": 7
+    }
+  }
+}

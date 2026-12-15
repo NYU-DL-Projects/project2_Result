@@ -1,0 +1,88 @@
+{
+  "split": "validation",
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-10-14-01_C_sft-grpo-T61-fromT60-fresh-root/sft/predictions.csv",
+  "total": 300,
+  "errors": 6,
+  "by_template": {
+    "DD + DD": 0,
+    "DD - DD": 0,
+    "DD * D": 2,
+    "DD + D * D": 0,
+    "(DD - DD) * D": 0,
+    "DD * DD - DD": 4
+  },
+  "examples": [
+    {
+      "id": "validation_0105",
+      "template": "DD * D",
+      "difficulty": "medium",
+      "expression": "79 * 9",
+      "gold": 711,
+      "prediction": 693,
+      "invalid": false,
+      "tokens": 18,
+      "finished": true,
+      "completion": "79 * 9 = 693\nFINAL: 693"
+    },
+    {
+      "id": "validation_0108",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "78 * 97 - 68",
+      "gold": 7498,
+      "prediction": 7298,
+      "invalid": false,
+      "tokens": 63,
+      "finished": true,
+      "completion": "78 * 90 = 6820\n78 * 7 = 546\n6820 + 546 = 7366\n7366 - 68 = 7298\nFINAL: 7298"
+    },
+    {
+      "id": "validation_0154",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "49 * 50 - 73",
+      "gold": 2377,
+      "prediction": 2426,
+      "invalid": false,
+      "tokens": 61,
+      "finished": true,
+      "completion": "49 * 50 = 2450\n49 * 1 = 49\n2450 + 49 = 2499\n2499 - 73 = 2426\nFINAL: 2426"
+    },
+    {
+      "id": "validation_0191",
+      "template": "DD * D",
+      "difficulty": "medium",
+      "expression": "56 * 9",
+      "gold": 504,
+      "prediction": 468,
+      "invalid": false,
+      "tokens": 18,
+      "finished": true,
+      "completion": "56 * 9 = 468\nFINAL: 468"
+    },
+    {
+      "id": "validation_0195",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "79 * 97 - 43",
+      "gold": 7620,
+      "prediction": 7420,
+      "invalid": false,
+      "tokens": 63,
+      "finished": true,
+      "completion": "79 * 90 = 6910\n79 * 7 = 553\n6910 + 553 = 7463\n7463 - 43 = 7420\nFINAL: 7420"
+    },
+    {
+      "id": "validation_0212",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "47 * 70 - 90",
+      "gold": 3200,
+      "prediction": 3247,
+      "invalid": false,
+      "tokens": 61,
+      "finished": true,
+      "completion": "47 * 70 = 3290\n47 * 1 = 47\n3290 + 47 = 3337\n3337 - 90 = 3247\nFINAL: 3247"
+    }
+  ]
+}

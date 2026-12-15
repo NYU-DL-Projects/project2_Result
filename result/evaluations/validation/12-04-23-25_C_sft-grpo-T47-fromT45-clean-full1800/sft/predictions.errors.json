@@ -1,0 +1,64 @@
+{
+  "split": "validation",
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-04-23-25_C_sft-grpo-T47-fromT45-clean-full1800/sft/predictions.csv",
+  "total": 300,
+  "errors": 4,
+  "by_template": {
+    "DD + DD": 0,
+    "DD - DD": 0,
+    "DD * D": 2,
+    "DD + D * D": 0,
+    "(DD - DD) * D": 0,
+    "DD * DD - DD": 2
+  },
+  "examples": [
+    {
+      "id": "validation_0105",
+      "template": "DD * D",
+      "difficulty": "medium",
+      "expression": "79 * 9",
+      "gold": 711,
+      "prediction": 693,
+      "invalid": false,
+      "tokens": 18,
+      "finished": true,
+      "completion": "79 * 9 = 693\nFINAL: 693"
+    },
+    {
+      "id": "validation_0108",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "78 * 97 - 68",
+      "gold": 7498,
+      "prediction": 7508,
+      "invalid": false,
+      "tokens": 63,
+      "finished": true,
+      "completion": "78 * 90 = 7020\n78 * 7 = 546\n7020 + 546 = 7566\n7566 - 68 = 7508\nFINAL: 7508"
+    },
+    {
+      "id": "validation_0191",
+      "template": "DD * D",
+      "difficulty": "medium",
+      "expression": "56 * 9",
+      "gold": 504,
+      "prediction": 464,
+      "invalid": false,
+      "tokens": 18,
+      "finished": true,
+      "completion": "56 * 9 = 464\nFINAL: 464"
+    },
+    {
+      "id": "validation_0212",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "47 * 70 - 90",
+      "gold": 3200,
+      "prediction": 3100,
+      "invalid": false,
+      "tokens": 59,
+      "finished": true,
+      "completion": "47 * 70 = 3290\n47 * 0 = 0\n3290 + 0 = 3290\n3290 - 90 = 3100\nFINAL: 3100"
+    }
+  ]
+}

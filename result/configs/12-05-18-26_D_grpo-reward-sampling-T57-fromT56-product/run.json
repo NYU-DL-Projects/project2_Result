@@ -1,0 +1,208 @@
+{
+  "task": "T57",
+  "from_task": "T56",
+  "owner": "H.W.",
+  "run_id": "12-05-18-26_D_grpo-reward-sampling-T57-fromT56-product",
+  "source_run": "12-05-17-30_C_sft-grpo-T56-fromT48-equations",
+  "source_checkpoint": "step-0100",
+  "source_hashes": {
+    "adapter_config.json": "0da756273f6767829fd3b776a8071722eb6e0c11c758862269539c8e65bf0b25",
+    "adapter_model.safetensors": "7bed763c9bb06d2cdbbf7daa5986933be02c5c331636ab20e2757980fcbe227f"
+  },
+  "gpu": "NVIDIA L4",
+  "prompt": "Calculate {expression}. Use standard order of operations. Write one or more calculation lines. Write each operation as number operator number = number. Use one equation per line. On a separate last line write FINAL: followed by the integer answer. To multiply two two-digit numbers, split the second number into tens and ones, multiply by each part, then add the partial products.",
+  "steps": 75,
+  "seed": 42,
+  "lr": 1e-05,
+  "beta": 0,
+  "group_size": 8,
+  "max_new_tokens": 128,
+  "temperature": 1.0,
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "split_sha256": "92bbf4ee9c7d9d25244faaa66736b13ef5ae4ca75ed1d79d22101e744e4ad791",
+  "reward": "course-parsed final equals supplied answer",
+  "selection": "fixed endpoints; overall and hard must both exceed parent, prefer weighted only if both exceed control",
+  "metrics": {
+    "holdout": {
+      "control": {
+        "all": {
+          "rows": 300,
+          "correct": 279,
+          "accuracy": 0.93,
+          "invalid": 0,
+          "valid_wrong": 21,
+          "wrong_42": 0
+        },
+        "easy": {
+          "rows": 100,
+          "correct": 100,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "medium": {
+          "rows": 100,
+          "correct": 100,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "hard": {
+          "rows": 100,
+          "correct": 79,
+          "accuracy": 0.79,
+          "invalid": 0,
+          "valid_wrong": 21,
+          "wrong_42": 0
+        },
+        "templates": {
+          "DD + DD": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD - DD": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD + D * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "(DD - DD) * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD * DD - DD": {
+            "rows": 50,
+            "correct": 29,
+            "accuracy": 0.58,
+            "invalid": 0,
+            "valid_wrong": 21,
+            "wrong_42": 0
+          }
+        }
+      },
+      "weighted": {
+        "all": {
+          "rows": 300,
+          "correct": 279,
+          "accuracy": 0.93,
+          "invalid": 0,
+          "valid_wrong": 21,
+          "wrong_42": 0
+        },
+        "easy": {
+          "rows": 100,
+          "correct": 100,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "medium": {
+          "rows": 100,
+          "correct": 100,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "hard": {
+          "rows": 100,
+          "correct": 79,
+          "accuracy": 0.79,
+          "invalid": 0,
+          "valid_wrong": 21,
+          "wrong_42": 0
+        },
+        "templates": {
+          "DD + DD": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD - DD": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD + D * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "(DD - DD) * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD * DD - DD": {
+            "rows": 50,
+            "correct": 29,
+            "accuracy": 0.58,
+            "invalid": 0,
+            "valid_wrong": 21,
+            "wrong_42": 0
+          }
+        }
+      }
+    }
+  },
+  "train_seconds": {
+    "control": 357.696971157,
+    "weighted": 358.66377317800016
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-05T23:41:31.716115+00:00",
+  "update": 75,
+  "trainable_parameters": 549888,
+  "last_correct": 279,
+  "last_hard": 29,
+  "selected": null
+}

@@ -1,0 +1,782 @@
+{
+  "run_id": "12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit",
+  "task": "T35",
+  "change": "units-digit",
+  "helper_revision": "8991cf1f5d1e047e59d825dedf4c27bc256860ab",
+  "training_match": {
+    "ordered_ids_sha256": "9a5f6d442f4b433ea9fce2ce92c34427c6e160ec86b1249ee9f2ea7501370b47",
+    "initial_adapter_sha256": "f501eb3f5e631e4ab6dc3bd7b8e9eac1c0c55209441be1f0cbda2e07af4c0e7f",
+    "device": "NVIDIA L4",
+    "precision": "bf16",
+    "settings": {
+      "sft_epochs": 1,
+      "steps": 374,
+      "rank": 1,
+      "alpha": 32,
+      "targets": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "lr": 3e-05,
+      "scheduler": "linear",
+      "optimizer": "adamw_torch",
+      "microbatch": 16,
+      "accumulation": 4,
+      "group_size": 8,
+      "temperature": 1.0,
+      "beta": 0.0,
+      "training_tokens": 128,
+      "reward": "starter",
+      "sampling": "shuffled",
+      "prompt": "one_step_per_line",
+      "greedy_tokens": 128,
+      "max_prompt_length": 256,
+      "loss_type": "bnpo",
+      "epsilon_high": 0.28,
+      "scale_rewards": true,
+      "mask_truncated": false,
+      "pool": "outside_holdout",
+      "passes": 2,
+      "save_every": 25
+    }
+  },
+  "holdout_checkpoint": "step-0125",
+  "holdout_correct": 281,
+  "holdout_checkpoints_verified": 15,
+  "validation": {
+    "all": {
+      "rows": 300,
+      "correct": 274,
+      "accuracy": 0.9133333333333333,
+      "invalid": 0,
+      "valid_wrong": 26,
+      "wrong_42": 0
+    },
+    "easy": {
+      "rows": 100,
+      "correct": 100,
+      "accuracy": 1.0,
+      "invalid": 0,
+      "valid_wrong": 0,
+      "wrong_42": 0
+    },
+    "medium": {
+      "rows": 100,
+      "correct": 98,
+      "accuracy": 0.98,
+      "invalid": 0,
+      "valid_wrong": 2,
+      "wrong_42": 0
+    },
+    "hard": {
+      "rows": 100,
+      "correct": 76,
+      "accuracy": 0.76,
+      "invalid": 0,
+      "valid_wrong": 24,
+      "wrong_42": 0
+    },
+    "templates": {
+      "DD + DD": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD - DD": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD * D": {
+        "rows": 50,
+        "correct": 48,
+        "accuracy": 0.96,
+        "invalid": 0,
+        "valid_wrong": 2,
+        "wrong_42": 0
+      },
+      "DD + D * D": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "(DD - DD) * D": {
+        "rows": 50,
+        "correct": 49,
+        "accuracy": 0.98,
+        "invalid": 0,
+        "valid_wrong": 1,
+        "wrong_42": 0
+      },
+      "DD * DD - DD": {
+        "rows": 50,
+        "correct": 27,
+        "accuracy": 0.54,
+        "invalid": 0,
+        "valid_wrong": 23,
+        "wrong_42": 0
+      }
+    }
+  },
+  "one_operation_correct": 148,
+  "two_operation_correct": 126,
+  "validation_format": {
+    "DD - DD": {
+      "multiline": 50,
+      "recognized_first_equation": 0,
+      "correct_with_recognized_step": 0
+    },
+    "DD * D": {
+      "multiline": 50,
+      "recognized_first_equation": 0,
+      "correct_with_recognized_step": 0
+    },
+    "DD * DD - DD": {
+      "multiline": 50,
+      "recognized_first_equation": 0,
+      "correct_with_recognized_step": 0
+    },
+    "DD + D * D": {
+      "multiline": 50,
+      "recognized_first_equation": 0,
+      "correct_with_recognized_step": 0
+    },
+    "DD + DD": {
+      "multiline": 50,
+      "recognized_first_equation": 0,
+      "correct_with_recognized_step": 0
+    },
+    "(DD - DD) * D": {
+      "multiline": 50,
+      "recognized_first_equation": 50,
+      "correct_with_recognized_step": 49
+    }
+  },
+  "paired": {
+    "12-04-04-16_D_grpo-reward-sampling-T35-fromT21-reference": {
+      "corrected": 2,
+      "newly_missed": 8,
+      "corrected_ids": [
+        "validation_0106",
+        "validation_0264"
+      ],
+      "newly_missed_ids": [
+        "validation_0040",
+        "validation_0083",
+        "validation_0160",
+        "validation_0212",
+        "validation_0221",
+        "validation_0238",
+        "validation_0259",
+        "validation_0268"
+      ],
+      "mcnemar_p_value": 0.109375,
+      "by_template": {
+        "DD - DD": {
+          "corrected": 0,
+          "newly_missed": 0,
+          "format_recovery": 0,
+          "numeric_corrections": 0
+        },
+        "DD * D": {
+          "corrected": 0,
+          "newly_missed": 0,
+          "format_recovery": 0,
+          "numeric_corrections": 0
+        },
+        "DD * DD - DD": {
+          "corrected": 1,
+          "newly_missed": 7,
+          "format_recovery": 0,
+          "numeric_corrections": 1
+        },
+        "DD + D * D": {
+          "corrected": 1,
+          "newly_missed": 0,
+          "format_recovery": 0,
+          "numeric_corrections": 1
+        },
+        "DD + DD": {
+          "corrected": 0,
+          "newly_missed": 0,
+          "format_recovery": 0,
+          "numeric_corrections": 0
+        },
+        "(DD - DD) * D": {
+          "corrected": 0,
+          "newly_missed": 1,
+          "format_recovery": 0,
+          "numeric_corrections": 0
+        }
+      }
+    }
+  },
+  "rollout_reward_events": {
+    "groups": 2992,
+    "correct_draws": 21853,
+    "invalid_draws": 120,
+    "all_wrong_groups": 142,
+    "recognized_draws": 4045,
+    "label_eligible_groups": 36,
+    "recognized_wrong": 79,
+    "provided_verified": 278,
+    "upward_bonus_draws": 1034,
+    "format_credit_removed": 0,
+    "provided_high_credit": 0,
+    "mixed_reward": 287,
+    "new_mixed_groups": 14,
+    "lost_mixed_groups": 0
+  },
+  "by_template": {
+    "DD + D * D": {
+      "groups": 497,
+      "correct_draws": 3906,
+      "invalid_draws": 23,
+      "all_wrong_groups": 3,
+      "recognized_draws": 0,
+      "label_eligible_groups": 0,
+      "recognized_wrong": 0,
+      "provided_verified": 0,
+      "upward_bonus_draws": 0,
+      "format_credit_removed": 0,
+      "provided_high_credit": 0,
+      "mixed_reward": 18,
+      "new_mixed_groups": 0,
+      "lost_mixed_groups": 0
+    },
+    "DD * DD - DD": {
+      "groups": 499,
+      "correct_draws": 2171,
+      "invalid_draws": 32,
+      "all_wrong_groups": 138,
+      "recognized_draws": 148,
+      "label_eligible_groups": 0,
+      "recognized_wrong": 68,
+      "provided_verified": 0,
+      "upward_bonus_draws": 1032,
+      "format_credit_removed": 0,
+      "provided_high_credit": 0,
+      "mixed_reward": 195,
+      "new_mixed_groups": 14,
+      "lost_mixed_groups": 0
+    },
+    "(DD - DD) * D": {
+      "groups": 499,
+      "correct_draws": 3929,
+      "invalid_draws": 25,
+      "all_wrong_groups": 1,
+      "recognized_draws": 3897,
+      "label_eligible_groups": 36,
+      "recognized_wrong": 11,
+      "provided_verified": 278,
+      "upward_bonus_draws": 2,
+      "format_credit_removed": 0,
+      "provided_high_credit": 0,
+      "mixed_reward": 22,
+      "new_mixed_groups": 0,
+      "lost_mixed_groups": 0
+    },
+    "DD * D": {
+      "groups": 499,
+      "correct_draws": 3933,
+      "invalid_draws": 11,
+      "all_wrong_groups": 0,
+      "recognized_draws": 0,
+      "label_eligible_groups": 0,
+      "recognized_wrong": 0,
+      "provided_verified": 0,
+      "upward_bonus_draws": 0,
+      "format_credit_removed": 0,
+      "provided_high_credit": 0,
+      "mixed_reward": 22,
+      "new_mixed_groups": 0,
+      "lost_mixed_groups": 0
+    },
+    "DD + DD": {
+      "groups": 499,
+      "correct_draws": 3964,
+      "invalid_draws": 16,
+      "all_wrong_groups": 0,
+      "recognized_draws": 0,
+      "label_eligible_groups": 0,
+      "recognized_wrong": 0,
+      "provided_verified": 0,
+      "upward_bonus_draws": 0,
+      "format_credit_removed": 0,
+      "provided_high_credit": 0,
+      "mixed_reward": 14,
+      "new_mixed_groups": 0,
+      "lost_mixed_groups": 0
+    },
+    "DD - DD": {
+      "groups": 499,
+      "correct_draws": 3950,
+      "invalid_draws": 13,
+      "all_wrong_groups": 0,
+      "recognized_draws": 0,
+      "label_eligible_groups": 0,
+      "recognized_wrong": 0,
+      "provided_verified": 0,
+      "upward_bonus_draws": 0,
+      "format_credit_removed": 0,
+      "provided_high_credit": 0,
+      "mixed_reward": 16,
+      "new_mixed_groups": 0,
+      "lost_mixed_groups": 0
+    }
+  },
+  "supplied_label_coverage": 18,
+  "stages": {
+    "stage": "grpo",
+    "task": "T35",
+    "steps": 374,
+    "seed": 42,
+    "trainable_parameters": 549888,
+    "gpu": "NVIDIA L4",
+    "seconds": 1698.7905551140066,
+    "peak_allocated_gib": 4.5722975730896,
+    "prompt": "one_step_per_line",
+    "reward_arm": "units-digit",
+    "initial_adapter_sha256": "f501eb3f5e631e4ab6dc3bd7b8e9eac1c0c55209441be1f0cbda2e07af4c0e7f",
+    "precision": "bf16",
+    "pool_size": 1500,
+    "learning_rate": 3e-05,
+    "prompt_groups": 2992,
+    "distinct_training_ids": 1500,
+    "groups_by_difficulty": {
+      "medium": 996,
+      "hard": 998,
+      "easy": 998
+    },
+    "mixed_reward_groups": 287,
+    "mixed_reward_fraction": 0.09592245989304812,
+    "groups_with_correct_answer": 2850,
+    "sampled_completions": 23936,
+    "generated_tokens": 566128,
+    "checkpoints": [
+      "step-0025",
+      "step-0050",
+      "step-0075",
+      "step-0100",
+      "step-0125",
+      "step-0150",
+      "step-0175",
+      "step-0200",
+      "step-0225",
+      "step-0250",
+      "step-0275",
+      "step-0300",
+      "step-0325",
+      "step-0350",
+      "step-0374"
+    ]
+  },
+  "drive_adapter_metadata": {
+    "selected": "step-0125",
+    "parent_folder": "1aRSrUoQ3LPzzh6CprOctdDAwW8Ix0ReD",
+    "checkpoints": {
+      "step-0025": {
+        "folder_id": "1-VWe2irBAiKKbCzhtNJHd_-L_ytp_m85",
+        "url": "https://drive.google.com/drive/folders/1-VWe2irBAiKKbCzhtNJHd_-L_ytp_m85",
+        "weight_id": "1cEhvFej0wfhm3CajvQd1wL5zquE7rvl-",
+        "bytes": 2242680,
+        "drive_sha256": "490cb121bc681de9fd22949c6b3b3d647ea620dc4e3e239ff4dcb492f2a53ee3"
+      },
+      "adapter": {
+        "folder_id": "1A6ypMPqVs50hZjQLr3BbX-Uog6T1vtzH",
+        "url": "https://drive.google.com/drive/folders/1A6ypMPqVs50hZjQLr3BbX-Uog6T1vtzH",
+        "weight_id": "1UCz9myYF2Ye3-I0eGEG4ISulc6fGuWdB",
+        "bytes": 2242680,
+        "drive_sha256": "effaacb85a25494f3bc466053f1731f3f4bd8eaada70ef0c73e5634fdd49f063"
+      },
+      "step-0050": {
+        "folder_id": "1HOAUPUmr5JdkMnN3Y1_F1AluMvuzf-ew",
+        "url": "https://drive.google.com/drive/folders/1HOAUPUmr5JdkMnN3Y1_F1AluMvuzf-ew",
+        "weight_id": "19c-HTVDnVjAcUG4Rl98dkCZedM0tQuDO",
+        "bytes": 2242680,
+        "drive_sha256": "84e024091f18ee40699cf9e76a7756b7d910150d7ce5874ae53170bcfc85ec0d"
+      },
+      "step-0100": {
+        "folder_id": "1ZQIzNdB4R1C8S_965L2YqdRWK71UV8E-",
+        "url": "https://drive.google.com/drive/folders/1ZQIzNdB4R1C8S_965L2YqdRWK71UV8E-",
+        "weight_id": "1JrsmbXTUHaKVh4xhRNgtYSi8vgyR-9z8",
+        "bytes": 2242680,
+        "drive_sha256": "c0b7ae3d4dc9711274b3fd330535e0632187931b21334e593a4d1258265e9d9b"
+      },
+      "step-0075": {
+        "folder_id": "1JiVVCHIByvMQJf0qsHSMp_lrCDJkCORD",
+        "url": "https://drive.google.com/drive/folders/1JiVVCHIByvMQJf0qsHSMp_lrCDJkCORD",
+        "weight_id": "1PhCkjxOdW0A5KAzVUPs1dxvleLgmQHpj",
+        "bytes": 2242680,
+        "drive_sha256": "b088e50db81c85f2318c2d1e0ce47eb2b3fe70f8f523a06e2ec3760b688bed76"
+      },
+      "step-0125": {
+        "folder_id": "1YHHaCNm6FCuyhsOmXAH4MFq586XJxUXb",
+        "url": "https://drive.google.com/drive/folders/1YHHaCNm6FCuyhsOmXAH4MFq586XJxUXb",
+        "weight_id": "1VQXimI8Dr6OtQ5ZXw-PhnJOXhQQbK8FH",
+        "bytes": 2242680,
+        "drive_sha256": "effaacb85a25494f3bc466053f1731f3f4bd8eaada70ef0c73e5634fdd49f063"
+      },
+      "step-0175": {
+        "folder_id": "1cBWygKy-0tSRBZi-NuLjLGWifjXBkpOt",
+        "url": "https://drive.google.com/drive/folders/1cBWygKy-0tSRBZi-NuLjLGWifjXBkpOt",
+        "weight_id": "1R2ekIsh7oIsE8PCCXDQGjshRiVpx_eRP",
+        "bytes": 2242680,
+        "drive_sha256": "7d11435d510d1b43f7aea429199f06d980c23fe21a2713511d56744df47b0638"
+      },
+      "step-0150": {
+        "folder_id": "1_lVTe2vvPPeofrdQlGcuRkEAu0O2bnhI",
+        "url": "https://drive.google.com/drive/folders/1_lVTe2vvPPeofrdQlGcuRkEAu0O2bnhI",
+        "weight_id": "1dmW7E2bafCbqA6NY1jaPOsY1YtseKXv0",
+        "bytes": 2242680,
+        "drive_sha256": "ab31a225984271137ee75f16b8476763678b085f9d586b8b1998c87e1eb01d6b"
+      },
+      "step-0200": {
+        "folder_id": "14HBBcstOe9dYGO8_9YKzFWWCCZH3RmHA",
+        "url": "https://drive.google.com/drive/folders/14HBBcstOe9dYGO8_9YKzFWWCCZH3RmHA",
+        "weight_id": "11-HELD6muMkgF4O1Jh9bFfYfDw4xAbjV",
+        "bytes": 2242680,
+        "drive_sha256": "6a756e70305c9211353ff6e90fa7c7df7f90a01d69019c07dbc394627437ea1b"
+      },
+      "step-0275": {
+        "folder_id": "1d_PqJDshEl6lPXTT9zraaOF7g95Vym11",
+        "url": "https://drive.google.com/drive/folders/1d_PqJDshEl6lPXTT9zraaOF7g95Vym11",
+        "weight_id": "1Vl-scZjxTlRimWxXlto0Scz23cfxmK8q",
+        "bytes": 2242680,
+        "drive_sha256": "6012202070c04e5eae7f40f2f18db7fa29bd457ecede95823d7e940aec78e6f9"
+      },
+      "step-0225": {
+        "folder_id": "1HqeCp7n4bh1aJAhw25hcxn4FV17wu0wd",
+        "url": "https://drive.google.com/drive/folders/1HqeCp7n4bh1aJAhw25hcxn4FV17wu0wd",
+        "weight_id": "14_99uifnOY8cRPeu4PQ868ycWju8MYnk",
+        "bytes": 2242680,
+        "drive_sha256": "103c307e5eb9cedb4c9289908d335016862869c2715720e365b6025a5bf2d906"
+      },
+      "step-0250": {
+        "folder_id": "18n-vwPqBql2Own61Wp_5PVzP8FJtcU01",
+        "url": "https://drive.google.com/drive/folders/18n-vwPqBql2Own61Wp_5PVzP8FJtcU01",
+        "weight_id": "1kURoBX2m7dLfbpMk1guq_M01Bikm_igZ",
+        "bytes": 2242680,
+        "drive_sha256": "be588369d3a290075febb7098d46289cb78fe17f2fcdb15e2aaa0cf256a7e73a"
+      },
+      "step-0325": {
+        "folder_id": "1tqzjv_FNWBzD4QuIL_YCgK0optd2gZu7",
+        "url": "https://drive.google.com/drive/folders/1tqzjv_FNWBzD4QuIL_YCgK0optd2gZu7",
+        "weight_id": "1rnBdOXUNwvw1FkInnCRC_4bKZreWZOsD",
+        "bytes": 2242680,
+        "drive_sha256": "d600bd570bb91a63de42c67ef483f56ce03cdee18b74d39e11fddab5a29b7061"
+      },
+      "step-0300": {
+        "folder_id": "1pOsBnnKMB4EM7f6EIk9P873WVf5TH1oT",
+        "url": "https://drive.google.com/drive/folders/1pOsBnnKMB4EM7f6EIk9P873WVf5TH1oT",
+        "weight_id": "1h4r5ogaQNDjeCcvhTOu1W4Ag_uJJkSsv",
+        "bytes": 2242680,
+        "drive_sha256": "b8bbb990ee01fffd76e5275ede5b3ad95f63fa79d973c6c8ea60326ba5d8ebb9"
+      },
+      "step-0350": {
+        "folder_id": "1VKhaynb3khPDWhbgfb0usPPfoY1MrEHW",
+        "url": "https://drive.google.com/drive/folders/1VKhaynb3khPDWhbgfb0usPPfoY1MrEHW",
+        "weight_id": "19vTXPpXrig9m7PySr7qBkuvdPOkfsNtY",
+        "bytes": 2242680,
+        "drive_sha256": "209f5ff514f626af3ba10d13900101b9a9009c1f21d5753d72a9184535aa8aeb"
+      },
+      "step-0374": {
+        "folder_id": "1Qe7VmOOUdfDmn19CGcG9JrWILT3VW00u",
+        "url": "https://drive.google.com/drive/folders/1Qe7VmOOUdfDmn19CGcG9JrWILT3VW00u",
+        "weight_id": "1JQ_ryC_JQI_8R-oMxp7MFbsZ8MkYwWWW",
+        "bytes": 2242680,
+        "drive_sha256": "36e7e1995602eafa251088c0a648d3dd74aa054cc7cc678a58d25723fe24fdc9"
+      }
+    },
+    "nonweight_manifest": {
+      "id": "1vidF9qwdAjgylrOraPbmUuzeq-_4tWSl",
+      "sha256": "877367eaa9234dc30138497f06929be1fbd43742b41d4d7267ece016cbe23ed0",
+      "bytes": 13352
+    },
+    "verification": "Google Drive metadata only for adapter weights"
+  },
+  "verified_nonweight_files": {
+    "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/D_grpo-reward-sampling-T35-fromT21.ipynb": [
+      285965,
+      "4e4cc73662b67a9b5885d68e2719f003b13db5d41a5dd5fc7e73a9d70900912a"
+    ],
+    "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/baseline.py": [
+      5573,
+      "a2c29325d8790dc055e6b4c9f8eba487816b46cc3073794dec1ffdea1bcc1284"
+    ],
+    "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/commands.jsonl": [
+      10918,
+      "3e1b253bedd7e8f67a773744c58d3880befaebb49f282acfb72c9ac8105fd0ad"
+    ],
+    "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/group_model.py": [
+      32052,
+      "c8213cb387bad372c022716cca2659d06f542dd7975afa9750b5d76b5bbc0f45"
+    ],
+    "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/group_recipes.py": [
+      30664,
+      "1e78effbcff6a312aa3defa3c105c28ff0d4c85da9752fbcbd9c246f375da1e8"
+    ],
+    "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/group_workflow.py": [
+      50774,
+      "5ee18c4e085c48e7241e3314aa627baff1d813471e47e012a9ed7d28fc7912d7"
+    ],
+    "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/holdout.json": [
+      5456,
+      "67d05bb936721d931bf1ccd5833d38904e742191253a83956c530a28f8f2fa0d"
+    ],
+    "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/pool-outside-holdout.json": [
+      24003,
+      "92bbf4ee9c7d9d25244faaa66736b13ef5ae4ca75ed1d79d22101e744e4ad791"
+    ],
+    "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/requirements.txt": [
+      80,
+      "20d0643050fe6ed5b33c2bd7cc4187245ab1df8c3c05faacbac313843bd73df9"
+    ],
+    "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/reward.py": [
+      1425,
+      "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db"
+    ],
+    "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/run.json": [
+      5682,
+      "4505e553c36ac1b6bb15b0ccb25a2310421d6bae1e4ba3a4732e8b5385443c44"
+    ],
+    "logs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/console.log": [
+      203205,
+      "1e6b55aed50e5daeab1f07f58d18ba91f6f5d020660e1da3666d7d34d972c5e2"
+    ],
+    "logs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/groups.jsonl": [
+      3978024,
+      "260469c5abda98cc1d75e372a2bd4a4dfe5709dfc21b6e66a0655de83c836d2a"
+    ],
+    "logs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/history.json": [
+      64786,
+      "9bd3cd2d7187a2ac97a6766bd6af8f2afb30e46fadf8267f4c23a159bf1db3d0"
+    ],
+    "logs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/history.jsonl": [
+      57050,
+      "08cca12c6f6059c61d97eb7a1acb7aa3cf155877d24f0c6d0cf478874f96e110"
+    ],
+    "logs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/stats.json": [
+      1028,
+      "d7bd19e74c53bf89af315dfc6aa3bdc5b42eac64dc113e198f60b13f9830700e"
+    ],
+    "logs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/reward.png": [
+      74582,
+      "73a3df9ed0c1aac42e854c98b9aeb80f0423c96f9a6f9da0e27e93fea12be006"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0025/predictions.csv": [
+      4701,
+      "88a3b55c99d4539fbf6cdb559e093e3ce431afb9ef874e395e2323bd283eeab8"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0025/predictions.jsonl": [
+      36282,
+      "e3d4e562b58645514e1c5345778078e0b3d91e8ec738c6f4ecd1a964731f43aa"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0025/predictions.metrics.json": [
+      1492,
+      "cb9c4dad239b8fc8427e01790dbd80d0eeb7eeaebbde1a104e3092653b905e28"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0050/predictions.csv": [
+      4696,
+      "47860b1448b292c2abdd75ffe82f46d7b4758b2a64c1cc6219de5d88d6385d04"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0050/predictions.jsonl": [
+      36223,
+      "6bc2f4aa6acc822c17eec0814e3f6e4de49c558605e92b7523863595fcbe93de"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0050/predictions.metrics.json": [
+      1474,
+      "4412be513f62edc4161e32d7ab6fe493cf3f3c1569cfe2245419ce4f548c9ad8"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0075/predictions.csv": [
+      4696,
+      "e2192163d3eb862285407bbc80f73e0dc75b019818cc463c1284b896ee056c35"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0075/predictions.jsonl": [
+      36223,
+      "c79f1a48375b5a26fefbba407db15c94c65460e6fa3f395c39e096753fa8d5b9"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0075/predictions.metrics.json": [
+      1477,
+      "6954d8d6847f370fa5a0cbbb4ab557f9efa4433da2da795ec1f4fe15bc933331"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0100/predictions.csv": [
+      4696,
+      "b1eaa7922d9c557a52be64d5b1ea2ad9837521578d1ceb5e99f531f31044ae91"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0100/predictions.jsonl": [
+      36223,
+      "d934821170730f1d5c59622dab7e37b5bfdfc2eac456d2e00609948f081eeb32"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0100/predictions.metrics.json": [
+      1491,
+      "0ac87c5b308943213e2e0155365a58549a8e2d1c504aa76062d3f378f96da665"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0125/predictions.csv": [
+      4696,
+      "c49e61473ac85fa6e54741cf9534c312bd0889d2b1ca9e4b94e763452972f7d3"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0125/predictions.jsonl": [
+      36223,
+      "8c3ed4cbeae058d68186ba6d7eeb9c250fd4cd1b2d8c1a1e19b993df0b4ff307"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0125/predictions.metrics.json": [
+      1490,
+      "31e429d3c9c4336d114e726f2e13820698053531521641ca8c6c2a782173a443"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0150/predictions.csv": [
+      4696,
+      "313075b83c181fa0c376d867fd5e103b1cd07de6fd6a07f2c82ae11b4d29bd9c"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0150/predictions.jsonl": [
+      36223,
+      "bbc15bccf78b41d6b3a08b58c82cb10db5cd3dd50d49a0bc4b10a5053ddb8c5d"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0150/predictions.metrics.json": [
+      1490,
+      "ad470606f4e57d8b634c15aa6caf251daa1b7d79b061406ac12b40c69096a680"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0175/predictions.csv": [
+      4696,
+      "509670c54ad23b4f8baa3b285637b0cc423ca26b9cae25982dc5ddf0f0d814bf"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0175/predictions.jsonl": [
+      36223,
+      "551fd510d31194ef3718b5bef6c430092342a3000d27f0d086eb48bf952948bc"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0175/predictions.metrics.json": [
+      1491,
+      "e9fcc77a77faa9835d8cf95836c672c75046428b36fc75e2eb09783b6b92df37"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0200/predictions.csv": [
+      4696,
+      "16c56b894efefbb5e434e882ce072ed0f3296cbcb5eff8c729521f6aa92ce266"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0200/predictions.jsonl": [
+      36223,
+      "c0d9a6710624f1140fdc68e292ac9495da54cf9007c4b0bbdf5182d735803594"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0200/predictions.metrics.json": [
+      1489,
+      "f8c239584cc422a6eae788abd4e2ba86503a0665ab82692536a59e6d76d919be"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0225/predictions.csv": [
+      4696,
+      "342550093ce72c66172aa86b41da7227de6570d5f899ebe2059ba89231d33b15"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0225/predictions.jsonl": [
+      36223,
+      "9eee2195956e806d2ca59cd0f18320d1ca28bdada120c1864ca46737bba94d50"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0225/predictions.metrics.json": [
+      1477,
+      "6954d8d6847f370fa5a0cbbb4ab557f9efa4433da2da795ec1f4fe15bc933331"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0250/predictions.csv": [
+      4696,
+      "32b19445ac6b850b1409bf77372c8e2cb631bb2939fab2102c1fa92e356d5446"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0250/predictions.jsonl": [
+      36223,
+      "eb3c350cabddb26cac14ee419b64edb19ea49d7372db875db81e8abef6cb7869"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0250/predictions.metrics.json": [
+      1477,
+      "6954d8d6847f370fa5a0cbbb4ab557f9efa4433da2da795ec1f4fe15bc933331"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0275/predictions.csv": [
+      4696,
+      "b6a3a5ea4b6d03ecc699c888f0fdbfb00e736a56b0571c27aa1165c99622a3dd"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0275/predictions.jsonl": [
+      36223,
+      "e9c4b759bc7f5db126d7c466e3293e6f114417b00ed7698fa97320aea5089647"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0275/predictions.metrics.json": [
+      1489,
+      "66057ac2e4ffa62e20f5c3ef1eaed65ed01c80d6edaeca235e283798213fd70a"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0300/predictions.csv": [
+      4696,
+      "4a37ddff82db7f46a1a5269b4fe94c5ee8d6ed9f75d25dd70091a9488d72f516"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0300/predictions.jsonl": [
+      36223,
+      "aad987dac6030a6a08ebcc3b92035e6d2a2edb10fab66a0594925a896c157a25"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0300/predictions.metrics.json": [
+      1491,
+      "0ac87c5b308943213e2e0155365a58549a8e2d1c504aa76062d3f378f96da665"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0325/predictions.csv": [
+      4696,
+      "d222efd7285052b816cdbd71a6b38b60c3ef8a4252048424ade037985cb9953a"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0325/predictions.jsonl": [
+      36223,
+      "8fef7ffec69dc341acdab312baa7a4ac54b8be36cdc3f7048a82503a581724e4"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0325/predictions.metrics.json": [
+      1491,
+      "328db459eae0882a794cfd9c41c8e1920902fb84005efdec1a08d45a2990d139"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0350/predictions.csv": [
+      4696,
+      "b1e3fcd69513b216d77438611f670e648abe5fe3ccdd4bf6353b37afbad1574c"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0350/predictions.jsonl": [
+      36223,
+      "e7b6db947090d698ff67e1dde27002ebfab0d130ea6ffd454f1f4327033b690d"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0350/predictions.metrics.json": [
+      1477,
+      "6954d8d6847f370fa5a0cbbb4ab557f9efa4433da2da795ec1f4fe15bc933331"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0374/predictions.csv": [
+      4696,
+      "f90c25ad0b7fa8a8dd461f6de410eb99e1232659d802fbea3c9c748d0f671e26"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0374/predictions.jsonl": [
+      36223,
+      "d07f9af3f7677fa11cde7ee7eef4b65f73786d991fece71708970f8c4fb5a706"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0374/predictions.metrics.json": [
+      1490,
+      "455f29bb2cac22953d7c591b36c4d00d18f9cdd7a6481f5a78be6d277bddb9c3"
+    ],
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/selection.json": [
+      5599,
+      "a0dc716fc4af36a56c4eeeee8de82e5d682417847665428ea86d64891bdc7d03"
+    ],
+    "evaluations/validation/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/controls/12-04-04-16_D_grpo-reward-sampling-T35-fromT21-reference/training-effect.json": [
+      705,
+      "221674de0acf925858977e09e51c3fd67f80c3a89ce3ffa7236192ea6865f026"
+    ],
+    "evaluations/validation/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/predictions.csv": [
+      6211,
+      "6f7d0f28022abe88a34c70b1901311f63a46b7d72deabb8a571b973f338b975c"
+    ],
+    "evaluations/validation/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/predictions.jsonl": [
+      37777,
+      "572214b2035a3cc5414854a75e57d230693cafaf24e67e38616bda52b98a918a"
+    ],
+    "evaluations/validation/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/predictions.metrics.json": [
+      1491,
+      "8ce4bc78739c24b8b4e82e1693f8b62ba1a75fb6dd84528a3fcfba48e28da376"
+    ]
+  }
+}

@@ -1,0 +1,3643 @@
+{
+  "run_id": "12-07-00-14_D_grpo-reward-sampling-T80-fromT67-q21-hierarchy",
+  "panel": "300 development holdout questions, separate from official validation",
+  "parent": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "parent_training_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line. To multiply two two-digit numbers, split the second number into tens and ones, multiply by each part, then add the partial products.",
+  "references": {
+    "relaxed-q21": "12-06-22-13_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-q21",
+    "q21-check": "12-06-23-56_D_grpo-reward-sampling-Q24-fromT67-first-suffix-q21-check"
+  },
+  "prompts": {
+    "relaxed-q21": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+    "q21-check": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line."
+  },
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "train_ids": 120,
+  "matched_update_order": true,
+  "train_prompt_lengths": {
+    "relaxed-q21": 196,
+    "q21-check": 269
+  },
+  "gpu": "NVIDIA L4",
+  "fit": {
+    "relaxed-q21": {
+      "seconds": 232.66027303199735,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "daca9f4ddb8dd7470a243d2c5962b0c2a16a8e8350a59726d9240a78b2b304a3",
+        "adapter_model.safetensors": "b2464b1ac07355ede4238bb512a99b9b7415d58b588f58562c9261d72e444eb3"
+      }
+    },
+    "q21-check": {
+      "seconds": 280.27077366400044,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "daca9f4ddb8dd7470a243d2c5962b0c2a16a8e8350a59726d9240a78b2b304a3",
+        "adapter_model.safetensors": "4dc6f333f345832ca06488ef95b1048b0e98926ea8a7fd201ef10e6601d19527"
+      }
+    }
+  },
+  "training": {
+    "relaxed-q21": {
+      "groups": 120,
+      "mixed": 70,
+      "zero_correct": 28,
+      "all_correct": 22,
+      "correct": 441,
+      "draws": 960,
+      "groups_with_joint": 0,
+      "branch": 4,
+      "both": 0,
+      "added": 0,
+      "linked": 0,
+      "correct_linked": 0,
+      "worked_correct": 432,
+      "reward_frequencies": {
+        "0.2": 459,
+        "0.0": 35,
+        "1.1": 432,
+        "1.0": 9,
+        "0.1": 15,
+        "0.25": 10
+      }
+    },
+    "q21-check": {
+      "groups": 120,
+      "mixed": 73,
+      "zero_correct": 25,
+      "all_correct": 22,
+      "correct": 448,
+      "draws": 960,
+      "groups_with_joint": 1,
+      "branch": 6,
+      "both": 0,
+      "added": 0,
+      "linked": 1,
+      "correct_linked": 1,
+      "worked_correct": 421,
+      "reward_frequencies": {
+        "0.0": 41,
+        "0.2": 434,
+        "1.1": 421,
+        "1.0": 27,
+        "0.1": 34,
+        "0.25": 3
+      }
+    }
+  },
+  "linked_training_draws": {
+    "relaxed-q21": [],
+    "q21-check": [
+      {
+        "expression": "61 * 94 - 87",
+        "completion": "Let's calculate step by step:\n1. First, perform the multiplication:\n   61 * 94 = (60 + 1) * 94\n   = 60 * 94 + 1 * 94\n   = 5640 + 94\n   = 5734\n2. Then, perform the subtraction:\n   5734 - 87 = 5647\nFINAL: 5647",
+        "final_correct": true,
+        "update": 28,
+        "reward": 1.1
+      }
+    ]
+  },
+  "scores": {
+    "relaxed-q21 frozen": {
+      "exact": 153,
+      "invalid": 24,
+      "correctly_parsed_wrong": 123,
+      "capped": 3,
+      "by_type": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 19,
+          "invalid": 1,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 29,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 9,
+          "invalid": 20,
+          "capped": 3,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 34,
+          "invalid": 1,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 34,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 28,
+          "invalid": 2,
+          "capped": 0,
+          "linked_correct": 0
+        }
+      },
+      "target": {
+        "questions": 50,
+        "correct": 28,
+        "correct_linked": 0,
+        "linked": 0,
+        "capped": 0,
+        "reached_128": 0,
+        "invalid": 2,
+        "prose": 50,
+        "one_or_more": 0,
+        "both": 0,
+        "summed": 0,
+        "direct_product_on_page": 50,
+        "multiple_product_signs": 0,
+        "addition_sign": 0,
+        "worked_correct": 28,
+        "worked": 48,
+        "direct": 50,
+        "bare": 0,
+        "median_tokens": 51.5
+      }
+    },
+    "relaxed-q21": {
+      "exact": 268,
+      "invalid": 2,
+      "correctly_parsed_wrong": 30,
+      "capped": 0,
+      "by_type": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 42,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 49,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 48,
+          "invalid": 2,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 29,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        }
+      },
+      "target": {
+        "questions": 50,
+        "correct": 29,
+        "correct_linked": 0,
+        "linked": 0,
+        "capped": 0,
+        "reached_128": 0,
+        "invalid": 0,
+        "prose": 50,
+        "one_or_more": 0,
+        "both": 0,
+        "summed": 0,
+        "direct_product_on_page": 50,
+        "multiple_product_signs": 0,
+        "addition_sign": 0,
+        "worked_correct": 29,
+        "worked": 50,
+        "direct": 50,
+        "bare": 0,
+        "median_tokens": 48.0
+      }
+    },
+    "q21-check frozen": {
+      "exact": 165,
+      "invalid": 30,
+      "correctly_parsed_wrong": 105,
+      "capped": 9,
+      "by_type": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 36,
+          "invalid": 10,
+          "capped": 2,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 33,
+          "invalid": 5,
+          "capped": 6,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 12,
+          "invalid": 12,
+          "capped": 1,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 17,
+          "invalid": 1,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 40,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 27,
+          "invalid": 2,
+          "capped": 0,
+          "linked_correct": 0
+        }
+      },
+      "target": {
+        "questions": 50,
+        "correct": 27,
+        "correct_linked": 0,
+        "linked": 0,
+        "capped": 0,
+        "reached_128": 0,
+        "invalid": 2,
+        "prose": 50,
+        "one_or_more": 0,
+        "both": 0,
+        "summed": 0,
+        "direct_product_on_page": 50,
+        "multiple_product_signs": 0,
+        "addition_sign": 0,
+        "worked_correct": 27,
+        "worked": 48,
+        "direct": 50,
+        "bare": 0,
+        "median_tokens": 56.0
+      }
+    },
+    "q21-check": {
+      "exact": 276,
+      "invalid": 0,
+      "correctly_parsed_wrong": 24,
+      "capped": 0,
+      "by_type": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 49,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 47,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 30,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        }
+      },
+      "target": {
+        "questions": 50,
+        "correct": 30,
+        "correct_linked": 0,
+        "linked": 0,
+        "capped": 0,
+        "reached_128": 0,
+        "invalid": 0,
+        "prose": 50,
+        "one_or_more": 0,
+        "both": 0,
+        "summed": 0,
+        "direct_product_on_page": 50,
+        "multiple_product_signs": 0,
+        "addition_sign": 0,
+        "worked_correct": 30,
+        "worked": 50,
+        "direct": 50,
+        "bare": 0,
+        "median_tokens": 52.0
+      }
+    }
+  },
+  "paired": {
+    "relaxed-q21 frozen to relaxed-q21": {
+      "all": {
+        "gained": 119,
+        "lost": 4,
+        "both_wrong": 28,
+        "both_right": 149
+      },
+      "target": {
+        "gained": 2,
+        "lost": 1,
+        "both_wrong": 20,
+        "both_right": 27
+      }
+    },
+    "q21-check frozen to q21-check": {
+      "all": {
+        "gained": 112,
+        "lost": 1,
+        "both_wrong": 23,
+        "both_right": 164
+      },
+      "target": {
+        "gained": 3,
+        "lost": 0,
+        "both_wrong": 20,
+        "both_right": 27
+      }
+    },
+    "relaxed-q21 to q21-check": {
+      "all": {
+        "gained": 11,
+        "lost": 3,
+        "both_wrong": 21,
+        "both_right": 265
+      },
+      "target": {
+        "gained": 2,
+        "lost": 1,
+        "both_wrong": 19,
+        "both_right": 28
+      }
+    }
+  },
+  "failure_records": {
+    "relaxed-q21 frozen": [
+      {
+        "id": "train_0007",
+        "type": "DD * D",
+        "expression": "47 * 4",
+        "gold": 188,
+        "prediction": 200,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0021",
+        "type": "DD + DD",
+        "expression": "43 + 76",
+        "gold": 119,
+        "prediction": 506,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0055",
+        "type": "DD * DD - DD",
+        "expression": "26 * 86 - 32",
+        "gold": 2204,
+        "prediction": 2184,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0061",
+        "type": "DD + D * D",
+        "expression": "16 + 6 * 9",
+        "gold": 70,
+        "prediction": 198,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0068",
+        "type": "DD - DD",
+        "expression": "40 - 15",
+        "gold": 25,
+        "prediction": 585,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0071",
+        "type": "DD * D",
+        "expression": "99 * 2",
+        "gold": 198,
+        "prediction": 396,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0095",
+        "type": "DD + D * D",
+        "expression": "96 + 2 * 9",
+        "gold": 114,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0112",
+        "type": "DD * DD - DD",
+        "expression": "34 * 73 - 22",
+        "gold": 2460,
+        "prediction": 2540,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0134",
+        "type": "DD * D",
+        "expression": "68 * 4",
+        "gold": 272,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0149",
+        "type": "DD - DD",
+        "expression": "94 - 14",
+        "gold": 80,
+        "prediction": 738,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0190",
+        "type": "DD + DD",
+        "expression": "29 + 59",
+        "gold": 88,
+        "prediction": 1840,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0193",
+        "type": "DD + DD",
+        "expression": "23 + 26",
+        "gold": 49,
+        "prediction": 490,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0211",
+        "type": "DD * DD - DD",
+        "expression": "52 * 94 - 95",
+        "gold": 4793,
+        "prediction": 4713,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0229",
+        "type": "DD + D * D",
+        "expression": "91 + 3 * 6",
+        "gold": 109,
+        "prediction": 564,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0236",
+        "type": "DD + DD",
+        "expression": "55 + 63",
+        "gold": 118,
+        "prediction": 684,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0254",
+        "type": "DD + DD",
+        "expression": "42 + 90",
+        "gold": 132,
+        "prediction": 510,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0269",
+        "type": "DD + DD",
+        "expression": "21 + 95",
+        "gold": 116,
+        "prediction": 2110,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0275",
+        "type": "DD * D",
+        "expression": "56 * 4",
+        "gold": 224,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0277",
+        "type": "DD * D",
+        "expression": "14 * 2",
+        "gold": 28,
+        "prediction": 56,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0281",
+        "type": "(DD - DD) * D",
+        "expression": "(97 - 18) * 2",
+        "gold": 158,
+        "prediction": 178,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0285",
+        "type": "DD * D",
+        "expression": "15 * 6",
+        "gold": 90,
+        "prediction": 84,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0291",
+        "type": "DD * D",
+        "expression": "58 * 6",
+        "gold": 348,
+        "prediction": 696,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0297",
+        "type": "DD * D",
+        "expression": "74 * 7",
+        "gold": 518,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0313",
+        "type": "DD * DD - DD",
+        "expression": "58 * 89 - 53",
+        "gold": 5109,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0316",
+        "type": "DD * DD - DD",
+        "expression": "25 * 77 - 25",
+        "gold": 1900,
+        "prediction": 1890,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0325",
+        "type": "DD - DD",
+        "expression": "97 - 63",
+        "gold": 34,
+        "prediction": 228,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0338",
+        "type": "DD + D * D",
+        "expression": "57 + 7 * 9",
+        "gold": 120,
+        "prediction": 576,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0345",
+        "type": "DD + DD",
+        "expression": "14 + 70",
+        "gold": 84,
+        "prediction": 1050,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0347",
+        "type": "DD * D",
+        "expression": "10 * 8",
+        "gold": 80,
+        "prediction": 64,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0357",
+        "type": "DD - DD",
+        "expression": "72 - 47",
+        "gold": 25,
+        "prediction": 119,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0359",
+        "type": "(DD - DD) * D",
+        "expression": "(20 - 13) * 8",
+        "gold": 56,
+        "prediction": 43,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0370",
+        "type": "DD * D",
+        "expression": "53 * 7",
+        "gold": 371,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0387",
+        "type": "DD * DD - DD",
+        "expression": "52 * 69 - 84",
+        "gold": 3504,
+        "prediction": 3564,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0389",
+        "type": "DD * D",
+        "expression": "55 * 9",
+        "gold": 495,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0427",
+        "type": "DD * D",
+        "expression": "55 * 3",
+        "gold": 165,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": true
+      },
+      {
+        "id": "train_0438",
+        "type": "DD * D",
+        "expression": "21 * 3",
+        "gold": 63,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0440",
+        "type": "DD * D",
+        "expression": "25 * 3",
+        "gold": 75,
+        "prediction": 78,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0457",
+        "type": "DD + D * D",
+        "expression": "23 + 3 * 3",
+        "gold": 32,
+        "prediction": 72,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0478",
+        "type": "(DD - DD) * D",
+        "expression": "(77 - 62) * 5",
+        "gold": 75,
+        "prediction": 2,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0518",
+        "type": "DD * D",
+        "expression": "98 * 3",
+        "gold": 294,
+        "prediction": 392,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0533",
+        "type": "DD * DD - DD",
+        "expression": "39 * 78 - 57",
+        "gold": 2985,
+        "prediction": 2945,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0566",
+        "type": "DD * D",
+        "expression": "67 * 5",
+        "gold": 335,
+        "prediction": 603,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0571",
+        "type": "DD + D * D",
+        "expression": "82 + 2 * 8",
+        "gold": 98,
+        "prediction": 672,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0572",
+        "type": "DD + D * D",
+        "expression": "11 + 5 * 6",
+        "gold": 41,
+        "prediction": 96,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0576",
+        "type": "(DD - DD) * D",
+        "expression": "(61 - 58) * 8",
+        "gold": 24,
+        "prediction": 37,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0580",
+        "type": "DD - DD",
+        "expression": "91 - 47",
+        "gold": 44,
+        "prediction": 308,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0582",
+        "type": "DD * DD - DD",
+        "expression": "48 * 64 - 61",
+        "gold": 3011,
+        "prediction": 3001,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0584",
+        "type": "DD * D",
+        "expression": "48 * 6",
+        "gold": 288,
+        "prediction": 576,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0598",
+        "type": "(DD - DD) * D",
+        "expression": "(18 - 15) * 9",
+        "gold": 27,
+        "prediction": 12,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0606",
+        "type": "DD + D * D",
+        "expression": "19 + 3 * 4",
+        "gold": 31,
+        "prediction": 88,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0617",
+        "type": "DD + D * D",
+        "expression": "75 + 4 * 7",
+        "gold": 103,
+        "prediction": 553,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0654",
+        "type": "DD - DD",
+        "expression": "90 - 61",
+        "gold": 29,
+        "prediction": 209,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0663",
+        "type": "DD - DD",
+        "expression": "99 - 72",
+        "gold": 27,
+        "prediction": 918,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0668",
+        "type": "DD * D",
+        "expression": "77 * 6",
+        "gold": 462,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0699",
+        "type": "DD + DD",
+        "expression": "30 + 45",
+        "gold": 75,
+        "prediction": 1395,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0718",
+        "type": "DD + D * D",
+        "expression": "20 + 3 * 8",
+        "gold": 44,
+        "prediction": 184,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0747",
+        "type": "DD + D * D",
+        "expression": "15 + 5 * 9",
+        "gold": 60,
+        "prediction": 180,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0754",
+        "type": "DD * D",
+        "expression": "87 * 8",
+        "gold": 696,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0755",
+        "type": "DD - DD",
+        "expression": "85 - 41",
+        "gold": 44,
+        "prediction": 299,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0784",
+        "type": "DD - DD",
+        "expression": "98 - 45",
+        "gold": 53,
+        "prediction": 347,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0786",
+        "type": "DD + DD",
+        "expression": "23 + 38",
+        "gold": 61,
+        "prediction": 268,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0793",
+        "type": "DD * D",
+        "expression": "65 * 5",
+        "gold": 325,
+        "prediction": 585,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0806",
+        "type": "DD * D",
+        "expression": "20 * 5",
+        "gold": 100,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0810",
+        "type": "DD * DD - DD",
+        "expression": "76 * 96 - 89",
+        "gold": 7207,
+        "prediction": 7367,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0832",
+        "type": "(DD - DD) * D",
+        "expression": "(84 - 53) * 5",
+        "gold": 155,
+        "prediction": 102,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0855",
+        "type": "DD + DD",
+        "expression": "36 + 61",
+        "gold": 97,
+        "prediction": 2257,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0861",
+        "type": "DD * DD - DD",
+        "expression": "27 * 59 - 23",
+        "gold": 1570,
+        "prediction": 1630,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0872",
+        "type": "DD + DD",
+        "expression": "30 + 74",
+        "gold": 104,
+        "prediction": 2294,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0882",
+        "type": "DD * D",
+        "expression": "63 * 5",
+        "gold": 315,
+        "prediction": 425,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0895",
+        "type": "DD - DD",
+        "expression": "86 - 32",
+        "gold": 54,
+        "prediction": 398,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0901",
+        "type": "DD * DD - DD",
+        "expression": "77 * 89 - 49",
+        "gold": 6804,
+        "prediction": 6864,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0915",
+        "type": "(DD - DD) * D",
+        "expression": "(96 - 35) * 3",
+        "gold": 183,
+        "prediction": 186,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0926",
+        "type": "DD * DD - DD",
+        "expression": "57 * 65 - 45",
+        "gold": 3660,
+        "prediction": 3740,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0930",
+        "type": "DD * DD - DD",
+        "expression": "51 * 93 - 23",
+        "gold": 4720,
+        "prediction": 4760,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0931",
+        "type": "DD * D",
+        "expression": "39 * 9",
+        "gold": 351,
+        "prediction": 381,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0938",
+        "type": "DD + DD",
+        "expression": "69 + 94",
+        "gold": 163,
+        "prediction": 784,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0947",
+        "type": "DD * D",
+        "expression": "42 * 2",
+        "gold": 84,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0950",
+        "type": "DD * D",
+        "expression": "23 * 5",
+        "gold": 115,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0959",
+        "type": "DD + DD",
+        "expression": "22 + 40",
+        "gold": 62,
+        "prediction": 920,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1002",
+        "type": "(DD - DD) * D",
+        "expression": "(96 - 83) * 9",
+        "gold": 117,
+        "prediction": 34,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1058",
+        "type": "DD * DD - DD",
+        "expression": "47 * 76 - 36",
+        "gold": 3536,
+        "prediction": 3476,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1077",
+        "type": "DD + D * D",
+        "expression": "31 + 2 * 9",
+        "gold": 49,
+        "prediction": 297,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1094",
+        "type": "DD + DD",
+        "expression": "18 + 51",
+        "gold": 69,
+        "prediction": 60,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1098",
+        "type": "DD * D",
+        "expression": "81 * 2",
+        "gold": 162,
+        "prediction": 163,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1099",
+        "type": "DD - DD",
+        "expression": "71 - 16",
+        "gold": 55,
+        "prediction": 1120,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1119",
+        "type": "DD + DD",
+        "expression": "62 + 81",
+        "gold": 143,
+        "prediction": 5043,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1213",
+        "type": "DD * D",
+        "expression": "62 * 3",
+        "gold": 186,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": true
+      },
+      {
+        "id": "train_1217",
+        "type": "DD + D * D",
+        "expression": "35 + 2 * 5",
+        "gold": 45,
+        "prediction": 185,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1229",
+        "type": "DD * DD - DD",
+        "expression": "37 * 89 - 81",
+        "gold": 3212,
+        "prediction": 3372,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1254",
+        "type": "DD - DD",
+        "expression": "91 - 68",
+        "gold": 23,
+        "prediction": 205,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1261",
+        "type": "DD + D * D",
+        "expression": "58 + 2 * 4",
+        "gold": 66,
+        "prediction": 60,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1269",
+        "type": "DD * DD - DD",
+        "expression": "41 * 73 - 89",
+        "gold": 2904,
+        "prediction": 2814,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1283",
+        "type": "DD * DD - DD",
+        "expression": "61 * 69 - 94",
+        "gold": 4115,
+        "prediction": 4065,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1288",
+        "type": "DD * DD - DD",
+        "expression": "37 * 64 - 31",
+        "gold": 2337,
+        "prediction": 2353,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1289",
+        "type": "DD * DD - DD",
+        "expression": "28 * 57 - 51",
+        "gold": 1545,
+        "prediction": 1645,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1295",
+        "type": "DD - DD",
+        "expression": "74 - 22",
+        "gold": 52,
+        "prediction": 718,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1299",
+        "type": "DD * D",
+        "expression": "36 * 5",
+        "gold": 180,
+        "prediction": 324,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1305",
+        "type": "(DD - DD) * D",
+        "expression": "(89 - 45) * 7",
+        "gold": 308,
+        "prediction": 268,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1314",
+        "type": "DD * DD - DD",
+        "expression": "51 * 57 - 64",
+        "gold": 2843,
+        "prediction": 2873,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1320",
+        "type": "DD * D",
+        "expression": "95 * 4",
+        "gold": 380,
+        "prediction": 475,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1324",
+        "type": "DD + DD",
+        "expression": "38 + 98",
+        "gold": 136,
+        "prediction": 3842,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1338",
+        "type": "DD + DD",
+        "expression": "20 + 45",
+        "gold": 65,
+        "prediction": 945,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1378",
+        "type": "DD * D",
+        "expression": "79 * 7",
+        "gold": 553,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_1382",
+        "type": "DD * D",
+        "expression": "98 * 2",
+        "gold": 196,
+        "prediction": 392,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1388",
+        "type": "DD - DD",
+        "expression": "74 - 10",
+        "gold": 64,
+        "prediction": 656,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1392",
+        "type": "DD + DD",
+        "expression": "20 + 33",
+        "gold": 53,
+        "prediction": 693,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1402",
+        "type": "DD * D",
+        "expression": "28 * 5",
+        "gold": 140,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_1405",
+        "type": "DD + D * D",
+        "expression": "51 + 2 * 7",
+        "gold": 65,
+        "prediction": 371,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1407",
+        "type": "DD + DD",
+        "expression": "29 + 58",
+        "gold": 87,
+        "prediction": 1760,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1426",
+        "type": "DD + DD",
+        "expression": "21 + 33",
+        "gold": 54,
+        "prediction": 726,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1430",
+        "type": "(DD - DD) * D",
+        "expression": "(82 - 62) * 3",
+        "gold": 60,
+        "prediction": 40,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1433",
+        "type": "DD * D",
+        "expression": "22 * 3",
+        "gold": 66,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_1434",
+        "type": "DD + DD",
+        "expression": "42 + 75",
+        "gold": 117,
+        "prediction": 3225,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1439",
+        "type": "DD - DD",
+        "expression": "64 - 30",
+        "gold": 34,
+        "prediction": 610,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1502",
+        "type": "DD * D",
+        "expression": "97 * 5",
+        "gold": 485,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_1512",
+        "type": "DD * D",
+        "expression": "20 * 8",
+        "gold": 160,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_1526",
+        "type": "DD * D",
+        "expression": "70 * 6",
+        "gold": 420,
+        "prediction": 425,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1527",
+        "type": "DD * D",
+        "expression": "41 * 4",
+        "gold": 164,
+        "prediction": 176,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1541",
+        "type": "DD * D",
+        "expression": "80 * 7",
+        "gold": 560,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_1544",
+        "type": "DD + DD",
+        "expression": "51 + 91",
+        "gold": 142,
+        "prediction": 4712,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1564",
+        "type": "DD - DD",
+        "expression": "77 - 17",
+        "gold": 60,
+        "prediction": 77,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1568",
+        "type": "DD - DD",
+        "expression": "74 - 27",
+        "gold": 47,
+        "prediction": 343,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1573",
+        "type": "DD + D * D",
+        "expression": "13 + 7 * 7",
+        "gold": 62,
+        "prediction": 130,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1574",
+        "type": "DD + DD",
+        "expression": "92 + 98",
+        "gold": 190,
+        "prediction": 1018,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1584",
+        "type": "DD + DD",
+        "expression": "58 + 90",
+        "gold": 148,
+        "prediction": 760,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1600",
+        "type": "DD - DD",
+        "expression": "71 - 59",
+        "gold": 12,
+        "prediction": 83,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1604",
+        "type": "DD + DD",
+        "expression": "43 + 64",
+        "gold": 107,
+        "prediction": 643,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1635",
+        "type": "(DD - DD) * D",
+        "expression": "(83 - 22) * 6",
+        "gold": 366,
+        "prediction": 303,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1651",
+        "type": "DD * D",
+        "expression": "67 * 2",
+        "gold": 134,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": true
+      },
+      {
+        "id": "train_1655",
+        "type": "(DD - DD) * D",
+        "expression": "(91 - 16) * 9",
+        "gold": 675,
+        "prediction": -600,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1672",
+        "type": "DD + DD",
+        "expression": "93 + 93",
+        "gold": 186,
+        "prediction": 372,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1688",
+        "type": "DD - DD",
+        "expression": "97 - 83",
+        "gold": 14,
+        "prediction": 180,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1701",
+        "type": "DD + DD",
+        "expression": "59 + 62",
+        "gold": 121,
+        "prediction": 652,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1705",
+        "type": "(DD - DD) * D",
+        "expression": "(63 - 38) * 3",
+        "gold": 75,
+        "prediction": 50,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1708",
+        "type": "DD * DD - DD",
+        "expression": "82 * 83 - 38",
+        "gold": 6768,
+        "prediction": 6668,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1711",
+        "type": "DD + DD",
+        "expression": "49 + 54",
+        "gold": 103,
+        "prediction": 2700,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1712",
+        "type": "DD + DD",
+        "expression": "21 + 73",
+        "gold": 94,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_1725",
+        "type": "(DD - DD) * D",
+        "expression": "(92 - 29) * 4",
+        "gold": 252,
+        "prediction": 160,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1730",
+        "type": "DD - DD",
+        "expression": "92 - 49",
+        "gold": 43,
+        "prediction": 319,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1735",
+        "type": "DD * D",
+        "expression": "87 * 2",
+        "gold": 174,
+        "prediction": 190,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1739",
+        "type": "(DD - DD) * D",
+        "expression": "(38 - 15) * 9",
+        "gold": 207,
+        "prediction": 192,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1758",
+        "type": "DD + DD",
+        "expression": "91 + 93",
+        "gold": 184,
+        "prediction": 1749,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1762",
+        "type": "DD - DD",
+        "expression": "90 - 52",
+        "gold": 38,
+        "prediction": 308,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1771",
+        "type": "DD + DD",
+        "expression": "58 + 71",
+        "gold": 129,
+        "prediction": 4109,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1775",
+        "type": "(DD - DD) * D",
+        "expression": "(96 - 52) * 4",
+        "gold": 176,
+        "prediction": 124,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1788",
+        "type": "DD * D",
+        "expression": "84 * 4",
+        "gold": 336,
+        "prediction": 420,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1795",
+        "type": "DD * DD - DD",
+        "expression": "58 * 93 - 12",
+        "gold": 5382,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      }
+    ],
+    "relaxed-q21": [
+      {
+        "id": "train_0007",
+        "type": "DD * D",
+        "expression": "47 * 4",
+        "gold": 188,
+        "prediction": 154,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0055",
+        "type": "DD * DD - DD",
+        "expression": "26 * 86 - 32",
+        "gold": 2204,
+        "prediction": 2084,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0112",
+        "type": "DD * DD - DD",
+        "expression": "34 * 73 - 22",
+        "gold": 2460,
+        "prediction": 2380,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0211",
+        "type": "DD * DD - DD",
+        "expression": "52 * 94 - 95",
+        "gold": 4793,
+        "prediction": 4753,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0227",
+        "type": "DD * DD - DD",
+        "expression": "29 * 48 - 53",
+        "gold": 1339,
+        "prediction": 1251,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0275",
+        "type": "DD * D",
+        "expression": "56 * 4",
+        "gold": 224,
+        "prediction": 40,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0291",
+        "type": "DD * D",
+        "expression": "58 * 6",
+        "gold": 348,
+        "prediction": 342,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0297",
+        "type": "DD * D",
+        "expression": "74 * 7",
+        "gold": 518,
+        "prediction": 462,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0313",
+        "type": "DD * DD - DD",
+        "expression": "58 * 89 - 53",
+        "gold": 5109,
+        "prediction": 4919,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0316",
+        "type": "DD * DD - DD",
+        "expression": "25 * 77 - 25",
+        "gold": 1900,
+        "prediction": 1890,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0379",
+        "type": "(DD - DD) * D",
+        "expression": "(75 - 65) * 5",
+        "gold": 50,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0387",
+        "type": "DD * DD - DD",
+        "expression": "52 * 69 - 84",
+        "gold": 3504,
+        "prediction": 3564,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0533",
+        "type": "DD * DD - DD",
+        "expression": "39 * 78 - 57",
+        "gold": 2985,
+        "prediction": 2945,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0754",
+        "type": "DD * D",
+        "expression": "87 * 8",
+        "gold": 696,
+        "prediction": 609,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0771",
+        "type": "DD * D",
+        "expression": "61 * 9",
+        "gold": 549,
+        "prediction": 0,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0810",
+        "type": "DD * DD - DD",
+        "expression": "76 * 96 - 89",
+        "gold": 7207,
+        "prediction": 7287,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0861",
+        "type": "DD * DD - DD",
+        "expression": "27 * 59 - 23",
+        "gold": 1570,
+        "prediction": 1630,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0901",
+        "type": "DD * DD - DD",
+        "expression": "77 * 89 - 49",
+        "gold": 6804,
+        "prediction": 6864,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0926",
+        "type": "DD * DD - DD",
+        "expression": "57 * 65 - 45",
+        "gold": 3660,
+        "prediction": 3740,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0930",
+        "type": "DD * DD - DD",
+        "expression": "51 * 93 - 23",
+        "gold": 4720,
+        "prediction": 4760,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1058",
+        "type": "DD * DD - DD",
+        "expression": "47 * 76 - 36",
+        "gold": 3536,
+        "prediction": 3476,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1229",
+        "type": "DD * DD - DD",
+        "expression": "37 * 89 - 81",
+        "gold": 3212,
+        "prediction": 3182,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1261",
+        "type": "DD + D * D",
+        "expression": "58 + 2 * 4",
+        "gold": 66,
+        "prediction": 60,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1269",
+        "type": "DD * DD - DD",
+        "expression": "41 * 73 - 89",
+        "gold": 2904,
+        "prediction": 2814,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1283",
+        "type": "DD * DD - DD",
+        "expression": "61 * 69 - 94",
+        "gold": 4115,
+        "prediction": 3985,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1288",
+        "type": "DD * DD - DD",
+        "expression": "37 * 64 - 31",
+        "gold": 2337,
+        "prediction": 2273,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1289",
+        "type": "DD * DD - DD",
+        "expression": "28 * 57 - 51",
+        "gold": 1545,
+        "prediction": 1645,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1380",
+        "type": "(DD - DD) * D",
+        "expression": "(19 - 15) * 6",
+        "gold": 24,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_1526",
+        "type": "DD * D",
+        "expression": "70 * 6",
+        "gold": 420,
+        "prediction": 385,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1708",
+        "type": "DD * DD - DD",
+        "expression": "82 * 83 - 38",
+        "gold": 6768,
+        "prediction": 6608,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1788",
+        "type": "DD * D",
+        "expression": "84 * 4",
+        "gold": 336,
+        "prediction": 304,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1795",
+        "type": "DD * DD - DD",
+        "expression": "58 * 93 - 12",
+        "gold": 5382,
+        "prediction": 5242,
+        "invalid": false,
+        "cap": false
+      }
+    ],
+    "q21-check frozen": [
+      {
+        "id": "train_0007",
+        "type": "DD * D",
+        "expression": "47 * 4",
+        "gold": 188,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0012",
+        "type": "DD * D",
+        "expression": "19 * 7",
+        "gold": 133,
+        "prediction": 126,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0021",
+        "type": "DD + DD",
+        "expression": "43 + 76",
+        "gold": 119,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0049",
+        "type": "DD + D * D",
+        "expression": "49 + 2 * 3",
+        "gold": 55,
+        "prediction": 153,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0055",
+        "type": "DD * DD - DD",
+        "expression": "26 * 86 - 32",
+        "gold": 2204,
+        "prediction": 2184,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0061",
+        "type": "DD + D * D",
+        "expression": "16 + 6 * 9",
+        "gold": 70,
+        "prediction": 76,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0081",
+        "type": "(DD - DD) * D",
+        "expression": "(18 - 17) * 7",
+        "gold": 7,
+        "prediction": 8,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0112",
+        "type": "DD * DD - DD",
+        "expression": "34 * 73 - 22",
+        "gold": 2460,
+        "prediction": 2480,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0128",
+        "type": "DD + D * D",
+        "expression": "75 + 5 * 8",
+        "gold": 115,
+        "prediction": 640,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0132",
+        "type": "DD + D * D",
+        "expression": "61 + 2 * 8",
+        "gold": 77,
+        "prediction": 504,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0134",
+        "type": "DD * D",
+        "expression": "68 * 4",
+        "gold": 272,
+        "prediction": 276,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0140",
+        "type": "DD + D * D",
+        "expression": "29 + 3 * 7",
+        "gold": 50,
+        "prediction": 224,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0180",
+        "type": "DD * D",
+        "expression": "23 * 9",
+        "gold": 207,
+        "prediction": 10,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0211",
+        "type": "DD * DD - DD",
+        "expression": "52 * 94 - 95",
+        "gold": 4793,
+        "prediction": 4713,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0217",
+        "type": "DD + D * D",
+        "expression": "82 + 5 * 6",
+        "gold": 112,
+        "prediction": 522,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0229",
+        "type": "DD + D * D",
+        "expression": "91 + 3 * 6",
+        "gold": 109,
+        "prediction": 564,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0236",
+        "type": "DD + DD",
+        "expression": "55 + 63",
+        "gold": 118,
+        "prediction": 53,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0247",
+        "type": "DD + DD",
+        "expression": "46 + 66",
+        "gold": 112,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": true
+      },
+      {
+        "id": "train_0269",
+        "type": "DD + DD",
+        "expression": "21 + 95",
+        "gold": 116,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0275",
+        "type": "DD * D",
+        "expression": "56 * 4",
+        "gold": 224,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0277",
+        "type": "DD * D",
+        "expression": "14 * 2",
+        "gold": 28,
+        "prediction": 56,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0279",
+        "type": "DD - DD",
+        "expression": "47 - 28",
+        "gold": 19,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": true
+      },
+      {
+        "id": "train_0281",
+        "type": "(DD - DD) * D",
+        "expression": "(97 - 18) * 2",
+        "gold": 158,
+        "prediction": 176,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0285",
+        "type": "DD * D",
+        "expression": "15 * 6",
+        "gold": 90,
+        "prediction": 0,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0291",
+        "type": "DD * D",
+        "expression": "58 * 6",
+        "gold": 348,
+        "prediction": 316,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0297",
+        "type": "DD * D",
+        "expression": "74 * 7",
+        "gold": 518,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0313",
+        "type": "DD * DD - DD",
+        "expression": "58 * 89 - 53",
+        "gold": 5109,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0316",
+        "type": "DD * DD - DD",
+        "expression": "25 * 77 - 25",
+        "gold": 1900,
+        "prediction": 1890,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0338",
+        "type": "DD + D * D",
+        "expression": "57 + 7 * 9",
+        "gold": 120,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0347",
+        "type": "DD * D",
+        "expression": "10 * 8",
+        "gold": 80,
+        "prediction": 62,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0357",
+        "type": "DD - DD",
+        "expression": "72 - 47",
+        "gold": 25,
+        "prediction": 119,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0370",
+        "type": "DD * D",
+        "expression": "53 * 7",
+        "gold": 371,
+        "prediction": 337,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0379",
+        "type": "(DD - DD) * D",
+        "expression": "(75 - 65) * 5",
+        "gold": 50,
+        "prediction": 60,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0387",
+        "type": "DD * DD - DD",
+        "expression": "52 * 69 - 84",
+        "gold": 3504,
+        "prediction": 3544,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0413",
+        "type": "DD * D",
+        "expression": "15 * 5",
+        "gold": 75,
+        "prediction": 60,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0429",
+        "type": "DD - DD",
+        "expression": "47 - 33",
+        "gold": 14,
+        "prediction": 37,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0440",
+        "type": "DD * D",
+        "expression": "25 * 3",
+        "gold": 75,
+        "prediction": 84,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0457",
+        "type": "DD + D * D",
+        "expression": "23 + 3 * 3",
+        "gold": 32,
+        "prediction": 72,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0501",
+        "type": "DD + D * D",
+        "expression": "61 + 4 * 7",
+        "gold": 89,
+        "prediction": 455,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0518",
+        "type": "DD * D",
+        "expression": "98 * 3",
+        "gold": 294,
+        "prediction": 1274,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0533",
+        "type": "DD * DD - DD",
+        "expression": "39 * 78 - 57",
+        "gold": 2985,
+        "prediction": 2945,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0543",
+        "type": "DD + D * D",
+        "expression": "21 + 6 * 9",
+        "gold": 75,
+        "prediction": 243,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0566",
+        "type": "DD * D",
+        "expression": "67 * 5",
+        "gold": 335,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0571",
+        "type": "DD + D * D",
+        "expression": "82 + 2 * 8",
+        "gold": 98,
+        "prediction": 672,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0577",
+        "type": "DD - DD",
+        "expression": "72 - 63",
+        "gold": 9,
+        "prediction": -51,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0582",
+        "type": "DD * DD - DD",
+        "expression": "48 * 64 - 61",
+        "gold": 3011,
+        "prediction": 3001,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0606",
+        "type": "DD + D * D",
+        "expression": "19 + 3 * 4",
+        "gold": 31,
+        "prediction": 88,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0617",
+        "type": "DD + D * D",
+        "expression": "75 + 4 * 7",
+        "gold": 103,
+        "prediction": 553,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0639",
+        "type": "DD + D * D",
+        "expression": "79 + 5 * 9",
+        "gold": 124,
+        "prediction": 756,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0666",
+        "type": "DD * DD - DD",
+        "expression": "55 * 88 - 89",
+        "gold": 4751,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0668",
+        "type": "DD * D",
+        "expression": "77 * 6",
+        "gold": 462,
+        "prediction": 0,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0718",
+        "type": "DD + D * D",
+        "expression": "20 + 3 * 8",
+        "gold": 44,
+        "prediction": 184,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0742",
+        "type": "DD + DD",
+        "expression": "13 + 82",
+        "gold": 95,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0747",
+        "type": "DD + D * D",
+        "expression": "15 + 5 * 9",
+        "gold": 60,
+        "prediction": 65,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0753",
+        "type": "DD - DD",
+        "expression": "35 - 16",
+        "gold": 19,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": true
+      },
+      {
+        "id": "train_0754",
+        "type": "DD * D",
+        "expression": "87 * 8",
+        "gold": 696,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0781",
+        "type": "(DD - DD) * D",
+        "expression": "(96 - 15) * 2",
+        "gold": 162,
+        "prediction": 177,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0786",
+        "type": "DD + DD",
+        "expression": "23 + 38",
+        "gold": 61,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0806",
+        "type": "DD * D",
+        "expression": "20 * 5",
+        "gold": 100,
+        "prediction": 80,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0810",
+        "type": "DD * DD - DD",
+        "expression": "76 * 96 - 89",
+        "gold": 7207,
+        "prediction": 7367,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0861",
+        "type": "DD * DD - DD",
+        "expression": "27 * 59 - 23",
+        "gold": 1570,
+        "prediction": 1630,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0875",
+        "type": "DD + D * D",
+        "expression": "64 + 4 * 6",
+        "gold": 88,
+        "prediction": 408,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0882",
+        "type": "DD * D",
+        "expression": "63 * 5",
+        "gold": 315,
+        "prediction": 295,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0895",
+        "type": "DD - DD",
+        "expression": "86 - 32",
+        "gold": 54,
+        "prediction": 68,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0901",
+        "type": "DD * DD - DD",
+        "expression": "77 * 89 - 49",
+        "gold": 6804,
+        "prediction": 6864,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0926",
+        "type": "DD * DD - DD",
+        "expression": "57 * 65 - 45",
+        "gold": 3660,
+        "prediction": 3740,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0928",
+        "type": "DD - DD",
+        "expression": "77 - 54",
+        "gold": 23,
+        "prediction": 0,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0930",
+        "type": "DD * DD - DD",
+        "expression": "51 * 93 - 23",
+        "gold": 4720,
+        "prediction": 4760,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0931",
+        "type": "DD * D",
+        "expression": "39 * 9",
+        "gold": 351,
+        "prediction": 282,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0938",
+        "type": "DD + DD",
+        "expression": "69 + 94",
+        "gold": 163,
+        "prediction": 154,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0947",
+        "type": "DD * D",
+        "expression": "42 * 2",
+        "gold": 84,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_0950",
+        "type": "DD * D",
+        "expression": "23 * 5",
+        "gold": 115,
+        "prediction": 105,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0984",
+        "type": "DD + DD",
+        "expression": "46 + 96",
+        "gold": 142,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_1028",
+        "type": "DD + D * D",
+        "expression": "30 + 5 * 6",
+        "gold": 60,
+        "prediction": 210,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1051",
+        "type": "DD + D * D",
+        "expression": "50 + 2 * 7",
+        "gold": 64,
+        "prediction": 364,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1058",
+        "type": "DD * DD - DD",
+        "expression": "47 * 76 - 36",
+        "gold": 3536,
+        "prediction": 3476,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1077",
+        "type": "DD + D * D",
+        "expression": "31 + 2 * 9",
+        "gold": 49,
+        "prediction": 70,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1084",
+        "type": "DD + DD",
+        "expression": "53 + 95",
+        "gold": 148,
+        "prediction": 105,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1098",
+        "type": "DD * D",
+        "expression": "81 * 2",
+        "gold": 162,
+        "prediction": 324,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1099",
+        "type": "DD - DD",
+        "expression": "71 - 16",
+        "gold": 55,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": true
+      },
+      {
+        "id": "train_1139",
+        "type": "DD * D",
+        "expression": "62 * 8",
+        "gold": 496,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_1213",
+        "type": "DD * D",
+        "expression": "62 * 3",
+        "gold": 186,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_1217",
+        "type": "DD + D * D",
+        "expression": "35 + 2 * 5",
+        "gold": 45,
+        "prediction": 185,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1229",
+        "type": "DD * DD - DD",
+        "expression": "37 * 89 - 81",
+        "gold": 3212,
+        "prediction": 3372,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1261",
+        "type": "DD + D * D",
+        "expression": "58 + 2 * 4",
+        "gold": 66,
+        "prediction": 240,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1269",
+        "type": "DD * DD - DD",
+        "expression": "41 * 73 - 89",
+        "gold": 2904,
+        "prediction": 2814,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1283",
+        "type": "DD * DD - DD",
+        "expression": "61 * 69 - 94",
+        "gold": 4115,
+        "prediction": 3115,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1287",
+        "type": "DD - DD",
+        "expression": "52 - 40",
+        "gold": 12,
+        "prediction": -27,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1288",
+        "type": "DD * DD - DD",
+        "expression": "37 * 64 - 31",
+        "gold": 2337,
+        "prediction": 2353,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1289",
+        "type": "DD * DD - DD",
+        "expression": "28 * 57 - 51",
+        "gold": 1545,
+        "prediction": 1645,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1299",
+        "type": "DD * D",
+        "expression": "36 * 5",
+        "gold": 180,
+        "prediction": 160,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1314",
+        "type": "DD * DD - DD",
+        "expression": "51 * 57 - 64",
+        "gold": 2843,
+        "prediction": 2873,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1320",
+        "type": "DD * D",
+        "expression": "95 * 4",
+        "gold": 380,
+        "prediction": 365,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1334",
+        "type": "DD + DD",
+        "expression": "61 + 73",
+        "gold": 134,
+        "prediction": 63,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1343",
+        "type": "DD + D * D",
+        "expression": "44 + 2 * 9",
+        "gold": 62,
+        "prediction": 414,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1353",
+        "type": "DD * D",
+        "expression": "54 * 5",
+        "gold": 270,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_1361",
+        "type": "DD + D * D",
+        "expression": "58 + 2 * 7",
+        "gold": 72,
+        "prediction": 420,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1377",
+        "type": "DD + D * D",
+        "expression": "62 + 5 * 8",
+        "gold": 102,
+        "prediction": 536,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1378",
+        "type": "DD * D",
+        "expression": "79 * 7",
+        "gold": 553,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_1382",
+        "type": "DD * D",
+        "expression": "98 * 2",
+        "gold": 196,
+        "prediction": 194,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1388",
+        "type": "DD - DD",
+        "expression": "74 - 10",
+        "gold": 64,
+        "prediction": 11,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1394",
+        "type": "(DD - DD) * D",
+        "expression": "(96 - 42) * 2",
+        "gold": 108,
+        "prediction": 162,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1402",
+        "type": "DD * D",
+        "expression": "28 * 5",
+        "gold": 140,
+        "prediction": 135,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1405",
+        "type": "DD + D * D",
+        "expression": "51 + 2 * 7",
+        "gold": 65,
+        "prediction": 116,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1424",
+        "type": "DD + D * D",
+        "expression": "79 + 4 * 7",
+        "gold": 107,
+        "prediction": 581,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1433",
+        "type": "DD * D",
+        "expression": "22 * 3",
+        "gold": 66,
+        "prediction": 13,
+        "invalid": false,
+        "cap": true
+      },
+      {
+        "id": "train_1439",
+        "type": "DD - DD",
+        "expression": "64 - 30",
+        "gold": 34,
+        "prediction": -28,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1473",
+        "type": "DD * D",
+        "expression": "10 * 9",
+        "gold": 90,
+        "prediction": 71,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1475",
+        "type": "(DD - DD) * D",
+        "expression": "(70 - 56) * 2",
+        "gold": 28,
+        "prediction": 42,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1477",
+        "type": "DD - DD",
+        "expression": "52 - 14",
+        "gold": 38,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": true
+      },
+      {
+        "id": "train_1490",
+        "type": "DD + D * D",
+        "expression": "62 + 8 * 8",
+        "gold": 126,
+        "prediction": 560,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1502",
+        "type": "DD * D",
+        "expression": "97 * 5",
+        "gold": 485,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_1512",
+        "type": "DD * D",
+        "expression": "20 * 8",
+        "gold": 160,
+        "prediction": 152,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1526",
+        "type": "DD * D",
+        "expression": "70 * 6",
+        "gold": 420,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_1539",
+        "type": "DD - DD",
+        "expression": "60 - 54",
+        "gold": 6,
+        "prediction": 114,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1541",
+        "type": "DD * D",
+        "expression": "80 * 7",
+        "gold": 560,
+        "prediction": 543,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1560",
+        "type": "DD + D * D",
+        "expression": "76 + 8 * 8",
+        "gold": 140,
+        "prediction": 672,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1564",
+        "type": "DD - DD",
+        "expression": "77 - 17",
+        "gold": 60,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": true
+      },
+      {
+        "id": "train_1568",
+        "type": "DD - DD",
+        "expression": "74 - 27",
+        "gold": 47,
+        "prediction": 31,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1574",
+        "type": "DD + DD",
+        "expression": "92 + 98",
+        "gold": 190,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_1600",
+        "type": "DD - DD",
+        "expression": "71 - 59",
+        "gold": 12,
+        "prediction": 130,
+        "invalid": false,
+        "cap": true
+      },
+      {
+        "id": "train_1603",
+        "type": "DD + D * D",
+        "expression": "56 + 4 * 8",
+        "gold": 88,
+        "prediction": 480,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1655",
+        "type": "(DD - DD) * D",
+        "expression": "(91 - 16) * 9",
+        "gold": 675,
+        "prediction": 750,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1661",
+        "type": "DD + D * D",
+        "expression": "45 + 2 * 7",
+        "gold": 59,
+        "prediction": 329,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1705",
+        "type": "(DD - DD) * D",
+        "expression": "(63 - 38) * 3",
+        "gold": 75,
+        "prediction": 100,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1708",
+        "type": "DD * DD - DD",
+        "expression": "82 * 83 - 38",
+        "gold": 6768,
+        "prediction": 6608,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1712",
+        "type": "DD + DD",
+        "expression": "21 + 73",
+        "gold": 94,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_1724",
+        "type": "DD - DD",
+        "expression": "60 - 56",
+        "gold": 4,
+        "prediction": 60,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1735",
+        "type": "DD * D",
+        "expression": "87 * 2",
+        "gold": 174,
+        "prediction": 170,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1743",
+        "type": "DD + D * D",
+        "expression": "39 + 5 * 8",
+        "gold": 79,
+        "prediction": 352,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1747",
+        "type": "DD + DD",
+        "expression": "48 + 92",
+        "gold": 140,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": true
+      },
+      {
+        "id": "train_1758",
+        "type": "DD + DD",
+        "expression": "91 + 93",
+        "gold": 184,
+        "prediction": -999999,
+        "invalid": true,
+        "cap": false
+      },
+      {
+        "id": "train_1760",
+        "type": "(DD - DD) * D",
+        "expression": "(74 - 52) * 7",
+        "gold": 154,
+        "prediction": 176,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1775",
+        "type": "(DD - DD) * D",
+        "expression": "(96 - 52) * 4",
+        "gold": 176,
+        "prediction": 220,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1795",
+        "type": "DD * DD - DD",
+        "expression": "58 * 93 - 12",
+        "gold": 5382,
+        "prediction": 5252,
+        "invalid": false,
+        "cap": false
+      }
+    ],
+    "q21-check": [
+      {
+        "id": "train_0055",
+        "type": "DD * DD - DD",
+        "expression": "26 * 86 - 32",
+        "gold": 2204,
+        "prediction": 2184,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0112",
+        "type": "DD * DD - DD",
+        "expression": "34 * 73 - 22",
+        "gold": 2460,
+        "prediction": 2480,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0211",
+        "type": "DD * DD - DD",
+        "expression": "52 * 94 - 95",
+        "gold": 4793,
+        "prediction": 4733,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0313",
+        "type": "DD * DD - DD",
+        "expression": "58 * 89 - 53",
+        "gold": 5109,
+        "prediction": 4919,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0316",
+        "type": "DD * DD - DD",
+        "expression": "25 * 77 - 25",
+        "gold": 1900,
+        "prediction": 1890,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0387",
+        "type": "DD * DD - DD",
+        "expression": "52 * 69 - 84",
+        "gold": 3504,
+        "prediction": 3424,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0533",
+        "type": "DD * DD - DD",
+        "expression": "39 * 78 - 57",
+        "gold": 2985,
+        "prediction": 2945,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0810",
+        "type": "DD * DD - DD",
+        "expression": "76 * 96 - 89",
+        "gold": 7207,
+        "prediction": 7287,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0861",
+        "type": "DD * DD - DD",
+        "expression": "27 * 59 - 23",
+        "gold": 1570,
+        "prediction": 1630,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0901",
+        "type": "DD * DD - DD",
+        "expression": "77 * 89 - 49",
+        "gold": 6804,
+        "prediction": 6864,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0926",
+        "type": "DD * DD - DD",
+        "expression": "57 * 65 - 45",
+        "gold": 3660,
+        "prediction": 3740,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_0930",
+        "type": "DD * DD - DD",
+        "expression": "51 * 93 - 23",
+        "gold": 4720,
+        "prediction": 4760,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1058",
+        "type": "DD * DD - DD",
+        "expression": "47 * 76 - 36",
+        "gold": 3536,
+        "prediction": 3476,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1077",
+        "type": "DD + D * D",
+        "expression": "31 + 2 * 9",
+        "gold": 49,
+        "prediction": 297,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1229",
+        "type": "DD * DD - DD",
+        "expression": "37 * 89 - 81",
+        "gold": 3212,
+        "prediction": 3182,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1261",
+        "type": "DD + D * D",
+        "expression": "58 + 2 * 4",
+        "gold": 66,
+        "prediction": 60,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1269",
+        "type": "DD * DD - DD",
+        "expression": "41 * 73 - 89",
+        "gold": 2904,
+        "prediction": 2814,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1283",
+        "type": "DD * DD - DD",
+        "expression": "61 * 69 - 94",
+        "gold": 4115,
+        "prediction": 3965,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1289",
+        "type": "DD * DD - DD",
+        "expression": "28 * 57 - 51",
+        "gold": 1545,
+        "prediction": 1645,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1314",
+        "type": "DD * DD - DD",
+        "expression": "51 * 57 - 64",
+        "gold": 2843,
+        "prediction": 2873,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1526",
+        "type": "DD * D",
+        "expression": "70 * 6",
+        "gold": 420,
+        "prediction": 70,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1573",
+        "type": "DD + D * D",
+        "expression": "13 + 7 * 7",
+        "gold": 62,
+        "prediction": 140,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1708",
+        "type": "DD * DD - DD",
+        "expression": "82 * 83 - 38",
+        "gold": 6768,
+        "prediction": 6608,
+        "invalid": false,
+        "cap": false
+      },
+      {
+        "id": "train_1795",
+        "type": "DD * DD - DD",
+        "expression": "58 * 93 - 12",
+        "gold": 5382,
+        "prediction": 5252,
+        "invalid": false,
+        "cap": false
+      }
+    ]
+  },
+  "examples": {
+    "relaxed-q21 frozen": [
+      {
+        "id": "train_0055",
+        "expression": "26 * 86 - 32",
+        "expected": 2204,
+        "completion": "First, we calculate the multiplication:\n26 * 86 = 2216\nNow, we combine this result with the subtraction:\n2216 - 32 = 2184\nFINAL: 2184"
+      },
+      {
+        "id": "train_0112",
+        "expression": "34 * 73 - 22",
+        "expected": 2460,
+        "completion": "First, we calculate the multiplication:\n34 * 73 = 2562\nNow, we perform the subtraction:\n2562 - 22 = 2540\nFINAL: 2540"
+      },
+      {
+        "id": "train_0211",
+        "expression": "52 * 94 - 95",
+        "expected": 4793,
+        "completion": "First, we calculate the multiplication:\n52 * 94 = 4808\nNow, we combine this result with the subtraction:\n4808 - 95 = 4713\nFINAL: 4713"
+      },
+      {
+        "id": "train_0313",
+        "expression": "58 * 89 - 53",
+        "expected": 5109,
+        "completion": "First, we calculate the multiplication:\n58 * 89 = 5072\nNow, we combine this result with the subtraction:\nFINAL: 5072 - 53 = 4919\nSo, the final answer is 4919."
+      }
+    ],
+    "relaxed-q21": [
+      {
+        "id": "train_0055",
+        "expression": "26 * 86 - 32",
+        "expected": 2204,
+        "completion": "First, calculate the multiplication:\n26 * 86 = 2116\nNow, perform the subtraction:\n2116 - 32 = 2084\nFINAL: 2084"
+      },
+      {
+        "id": "train_0112",
+        "expression": "34 * 73 - 22",
+        "expected": 2460,
+        "completion": "First, calculate the multiplication:\n34 * 73 = 2402\nNow, perform the subtraction:\n2402 - 22 = 2380\nFINAL: 2380"
+      },
+      {
+        "id": "train_0211",
+        "expression": "52 * 94 - 95",
+        "expected": 4793,
+        "completion": "First, calculate the multiplication:\n52 * 94 = 4848\nNow, perform the subtraction:\n4848 - 95 = 4753\nFINAL: 4753"
+      },
+      {
+        "id": "train_0227",
+        "expression": "29 * 48 - 53",
+        "expected": 1339,
+        "completion": "First, calculate the multiplication:\n29 * 48 = 1304\nNow, subtract 53 from the result:\n1304 - 53 = 1251\nFINAL: 1251"
+      }
+    ],
+    "q21-check frozen": [
+      {
+        "id": "train_0055",
+        "expression": "26 * 86 - 32",
+        "expected": 2204,
+        "completion": "First, let's calculate the multiplication:\n26 * 86 = 2216\n\nNow, we'll subtract 32 from this result:\n2216 - 32 = 2184\n\nFINAL: 2184"
+      },
+      {
+        "id": "train_0112",
+        "expression": "34 * 73 - 22",
+        "expected": 2460,
+        "completion": "First, let's calculate the multiplication:\n34 * 73 = 2502\n\nNow, we'll perform the subtraction using the result from the multiplication:\n2502 - 22 = 2480\n\nFINAL: 2480"
+      },
+      {
+        "id": "train_0211",
+        "expression": "52 * 94 - 95",
+        "expected": 4793,
+        "completion": "Let's calculate step by step:\n\n1. First, we need to multiply 52 by 94:\n   52 * 94 = 4808\n\n2. Then, we subtract 95 from the result:\n   4808 - 95 = 4713\n\nFINAL: 4713"
+      },
+      {
+        "id": "train_0313",
+        "expression": "58 * 89 - 53",
+        "expected": 5109,
+        "completion": "First, let's calculate the multiplication:\n58 * 89 = 5072\n\nNow, let's perform the subtraction using the split-and-add method:\nFINAL: 5072 - 53 = 5019\n\nSo, the final result is:\nFINAL: 5019"
+      }
+    ],
+    "q21-check": [
+      {
+        "id": "train_0055",
+        "expression": "26 * 86 - 32",
+        "expected": 2204,
+        "completion": "First, calculate the multiplication:\n26 * 86 = 2216\n\nNow, subtract 32 from the result:\n2216 - 32 = 2184\n\nFINAL: 2184"
+      },
+      {
+        "id": "train_0112",
+        "expression": "34 * 73 - 22",
+        "expected": 2460,
+        "completion": "Let's calculate step by step:\n\n1. First, multiply 34 by 73:\n   34 * 73 = 2502\n\n2. Then, subtract 22 from the result:\n   2502 - 22 = 2480\n\nFINAL: 2480"
+      },
+      {
+        "id": "train_0211",
+        "expression": "52 * 94 - 95",
+        "expected": 4793,
+        "completion": "Let's calculate step by step:\n\n1. First, multiply 52 by 94:\n   52 * 94 = 4828\n\n2. Then, subtract 95 from the result:\n   4828 - 95 = 4733\n\nFINAL: 4733"
+      },
+      {
+        "id": "train_0313",
+        "expression": "58 * 89 - 53",
+        "expected": 5109,
+        "completion": "First, calculate the multiplication:\n58 * 89 = 5072\n\nNow, perform the subtraction:\n5072 - 53 = 4919\n\nFINAL: 4919"
+      }
+    ]
+  },
+  "original_relaxed_reference": {
+    "exact": 281,
+    "target": 31
+  },
+  "drive_manifest": {
+    "logs/12-07-00-14_D_grpo-reward-sampling-T80-fromT67-q21-hierarchy/q21-check.jsonl": {
+      "id": "1eQH2ad0xWEYPGcqGGEmh9-fNNa2mFoHm",
+      "size": 147657,
+      "sha256": "57dc82e5575755d1fe6be0e6f0c8bf2ac90ec93e74bd38f5ec198731fb035b85"
+    },
+    "logs/12-07-00-14_D_grpo-reward-sampling-T80-fromT67-q21-hierarchy/relaxed-q21.jsonl": {
+      "id": "1cTxL5NekV-_LNqu5t3vMBlWj8xuxG7mn",
+      "size": 138549,
+      "sha256": "b8a8a4705d2b1ac38c4a14b2414b02f9c98f185948a99eccc90397bdc2dc79eb"
+    },
+    "evaluations/holdout/12-07-00-14_D_grpo-reward-sampling-T80-fromT67-q21-hierarchy/relaxed-q21/predictions.jsonl": {
+      "id": "1ckR4LdFT7fE4vlI0BiZcEwL9ULYw5AYO",
+      "size": 52251,
+      "sha256": "8d2a89dd6c5e9625b2fcaaea6665d82676a27d306d76ce0abcc9d05192427476"
+    },
+    "evaluations/holdout/12-07-00-14_D_grpo-reward-sampling-T80-fromT67-q21-hierarchy/relaxed-q21/predictions.csv": {
+      "id": "1-b-N81WEfanCMiD7DlqmvIMyip3ze2I7",
+      "size": 4703,
+      "sha256": "ccd16d5fb45e79a8c030775f57d4d7e3b793d9877e15dba41a1cdaef65641a7e"
+    },
+    "evaluations/holdout/12-07-00-14_D_grpo-reward-sampling-T80-fromT67-q21-hierarchy/q21-check/predictions.csv": {
+      "id": "1hJ8pwfG_wzHNo1oLF-e-Ywf-_CDZdxKc",
+      "size": 4697,
+      "sha256": "09235a3716268577d53f6a18b5effb832d85fb446da37cc83cffddc603cc1984"
+    },
+    "evaluations/holdout/12-07-00-14_D_grpo-reward-sampling-T80-fromT67-q21-hierarchy/q21-check/predictions.jsonl": {
+      "id": "1VhulVmBL2HJZVuJp3XDJKGTIMJHEDChN",
+      "size": 58590,
+      "sha256": "63374d0117e56f48af6788ea18b394c2a255e20fd33ff903f7e8b93f01cf6ee6"
+    },
+    "configs/12-07-00-14_D_grpo-reward-sampling-T80-fromT67-q21-hierarchy/run.json": {
+      "id": "1-AS4Y1a2kVBx8PaOy9TCthY-ChN12sig",
+      "size": 6286,
+      "sha256": "af1326a3f5c6a0f4df2d36e0f4fdc909b0f2bfee794421ac4ea26c70cd9536a6"
+    },
+    "configs/12-07-00-14_D_grpo-reward-sampling-T80-fromT67-q21-hierarchy/questions.json": {
+      "id": "1X_wzFnqThDb_ZYMv_JCV80zdWtfRw8b_",
+      "size": 7599,
+      "sha256": "1db40eb17fffa56cc45213596aad25cfff49467c9cb414a57d5a4945c216932e"
+    }
+  },
+  "frontend_notebook_sha256": "3e2e747c1c604cdcbb03434aea19b92273323e61078062952dd4cebe683dddfd",
+  "registered_commit": "bff23a7"
+}

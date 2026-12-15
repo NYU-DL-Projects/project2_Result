@@ -1,0 +1,71 @@
+{
+  "run_id": "12-06-22-24_D_grpo-reward-sampling-Q24-fromT67-first-suffix-product-line",
+  "change": "product-line",
+  "parent": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line. When calculating a product of two two-digit numbers, split the second number into tens and ones. Write one equation for each partial product, then add the two products.",
+  "decoding": "unrestricted greedy",
+  "max_new_tokens": 128,
+  "do_sample": false,
+  "num_beams": 1,
+  "num_return_sequences": 1,
+  "comparison": "12-06-21-02_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-prompts",
+  "parent_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line. To multiply two two-digit numbers, split the second number into tens and ones, multiply by each part, then add the partial products.",
+  "required_exact": {
+    "multiply_subtract": 31,
+    "other_five": 250
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-07T03:28:06.492758+00:00",
+  "greedy_gate_passed": false,
+  "metrics": {
+    "DD + DD": {
+      "n": 50,
+      "exact": 50,
+      "invalid": 0,
+      "capped": 0,
+      "linked_correct": 0
+    },
+    "DD - DD": {
+      "n": 50,
+      "exact": 50,
+      "invalid": 0,
+      "capped": 0,
+      "linked_correct": 0
+    },
+    "DD * D": {
+      "n": 50,
+      "exact": 50,
+      "invalid": 0,
+      "capped": 0,
+      "linked_correct": 0
+    },
+    "DD + D * D": {
+      "n": 50,
+      "exact": 30,
+      "invalid": 20,
+      "capped": 20,
+      "linked_correct": 0
+    },
+    "(DD - DD) * D": {
+      "n": 50,
+      "exact": 50,
+      "invalid": 0,
+      "capped": 0,
+      "linked_correct": 0
+    },
+    "DD * DD - DD": {
+      "n": 50,
+      "exact": 31,
+      "invalid": 0,
+      "capped": 0,
+      "linked_correct": 0
+    }
+  }
+}

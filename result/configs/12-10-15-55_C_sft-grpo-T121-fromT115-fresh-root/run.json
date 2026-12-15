@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "run_id": "12-10-15-55_C_sft-grpo-T121-fromT115-fresh-root",
+  "kind": "training",
+  "group": "C",
+  "task": "T121",
+  "started_at": "2026-12-10T15:55:04.734050-05:00",
+  "from_task": "T115",
+  "seed": 42,
+  "source_run": "12-10-15-36_E_training-curriculum-T115-fromT61-fresh-seed43",
+  "controls": [
+    "12-09-03-23_C_sft-grpo-T121-fromT115-recollected"
+  ],
+  "control_seeds": {
+    "12-09-03-23_C_sft-grpo-T121-fromT115-recollected": 42
+  },
+  "pending_control_tasks": [
+    "T61",
+    "T115"
+  ],
+  "notebook_feature": "",
+  "change": "fresh-root",
+  "parameter_overrides": {},
+  "settings": {
+    "sft_epochs": 1,
+    "steps": 450,
+    "rank": 1,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 3e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 16,
+    "accumulation": 8,
+    "group_size": 16,
+    "temperature": 1.0,
+    "beta": 0.0,
+    "training_tokens": 128,
+    "reward": "starter",
+    "sampling": "shuffled",
+    "prompt": "one_step_per_line",
+    "greedy_tokens": 128,
+    "max_prompt_length": 256,
+    "loss_type": "bnpo",
+    "epsilon_high": 0.28,
+    "scale_rewards": true,
+    "mask_truncated": false,
+    "pool": "full_all",
+    "passes": 2,
+    "save_every": 25,
+    "mlp_rank": 2
+  },
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "sft_run": "12-10-15-55_C_sft-grpo-T121-fromT115-fresh-root",
+  "sft_settings": {
+    "epochs": 1,
+    "optimizer": "adamw_torch",
+    "lr": 2.5e-05,
+    "scheduler": "linear",
+    "warmup_steps": 0,
+    "microbatch": 8,
+    "accumulation": 1,
+    "effective_batch": 8,
+    "targets": "T61's traces for the five unchanged templates; each DD * DD - DD trace in T61's partial products, or a one-line product when the second factor ends in 0, written by a saved T115 adapter (the one-line traces filled in one blank at a time), with T61's trace where no round covers the question; final answer and surface shape only"
+  },
+  "parent_adapter_file_sha256": "2839ddb7deb765491af337be11c3a4933c6432d6c3bd0a888fe15fdbff27021e",
+  "collection": {
+    "examples": 1782,
+    "gate": 250,
+    "gate_passed": true,
+    "by_template": {
+      "DD + DD": {
+        "questions": 300,
+        "examples": 300
+      },
+      "DD - DD": {
+        "questions": 300,
+        "examples": 300
+      },
+      "DD * D": {
+        "questions": 300,
+        "examples": 300
+      },
+      "DD + D * D": {
+        "questions": 300,
+        "examples": 282
+      },
+      "(DD - DD) * D": {
+        "questions": 300,
+        "examples": 300
+      },
+      "DD * DD - DD": {
+        "questions": 300,
+        "examples": 300
+      }
+    },
+    "hard_questions": 300,
+    "rounds": [
+      {
+        "round": 1,
+        "draws": 1,
+        "temperature": 0.0,
+        "questions": 300,
+        "covered": 297
+      },
+      {
+        "round": 2,
+        "draws": 8,
+        "temperature": 0.7,
+        "questions": 3,
+        "covered": 298
+      },
+      {
+        "round": 3,
+        "draws": 16,
+        "temperature": 1.0,
+        "questions": 2,
+        "covered": 298
+      },
+      {
+        "round": 4,
+        "draws": 128,
+        "temperature": 1.0,
+        "questions": 2,
+        "covered": 298
+      }
+    ],
+    "hard_from_parent": [
+      "train_0047",
+      "train_1330"
+    ],
+    "adapter_sha256": "2839ddb7deb765491af337be11c3a4933c6432d6c3bd0a888fe15fdbff27021e",
+    "parent_corpus_sha256": "dfbf0358900d96ebda5ea0e046c200db51a9ff9880a2120f00d532e7cf5ed571"
+  },
+  "sft_corpus": {
+    "examples": 1782,
+    "by_template": {
+      "DD + DD": 300,
+      "DD - DD": 300,
+      "DD * D": 300,
+      "DD + D * D": 282,
+      "(DD - DD) * D": 300,
+      "DD * DD - DD": 300
+    },
+    "sources": {
+      "T61 corpus": 1484,
+      "fill-in": 298
+    },
+    "filter_policy": "final_answer_only_plus_surface_format",
+    "file_sha256": "95e67072f69b1d1aef87c0857bf8981df481a0b7f792f86b5406bf823606fc3b",
+    "source_file": "/content/drive/MyDrive/DL_Project2/result/evaluations/train/12-10-15-55_C_sft-grpo-T121-fromT115-fresh-root/sft-examples.jsonl"
+  },
+  "reward_arm": "reference",
+  "predict_scripts": {
+    "evaluations/validation/12-10-15-55_C_sft-grpo-T121-fromT115-fresh-root/sft/predictions.csv": "configs/12-10-15-55_C_sft-grpo-T121-fromT115-fresh-root/group_model.py",
+    "evaluations/validation/12-10-15-55_C_sft-grpo-T121-fromT115-fresh-root/predictions.csv": "configs/12-10-15-55_C_sft-grpo-T121-fromT115-fresh-root/group_model.py"
+  },
+  "format_adoption": {
+    "sft": {
+      "DD * DD - DD": {
+        "questions": 50,
+        "partials_shape": 49,
+        "unfinished": 0
+      }
+    },
+    "final": {
+      "DD * DD - DD": {
+        "questions": 50,
+        "partials_shape": 49,
+        "unfinished": 0
+      }
+    }
+  },
+  "stages": [
+    {
+      "stage": "grpo",
+      "pool": {
+        "pool": 1800
+      },
+      "planned_steps": 450,
+      "steps": 450,
+      "prompt_groups": 3600,
+      "mixed_reward_groups": 169,
+      "mixed_reward_fraction": 0.04694444444444444,
+      "groups_with_correct_answer": 3570
+    }
+  ],
+  "selected_checkpoint": {
+    "stage": "grpo",
+    "checkpoint": "step-0450",
+    "path": "/content/drive/MyDrive/DL_Project2/result/checkpoints/12-10-15-55_C_sft-grpo-T121-fromT115-fresh-root/grpo/step-0450",
+    "rule": "final annealed checkpoint (full 1,800 train pool; no holdout)"
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-10-15-55_C_sft-grpo-T121-fromT115-fresh-root/predictions.csv",
+  "error_traces": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-10-15-55_C_sft-grpo-T121-fromT115-fresh-root/predictions.errors.json"
+}

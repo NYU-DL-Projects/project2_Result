@@ -1,0 +1,146 @@
+{
+  "run_id": "12-06-21-20_D_grpo-reward-sampling-Q24-fromT67-first-suffix-conditional",
+  "parent": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "reference": "12-06-17-26_D_grpo-reward-sampling-Q21-fromT67-staged-split",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "seed": 119,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": null,
+  "draws": 8,
+  "max_new_tokens": 128,
+  "change": "conditional",
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line. When doing 2-digit multiplication (both factors have two digits), split the second factor into tens and ones. Multiply the first factor by the tens part and by the ones part. Add the two partial products before continuing with any remaining operations.",
+  "threshold": 30,
+  "stage": "complete",
+  "updated_at": "2026-12-07T02:28:01.475539+00:00",
+  "arm": "trailing-zero",
+  "completed_expressions": 248,
+  "metrics": {
+    "free-digit": {
+      "all": {
+        "draws": 1984,
+        "counts": {
+          "finished": 1897,
+          "layout": 0,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 910,
+          "invalid": 133,
+          "capped": 87
+        },
+        "distinct": {
+          "finished": 248,
+          "layout": 0,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 183,
+          "invalid": 88,
+          "capped": 64
+        },
+        "joint_expressions": []
+      },
+      "neither_ends_zero": {
+        "draws": 1640,
+        "counts": {
+          "finished": 1568,
+          "layout": 0,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 642,
+          "invalid": 108,
+          "capped": 72
+        },
+        "distinct": {
+          "finished": 205,
+          "layout": 0,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 142,
+          "invalid": 73,
+          "capped": 54
+        },
+        "joint_expressions": []
+      }
+    },
+    "trailing-zero": {
+      "all": {
+        "draws": 1984,
+        "counts": {
+          "finished": 1872,
+          "layout": 1,
+          "both": 22,
+          "added": 9,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 166,
+          "invalid": 163,
+          "capped": 112
+        },
+        "distinct": {
+          "finished": 248,
+          "layout": 1,
+          "both": 20,
+          "added": 9,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 28,
+          "invalid": 103,
+          "capped": 79
+        },
+        "joint_expressions": []
+      },
+      "neither_ends_zero": {
+        "draws": 1640,
+        "counts": {
+          "finished": 1543,
+          "layout": 1,
+          "both": 20,
+          "added": 9,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 5,
+          "invalid": 144,
+          "capped": 97
+        },
+        "distinct": {
+          "finished": 205,
+          "layout": 1,
+          "both": 18,
+          "added": 9,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 4,
+          "invalid": 88,
+          "capped": 67
+        },
+        "joint_expressions": []
+      }
+    }
+  },
+  "finished_joint": 0,
+  "matched": 0,
+  "gate_passed": false
+}

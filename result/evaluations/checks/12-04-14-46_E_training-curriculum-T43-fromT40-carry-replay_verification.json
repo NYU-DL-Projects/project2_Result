@@ -1,0 +1,397 @@
+{
+  "run_id": "12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay",
+  "task": "T43",
+  "arm": null,
+  "adapter_source": "12-04-12-42_C_sft-grpo-T40-fromT39-partials",
+  "source_checkpoint": "step-0275",
+  "device": "Apple M4 Pro, MPS bf16 base / fp32 LoRA",
+  "grpo_seconds": 732.2816520000342,
+  "distinct_focus_ids": 72,
+  "training_groups": 288,
+  "training_draws": 2304,
+  "mixed_reward_groups": 25,
+  "holdout_overlap": 0,
+  "checkpoint_file_metadata": {
+    "step-0012": {
+      "adapter_model.safetensors": 2242680,
+      "added_tokens.json": 605,
+      "tokenizer_config.json": 4712,
+      "special_tokens_map.json": 499,
+      "tokenizer.json": 11422063,
+      "README.md": 5110,
+      "merges.txt": 1671853,
+      "adapter_config.json": 857,
+      "chat_template.jinja": 2507,
+      "vocab.json": 2776833
+    },
+    "step-0024": {
+      "adapter_model.safetensors": 2242680,
+      "added_tokens.json": 605,
+      "tokenizer_config.json": 4712,
+      "special_tokens_map.json": 499,
+      "tokenizer.json": 11422063,
+      "README.md": 5110,
+      "merges.txt": 1671853,
+      "adapter_config.json": 857,
+      "chat_template.jinja": 2507,
+      "vocab.json": 2776833
+    },
+    "step-0036": {
+      "adapter_model.safetensors": 2242680,
+      "added_tokens.json": 605,
+      "tokenizer_config.json": 4712,
+      "special_tokens_map.json": 499,
+      "tokenizer.json": 11422063,
+      "README.md": 5110,
+      "merges.txt": 1671853,
+      "adapter_config.json": 857,
+      "chat_template.jinja": 2507,
+      "vocab.json": 2776833
+    }
+  },
+  "same_device_parent": {
+    "holdout": [
+      293,
+      45,
+      0
+    ],
+    "validation": [
+      297,
+      48,
+      0
+    ]
+  },
+  "holdout_by_step": {
+    "12": [
+      293,
+      45,
+      0
+    ],
+    "24": [
+      293,
+      45,
+      0
+    ],
+    "36": [
+      292,
+      45,
+      0
+    ]
+  },
+  "selected_step": 0,
+  "best_trained_step": 12,
+  "selected_validation": {
+    "all": {
+      "rows": 300,
+      "correct": 297,
+      "accuracy": 0.99,
+      "invalid": 0,
+      "valid_wrong": 3,
+      "wrong_42": 0
+    },
+    "easy": {
+      "rows": 100,
+      "correct": 100,
+      "accuracy": 1.0,
+      "invalid": 0,
+      "valid_wrong": 0,
+      "wrong_42": 0
+    },
+    "medium": {
+      "rows": 100,
+      "correct": 99,
+      "accuracy": 0.99,
+      "invalid": 0,
+      "valid_wrong": 1,
+      "wrong_42": 0
+    },
+    "hard": {
+      "rows": 100,
+      "correct": 98,
+      "accuracy": 0.98,
+      "invalid": 0,
+      "valid_wrong": 2,
+      "wrong_42": 0
+    },
+    "templates": {
+      "DD + DD": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD - DD": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD * D": {
+        "rows": 50,
+        "correct": 49,
+        "accuracy": 0.98,
+        "invalid": 0,
+        "valid_wrong": 1,
+        "wrong_42": 0
+      },
+      "DD + D * D": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "(DD - DD) * D": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD * DD - DD": {
+        "rows": 50,
+        "correct": 48,
+        "accuracy": 0.96,
+        "invalid": 0,
+        "valid_wrong": 2,
+        "wrong_42": 0
+      }
+    }
+  },
+  "best_trained_validation": {
+    "all": {
+      "rows": 300,
+      "correct": 297,
+      "accuracy": 0.99,
+      "invalid": 0,
+      "valid_wrong": 3,
+      "wrong_42": 0
+    },
+    "easy": {
+      "rows": 100,
+      "correct": 100,
+      "accuracy": 1.0,
+      "invalid": 0,
+      "valid_wrong": 0,
+      "wrong_42": 0
+    },
+    "medium": {
+      "rows": 100,
+      "correct": 100,
+      "accuracy": 1.0,
+      "invalid": 0,
+      "valid_wrong": 0,
+      "wrong_42": 0
+    },
+    "hard": {
+      "rows": 100,
+      "correct": 97,
+      "accuracy": 0.97,
+      "invalid": 0,
+      "valid_wrong": 3,
+      "wrong_42": 0
+    },
+    "templates": {
+      "DD + DD": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD - DD": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD * D": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD + D * D": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "(DD - DD) * D": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD * DD - DD": {
+        "rows": 50,
+        "correct": 47,
+        "accuracy": 0.94,
+        "invalid": 0,
+        "valid_wrong": 3,
+        "wrong_42": 0
+      }
+    }
+  },
+  "complete_four_equations_out_of_50": 43,
+  "best_trained_paired": {
+    "corrected": 1,
+    "newly_missed": 1,
+    "corrected_ids": [
+      "validation_0133"
+    ],
+    "newly_missed_ids": [
+      "validation_0286"
+    ],
+    "mcnemar_p_value": 1.0
+  },
+  "nonweight_sha256": {
+    "configs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/E_training-curriculum-T43-fromT40.ipynb": [
+      2853,
+      "f7b650e64a240cfc65910cacb8248cda7b983d89a051c4cca37c9d8c6344533a"
+    ],
+    "configs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/carry_continuation.py": [
+      11444,
+      "8d94b43c0326caaed2f31e97359678f14b5987a88c7d6e5917bda3efb9189225"
+    ],
+    "configs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/evaluation-source/E_training-curriculum-T43-fromT40.ipynb": [
+      2853,
+      "f7b650e64a240cfc65910cacb8248cda7b983d89a051c4cca37c9d8c6344533a"
+    ],
+    "configs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/evaluation-source/carry_continuation.py": [
+      13871,
+      "93ac9a778122e03e20588ec7e513c6d22a92e83986a424cdd8615b6cead93f29"
+    ],
+    "configs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/evaluation-source/group_model.py": [
+      34332,
+      "bdaaf7834b8f9771fb01e0d38c16dcb9cc79c8af8706b11dd24c719276f69239"
+    ],
+    "configs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/evaluation-source/group_recipes.py": [
+      37191,
+      "e023a24cb0ba4a62fe082b70c5e0c5ff662b6348d8550b2c6f07f707aab95919"
+    ],
+    "configs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/evaluation-source/group_workflow.py": [
+      69464,
+      "2f66b750c0c37d6aedf0bb27b2946eb64c965db7f31c1f5afac93c70c2fef19a"
+    ],
+    "configs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/evaluation-source/partial_product_traces.py": [
+      9706,
+      "aeb0857081d025588c5def9e048672ec5aac7647f4f1ff9f39a5084b4a13767e"
+    ],
+    "configs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/evaluation-source/prompt_holdout.py": [
+      9551,
+      "3846f082f64d68f336b3f9cf3de0253d354dc00ada7453b86e23be4e3d684f05"
+    ],
+    "configs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/evaluation-source/verified_replay.py": [
+      4578,
+      "13d05e2a978970801bb36a633b97e79bb41cc7aafaa14414434af5408d158501"
+    ],
+    "configs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/group_model.py": [
+      34332,
+      "bdaaf7834b8f9771fb01e0d38c16dcb9cc79c8af8706b11dd24c719276f69239"
+    ],
+    "configs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/group_recipes.py": [
+      37047,
+      "dd3a2b9ce685e46d2408321d72ea70f429cd29813a770b50cc47a1e8032559e4"
+    ],
+    "configs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/group_workflow.py": [
+      69457,
+      "5c3660e4f2c57ebe0d29631ffc5634ea706b0f8efbe5f1862a0138b4ac7a52d0"
+    ],
+    "configs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/partial_product_traces.py": [
+      9706,
+      "aeb0857081d025588c5def9e048672ec5aac7647f4f1ff9f39a5084b4a13767e"
+    ],
+    "configs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/prompt_holdout.py": [
+      9551,
+      "3846f082f64d68f336b3f9cf3de0253d354dc00ada7453b86e23be4e3d684f05"
+    ],
+    "configs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/run.json": [
+      886,
+      "2fc4d3e61fac8c3ffdafcd0749b7cee29973e3bc6e52590fd281129164ceae60"
+    ],
+    "configs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/schedule.json": [
+      7534,
+      "61181e35769334c1ceedb948c4ad5e4bfea507c0fdd1c2c1b1c253c20f27b704"
+    ],
+    "logs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/groups.jsonl": [
+      414363,
+      "938e7427e77f4a3f063476998e14f3619d48b19f66450f6a790e2cd60e88ac26"
+    ],
+    "logs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/history.jsonl": [
+      26664,
+      "a0317b0ad42cd17e5547b6fcb46abc09963f27d87a6f876687e62c395cdfeff6"
+    ],
+    "logs/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/stats.json": [
+      397,
+      "30aba79929c110c9c94d6e19cbf4b24ecf22d77fd7a554add2dfd0866daf0fe3"
+    ],
+    "evaluations/holdout/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/selection.json": [
+      7599,
+      "8d40f541ca1f21ab457a91a0305d799ea4b5b71b5f75dc511515d6f6c743b0e1"
+    ],
+    "evaluations/holdout/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/step-0012/metrics.json": [
+      1487,
+      "894f9e120d967bfd2788b7b8f007ea674f40c5978387933717d6d5a31524ed5b"
+    ],
+    "evaluations/holdout/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/step-0012/predictions.csv": [
+      4696,
+      "09842171f965f278c31bc082b0cfee67da548a5b5fb9e81f3821c4c99da8ec01"
+    ],
+    "evaluations/holdout/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/step-0012/predictions.jsonl": [
+      37769,
+      "5304777b3e2a060faad72a4632e583c36f438fb6b708e4deadb564ccd8135761"
+    ],
+    "evaluations/holdout/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/step-0024/metrics.json": [
+      1487,
+      "894f9e120d967bfd2788b7b8f007ea674f40c5978387933717d6d5a31524ed5b"
+    ],
+    "evaluations/holdout/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/step-0024/predictions.csv": [
+      4696,
+      "09842171f965f278c31bc082b0cfee67da548a5b5fb9e81f3821c4c99da8ec01"
+    ],
+    "evaluations/holdout/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/step-0024/predictions.jsonl": [
+      37769,
+      "5304777b3e2a060faad72a4632e583c36f438fb6b708e4deadb564ccd8135761"
+    ],
+    "evaluations/holdout/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/step-0036/metrics.json": [
+      1487,
+      "432782391813a37ed2c90571a6272d8b05c0ad1c0442d6650251a8e65b17d0a1"
+    ],
+    "evaluations/holdout/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/step-0036/predictions.csv": [
+      4697,
+      "6c68535f913eaabb7db19a46257b06ffa8d599bc8b8433f54f7b30e299a39752"
+    ],
+    "evaluations/holdout/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/step-0036/predictions.jsonl": [
+      37772,
+      "629bb0f45caf02608c3b60aaab789040c3db8f9feb3832b8113f1b824369dfb4"
+    ],
+    "evaluations/validation/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/best-trained/metrics.json": [
+      1472,
+      "1e85d4d69dc4df847bfc20091def86ed2c6527fcd3a5c1896b53a5d4e880a290"
+    ],
+    "evaluations/validation/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/best-trained/predictions.csv": [
+      6211,
+      "0834832fd25b3cecdc32490c4d1e081e83f990adfba1bd74d6876b71d1f9c25c"
+    ],
+    "evaluations/validation/12-04-14-46_E_training-curriculum-T43-fromT40-carry-replay/best-trained/predictions.jsonl": [
+      39278,
+      "8d99bab0901478ebfeac2d382ee2f927fc6c495637a8961c0f781676c50d4053"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "split": "train",
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/train/12-12-10-18_F_prompt-generation-Q25-fromT133-greedy-train/predictions.csv",
+  "total": 1800,
+  "errors": 1,
+  "by_template": {
+    "DD + DD": 0,
+    "DD - DD": 0,
+    "DD * D": 0,
+    "DD + D * D": 0,
+    "(DD - DD) * D": 0,
+    "DD * DD - DD": 1
+  },
+  "examples": [
+    {
+      "id": "train_0411",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "16 * 35 - 83",
+      "gold": 477,
+      "prediction": 643,
+      "invalid": false,
+      "tokens": 101,
+      "finished": true,
+      "completion": "16 * 30 = 300 + 180 = 480\n16 * 5 = 50 + 30 = 80\n480 + 80 = 560\n560 = 400 + 160\n160 + 83 = 243\n400 + 243 = 643\nFINAL: 643"
+    }
+  ]
+}

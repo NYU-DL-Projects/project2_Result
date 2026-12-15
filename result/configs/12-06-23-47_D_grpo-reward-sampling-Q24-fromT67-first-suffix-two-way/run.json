@@ -1,0 +1,67 @@
+{
+  "run_id": "12-06-23-47_D_grpo-reward-sampling-Q24-fromT67-first-suffix-two-way",
+  "change": "two-way",
+  "parent": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "prompt": "Calculate {expression}. Use standard order of operations and keep your working concise.\n\nWhen multiplying two two-digit numbers, calculate the product two ways: multiply directly, then split the second factor into tens and ones, multiply each part, and add the partial products. If the two products agree, use that value. If they disagree, recalculate both once. If they still disagree, or there is too little room for another attempt, use the most recent completed split-and-add product.\n\nUse the chosen product to finish every remaining operation in the original expression. Write exactly one final line in the form FINAL: <integer>.",
+  "decoding": "unrestricted greedy",
+  "max_new_tokens": 128,
+  "do_sample": false,
+  "num_beams": 1,
+  "num_return_sequences": 1,
+  "comparison": "12-06-22-13_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-q21",
+  "parent_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line. To multiply two two-digit numbers, split the second number into tens and ones, multiply by each part, then add the partial products.",
+  "comparison_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "stage": "complete",
+  "updated_at": "2026-12-07T04:48:05.097980+00:00",
+  "metrics": {
+    "DD + DD": {
+      "n": 50,
+      "exact": 50,
+      "invalid": 0,
+      "capped": 0,
+      "linked_correct": 0
+    },
+    "DD - DD": {
+      "n": 50,
+      "exact": 49,
+      "invalid": 0,
+      "capped": 0,
+      "linked_correct": 0
+    },
+    "DD * D": {
+      "n": 50,
+      "exact": 49,
+      "invalid": 0,
+      "capped": 0,
+      "linked_correct": 0
+    },
+    "DD + D * D": {
+      "n": 50,
+      "exact": 13,
+      "invalid": 0,
+      "capped": 0,
+      "linked_correct": 0
+    },
+    "(DD - DD) * D": {
+      "n": 50,
+      "exact": 4,
+      "invalid": 0,
+      "capped": 0,
+      "linked_correct": 0
+    },
+    "DD * DD - DD": {
+      "n": 50,
+      "exact": 1,
+      "invalid": 0,
+      "capped": 0,
+      "linked_correct": 0
+    }
+  }
+}

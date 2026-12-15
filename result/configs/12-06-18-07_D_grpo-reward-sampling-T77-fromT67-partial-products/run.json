@@ -1,0 +1,92 @@
+{
+  "run_id": "12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products",
+  "parent": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "gpu": "NVIDIA L4",
+  "prompt": "Calculate {expression}. Use standard order of operations. Return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.\nWrite equations only. Do not repeat the instructions or explain the steps. The only word in your answer should be FINAL.",
+  "steps": 30,
+  "group_size": 8,
+  "question_seed": 7701,
+  "seed": 211,
+  "temperature": 1,
+  "learning_rate": 1e-05,
+  "beta": 0,
+  "max_new_tokens": 128,
+  "fit": {
+    "control": {
+      "seconds": 155.87063658099987,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "926b272a840588a07d79a8a14e3203b20977c484a6562db154efca4980284028",
+        "adapter_model.safetensors": "c3eb8c2fd3562106fc136b2557b120bec048f4de6f1cb357c603113cb05cac31"
+      }
+    },
+    "split": {
+      "seconds": 171.08367346199975,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "926b272a840588a07d79a8a14e3203b20977c484a6562db154efca4980284028",
+        "adapter_model.safetensors": "9eb2f56db2fc5d6d0eff97a525122b17abee96d92509118acd1b39604dcb083f"
+      }
+    }
+  },
+  "metrics": {
+    "parent": {
+      "questions": 50,
+      "correct": 10,
+      "correct_linked": 0,
+      "linked": 0,
+      "capped": 9,
+      "reached_128": 9,
+      "invalid": 4,
+      "prose": 11,
+      "one_or_more": 2,
+      "both": 0,
+      "summed": 0
+    },
+    "control": {
+      "questions": 50,
+      "correct": 28,
+      "correct_linked": 0,
+      "linked": 0,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 0,
+      "both": 0,
+      "summed": 0
+    },
+    "split": {
+      "questions": 50,
+      "correct": 27,
+      "correct_linked": 0,
+      "linked": 0,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 1,
+      "prose": 0,
+      "one_or_more": 0,
+      "both": 0,
+      "summed": 0
+    }
+  },
+  "prose": "0.35 first word plus 0.05 per additional word capped at 0.55",
+  "split_bonus": [
+    0,
+    0.02,
+    0.07,
+    0.1
+  ],
+  "invalid_bonus_fraction": 0.25,
+  "stage": "complete",
+  "updated_at": "2026-12-06T23:14:40.231000+00:00",
+  "groups_generated": 120
+}

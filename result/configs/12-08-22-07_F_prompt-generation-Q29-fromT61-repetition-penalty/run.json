@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "run_id": "12-08-22-07_F_prompt-generation-Q29-fromT61-repetition-penalty",
+  "kind": "evaluation",
+  "group": "F",
+  "task": "Q29",
+  "started_at": "2026-12-08T22:07:39.164846-05:00",
+  "from_task": "T61",
+  "seed": 42,
+  "source_run": "12-06-01-23_C_sft-grpo-T61-fromT60-clean-lineage",
+  "controls": [],
+  "control_seeds": {},
+  "pending_control_tasks": [],
+  "notebook_feature": "",
+  "change": "repetition-penalty",
+  "parameter_overrides": {},
+  "settings": null,
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "predict_scripts": {
+    "evaluations/validation/12-08-22-07_F_prompt-generation-Q29-fromT61-repetition-penalty/penalty-1.0/predictions.csv": "configs/12-08-22-07_F_prompt-generation-Q29-fromT61-repetition-penalty/group_model.py",
+    "evaluations/train/12-08-22-07_F_prompt-generation-Q29-fromT61-repetition-penalty/penalty-1.0/predictions.csv": "configs/12-08-22-07_F_prompt-generation-Q29-fromT61-repetition-penalty/group_model.py",
+    "evaluations/validation/12-08-22-07_F_prompt-generation-Q29-fromT61-repetition-penalty/penalty-1.1/predictions.csv": "configs/12-08-22-07_F_prompt-generation-Q29-fromT61-repetition-penalty/group_model.py",
+    "evaluations/train/12-08-22-07_F_prompt-generation-Q29-fromT61-repetition-penalty/penalty-1.1/predictions.csv": "configs/12-08-22-07_F_prompt-generation-Q29-fromT61-repetition-penalty/group_model.py"
+  },
+  "inference_dtype": "bf16",
+  "repetition_penalty": {
+    "validation@1.0": {
+      "rows": 300,
+      "correct": 295,
+      "accuracy": 0.9833333333333333,
+      "invalid": 0,
+      "valid_wrong": 5,
+      "wrong_42": 0
+    },
+    "train@1.0": {
+      "rows": 1800,
+      "correct": 1780,
+      "accuracy": 0.9888888888888889,
+      "invalid": 0,
+      "valid_wrong": 20,
+      "wrong_42": 1
+    },
+    "validation@1.1": {
+      "rows": 300,
+      "correct": 295,
+      "accuracy": 0.9833333333333333,
+      "invalid": 0,
+      "valid_wrong": 5,
+      "wrong_42": 0
+    },
+    "train@1.1": {
+      "rows": 1800,
+      "correct": 1781,
+      "accuracy": 0.9894444444444445,
+      "invalid": 0,
+      "valid_wrong": 19,
+      "wrong_42": 1
+    },
+    "validation 1.0 vs 1.1": {
+      "corrected": 0,
+      "newly_missed": 0,
+      "mcnemar_p_value": 1.0
+    },
+    "train 1.0 vs 1.1": {
+      "corrected": 1,
+      "newly_missed": 2,
+      "mcnemar_p_value": 1.0
+    }
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-08-22-07_F_prompt-generation-Q29-fromT61-repetition-penalty/penalty-1.0/predictions.csv",
+  "error_traces": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-08-22-07_F_prompt-generation-Q29-fromT61-repetition-penalty/penalty-1.0/predictions.errors.json"
+}

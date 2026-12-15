@@ -1,0 +1,387 @@
+{
+  "run_id": "12-07-15-05_D_grpo-reward-sampling-T112-fromT109-sibling-forks",
+  "parent": "12-07-13-56_D_grpo-reward-sampling-T109-fromT107-protect-decisions",
+  "source": "repair/step-0003",
+  "source_hashes": {
+    "adapter_config.json": "1d33cb66b3fcdc11472e9865201e0a2d3d81a26827263948b9fcf753c8676845",
+    "adapter_model.safetensors": "d0ae821d1e66d61f00ae40d0f10856506fbae2523faf9f4e20965b9c793ae39a"
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "parent_training_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "question_seed": 10701,
+  "train_seed": 11203,
+  "counts": {
+    "DD + DD": 250,
+    "DD - DD": 250,
+    "DD * D": 250,
+    "DD + D * D": 250,
+    "(DD - DD) * D": 250,
+    "DD * DD - DD": 234
+  },
+  "arms": [
+    "ordinary",
+    "guard-kl"
+  ],
+  "steps": 4,
+  "group_size": 8,
+  "temperature": 1,
+  "beta": 0,
+  "learning_rate": 1e-05,
+  "max_prompt_length": 512,
+  "longest_prompt": 269,
+  "max_new_tokens": 128,
+  "train_guidance": "Alternate next tokens proposed by original training-set replays; actor top eight and independent final-label checks.",
+  "decoding": "unconstrained single-pass greedy",
+  "protocol": "Use the same Q21-check prompt as T109 repair. On the 1,484 fitting questions, use sibling checkpoints only to propose an alternative first differing token on trajectories with differing final success. Require both options in the actor’s top eight; do not imitate donor completions. Verify terminal success on two independent rounds of four actor continuations per option. For hard questions also require linked split formatting. Use at least five successful repairs including three hard and eight fragile correct guards including three hard. Four GRPO updates credit the actor’s independently supported repair token. The matched treatment adds forward KL with coefficient 0.25 to the frozen actor’s full next-token distribution on confirmed guard prefixes. Promote above 295/300 development, or at 295 with 47 correct linked hard answers. Require 50 hard traces linked and at least 46 correct linked; rank by overall, correct linked, then ordinary.",
+  "fit": {
+    "ordinary": {
+      "seconds": 22.21204534098797,
+      "parameters": 549888,
+      "updates": 4,
+      "repairs": 10,
+      "guards": 27,
+      "final_kl": {
+        "26 * 47 - 30": 0.47225502133369446,
+        "35 * 58 - 41": 2.287416918989038e-06,
+        "15 * 72 - 74": 0.0007079534698277712,
+        "85 * 7": 0.001074317959137261,
+        "(73 - 44) * 7": 6.638986815232784e-05,
+        "16 * 69 - 52": 0.03126678988337517,
+        "38 * 54 - 32": 0.5602554678916931,
+        "97 * 99 - 19": 0.04257342591881752,
+        "53 * 99 - 45": 0.013445756398141384,
+        "55 * 94 - 78": 0.0009260177612304688,
+        "61 + 7 * 7": 5.098406836623326e-05,
+        "(88 - 40) * 9": 0.009423984214663506,
+        "89 + 90": 1.0499962627363857e-05,
+        "68 * 90 - 43": 2.0224424588377587e-05,
+        "69 * 99 - 29": 6.106882938183844e-05,
+        "22 * 24 - 32": 0.06566834449768066,
+        "(59 - 30) * 7": 0.0006423188606277108,
+        "79 * 93 - 55": 0.017688026651740074,
+        "58 * 83 - 94": 1.4115132093429565,
+        "34 * 96 - 70": 0.114936962723732,
+        "14 * 60 - 31": 0.003495478304103017,
+        "89 * 9": 0.014950321987271309,
+        "89 * 94 - 85": 0.006064005196094513,
+        "10 * 92 - 15": 1.5930612562442548e-07,
+        "(77 - 24) * 8": 0.0014732631389051676,
+        "16 * 69 - 87": 0.030381707474589348,
+        "17 + 83": 0.0008881989633664489
+      },
+      "hashes": {
+        "adapter_config.json": "2575d3f8b08d55b6c973fad8b03f62286907560bee332d899f52deb30efa1200",
+        "adapter_model.safetensors": "16782c04248d11f3bd1027ee33e6def528ba12e3706170d4892e809ac07f57b3"
+      },
+      "rollout_sha256": "2b66ca094c86beb62acd254326edf9f9f34c2cf16591641796571f41047cf546"
+    },
+    "guard-kl": {
+      "seconds": 48.16308965400094,
+      "parameters": 549888,
+      "updates": 4,
+      "repairs": 10,
+      "guards": 27,
+      "final_kl": {
+        "26 * 47 - 30": 0.15807302296161652,
+        "35 * 58 - 41": 0.01045946404337883,
+        "15 * 72 - 74": 0.0003083932097069919,
+        "85 * 7": 0.0004172293993178755,
+        "(73 - 44) * 7": 0.0007992102764546871,
+        "16 * 69 - 52": 1.7850186850409955e-05,
+        "38 * 54 - 32": 0.0013210942270234227,
+        "97 * 99 - 19": 0.0003428400377742946,
+        "53 * 99 - 45": 0.00032358954194933176,
+        "55 * 94 - 78": 0.011949936859309673,
+        "61 + 7 * 7": 0.0005494588986039162,
+        "(88 - 40) * 9": 2.4024899175856262e-05,
+        "89 + 90": 3.683574323076755e-05,
+        "68 * 90 - 43": 0.0005489985924214125,
+        "69 * 99 - 29": 0.002201592084020376,
+        "22 * 24 - 32": 0.007751288823783398,
+        "(59 - 30) * 7": 0.00018839354743249714,
+        "79 * 93 - 55": 0.0008579801651649177,
+        "58 * 83 - 94": 0.014006945304572582,
+        "34 * 96 - 70": 0.08844596892595291,
+        "14 * 60 - 31": 0.08162592351436615,
+        "89 * 9": 0.0029661820735782385,
+        "89 * 94 - 85": 0.0007320797885768116,
+        "10 * 92 - 15": 0.008942695334553719,
+        "(77 - 24) * 8": 0.0003340497787576169,
+        "16 * 69 - 87": 0.027940891683101654,
+        "17 + 83": 0.0001808857632568106
+      },
+      "hashes": {
+        "adapter_config.json": "2575d3f8b08d55b6c973fad8b03f62286907560bee332d899f52deb30efa1200",
+        "adapter_model.safetensors": "9deedaa29518a5ac9ee945f793ed35ff55fa36b6403a3b3396f0a4254578e194"
+      },
+      "rollout_sha256": "2b66ca094c86beb62acd254326edf9f9f34c2cf16591641796571f41047cf546"
+    }
+  },
+  "metrics": {
+    "ordinary": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 49,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 46,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 46
+      }
+    },
+    "guard-kl": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 49,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 45,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 45
+      }
+    }
+  },
+  "target": {
+    "ordinary": {
+      "questions": 50,
+      "correct": 46,
+      "correct_linked": 46,
+      "linked": 50,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 47,
+      "both": 47,
+      "summed": 47
+    },
+    "guard-kl": {
+      "questions": 50,
+      "correct": 45,
+      "correct_linked": 45,
+      "linked": 50,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 47,
+      "both": 47,
+      "summed": 47
+    }
+  },
+  "retention_run": "12-07-02-26_D_grpo-reward-sampling-T85-fromT84-branch-odds",
+  "retention": {
+    "ordinary": {
+      "groups": 16,
+      "draws": 128,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "seed": 8513,
+      "branch_sampling": {
+        "zero": {
+          "events": 128,
+          "sum_native_probability": 127.98621988296509,
+          "sum_sampling_probability": 126.36539840698242
+        },
+        "equals": {
+          "events": 125,
+          "sum_native_probability": 124.99989771842957,
+          "sum_sampling_probability": 123.31202155351639
+        },
+        "space": {
+          "events": 125,
+          "sum_native_probability": 124.00150114798453,
+          "sum_sampling_probability": 123.97184562683105
+        }
+      }
+    },
+    "guard-kl": {
+      "groups": 16,
+      "draws": 128,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "seed": 8513,
+      "branch_sampling": {
+        "zero": {
+          "events": 128,
+          "sum_native_probability": 127.99046182632446,
+          "sum_sampling_probability": 126.36131620407104
+        },
+        "equals": {
+          "events": 126,
+          "sum_native_probability": 125.99989199638367,
+          "sum_sampling_probability": 124.29366600513458
+        },
+        "space": {
+          "events": 126,
+          "sum_native_probability": 124.00653974618763,
+          "sum_sampling_probability": 124.85077440738678
+        }
+      }
+    }
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-07T20:13:32.582062+00:00",
+  "reward_screen": {
+    "passed": true,
+    "counts": {
+      "groups": 1484,
+      "greedy_misses": 12,
+      "draws": 600,
+      "changed_groups": 10,
+      "guards": 27,
+      "hard_repairs": 8,
+      "hard_guards": 18
+    },
+    "by_template": {
+      "DD + DD": {
+        "groups": 250,
+        "greedy_misses": 0,
+        "draws": 32,
+        "changed_groups": 0,
+        "guards": 2,
+        "hard_repairs": 0,
+        "hard_guards": 0
+      },
+      "DD - DD": {
+        "groups": 250,
+        "greedy_misses": 0,
+        "draws": 0,
+        "changed_groups": 0,
+        "guards": 0,
+        "hard_repairs": 0,
+        "hard_guards": 0
+      },
+      "DD * D": {
+        "groups": 250,
+        "greedy_misses": 1,
+        "draws": 48,
+        "changed_groups": 1,
+        "guards": 2,
+        "hard_repairs": 0,
+        "hard_guards": 0
+      },
+      "DD + D * D": {
+        "groups": 250,
+        "greedy_misses": 0,
+        "draws": 16,
+        "changed_groups": 0,
+        "guards": 1,
+        "hard_repairs": 0,
+        "hard_guards": 0
+      },
+      "(DD - DD) * D": {
+        "groups": 250,
+        "greedy_misses": 1,
+        "draws": 80,
+        "changed_groups": 1,
+        "guards": 4,
+        "hard_repairs": 0,
+        "hard_guards": 0
+      },
+      "DD * DD - DD": {
+        "groups": 234,
+        "greedy_misses": 10,
+        "draws": 424,
+        "changed_groups": 8,
+        "guards": 18,
+        "hard_repairs": 8,
+        "hard_guards": 18
+      }
+    },
+    "replays": {
+      "12-07-12-12_D_grpo-reward-sampling-T104-fromT103-subtraction-fork/ordinary": "62af0880efdd702423a1971ec632762a2981aece029b729a259f5d91e5836925",
+      "12-07-12-12_D_grpo-reward-sampling-T104-fromT103-subtraction-fork/subtraction": "9470730a80dcda0313909aeeb16104479b746f6f08374326abd3ea20587d36ac",
+      "12-07-12-50_D_grpo-reward-sampling-T105-fromT104-product-probe/control": "05f38a56a5f0d524f0c14ecc4541a6537c39ea025d1612bc529cee99798fe264",
+      "12-07-12-50_D_grpo-reward-sampling-T105-fromT104-product-probe/product": "9d82c670d97fefbdea131bf984b993b6e093f1da8d3575e80b193d396410aadc",
+      "12-07-13-06_D_grpo-reward-sampling-T106-fromT104-confirmed-forks/diffuse": "768f4f381689059b70d6bc822fdcd14c58ebe5d222a4db2bf69ecc4739d6448f",
+      "12-07-13-06_D_grpo-reward-sampling-T106-fromT104-confirmed-forks/focused": "fa47e9d0fce7090b43744b30d19f19fa00e9e83ce6fd9226a06304cfe6672523",
+      "12-07-13-15_D_grpo-reward-sampling-T107-fromT106-greedy-decisions/diffuse": "1867a8d2f3ffc3b1bcd22d22289d1bc3087944b723b58909004377a8acf6773d",
+      "12-07-13-15_D_grpo-reward-sampling-T107-fromT106-greedy-decisions/focused": "0456898433ff27ba4c8739b7f4bc302cf97767d7c04f9c08c92860839412de27",
+      "12-07-13-42_D_grpo-reward-sampling-T108-fromT106-challenger-digits/decision": "e26040c3a8566832ab8b87d81644991056273737db77feca5254d9c00ad0db70",
+      "12-07-13-42_D_grpo-reward-sampling-T108-fromT106-challenger-digits/suffix": "2747e1ac35a69c478d366b64fdae03ed2d6d512db2d18371a15079973047fa96",
+      "12-07-13-56_D_grpo-reward-sampling-T109-fromT107-protect-decisions/protected": "fc7fb04a6911a2d937dcd96fca7583419a2ffdb78b15c80dbcee07d53d41f588",
+      "12-07-13-56_D_grpo-reward-sampling-T109-fromT107-protect-decisions/repair": "5151fffc0b0ba7f4cd00714dd480fede4fe7b2a30e0d683f383c5a6d3f036276",
+      "12-07-14-26_D_grpo-reward-sampling-T110-fromT106-repeat-margin/equal": "cde9195aa09954c0b1765f8dd9e04c41a13bb470d4e69ebf230e1785a78cbaf8",
+      "12-07-14-26_D_grpo-reward-sampling-T110-fromT106-repeat-margin/weighted": "9a3e7ae8bd07909673cd8682e3a130531bdf5bf118941ea327ab173d4fb4e88e"
+    },
+    "rollout_sha256": "2b66ca094c86beb62acd254326edf9f9f34c2cf16591641796571f41047cf546"
+  },
+  "groups_generated": 0,
+  "optimizer_step": 4,
+  "repairs": 10,
+  "guards": 27,
+  "gradient_norm": 114.5191650390625
+}

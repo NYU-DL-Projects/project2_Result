@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "run_id": "12-12-15-36_C_sft-grpo-T137-fromT00-screen-seed43",
+  "kind": "training",
+  "group": "C",
+  "task": "T137",
+  "started_at": "2026-12-12T15:36:00.705540-05:00",
+  "from_task": "T00",
+  "seed": 43,
+  "source_run": null,
+  "controls": [],
+  "control_seeds": {},
+  "pending_control_tasks": [
+    "T129",
+    "T131",
+    "T137"
+  ],
+  "notebook_feature": "",
+  "change": "screen-seed43",
+  "parameter_overrides": {},
+  "settings": {
+    "sft_epochs": 3,
+    "steps": 240,
+    "rank": 1,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 3e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 16,
+    "accumulation": 8,
+    "group_size": 16,
+    "temperature": 1.0,
+    "beta": 0.0,
+    "training_tokens": 128,
+    "reward": "script_borrow_hundred",
+    "sampling": "shuffled",
+    "prompt": "one_step_per_line",
+    "greedy_tokens": 128,
+    "max_prompt_length": 256,
+    "loss_type": "bnpo",
+    "epsilon_high": 0.28,
+    "scale_rewards": false,
+    "mask_truncated": false,
+    "pool": "full_all",
+    "passes": 0,
+    "save_every": 60,
+    "mlp_rank": 2
+  },
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "sft_only": true,
+  "sft_run": "12-12-15-36_C_sft-grpo-T137-fromT00-screen-seed43",
+  "sft_settings": {
+    "epochs": 3,
+    "optimizer": "adamw_torch",
+    "lr": 2.5e-05,
+    "scheduler": "cosine",
+    "warmup_steps": 30,
+    "microbatch": 8,
+    "accumulation": 1,
+    "effective_batch": 8,
+    "targets": "a script-written solution for every train.csv question (course staff, 2026-12-11): products split by the multiplicand's tens and ones on one line; DD * DD - DD ends by borrowing a hundred from the product; final answer checked against the label with the course parser",
+    "weight_decay": 0.01,
+    "addition_digit_weights": true
+  },
+  "sft_corpus": {
+    "format": "borrow-hundred",
+    "examples": 1800,
+    "by_template": {
+      "DD + DD": 300,
+      "DD - DD": 300,
+      "DD * D": 300,
+      "DD + D * D": 300,
+      "(DD - DD) * D": 300,
+      "DD * DD - DD": 300
+    },
+    "label_checked": "course parse_answer equals the train.csv answer for every example"
+  },
+  "reward_arm": "reference",
+  "predict_scripts": {
+    "evaluations/validation/12-12-15-36_C_sft-grpo-T137-fromT00-screen-seed43/sft/predictions.csv": "configs/12-12-15-36_C_sft-grpo-T137-fromT00-screen-seed43/group_model.py"
+  },
+  "format_adoption": {
+    "sft": {
+      "format": "borrow-hundred",
+      "by_template": {
+        "DD + DD": {
+          "rows": 50,
+          "in_shape": 50,
+          "exact": 50,
+          "invalid": 0
+        },
+        "DD - DD": {
+          "rows": 50,
+          "in_shape": 50,
+          "exact": 50,
+          "invalid": 0
+        },
+        "DD * D": {
+          "rows": 50,
+          "in_shape": 50,
+          "exact": 50,
+          "invalid": 0
+        },
+        "DD + D * D": {
+          "rows": 50,
+          "in_shape": 50,
+          "exact": 50,
+          "invalid": 0
+        },
+        "(DD - DD) * D": {
+          "rows": 50,
+          "in_shape": 50,
+          "exact": 50,
+          "invalid": 0
+        },
+        "DD * DD - DD": {
+          "rows": 50,
+          "in_shape": 48,
+          "exact": 48,
+          "invalid": 0
+        }
+      },
+      "hard_in_shape": 48,
+      "hard_rows": 50,
+      "invalid": 0,
+      "truncated": 0
+    }
+  },
+  "sampled_validation": {
+    "samples": 16,
+    "temperature": 1.0,
+    "repetition_penalty": 1.0,
+    "sampling_seed": 42,
+    "max_new_tokens": 128,
+    "prompt": "one_step_per_line",
+    "gpu": "NVIDIA L4",
+    "precision": "bf16",
+    "adapters": {
+      "sft": {
+        "adapter": "checkpoints/12-12-15-36_C_sft-grpo-T137-fromT00-screen-seed43/sft-adapter",
+        "adapter_sha256": "bb31277e572da0ebe24fd5e08804c43d57a9ee529353500825e607897e791c4c",
+        "pass_rate": 0.9979166666666667,
+        "standard_error": 0.0010572276943126783,
+        "all_correct": 295,
+        "below_half": 0,
+        "invalid": 1,
+        "finished": 1.0,
+        "templates": {
+          "DD + DD": 0.9975,
+          "DD - DD": 1.0,
+          "DD * D": 1.0,
+          "DD + D * D": 1.0,
+          "(DD - DD) * D": 1.0,
+          "DD * DD - DD": 0.99
+        }
+      }
+    }
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-12-15-36_C_sft-grpo-T137-fromT00-screen-seed43/sft/predictions.csv",
+  "error_traces": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-12-15-36_C_sft-grpo-T137-fromT00-screen-seed43/sft/predictions.errors.json"
+}

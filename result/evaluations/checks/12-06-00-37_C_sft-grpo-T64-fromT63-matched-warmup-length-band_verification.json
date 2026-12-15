@@ -1,0 +1,208 @@
+{
+  "run_id": "12-06-00-37_C_sft-grpo-T64-fromT63-matched-warmup-length-band",
+  "comparison_run": "12-06-00-25_C_sft-grpo-T64-fromT63-matched-warmup-final-newline",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "train_seed": 42,
+  "probe_seed": 6442,
+  "matched_init_sha256": "f5903836d3a33bb2bd4462dd1bb4efae2762dc3c719f1d269f8eaa95f34affe7",
+  "trainable_parameters": 549888,
+  "training_expressions": 1500,
+  "updates_each": 376,
+  "training_seconds": 155.1793,
+  "matched_source_expressions": 63,
+  "equals_examples": 61,
+  "multiply_subtract_examples": 2,
+  "holdout_expressions": 50,
+  "draws_per_expression": 8,
+  "comparisons": {
+    "final-newline": {
+      "sampling": {
+        "draws": 400,
+        "questions": 50,
+        "per_draw": {
+          "parsed": 377,
+          "correct": 6,
+          "linked": 1,
+          "linked_correct": 1,
+          "linked_products": 0,
+          "linked_with_prose": 1,
+          "linked_correct_with_prose": 1
+        },
+        "any_of_eight": {
+          "parsed": 50,
+          "correct": 5,
+          "linked": 1,
+          "linked_correct": 1,
+          "linked_products": 0,
+          "linked_with_prose": 1,
+          "linked_correct_with_prose": 1
+        }
+      },
+      "format": {
+        "work_and_final": 29,
+        "equals_and_final": 17,
+        "work_and_correct": 1,
+        "equals_and_correct": 1,
+        "completed": 397,
+        "below_band": 353,
+        "within_band": 42,
+        "above_band": 5,
+        "max_text_tokens": 128,
+        "median_text_tokens": 7.0,
+        "p90_text_tokens": 9
+      },
+      "questions_with_work": 21,
+      "questions_with_equals": 14,
+      "working_line_counts": {
+        "with_parseable_final": {
+          "zero": 348,
+          "one": 23,
+          "two_or_more": 6
+        },
+        "all_completions": {
+          "zero": 355,
+          "one": 36,
+          "two_or_more": 9
+        },
+        "equals_lines_with_parseable_final": {
+          "zero": 360,
+          "one": 15,
+          "two_or_more": 2
+        }
+      },
+      "questions_with_two_plus_lines_and_parseable_final": 5,
+      "two_plus_lines_and_correct": 1,
+      "max_working_lines_with_parseable_final": 2,
+      "unparseable_by_reason": {
+        "missing_marker": 11,
+        "invalid_last_line": 12
+      },
+      "exact_literal_format": 370,
+      "invalid_marker_then_integer_on_next_line": 1,
+      "split_integer_matches_label": 0
+    },
+    "length-band": {
+      "sampling": {
+        "draws": 400,
+        "questions": 50,
+        "per_draw": {
+          "parsed": 388,
+          "correct": 7,
+          "linked": 1,
+          "linked_correct": 1,
+          "linked_products": 0,
+          "linked_with_prose": 1,
+          "linked_correct_with_prose": 1
+        },
+        "any_of_eight": {
+          "parsed": 50,
+          "correct": 7,
+          "linked": 1,
+          "linked_correct": 1,
+          "linked_products": 0,
+          "linked_with_prose": 1,
+          "linked_correct_with_prose": 1
+        }
+      },
+      "format": {
+        "work_and_final": 23,
+        "equals_and_final": 15,
+        "work_and_correct": 1,
+        "equals_and_correct": 1,
+        "completed": 399,
+        "below_band": 367,
+        "within_band": 28,
+        "above_band": 5,
+        "max_text_tokens": 128,
+        "median_text_tokens": 7.0,
+        "p90_text_tokens": 7
+      },
+      "questions_with_work": 20,
+      "questions_with_equals": 13,
+      "working_line_counts": {
+        "with_parseable_final": {
+          "zero": 365,
+          "one": 18,
+          "two_or_more": 5
+        },
+        "all_completions": {
+          "zero": 368,
+          "one": 25,
+          "two_or_more": 7
+        },
+        "equals_lines_with_parseable_final": {
+          "zero": 373,
+          "one": 12,
+          "two_or_more": 3
+        }
+      },
+      "questions_with_two_plus_lines_and_parseable_final": 5,
+      "two_plus_lines_and_correct": 1,
+      "max_working_lines_with_parseable_final": 4,
+      "unparseable_by_reason": {
+        "missing_marker": 8,
+        "invalid_last_line": 4
+      },
+      "exact_literal_format": 382,
+      "invalid_marker_then_integer_on_next_line": 1,
+      "split_integer_matches_label": 0
+    }
+  },
+  "paired_counts_by_expression": {
+    "correct": {
+      "more": 3,
+      "same": 46,
+      "fewer": 1,
+      "newly_covered": 3,
+      "lost_coverage": 1
+    },
+    "parsed": {
+      "more": 11,
+      "same": 33,
+      "fewer": 6,
+      "newly_covered": 0,
+      "lost_coverage": 0
+    },
+    "work": {
+      "more": 8,
+      "same": 33,
+      "fewer": 9,
+      "newly_covered": 8,
+      "lost_coverage": 9
+    }
+  },
+  "sha256": {
+    "configs/12-06-00-37_C_sft-grpo-T64-fromT63-matched-warmup-length-band/questions.json": "b5fab7e5c111fdf62e545f54a36429c2fc268c346fb91f80e0e05bb009bb2709",
+    "configs/12-06-00-37_C_sft-grpo-T64-fromT63-matched-warmup-length-band/run.json": "62e9bdad0012e189bcf997720b80cdc1f8d878f7f2437e378794f2e9b3bd3399",
+    "configs/12-06-00-37_C_sft-grpo-T64-fromT63-matched-warmup-length-band/structure.json": "b71a48f5ef67f6e17064b167415e1034591fdf34e79f726d73bac4787a253b72",
+    "logs/12-06-00-37_C_sft-grpo-T64-fromT63-matched-warmup-length-band/length-band.jsonl": "3a8d86811b29153d9261c6fba2a512af86154ede455ba3455d96182ef251e453"
+  },
+  "boundary_unlikelihood": {
+    "coefficient": 0.1,
+    "question_count": 1500,
+    "sites_per_epoch": {
+      "": 3000,
+      ":": 1500
+    },
+    "candidate_tokens": {
+      "": 200,
+      ":": 7
+    },
+    "normalize": "sum over boundary sites, mean over questions"
+  },
+  "length_loss": {
+    "coefficient": 0.1,
+    "minimum": 8,
+    "maximum": 32,
+    "cap": 128,
+    "eos_token_id": 151645,
+    "questions": 1500,
+    "below_band_horizon": 1243,
+    "above_band_horizon": 3,
+    "longest_horizon": 51,
+    "estimator": "expected token distance, censored one token after last teacher-forced prefix"
+  },
+  "length_audit_tokenizer_sha256": "5eee858c5123a4279c3e1f7b81247343f356ac767940b2692a928ad929543214",
+  "baseline_draw_sha256": "e690adeda61b79c5347a496e5d9d4e638271dcab1e80d05b6a5e9dffba0f9a56"
+}

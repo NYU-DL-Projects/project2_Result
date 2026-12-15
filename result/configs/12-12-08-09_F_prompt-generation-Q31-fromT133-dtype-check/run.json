@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "run_id": "12-12-08-09_F_prompt-generation-Q31-fromT133-dtype-check",
+  "kind": "evaluation",
+  "group": "F",
+  "task": "Q31",
+  "started_at": "2026-12-12T08:09:27.427189-05:00",
+  "from_task": "T133",
+  "seed": 42,
+  "source_run": "12-12-06-13_C_sft-grpo-T133-fromT00-stable-grpo",
+  "controls": [],
+  "control_seeds": {},
+  "pending_control_tasks": [],
+  "notebook_feature": "",
+  "change": "dtype-check",
+  "parameter_overrides": {},
+  "settings": null,
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "predict_scripts": {
+    "evaluations/validation/12-12-08-09_F_prompt-generation-Q31-fromT133-dtype-check/fp32/predictions.csv": "configs/12-12-06-13_C_sft-grpo-T133-fromT00-stable-grpo/group_model.py",
+    "evaluations/validation/12-12-08-09_F_prompt-generation-Q31-fromT133-dtype-check/fp16/predictions.csv": "configs/12-12-06-13_C_sft-grpo-T133-fromT00-stable-grpo/group_model.py"
+  },
+  "dtype_check": {
+    "saved": 298,
+    "fp32": {
+      "correct": 299,
+      "invalid": 0,
+      "corrected": 1,
+      "newly_missed": 0,
+      "corrected_ids": [
+        "validation_0205"
+      ],
+      "newly_missed_ids": []
+    },
+    "fp16": {
+      "correct": 299,
+      "invalid": 0,
+      "corrected": 1,
+      "newly_missed": 0,
+      "corrected_ids": [
+        "validation_0205"
+      ],
+      "newly_missed_ids": []
+    }
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-12-08-09_F_prompt-generation-Q31-fromT133-dtype-check/fp32/predictions.csv",
+  "error_traces": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-12-08-09_F_prompt-generation-Q31-fromT133-dtype-check/fp32/predictions.errors.json"
+}

@@ -1,0 +1,157 @@
+{
+  "run_id": "12-05-19-13_F_prompt-generation-Q19-fromT56-products-blind-revise",
+  "checkpoint": "step-0100",
+  "parent": "12-05-17-30_C_sft-grpo-T56-fromT48-equations",
+  "source_hashes": {
+    "adapter_config.json": "0da756273f6767829fd3b776a8071722eb6e0c11c758862269539c8e65bf0b25",
+    "adapter_model.safetensors": "7bed763c9bb06d2cdbbf7daa5986933be02c5c331636ab20e2757980fcbe227f"
+  },
+  "gpu": "NVIDIA L4",
+  "threshold": 50,
+  "expressions": 250,
+  "split": "training only",
+  "split_sha256": "92bbf4ee9c7d9d25244faaa66736b13ef5ae4ca75ed1d79d22101e744e4ad791",
+  "ids": "Training split membership only; removed before generation.",
+  "verified_at": "2026-12-05T19:19:26.673328-05:00",
+  "metrics": {
+    "drafts": {
+      "draws": 2000,
+      "draw_counts": {
+        "correct": 1320,
+        "both": 0,
+        "joint": 0,
+        "capped": 0,
+        "strict": 1993
+      },
+      "distinct": {
+        "correct": 186,
+        "both": 0,
+        "joint": 0
+      },
+      "distinct_texts_per_question": 1.976,
+      "distinct_parsed_finals_per_question": 1.976
+    },
+    "fresh8": {
+      "draws": 2000,
+      "draw_counts": {
+        "correct": 1343,
+        "both": 1,
+        "joint": 0,
+        "capped": 0,
+        "strict": 1992
+      },
+      "distinct": {
+        "correct": 192,
+        "both": 1,
+        "joint": 0
+      },
+      "distinct_texts_per_question": 2.028,
+      "distinct_parsed_finals_per_question": 2.0
+    },
+    "revisions": {
+      "draws": 2000,
+      "draw_counts": {
+        "correct": 505,
+        "both": 9,
+        "joint": 1,
+        "capped": 0,
+        "strict": 1686
+      },
+      "distinct": {
+        "correct": 164,
+        "both": 9,
+        "joint": 1
+      },
+      "distinct_texts_per_question": 6.404,
+      "distinct_parsed_finals_per_question": 5.588
+    },
+    "drafts_plus_revisions": {
+      "draws": 4000,
+      "draw_counts": {
+        "correct": 1825,
+        "both": 9,
+        "joint": 1,
+        "capped": 0,
+        "strict": 3679
+      },
+      "distinct": {
+        "correct": 189,
+        "both": 9,
+        "joint": 1
+      },
+      "distinct_texts_per_question": 7.468,
+      "distinct_parsed_finals_per_question": 6.336
+    },
+    "independent16": {
+      "draws": 4000,
+      "draw_counts": {
+        "correct": 2663,
+        "both": 1,
+        "joint": 0,
+        "capped": 0,
+        "strict": 3985
+      },
+      "distinct": {
+        "correct": 195,
+        "both": 1,
+        "joint": 0
+      },
+      "distinct_texts_per_question": 2.596,
+      "distinct_parsed_finals_per_question": 2.564
+    }
+  },
+  "payload_sha256": {
+    "configs/12-05-19-13_F_prompt-generation-Q19-fromT56-products-blind-revise/run.json": "9770b6fabc8d2e61ce26ea7ea3a05142a9a9cfe6b3848e54a9bc3896c7eb849c",
+    "evaluations/train/12-05-19-13_F_prompt-generation-Q19-fromT56-products-blind-revise/revisions.jsonl": "0006039a7f30d66ff2e37820ecf16093c9adcc5ea3f44c821b48a401a568dff5"
+  },
+  "notebook_sha256": "5c6ee54440165ecd139ca437a454a95afe65cece71b0c67258b97e8b82e27d06",
+  "worker_sha256": "e1b86118779ac00edc3b4145d3670ec92dcfe90564bf88b185840373664baaaf",
+  "evaluation": "Factor pairs in generated work only. No arithmetic scoring of intermediate values. Correct final uses the supplied course label and parser.",
+  "descriptive": {
+    "revisions": {
+      "expression_count_with_observed_split": 0,
+      "observed_split_and_correct": 0,
+      "additional_worded_both": 0,
+      "additional_worded_both_and_correct": 0,
+      "examples": {
+        "explicit_split": [],
+        "both_written_in_words": [],
+        "joint": [
+          {
+            "expression": "63 * 99 - 64",
+            "completion": "63 * 99 = 6237\n63 * 9 = 567\n63 * 9 = 567\n6237 - 64 = 6173\nFINAL: 6173"
+          }
+        ],
+        "both_wrong_final": [
+          {
+            "expression": "55 * 94 - 78",
+            "completion": "55 * 94 = 5030\n55 * 90 + 55 * 4 = 4950 + 220 = 5170\nFINAL: 5170"
+          },
+          {
+            "expression": "39 * 95 - 36",
+            "completion": "39 * 95 = 3785\n39 * 9 = 351\n39 * 5 = 195\n3785 - 36 = 3749\nFINAL: 3749"
+          },
+          {
+            "expression": "15 * 51 - 10",
+            "completion": "51 * 5 = 255\n51 * 10 = 510\n765 - 510 = 255\nFINAL: 255"
+          }
+        ]
+      }
+    }
+  },
+  "qualifying": 1,
+  "gate_passed": false,
+  "combined_across_all_three_arms": 1,
+  "repairs": 11,
+  "regressions": 826,
+  "changed_parsed_answers": 1323,
+  "control_run": "12-05-18-53_F_prompt-generation-Q19-fromT56-products-g32-hot",
+  "source_drafts_sha256": "a58d1079960d68dfcd19d351aa219ad29f4dd365621edbacd1e5d91bd1ea2380",
+  "manual_review": {
+    "reviewed": "All nine revisions flagged for both factor pairs, including the sole one with a correct final.",
+    "registered_matches": 1,
+    "unambiguous_joint_demonstrations_among_matches": 0,
+    "reason": "For 63 * 99 - 64, two occurrences of 63 * 9 satisfy the registered factor criterion because both digits are 9. The response took the direct product, gave the correct final, and did not write a tens shift or recombination.",
+    "near_miss": "For 17 * 95 - 35, the revision wrote the expansion 17 * 90 + 17 * 5, then ended with FINAL: 1615 before applying the subtraction."
+  }
+}

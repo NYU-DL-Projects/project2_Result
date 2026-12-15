@@ -1,0 +1,195 @@
+{
+  "run_id": "12-06-22-40_C_sft-grpo-T79-fromT67-split-direct-transfer",
+  "trained_run": "12-06-20-09_C_sft-grpo-T79-fromT67-split-direct",
+  "parent": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "weights": {
+    "parent": {
+      "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+      "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+    },
+    "direct": {
+      "adapter_config.json": "f6ab03ee7125637e777941b3a55c73d274f9f861bd28724a59c5ab5c1a3ccb91",
+      "adapter_model.safetensors": "01ce9525c62944108ba92a4da12deb5c0149f8740694675f72477e2aad10ee9b"
+    },
+    "split": {
+      "adapter_config.json": "f6ab03ee7125637e777941b3a55c73d274f9f861bd28724a59c5ab5c1a3ccb91",
+      "adapter_model.safetensors": "52e972375cc0b63c7068e369b78c59708d10bd424331325a6e0cb9b60edf9709"
+    }
+  },
+  "prompt": [
+    {
+      "role": "user",
+      "content": "Calculate {expression}. Use standard order of operations. Return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line."
+    }
+  ],
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "reference_panel": "12-06-21-02_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-prompts",
+  "split": "holdout",
+  "do_sample": false,
+  "num_beams": 1,
+  "max_new_tokens": 128,
+  "holdout": {
+    "parent": {
+      "(DD - DD) * D": {
+        "exact": 19,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 1,
+        "capped": 0
+      },
+      "DD * D": {
+        "exact": 0,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 50,
+        "capped": 50
+      },
+      "DD * DD - DD": {
+        "exact": 4,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 43,
+        "capped": 40
+      },
+      "DD + D * D": {
+        "exact": 1,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 34,
+        "capped": 34
+      },
+      "DD + DD": {
+        "exact": 0,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 50,
+        "capped": 50
+      },
+      "DD - DD": {
+        "exact": 0,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 49,
+        "capped": 49
+      }
+    },
+    "direct": {
+      "(DD - DD) * D": {
+        "exact": 42,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 0,
+        "capped": 0
+      },
+      "DD * D": {
+        "exact": 3,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 0,
+        "capped": 0
+      },
+      "DD * DD - DD": {
+        "exact": 17,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 5,
+        "capped": 0
+      },
+      "DD + D * D": {
+        "exact": 12,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 4,
+        "capped": 0
+      },
+      "DD + DD": {
+        "exact": 13,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 7,
+        "capped": 0
+      },
+      "DD - DD": {
+        "exact": 12,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 6,
+        "capped": 6
+      }
+    },
+    "split": {
+      "(DD - DD) * D": {
+        "exact": 0,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 1,
+        "capped": 1
+      },
+      "DD * D": {
+        "exact": 3,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 31,
+        "capped": 33
+      },
+      "DD * DD - DD": {
+        "exact": 0,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 33,
+        "capped": 33
+      },
+      "DD + D * D": {
+        "exact": 1,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 1,
+        "capped": 0
+      },
+      "DD + DD": {
+        "exact": 0,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 21,
+        "capped": 23
+      },
+      "DD - DD": {
+        "exact": 8,
+        "linked": 0,
+        "linked_correct": 0,
+        "both": 0,
+        "invalid": 3,
+        "capped": 4
+      }
+    }
+  },
+  "files": {
+    "evaluations/holdout/12-06-22-40_C_sft-grpo-T79-fromT67-split-direct-transfer/parent/predictions.csv": "d195323553bd140fbe4320b2d4dd9e31b99417dee17683adaf13121e953c9e83",
+    "evaluations/holdout/12-06-22-40_C_sft-grpo-T79-fromT67-split-direct-transfer/parent/predictions.jsonl": "eb6e1a5801ac29fd0ad7aeb6f1edd9cdd0c8f01c3e70e0aa2d34699d80e8d59b",
+    "evaluations/holdout/12-06-22-40_C_sft-grpo-T79-fromT67-split-direct-transfer/direct/predictions.csv": "95679dd619fe4dfc0fe3972f5d2909e3b4180a257b4b422984ac9729fbc52ce6",
+    "evaluations/holdout/12-06-22-40_C_sft-grpo-T79-fromT67-split-direct-transfer/direct/predictions.jsonl": "9b6e0df6c887a8550e552d0e3c1d4227d893291b90fd09fef61ede9dcae2a27a",
+    "evaluations/holdout/12-06-22-40_C_sft-grpo-T79-fromT67-split-direct-transfer/split/predictions.csv": "f83fa7a01f3c72906da2f32063d9cd3bc035dc50448a49a8ed2bde768a289589",
+    "evaluations/holdout/12-06-22-40_C_sft-grpo-T79-fromT67-split-direct-transfer/split/predictions.jsonl": "52430312dba50f845cc0afa327f9ab84e3fa9ff1eaac5cf2b35a4ff2a308c387"
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-07T03:53:47.435624+00:00"
+}

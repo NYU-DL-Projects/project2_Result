@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "run_id": "12-06-06-08_C_sft-grpo-T65-fromT61-split-subtraction",
+  "kind": "training",
+  "group": "C",
+  "task": "T65",
+  "started_at": "2026-12-06T06:08:46.281186-05:00",
+  "from_task": "T61",
+  "seed": 42,
+  "source_run": "12-06-01-23_C_sft-grpo-T61-fromT60-clean-lineage",
+  "controls": [
+    "12-06-01-23_C_sft-grpo-T61-fromT60-clean-lineage"
+  ],
+  "control_seeds": {
+    "12-06-01-23_C_sft-grpo-T61-fromT60-clean-lineage": 42
+  },
+  "pending_control_tasks": [],
+  "notebook_feature": "",
+  "change": "split-subtraction",
+  "parameter_overrides": {},
+  "settings": {
+    "sft_epochs": 1,
+    "steps": 450,
+    "rank": 1,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 3e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 16,
+    "accumulation": 8,
+    "group_size": 16,
+    "temperature": 1.0,
+    "beta": 0.0,
+    "training_tokens": 128,
+    "reward": "starter",
+    "sampling": "shuffled",
+    "prompt": "one_step_per_line",
+    "greedy_tokens": 128,
+    "max_prompt_length": 256,
+    "loss_type": "bnpo",
+    "epsilon_high": 0.28,
+    "scale_rewards": true,
+    "mask_truncated": false,
+    "pool": "full_all",
+    "passes": 2,
+    "save_every": 25,
+    "mlp_rank": 2
+  },
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "sft_run": "12-06-06-08_C_sft-grpo-T65-fromT61-split-subtraction",
+  "sft_settings": {
+    "epochs": 1,
+    "optimizer": "adamw_torch",
+    "lr": 2.5e-05,
+    "scheduler": "linear",
+    "warmup_steps": 0,
+    "microbatch": 8,
+    "accumulation": 1,
+    "effective_batch": 8,
+    "targets": "T61's traces for the five unchanged templates; each DD * DD - DD trace written by T61 with its last subtraction split into tens then ones, filled in one blank at a time after T61's own first three lines; final answer and surface shape only"
+  },
+  "parent_adapter_file_sha256": "b6af58e184cb681499c0772105ee486195ca6b64fdfe9f38e2269bfc37a8c632",
+  "collection": {
+    "examples": 1794,
+    "gate": 250,
+    "gate_passed": true,
+    "by_template": {
+      "DD + DD": {
+        "questions": 300,
+        "examples": 300
+      },
+      "DD - DD": {
+        "questions": 300,
+        "examples": 300
+      },
+      "DD * D": {
+        "questions": 300,
+        "examples": 300
+      },
+      "DD + D * D": {
+        "questions": 300,
+        "examples": 300
+      },
+      "(DD - DD) * D": {
+        "questions": 300,
+        "examples": 300
+      },
+      "DD * DD - DD": {
+        "questions": 300,
+        "examples": 294
+      }
+    },
+    "hard_questions": 300,
+    "rounds": [
+      {
+        "round": 1,
+        "draws": 1,
+        "temperature": 0.0,
+        "questions": 300,
+        "covered": 267
+      },
+      {
+        "round": 2,
+        "draws": 8,
+        "temperature": 0.7,
+        "questions": 33,
+        "covered": 285
+      },
+      {
+        "round": 3,
+        "draws": 16,
+        "temperature": 1.0,
+        "questions": 15,
+        "covered": 294
+      }
+    ],
+    "adapter_sha256": "b6af58e184cb681499c0772105ee486195ca6b64fdfe9f38e2269bfc37a8c632",
+    "parent_corpus_sha256": "6217d53683057fb654633211c947fa83d79f0bf68479e3719a36732e07327903"
+  },
+  "sft_corpus": {
+    "examples": 1794,
+    "by_template": {
+      "DD + DD": 300,
+      "DD - DD": 300,
+      "DD * D": 300,
+      "DD + D * D": 300,
+      "(DD - DD) * D": 300,
+      "DD * DD - DD": 294
+    },
+    "sources": {
+      "T61 corpus": 1500,
+      "fill-in": 294
+    },
+    "filter_policy": "final_answer_only_plus_surface_format",
+    "file_sha256": "5fa84041e9ee2e110e544e06d132e1b1d8144792c483dda77bd842e54c88e8f1",
+    "source_file": "/content/drive/MyDrive/DL_Project2/result/evaluations/train/12-06-06-08_C_sft-grpo-T65-fromT61-split-subtraction/sft-examples.jsonl"
+  },
+  "reward_arm": "reference",
+  "predict_scripts": {
+    "evaluations/validation/12-06-06-08_C_sft-grpo-T65-fromT61-split-subtraction/sft/predictions.csv": "configs/12-06-06-08_C_sft-grpo-T65-fromT61-split-subtraction/group_model.py",
+    "evaluations/validation/12-06-06-08_C_sft-grpo-T65-fromT61-split-subtraction/predictions.csv": "configs/12-06-06-08_C_sft-grpo-T65-fromT61-split-subtraction/group_model.py"
+  },
+  "format_adoption": {
+    "sft": {
+      "DD * DD - DD": {
+        "questions": 50,
+        "split_shape": 49,
+        "unfinished": 0
+      }
+    },
+    "final": {
+      "DD * DD - DD": {
+        "questions": 50,
+        "split_shape": 45,
+        "unfinished": 0
+      }
+    }
+  },
+  "stages": [
+    {
+      "stage": "grpo",
+      "pool": {
+        "pool": 1800
+      },
+      "planned_steps": 450,
+      "steps": 450,
+      "prompt_groups": 3600,
+      "mixed_reward_groups": 181,
+      "mixed_reward_fraction": 0.050277777777777775,
+      "groups_with_correct_answer": 3525
+    }
+  ],
+  "selected_checkpoint": {
+    "stage": "grpo",
+    "checkpoint": "step-0450",
+    "path": "/content/drive/MyDrive/DL_Project2/result/checkpoints/12-06-06-08_C_sft-grpo-T65-fromT61-split-subtraction/grpo/step-0450",
+    "rule": "final annealed checkpoint (full 1,800 train pool; no holdout)"
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-06-06-08_C_sft-grpo-T65-fromT61-split-subtraction/predictions.csv",
+  "error_traces": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-06-06-08_C_sft-grpo-T65-fromT61-split-subtraction/predictions.errors.json"
+}

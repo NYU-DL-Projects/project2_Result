@@ -1,0 +1,242 @@
+{
+  "run_id": "12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products",
+  "gpu": "NVIDIA L4",
+  "source_run": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "fit": {
+    "control": {
+      "seconds": 155.87063658099987,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "926b272a840588a07d79a8a14e3203b20977c484a6562db154efca4980284028",
+        "adapter_model.safetensors": "c3eb8c2fd3562106fc136b2557b120bec048f4de6f1cb357c603113cb05cac31"
+      }
+    },
+    "split": {
+      "seconds": 171.08367346199975,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "926b272a840588a07d79a8a14e3203b20977c484a6562db154efca4980284028",
+        "adapter_model.safetensors": "9eb2f56db2fc5d6d0eff97a525122b17abee96d92509118acd1b39604dcb083f"
+      }
+    }
+  },
+  "holdout": {
+    "parent": {
+      "questions": 50,
+      "correct": 10,
+      "correct_linked": 0,
+      "linked": 0,
+      "capped": 9,
+      "reached_128": 9,
+      "invalid": 4,
+      "prose": 11,
+      "one_or_more": 2,
+      "both": 0,
+      "summed": 0
+    },
+    "control": {
+      "questions": 50,
+      "correct": 28,
+      "correct_linked": 0,
+      "linked": 0,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 0,
+      "both": 0,
+      "summed": 0
+    },
+    "split": {
+      "questions": 50,
+      "correct": 27,
+      "correct_linked": 0,
+      "linked": 0,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 1,
+      "prose": 0,
+      "one_or_more": 0,
+      "both": 0,
+      "summed": 0
+    }
+  },
+  "training": {
+    "control": {
+      "groups": 120,
+      "draws": 960,
+      "correct": 338,
+      "prose": 45,
+      "single_or_better": 7,
+      "both": 0,
+      "added": 0,
+      "differing_tiers": 6,
+      "nonzero_bonus_groups": 0
+    },
+    "split": {
+      "groups": 120,
+      "draws": 960,
+      "correct": 302,
+      "prose": 53,
+      "single_or_better": 11,
+      "both": 0,
+      "added": 0,
+      "differing_tiers": 10,
+      "nonzero_bonus_groups": 10
+    }
+  },
+  "paired": {
+    "control": {
+      "gained": 20,
+      "lost": 2
+    },
+    "split": {
+      "gained": 18,
+      "lost": 1
+    },
+    "split_vs_control": {
+      "gained": 3,
+      "lost": 4,
+      "both_wrong": 19,
+      "gained_ids": [
+        "train_0316",
+        "train_0582",
+        "train_1288"
+      ],
+      "lost_ids": [
+        "train_0227",
+        "train_0926",
+        "train_1314",
+        "train_1342"
+      ]
+    }
+  },
+  "first_nonzero_bonus_update": 2,
+  "failures": {
+    "parent": {
+      "wrong_integer": 36,
+      "invalid": 4,
+      "wrong_and_capped": 9
+    },
+    "control": {
+      "wrong_integer": 22,
+      "invalid": 0,
+      "wrong_and_capped": 0
+    },
+    "split": {
+      "wrong_integer": 22,
+      "invalid": 1,
+      "wrong_and_capped": 0
+    }
+  },
+  "raw_notebook_sha256": "15ef3037773a7fc0f8901f90eaaae25901e8c45edfbcd649feb4211dcfa83d3e",
+  "matched_training_order": true,
+  "frontend_errors": [
+    {
+      "cell": 7,
+      "trace": "['\\x1b[1;31mCannot execute code, session has been disposed. Please try restarting the Kernel.']"
+    },
+    {
+      "cell": 7,
+      "trace": "['\\x1b[1;31mCannot execute code, session has been disposed. Please try restarting the Kernel. \\n', \"\\x1b[1;31mView Jupyter <a href='command:jupyter.viewOutput'>log</a> for further details.\"]"
+    }
+  ],
+  "artifact_source": "Drive files verified individually against provider SHA-256 and byte counts",
+  "drive_manifest": {
+    "configs/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/questions.json": {
+      "id": "1NjtilX1PDPKrdyXbOyBfJM7xR97KzvDe",
+      "size": 4253,
+      "sha256": "50e66dcba331bc6ab75936fe35441577216f242ba625dcade62580ee47eb7b20"
+    },
+    "evaluations/holdout/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/parent/predictions.jsonl": {
+      "id": "1ShCL23-pgsw6Ss1X_9RbWpsslxg4Gj3N",
+      "size": 11431,
+      "sha256": "03637c74e616b5e9151c7947b72678e1ffc1df9181c3170cdcb404b44dd36405"
+    },
+    "evaluations/holdout/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/parent/predictions.csv": {
+      "id": "1JkXU71MGFKsvBQ5NvQAuCukYt3aX02U5",
+      "size": 857,
+      "sha256": "1656475a7e1544695bf6db9d658a1b6de789aff31fc1ee0f64021490aae9c868"
+    },
+    "logs/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/control-rewards.jsonl": {
+      "id": "18ibt1tRz3eW9VmpZbV0hbUWchKOinfqN",
+      "size": 55945,
+      "sha256": "42e73393a173ab869db51d2351cab1b7c8d57dee28ab846f4a76aa3c9a8b7097"
+    },
+    "logs/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/control.jsonl": {
+      "id": "1utKciUX-VYWJcVWvGDzVt990DmZCX5vh",
+      "size": 66866,
+      "sha256": "f34e130d2abe7d7ae9b6086cab75b422b6c4f2c665637adc206322c9da18e426"
+    },
+    "evaluations/holdout/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/control/predictions.jsonl": {
+      "id": "1-jWxYXD0QzZCrfX2kE6FLJS4nzAVccGJ",
+      "size": 6812,
+      "sha256": "483f7f5b344e3b09a399899abf0a49b41a1ec0598a3f219ace34030c91711dd0"
+    },
+    "evaluations/holdout/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/control/predictions.csv": {
+      "id": "1YXpQ602KwZspGgiRJyYWvXqdX0fyjKmf",
+      "size": 850,
+      "sha256": "c0d87d6b661d09e51e042533e7150a4ef6ed10a4720b4b123fd8cff769dfee73"
+    },
+    "logs/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/split.jsonl": {
+      "id": "1pO4Ps5udFLMdHcrrVZwSjIzYQh8sfVxa",
+      "size": 69835,
+      "sha256": "12a3f13357c866d45d303a7e77e95ce9c4df3d8fa46d5f92e892ad87721f513b"
+    },
+    "logs/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/split-rewards.jsonl": {
+      "id": "10COuYdZxTyi7QlPfTOwFkIw5vAr40RxT",
+      "size": 57281,
+      "sha256": "ab02b70e854f7937f3887ea115b14fbd8cebcd71df58f8c66ae3245beac6a273"
+    },
+    "configs/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/run.json": {
+      "id": "1JEQ2EOO4p2wcVYLOInhGKlq0JyZThJ0O",
+      "size": 3124,
+      "sha256": "58b0116f1a29c864eb0fa2db92e7a60c8fed0601247ad5fda82c4e7a6bb03ef6"
+    },
+    "evaluations/holdout/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/split/predictions.jsonl": {
+      "id": "1v_zuzsHqGsp88QogCyKBapobvx65sRmL",
+      "size": 6981,
+      "sha256": "1218996fa784bf53e1a8ecc8149832b622775a66989fd3d5885b06574988fcdb"
+    },
+    "evaluations/holdout/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/split/predictions.csv": {
+      "id": "10RhaugD1gAFvhi3JhfoODqCb3fI9OPKO",
+      "size": 853,
+      "sha256": "c7a66ece27596957a59de22c93b132848fec1eac660811a95d2f3cf85a722fc3"
+    }
+  },
+  "hashes": {
+    "configs/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/questions.json": "50e66dcba331bc6ab75936fe35441577216f242ba625dcade62580ee47eb7b20",
+    "configs/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/run.json": "58b0116f1a29c864eb0fa2db92e7a60c8fed0601247ad5fda82c4e7a6bb03ef6",
+    "evaluations/holdout/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/control/predictions.jsonl": "483f7f5b344e3b09a399899abf0a49b41a1ec0598a3f219ace34030c91711dd0",
+    "evaluations/holdout/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/split/predictions.jsonl": "1218996fa784bf53e1a8ecc8149832b622775a66989fd3d5885b06574988fcdb",
+    "logs/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/control-rewards.jsonl": "42e73393a173ab869db51d2351cab1b7c8d57dee28ab846f4a76aa3c9a8b7097",
+    "evaluations/holdout/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/control/predictions.csv": "c0d87d6b661d09e51e042533e7150a4ef6ed10a4720b4b123fd8cff769dfee73",
+    "logs/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/control.jsonl": "f34e130d2abe7d7ae9b6086cab75b422b6c4f2c665637adc206322c9da18e426",
+    "evaluations/holdout/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/parent/predictions.csv": "1656475a7e1544695bf6db9d658a1b6de789aff31fc1ee0f64021490aae9c868",
+    "evaluations/holdout/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/split/predictions.csv": "c7a66ece27596957a59de22c93b132848fec1eac660811a95d2f3cf85a722fc3",
+    "logs/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/split.jsonl": "12a3f13357c866d45d303a7e77e95ce9c4df3d8fa46d5f92e892ad87721f513b",
+    "evaluations/holdout/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/parent/predictions.jsonl": "03637c74e616b5e9151c7947b72678e1ffc1df9181c3170cdcb404b44dd36405",
+    "logs/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/split-rewards.jsonl": "ab02b70e854f7937f3887ea115b14fbd8cebcd71df58f8c66ae3245beac6a273"
+  },
+  "sizes": {
+    "configs/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/questions.json": 4253,
+    "configs/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/run.json": 3124,
+    "evaluations/holdout/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/control/predictions.jsonl": 6812,
+    "evaluations/holdout/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/split/predictions.jsonl": 6981,
+    "logs/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/control-rewards.jsonl": 55945,
+    "evaluations/holdout/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/control/predictions.csv": 850,
+    "logs/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/control.jsonl": 66866,
+    "evaluations/holdout/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/parent/predictions.csv": 857,
+    "evaluations/holdout/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/split/predictions.csv": 853,
+    "logs/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/split.jsonl": 69835,
+    "evaluations/holdout/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/parent/predictions.jsonl": 11431,
+    "logs/12-06-18-07_D_grpo-reward-sampling-T77-fromT67-partial-products/split-rewards.jsonl": 57281
+  }
+}

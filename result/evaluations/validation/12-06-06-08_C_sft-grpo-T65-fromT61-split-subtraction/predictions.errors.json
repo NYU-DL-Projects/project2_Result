@@ -1,0 +1,28 @@
+{
+  "split": "validation",
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-06-06-08_C_sft-grpo-T65-fromT61-split-subtraction/predictions.csv",
+  "total": 300,
+  "errors": 1,
+  "by_template": {
+    "DD + DD": 0,
+    "DD - DD": 0,
+    "DD * D": 0,
+    "DD + D * D": 0,
+    "(DD - DD) * D": 0,
+    "DD * DD - DD": 1
+  },
+  "examples": [
+    {
+      "id": "validation_0068",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "27 * 56 - 19",
+      "gold": 1493,
+      "prediction": 1483,
+      "invalid": false,
+      "tokens": 77,
+      "finished": true,
+      "completion": "27 * 50 = 1350\n27 * 6 = 162\n1350 + 162 = 1512\n1512 - 10 = 1492\n1492 - 9 = 1483\nFINAL: 1483"
+    }
+  ]
+}

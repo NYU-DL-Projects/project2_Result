@@ -1,0 +1,1544 @@
+{
+  "run_id": "12-07-15-17_D_grpo-reward-sampling-T113-fromT107-factor-overlap",
+  "parent": "12-07-13-15_D_grpo-reward-sampling-T107-fromT106-greedy-decisions",
+  "source": "diffuse/step-0003",
+  "source_hashes": {
+    "adapter_config.json": "67a7b9db8c036c90961aa90273e540e211e607c0cdaaf69ea3dc038ca1e45e0e",
+    "adapter_model.safetensors": "e86ed2d7e2770b972850e25f8f1bbf6caa0a659bbada1a820e670fa5b8d1f554"
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "parent_training_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "question_seed": 10701,
+  "train_seed": 11303,
+  "counts": {
+    "DD + DD": 250,
+    "DD - DD": 250,
+    "DD * D": 250,
+    "DD + D * D": 250,
+    "(DD - DD) * D": 250,
+    "DD * DD - DD": 234
+  },
+  "arms": [
+    "equal",
+    "shared"
+  ],
+  "steps": 4,
+  "group_size": 8,
+  "temperature": 1,
+  "beta": 0,
+  "learning_rate": 1e-05,
+  "max_prompt_length": 512,
+  "longest_prompt": 269,
+  "max_new_tokens": 128,
+  "train_guidance": "Terminal-label GRPO only on course-provided single multiplication expressions; compare sampling weights by original factor overlap.",
+  "decoding": "unconstrained single-pass greedy",
+  "protocol": "Start from T107 diffuse. Find original single multiplication training questions whose two written factors match the first factor and either digit of the second factor of at least one original multiply-subtract fitting question. Use expressions only for this grouping. Never use the product label from one question to check a line on another. Within each stratum select up to 24 original single multiplication questions where the competing written equation digit has the smallest model-logit gap under the deployed decoder. Sample four terminal continuations for each of the two digits, then independently confirm an absolute terminal-exact gap of two of four with the same sign. Require 24 confirmed questions, at least 10 per stratum and six with a native margin at most three logits. Four full-batch policy updates either weight each confirmed question equally or assign threefold weight to factor-sharing questions, then normalize. Both arms see the same single-operation questions and completions. Observe transfer on hard questions with one unconstrained greedy completion. Promote above 295/300 development or at 295 with 47 correct linked hard. Require all 50 hard traces linked and at least 46 correct linked. Rank by overall, correct linked, then equal.",
+  "fit": {
+    "equal": {
+      "seconds": 62.24700430200028,
+      "parameters": 549888,
+      "updates": 4,
+      "active_questions": 47,
+      "after": {
+        "83 * 9": {
+          "raw": [
+            31.375,
+            23.125
+          ],
+          "processed": [
+            31.375,
+            23.125
+          ],
+          "suppression": 0.0,
+          "picked": 19,
+          "raw_argmax": 19
+        },
+        "78 * 8": {
+          "raw": [
+            27.625,
+            17.0
+          ],
+          "processed": [
+            27.625,
+            17.0
+          ],
+          "suppression": 0.0,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "82 * 4": {
+          "raw": [
+            25.625,
+            19.0
+          ],
+          "processed": [
+            23.295455932617188,
+            17.272727966308594
+          ],
+          "suppression": -0.6022720336914062,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "18 * 6": {
+          "raw": [
+            34.0,
+            21.0
+          ],
+          "processed": [
+            30.90909194946289,
+            21.0
+          ],
+          "suppression": -3.0909080505371094,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "68 * 8": {
+          "raw": [
+            25.375,
+            16.75
+          ],
+          "processed": [
+            25.375,
+            16.75
+          ],
+          "suppression": 0.0,
+          "picked": 19,
+          "raw_argmax": 19
+        },
+        "98 * 9": {
+          "raw": [
+            32.5,
+            22.375
+          ],
+          "processed": [
+            29.545455932617188,
+            20.340909957885742
+          ],
+          "suppression": -0.9204540252685547,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "57 * 8": {
+          "raw": [
+            25.125,
+            20.75
+          ],
+          "processed": [
+            22.840909957885742,
+            20.75
+          ],
+          "suppression": -2.284090042114258,
+          "picked": 20,
+          "raw_argmax": 20
+        },
+        "66 * 8": {
+          "raw": [
+            25.25,
+            17.875
+          ],
+          "processed": [
+            25.25,
+            17.875
+          ],
+          "suppression": 0.0,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "99 * 7": {
+          "raw": [
+            29.125,
+            20.0
+          ],
+          "processed": [
+            29.125,
+            18.18181800842285
+          ],
+          "suppression": 1.8181819915771484,
+          "picked": 21,
+          "raw_argmax": 21
+        },
+        "85 * 7": {
+          "raw": [
+            21.625,
+            25.875
+          ],
+          "processed": [
+            21.625,
+            23.522727966308594
+          ],
+          "suppression": 2.3522720336914062,
+          "picked": 20,
+          "raw_argmax": 20
+        },
+        "23 * 3": {
+          "raw": [
+            30.875,
+            21.375
+          ],
+          "processed": [
+            30.875,
+            21.375
+          ],
+          "suppression": 0.0,
+          "picked": 21,
+          "raw_argmax": 21
+        },
+        "52 * 6": {
+          "raw": [
+            32.25,
+            23.0
+          ],
+          "processed": [
+            32.25,
+            23.0
+          ],
+          "suppression": 0.0,
+          "picked": 16,
+          "raw_argmax": 16
+        },
+        "88 * 8": {
+          "raw": [
+            27.375,
+            25.0
+          ],
+          "processed": [
+            27.375,
+            25.0
+          ],
+          "suppression": 0.0,
+          "picked": 22,
+          "raw_argmax": 22
+        },
+        "18 * 7": {
+          "raw": [
+            26.5,
+            16.125
+          ],
+          "processed": [
+            26.5,
+            16.125
+          ],
+          "suppression": 0.0,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "93 * 6": {
+          "raw": [
+            30.125,
+            19.375
+          ],
+          "processed": [
+            27.386363983154297,
+            19.375
+          ],
+          "suppression": -2.738636016845703,
+          "picked": 20,
+          "raw_argmax": 20
+        },
+        "88 * 6": {
+          "raw": [
+            23.125,
+            16.125
+          ],
+          "processed": [
+            23.125,
+            16.125
+          ],
+          "suppression": 0.0,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "37 * 9": {
+          "raw": [
+            29.125,
+            18.375
+          ],
+          "processed": [
+            26.47727394104004,
+            18.375
+          ],
+          "suppression": -2.647726058959961,
+          "picked": 18,
+          "raw_argmax": 18
+        },
+        "33 * 3": {
+          "raw": [
+            32.0,
+            22.5
+          ],
+          "processed": [
+            32.0,
+            22.5
+          ],
+          "suppression": 0.0,
+          "picked": 24,
+          "raw_argmax": 24
+        },
+        "46 * 6": {
+          "raw": [
+            27.625,
+            18.5
+          ],
+          "processed": [
+            27.625,
+            18.5
+          ],
+          "suppression": 0.0,
+          "picked": 22,
+          "raw_argmax": 22
+        },
+        "49 * 9": {
+          "raw": [
+            28.875,
+            16.25
+          ],
+          "processed": [
+            26.25,
+            16.25
+          ],
+          "suppression": -2.625,
+          "picked": 19,
+          "raw_argmax": 19
+        },
+        "49 * 8": {
+          "raw": [
+            26.875,
+            15.3125
+          ],
+          "processed": [
+            24.43181800842285,
+            13.920454978942871
+          ],
+          "suppression": -1.0511369705200195,
+          "picked": 24,
+          "raw_argmax": 24
+        },
+        "77 * 8": {
+          "raw": [
+            21.25,
+            14.5625
+          ],
+          "processed": [
+            21.25,
+            14.5625
+          ],
+          "suppression": 0.0,
+          "picked": 16,
+          "raw_argmax": 16
+        },
+        "66 * 6": {
+          "raw": [
+            28.5,
+            19.875
+          ],
+          "processed": [
+            28.5,
+            19.875
+          ],
+          "suppression": 0.0,
+          "picked": 18,
+          "raw_argmax": 18
+        },
+        "84 * 7": {
+          "raw": [
+            21.625,
+            13.875
+          ],
+          "processed": [
+            19.65909194946289,
+            13.875
+          ],
+          "suppression": -1.9659080505371094,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "17 * 7": {
+          "raw": [
+            32.0,
+            19.75
+          ],
+          "processed": [
+            29.090909957885742,
+            19.75
+          ],
+          "suppression": -2.909090042114258,
+          "picked": 16,
+          "raw_argmax": 16
+        },
+        "63 * 7": {
+          "raw": [
+            27.75,
+            13.9375
+          ],
+          "processed": [
+            25.22727394104004,
+            13.9375
+          ],
+          "suppression": -2.522726058959961,
+          "picked": 19,
+          "raw_argmax": 19
+        },
+        "49 * 6": {
+          "raw": [
+            23.875,
+            19.125
+          ],
+          "processed": [
+            23.875,
+            19.125
+          ],
+          "suppression": 0.0,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "26 * 7": {
+          "raw": [
+            30.25,
+            19.25
+          ],
+          "processed": [
+            30.25,
+            19.25
+          ],
+          "suppression": 0.0,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "29 * 9": {
+          "raw": [
+            31.25,
+            21.625
+          ],
+          "processed": [
+            31.25,
+            21.625
+          ],
+          "suppression": 0.0,
+          "picked": 21,
+          "raw_argmax": 21
+        },
+        "89 * 9": {
+          "raw": [
+            26.375,
+            23.375
+          ],
+          "processed": [
+            23.97727394104004,
+            23.375
+          ],
+          "suppression": -2.397726058959961,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "91 * 9": {
+          "raw": [
+            30.375,
+            22.0
+          ],
+          "processed": [
+            27.613637924194336,
+            22.0
+          ],
+          "suppression": -2.761362075805664,
+          "picked": 16,
+          "raw_argmax": 16
+        },
+        "43 * 3": {
+          "raw": [
+            30.25,
+            20.375
+          ],
+          "processed": [
+            30.25,
+            18.522727966308594
+          ],
+          "suppression": 1.8522720336914062,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "68 * 9": {
+          "raw": [
+            28.125,
+            16.75
+          ],
+          "processed": [
+            28.125,
+            16.75
+          ],
+          "suppression": 0.0,
+          "picked": 16,
+          "raw_argmax": 16
+        },
+        "73 * 8": {
+          "raw": [
+            28.0,
+            21.0
+          ],
+          "processed": [
+            25.454545974731445,
+            21.0
+          ],
+          "suppression": -2.5454540252685547,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "77 * 9": {
+          "raw": [
+            26.0,
+            21.25
+          ],
+          "processed": [
+            26.0,
+            19.31818199157715
+          ],
+          "suppression": 1.9318180084228516,
+          "picked": 21,
+          "raw_argmax": 21
+        },
+        "98 * 8": {
+          "raw": [
+            31.75,
+            24.5
+          ],
+          "processed": [
+            31.75,
+            22.272727966308594
+          ],
+          "suppression": 2.2272720336914062,
+          "picked": 22,
+          "raw_argmax": 22
+        },
+        "98 * 7": {
+          "raw": [
+            19.75,
+            12.5
+          ],
+          "processed": [
+            17.954545974731445,
+            11.36363697052002
+          ],
+          "suppression": -0.6590909957885742,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "68 * 7": {
+          "raw": [
+            27.75,
+            14.75
+          ],
+          "processed": [
+            25.22727394104004,
+            14.75
+          ],
+          "suppression": -2.522726058959961,
+          "picked": 22,
+          "raw_argmax": 22
+        },
+        "56 * 7": {
+          "raw": [
+            30.875,
+            21.75
+          ],
+          "processed": [
+            30.875,
+            21.75
+          ],
+          "suppression": 0.0,
+          "picked": 18,
+          "raw_argmax": 18
+        },
+        "46 * 8": {
+          "raw": [
+            26.125,
+            17.0
+          ],
+          "processed": [
+            23.75,
+            17.0
+          ],
+          "suppression": -2.375,
+          "picked": 21,
+          "raw_argmax": 21
+        },
+        "95 * 9": {
+          "raw": [
+            35.0,
+            21.625
+          ],
+          "processed": [
+            31.81818199157715,
+            21.625
+          ],
+          "suppression": -3.1818180084228516,
+          "picked": 20,
+          "raw_argmax": 20
+        },
+        "47 * 7": {
+          "raw": [
+            24.125,
+            18.75
+          ],
+          "processed": [
+            24.125,
+            17.045455932617188
+          ],
+          "suppression": 1.7045440673828125,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "26 * 9": {
+          "raw": [
+            32.75,
+            22.0
+          ],
+          "processed": [
+            32.75,
+            22.0
+          ],
+          "suppression": 0.0,
+          "picked": 18,
+          "raw_argmax": 18
+        },
+        "23 * 6": {
+          "raw": [
+            31.25,
+            17.625
+          ],
+          "processed": [
+            28.40909194946289,
+            17.625
+          ],
+          "suppression": -2.8409080505371094,
+          "picked": 18,
+          "raw_argmax": 18
+        },
+        "99 * 8": {
+          "raw": [
+            31.625,
+            26.875
+          ],
+          "processed": [
+            31.625,
+            24.43181800842285
+          ],
+          "suppression": 2.4431819915771484,
+          "picked": 22,
+          "raw_argmax": 22
+        },
+        "76 * 9": {
+          "raw": [
+            26.375,
+            19.25
+          ],
+          "processed": [
+            23.97727394104004,
+            17.5
+          ],
+          "suppression": -0.6477260589599609,
+          "picked": 21,
+          "raw_argmax": 21
+        },
+        "67 * 4": {
+          "raw": [
+            27.375,
+            17.375
+          ],
+          "processed": [
+            24.886363983154297,
+            15.795454978942871
+          ],
+          "suppression": -0.9090909957885742,
+          "picked": 21,
+          "raw_argmax": 21
+        }
+      },
+      "hashes": {
+        "adapter_config.json": "d48a60c6b9513c10e7cde322db50033bf614ebbbffaf5484b5c3bff1528cdbeb",
+        "adapter_model.safetensors": "2c6397c0f2497293410dd0e3ce6b6b208b39c2c5d6c5f50987c38a61c6fba848"
+      },
+      "rollout_sha256": "cde9a9317c3d7df6bdb8af7e32901e3c7795d192bfcf1db7aee17258b96af5ba"
+    },
+    "shared": {
+      "seconds": 63.0076355659985,
+      "parameters": 549888,
+      "updates": 4,
+      "active_questions": 47,
+      "after": {
+        "83 * 9": {
+          "raw": [
+            31.625,
+            23.375
+          ],
+          "processed": [
+            31.625,
+            23.375
+          ],
+          "suppression": 0.0,
+          "picked": 19,
+          "raw_argmax": 19
+        },
+        "78 * 8": {
+          "raw": [
+            29.0,
+            16.75
+          ],
+          "processed": [
+            29.0,
+            16.75
+          ],
+          "suppression": 0.0,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "82 * 4": {
+          "raw": [
+            25.625,
+            18.625
+          ],
+          "processed": [
+            23.295455932617188,
+            16.93181800842285
+          ],
+          "suppression": -0.6363620758056641,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "18 * 6": {
+          "raw": [
+            34.25,
+            20.875
+          ],
+          "processed": [
+            31.136363983154297,
+            20.875
+          ],
+          "suppression": -3.113636016845703,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "68 * 8": {
+          "raw": [
+            24.875,
+            16.125
+          ],
+          "processed": [
+            24.875,
+            16.125
+          ],
+          "suppression": 0.0,
+          "picked": 19,
+          "raw_argmax": 19
+        },
+        "98 * 9": {
+          "raw": [
+            32.25,
+            22.25
+          ],
+          "processed": [
+            29.31818199157715,
+            20.22727394104004
+          ],
+          "suppression": -0.9090919494628906,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "57 * 8": {
+          "raw": [
+            25.125,
+            19.875
+          ],
+          "processed": [
+            22.840909957885742,
+            19.875
+          ],
+          "suppression": -2.284090042114258,
+          "picked": 20,
+          "raw_argmax": 20
+        },
+        "66 * 8": {
+          "raw": [
+            25.25,
+            17.75
+          ],
+          "processed": [
+            25.25,
+            17.75
+          ],
+          "suppression": 0.0,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "99 * 7": {
+          "raw": [
+            29.0,
+            20.125
+          ],
+          "processed": [
+            29.0,
+            18.295455932617188
+          ],
+          "suppression": 1.8295440673828125,
+          "picked": 21,
+          "raw_argmax": 21
+        },
+        "85 * 7": {
+          "raw": [
+            21.375,
+            25.875
+          ],
+          "processed": [
+            21.375,
+            23.522727966308594
+          ],
+          "suppression": 2.3522720336914062,
+          "picked": 20,
+          "raw_argmax": 20
+        },
+        "23 * 3": {
+          "raw": [
+            30.875,
+            21.75
+          ],
+          "processed": [
+            30.875,
+            21.75
+          ],
+          "suppression": 0.0,
+          "picked": 21,
+          "raw_argmax": 21
+        },
+        "52 * 6": {
+          "raw": [
+            32.5,
+            22.875
+          ],
+          "processed": [
+            32.5,
+            22.875
+          ],
+          "suppression": 0.0,
+          "picked": 16,
+          "raw_argmax": 16
+        },
+        "88 * 8": {
+          "raw": [
+            27.5,
+            25.125
+          ],
+          "processed": [
+            27.5,
+            25.125
+          ],
+          "suppression": 0.0,
+          "picked": 22,
+          "raw_argmax": 22
+        },
+        "18 * 7": {
+          "raw": [
+            26.625,
+            16.125
+          ],
+          "processed": [
+            26.625,
+            16.125
+          ],
+          "suppression": 0.0,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "93 * 6": {
+          "raw": [
+            30.0,
+            19.375
+          ],
+          "processed": [
+            27.272727966308594,
+            19.375
+          ],
+          "suppression": -2.7272720336914062,
+          "picked": 20,
+          "raw_argmax": 20
+        },
+        "88 * 6": {
+          "raw": [
+            22.875,
+            15.875
+          ],
+          "processed": [
+            22.875,
+            15.875
+          ],
+          "suppression": 0.0,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "37 * 9": {
+          "raw": [
+            29.0,
+            18.75
+          ],
+          "processed": [
+            26.363637924194336,
+            18.75
+          ],
+          "suppression": -2.636362075805664,
+          "picked": 18,
+          "raw_argmax": 18
+        },
+        "33 * 3": {
+          "raw": [
+            31.75,
+            22.625
+          ],
+          "processed": [
+            31.75,
+            22.625
+          ],
+          "suppression": 0.0,
+          "picked": 24,
+          "raw_argmax": 24
+        },
+        "46 * 6": {
+          "raw": [
+            27.625,
+            18.625
+          ],
+          "processed": [
+            27.625,
+            18.625
+          ],
+          "suppression": 0.0,
+          "picked": 22,
+          "raw_argmax": 22
+        },
+        "49 * 9": {
+          "raw": [
+            29.125,
+            16.25
+          ],
+          "processed": [
+            26.47727394104004,
+            16.25
+          ],
+          "suppression": -2.647726058959961,
+          "picked": 19,
+          "raw_argmax": 19
+        },
+        "49 * 8": {
+          "raw": [
+            26.75,
+            15.3125
+          ],
+          "processed": [
+            24.31818199157715,
+            13.920454978942871
+          ],
+          "suppression": -1.0397729873657227,
+          "picked": 24,
+          "raw_argmax": 24
+        },
+        "77 * 8": {
+          "raw": [
+            21.375,
+            14.5
+          ],
+          "processed": [
+            21.375,
+            14.5
+          ],
+          "suppression": 0.0,
+          "picked": 16,
+          "raw_argmax": 16
+        },
+        "66 * 6": {
+          "raw": [
+            28.25,
+            19.75
+          ],
+          "processed": [
+            28.25,
+            19.75
+          ],
+          "suppression": 0.0,
+          "picked": 18,
+          "raw_argmax": 18
+        },
+        "84 * 7": {
+          "raw": [
+            21.375,
+            14.0
+          ],
+          "processed": [
+            19.43181800842285,
+            14.0
+          ],
+          "suppression": -1.9431819915771484,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "17 * 7": {
+          "raw": [
+            32.0,
+            19.75
+          ],
+          "processed": [
+            29.090909957885742,
+            19.75
+          ],
+          "suppression": -2.909090042114258,
+          "picked": 16,
+          "raw_argmax": 16
+        },
+        "63 * 7": {
+          "raw": [
+            28.0,
+            14.0625
+          ],
+          "processed": [
+            25.454545974731445,
+            14.0625
+          ],
+          "suppression": -2.5454540252685547,
+          "picked": 19,
+          "raw_argmax": 19
+        },
+        "49 * 6": {
+          "raw": [
+            24.0,
+            18.875
+          ],
+          "processed": [
+            24.0,
+            18.875
+          ],
+          "suppression": 0.0,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "26 * 7": {
+          "raw": [
+            30.125,
+            19.125
+          ],
+          "processed": [
+            30.125,
+            19.125
+          ],
+          "suppression": 0.0,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "29 * 9": {
+          "raw": [
+            30.875,
+            22.0
+          ],
+          "processed": [
+            30.875,
+            22.0
+          ],
+          "suppression": 0.0,
+          "picked": 21,
+          "raw_argmax": 21
+        },
+        "89 * 9": {
+          "raw": [
+            26.75,
+            23.375
+          ],
+          "processed": [
+            24.31818199157715,
+            23.375
+          ],
+          "suppression": -2.4318180084228516,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "91 * 9": {
+          "raw": [
+            30.625,
+            21.875
+          ],
+          "processed": [
+            27.840909957885742,
+            21.875
+          ],
+          "suppression": -2.784090042114258,
+          "picked": 16,
+          "raw_argmax": 16
+        },
+        "43 * 3": {
+          "raw": [
+            30.25,
+            20.375
+          ],
+          "processed": [
+            30.25,
+            18.522727966308594
+          ],
+          "suppression": 1.8522720336914062,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "68 * 9": {
+          "raw": [
+            28.125,
+            16.625
+          ],
+          "processed": [
+            28.125,
+            16.625
+          ],
+          "suppression": 0.0,
+          "picked": 16,
+          "raw_argmax": 16
+        },
+        "73 * 8": {
+          "raw": [
+            28.125,
+            21.0
+          ],
+          "processed": [
+            25.56818199157715,
+            21.0
+          ],
+          "suppression": -2.5568180084228516,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "77 * 9": {
+          "raw": [
+            25.75,
+            21.375
+          ],
+          "processed": [
+            25.75,
+            19.43181800842285
+          ],
+          "suppression": 1.9431819915771484,
+          "picked": 21,
+          "raw_argmax": 21
+        },
+        "98 * 8": {
+          "raw": [
+            31.5,
+            24.5
+          ],
+          "processed": [
+            31.5,
+            22.272727966308594
+          ],
+          "suppression": 2.2272720336914062,
+          "picked": 22,
+          "raw_argmax": 22
+        },
+        "98 * 7": {
+          "raw": [
+            18.875,
+            12.4375
+          ],
+          "processed": [
+            17.15909194946289,
+            11.306818962097168
+          ],
+          "suppression": -0.5852270126342773,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "68 * 7": {
+          "raw": [
+            27.5,
+            14.625
+          ],
+          "processed": [
+            25.0,
+            14.625
+          ],
+          "suppression": -2.5,
+          "picked": 22,
+          "raw_argmax": 22
+        },
+        "56 * 7": {
+          "raw": [
+            30.75,
+            21.625
+          ],
+          "processed": [
+            30.75,
+            21.625
+          ],
+          "suppression": 0.0,
+          "picked": 18,
+          "raw_argmax": 18
+        },
+        "46 * 8": {
+          "raw": [
+            26.375,
+            17.25
+          ],
+          "processed": [
+            23.97727394104004,
+            17.25
+          ],
+          "suppression": -2.397726058959961,
+          "picked": 21,
+          "raw_argmax": 21
+        },
+        "95 * 9": {
+          "raw": [
+            35.25,
+            21.25
+          ],
+          "processed": [
+            32.04545593261719,
+            21.25
+          ],
+          "suppression": -3.2045440673828125,
+          "picked": 20,
+          "raw_argmax": 20
+        },
+        "47 * 7": {
+          "raw": [
+            24.375,
+            19.0
+          ],
+          "processed": [
+            24.375,
+            17.272727966308594
+          ],
+          "suppression": 1.7272720336914062,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "26 * 9": {
+          "raw": [
+            32.5,
+            22.5
+          ],
+          "processed": [
+            32.5,
+            22.5
+          ],
+          "suppression": 0.0,
+          "picked": 18,
+          "raw_argmax": 18
+        },
+        "23 * 6": {
+          "raw": [
+            31.375,
+            17.5
+          ],
+          "processed": [
+            28.522727966308594,
+            17.5
+          ],
+          "suppression": -2.8522720336914062,
+          "picked": 18,
+          "raw_argmax": 18
+        },
+        "99 * 8": {
+          "raw": [
+            31.0,
+            27.125
+          ],
+          "processed": [
+            31.0,
+            24.65909194946289
+          ],
+          "suppression": 2.4659080505371094,
+          "picked": 22,
+          "raw_argmax": 22
+        },
+        "76 * 9": {
+          "raw": [
+            26.375,
+            19.0
+          ],
+          "processed": [
+            23.97727394104004,
+            17.272727966308594
+          ],
+          "suppression": -0.6704540252685547,
+          "picked": 21,
+          "raw_argmax": 21
+        },
+        "67 * 4": {
+          "raw": [
+            27.375,
+            17.375
+          ],
+          "processed": [
+            24.886363983154297,
+            15.795454978942871
+          ],
+          "suppression": -0.9090909957885742,
+          "picked": 21,
+          "raw_argmax": 21
+        }
+      },
+      "hashes": {
+        "adapter_config.json": "d48a60c6b9513c10e7cde322db50033bf614ebbbffaf5484b5c3bff1528cdbeb",
+        "adapter_model.safetensors": "4712be060109c8c6b599fbf7f53141355fecf8357f48dc4e645f9bfcd988b974"
+      },
+      "rollout_sha256": "cde9a9317c3d7df6bdb8af7e32901e3c7795d192bfcf1db7aee17258b96af5ba"
+    }
+  },
+  "metrics": {
+    "equal": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 49,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 47,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 47
+      }
+    },
+    "shared": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 49,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 47,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 47
+      }
+    }
+  },
+  "target": {
+    "equal": {
+      "questions": 50,
+      "correct": 47,
+      "correct_linked": 47,
+      "linked": 50,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 47,
+      "both": 47,
+      "summed": 47
+    },
+    "shared": {
+      "questions": 50,
+      "correct": 47,
+      "correct_linked": 47,
+      "linked": 50,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 47,
+      "both": 47,
+      "summed": 47
+    }
+  },
+  "retention_run": "12-07-02-26_D_grpo-reward-sampling-T85-fromT84-branch-odds",
+  "retention": {
+    "equal": {
+      "groups": 16,
+      "draws": 128,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "seed": 8513,
+      "branch_sampling": {
+        "zero": {
+          "events": 128,
+          "sum_native_probability": 127.98789405822754,
+          "sum_sampling_probability": 126.45215606689453
+        },
+        "equals": {
+          "events": 125,
+          "sum_native_probability": 124.9999132156372,
+          "sum_sampling_probability": 123.34239268302917
+        },
+        "space": {
+          "events": 125,
+          "sum_native_probability": 122.00811586878262,
+          "sum_sampling_probability": 123.78021746873856
+        }
+      }
+    },
+    "shared": {
+      "groups": 16,
+      "draws": 128,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "seed": 8513,
+      "branch_sampling": {
+        "zero": {
+          "events": 128,
+          "sum_native_probability": 127.98631525039673,
+          "sum_sampling_probability": 126.4484190940857
+        },
+        "equals": {
+          "events": 127,
+          "sum_native_probability": 126.99991631507874,
+          "sum_sampling_probability": 125.31763583421707
+        },
+        "space": {
+          "events": 126,
+          "sum_native_probability": 125.00218145409599,
+          "sum_sampling_probability": 125.04673057794571
+        }
+      }
+    }
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-07T20:27:07.730405+00:00",
+  "reward_screen": {
+    "passed": true,
+    "counts": {
+      "groups": 1484,
+      "simple": 250,
+      "offered": 48,
+      "draws": 760,
+      "changed_groups": 47,
+      "related": 24,
+      "unrelated": 23,
+      "close": 7
+    },
+    "by_template": {
+      "DD + DD": {
+        "groups": 250,
+        "simple": 0,
+        "offered": 0,
+        "draws": 0,
+        "changed_groups": 0,
+        "related": 0,
+        "unrelated": 0,
+        "close": 0
+      },
+      "DD - DD": {
+        "groups": 250,
+        "simple": 0,
+        "offered": 0,
+        "draws": 0,
+        "changed_groups": 0,
+        "related": 0,
+        "unrelated": 0,
+        "close": 0
+      },
+      "DD * D": {
+        "groups": 250,
+        "simple": 250,
+        "offered": 48,
+        "draws": 760,
+        "changed_groups": 47,
+        "related": 24,
+        "unrelated": 23,
+        "close": 7
+      },
+      "DD + D * D": {
+        "groups": 250,
+        "simple": 0,
+        "offered": 0,
+        "draws": 0,
+        "changed_groups": 0,
+        "related": 0,
+        "unrelated": 0,
+        "close": 0
+      },
+      "(DD - DD) * D": {
+        "groups": 250,
+        "simple": 0,
+        "offered": 0,
+        "draws": 0,
+        "changed_groups": 0,
+        "related": 0,
+        "unrelated": 0,
+        "close": 0
+      },
+      "DD * DD - DD": {
+        "groups": 234,
+        "simple": 0,
+        "offered": 0,
+        "draws": 0,
+        "changed_groups": 0,
+        "related": 0,
+        "unrelated": 0,
+        "close": 0
+      }
+    },
+    "source_rollout_sha256": "32304980695a2bb5c38af9456f98b478f4fad1007b7eee5825b0a5b7965edf7a",
+    "rollout_sha256": "cde9a9317c3d7df6bdb8af7e32901e3c7795d192bfcf1db7aee17258b96af5ba"
+  },
+  "groups_generated": 0,
+  "optimizer_step": 4,
+  "active_questions": 47,
+  "gradient_norm": 14.673500061035156
+}

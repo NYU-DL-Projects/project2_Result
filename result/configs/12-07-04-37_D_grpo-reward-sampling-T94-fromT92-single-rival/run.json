@@ -1,0 +1,138 @@
+{
+  "run_id": "12-07-04-37_D_grpo-reward-sampling-T94-fromT92-single-rival",
+  "parent": "12-07-04-04_D_grpo-reward-sampling-T92-fromT90-history-forks",
+  "source": "fork/step-0030",
+  "source_hashes": {
+    "adapter_config.json": "98d5980417c375ed72ad6b953bbb9761e2c5734f8d69108cfe32dd2deebb8737",
+    "adapter_model.safetensors": "d08fe7930d84cb8ad41ed4707c80449eb1b332afe710d29f95b3ef8a71895d3b"
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "parent_training_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "question_seed": 9301,
+  "train_seed": 233,
+  "counts": {
+    "DD + DD": 12,
+    "DD - DD": 12,
+    "DD * D": 12,
+    "DD + D * D": 12,
+    "(DD - DD) * D": 12,
+    "DD * DD - DD": 60
+  },
+  "arms": [
+    "ordinary",
+    "rival"
+  ],
+  "steps": 30,
+  "group_size": 8,
+  "temperature": 1,
+  "beta": 0,
+  "learning_rate": 1e-05,
+  "max_prompt_length": 512,
+  "longest_prompt": 269,
+  "max_new_tokens": 128,
+  "train_guidance": "4 guided and 4 native first-zero choices per G8, common guided punctuation",
+  "decoding": "unconstrained single-pass greedy",
+  "protocol": "Start both arms from T92 fork step 30. Keep its fixed prompt, split reward and final-label credit on competing written result digits. In T93, heating every later result digit changed only three of 128 designated samples. T94 explores at most one digit on each of four draws per G8 group. Across those four draws, probe each combination of the third or fourth written equals sign and the first or second digit of its result. If the model's second-most-likely digit has at least one thousandth of the likelihood of its most likely digit, divide the log odds between those two by eight. Keep their total probability and all other token probabilities unchanged. The ordinary arm retains T92 sampling. Repeat the paired 32-question training screen with the T93 seeds. Count training questions where different digits after the same prefix lead to a difference of at least 0.5 in observed final-answer success rates. Require eight such rival groups, a net gain of three over ordinary, at least 28 questions with a correct linked final, at least 90% of the ordinary linked draws, and zero final-answer priority violations. Also require at least one question where a designated draw switches from an incorrect ordinary final to a correct linked final. If all criteria pass, make 30 updates per arm on the same 120 training questions. No intermediate is evaluated. An endpoint may advance to official validation only above 292/300 development with all 50 multiply–subtract outputs linked and at least 44 correct linked finals. Rank by overall correctness, correct linked finals, then ordinary. All evaluation is unconstrained single greedy decoding.",
+  "fit": {},
+  "metrics": {},
+  "target": {},
+  "historical_panel": {
+    "priority_count": 32,
+    "candidates": 41
+  },
+  "retention_run": "12-07-02-26_D_grpo-reward-sampling-T85-fromT84-branch-odds",
+  "retention": {},
+  "stage": "screened-out",
+  "updated_at": "2026-12-07T09:39:50.941592+00:00",
+  "reward_screen": {
+    "groups": 32,
+    "draws": 256,
+    "changed_draws": 0,
+    "changed_preference_groups": 0,
+    "meaningful_groups": 0,
+    "exact_priority_violations": 0,
+    "seed": 8513,
+    "branch_sampling": {
+      "zero_guided": {
+        "events": 128,
+        "sum_native_probability": 127.99812078475952,
+        "sum_sampling_probability": 125.79844570159912
+      },
+      "zero_native": {
+        "events": 128,
+        "sum_native_probability": 127.99812078475952,
+        "sum_sampling_probability": 127.99812078475952
+      },
+      "equals": {
+        "events": 253,
+        "sum_native_probability": 252.97235774993896,
+        "sum_sampling_probability": 247.00106942653656
+      },
+      "space": {
+        "events": 249,
+        "sum_native_probability": 248.999973654747,
+        "sum_sampling_probability": 246.46903783082962
+      },
+      "one_rival": {
+        "considered": 125,
+        "events": 14,
+        "visible_events": 14
+      }
+    },
+    "per_batch_seed": 9303,
+    "ordinary_screen": {
+      "groups": 32,
+      "draws": 256,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "seed": 8513,
+      "branch_sampling": {
+        "zero_guided": {
+          "events": 128,
+          "sum_native_probability": 127.99812078475952,
+          "sum_sampling_probability": 125.79844570159912
+        },
+        "zero_native": {
+          "events": 128,
+          "sum_native_probability": 127.99812078475952,
+          "sum_sampling_probability": 127.99812078475952
+        },
+        "equals": {
+          "events": 253,
+          "sum_native_probability": 252.97235774993896,
+          "sum_sampling_probability": 247.00106942653656
+        },
+        "space": {
+          "events": 249,
+          "sum_native_probability": 248.999973654747,
+          "sum_sampling_probability": 246.46903783082962
+        }
+      },
+      "per_batch_seed": 9303
+    },
+    "ordinary": {
+      "contrast": 4,
+      "linked": 244,
+      "correct": 228,
+      "correct_linked": 227,
+      "covered": 31
+    },
+    "warmer": {
+      "contrast": 8,
+      "linked": 244,
+      "correct": 223,
+      "correct_linked": 222,
+      "covered": 31
+    },
+    "comparison": {
+      "gained": 4,
+      "lost": 0
+    },
+    "passed": false,
+    "rescued_questions": 0
+  }
+}

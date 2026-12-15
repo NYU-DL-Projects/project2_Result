@@ -1,0 +1,356 @@
+{
+  "run_id": "12-06-21-02_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-prompts",
+  "source": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups/distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "gpu": "NVIDIA L4",
+  "decoding": "unrestricted",
+  "prompts": {
+    "original": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line. To multiply two two-digit numbers, split the second number into tens and ones, multiply by each part, then add the partial products.",
+    "conditional": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line. When doing 2-digit multiplication (both factors have two digits), split the second factor into tens and ones. Multiply the first factor by the tens part and by the ones part. Add the two partial products before continuing with any remaining operations."
+  },
+  "train_sampling": {
+    "original": {
+      "draws": 1984,
+      "counts": {
+        "finished": 1980,
+        "layout": 0,
+        "both": 0,
+        "added": 0,
+        "subtracted": 0,
+        "linked": 0,
+        "joint": 0,
+        "correct": 1106,
+        "invalid": 17,
+        "capped": 4
+      },
+      "distinct": {
+        "finished": 248,
+        "layout": 0,
+        "both": 0,
+        "added": 0,
+        "subtracted": 0,
+        "linked": 0,
+        "joint": 0,
+        "correct": 200,
+        "invalid": 16,
+        "capped": 3
+      },
+      "joint_expressions": []
+    },
+    "conditional": {
+      "draws": 1984,
+      "counts": {
+        "finished": 1983,
+        "layout": 0,
+        "both": 3,
+        "added": 2,
+        "subtracted": 1,
+        "linked": 1,
+        "joint": 0,
+        "correct": 1089,
+        "invalid": 20,
+        "capped": 1
+      },
+      "distinct": {
+        "finished": 248,
+        "layout": 0,
+        "both": 3,
+        "added": 2,
+        "subtracted": 1,
+        "linked": 1,
+        "joint": 0,
+        "correct": 198,
+        "invalid": 17,
+        "capped": 1
+      },
+      "joint_expressions": []
+    }
+  },
+  "greedy_holdout": {
+    "original": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 31,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      }
+    },
+    "conditional": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 47,
+        "invalid": 3,
+        "capped": 3,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 29,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      }
+    }
+  },
+  "greedy_total": {
+    "original": 281,
+    "conditional": 276
+  },
+  "other_five_exact": {
+    "original": 250,
+    "conditional": 247
+  },
+  "paired_by_template": {
+    "(DD - DD) * D": {
+      "gained": 0,
+      "lost": 0,
+      "both_correct": 50,
+      "both_wrong": 0
+    },
+    "DD * D": {
+      "gained": 0,
+      "lost": 0,
+      "both_correct": 50,
+      "both_wrong": 0
+    },
+    "DD * DD - DD": {
+      "gained": 0,
+      "lost": 2,
+      "both_correct": 29,
+      "both_wrong": 19
+    },
+    "DD + D * D": {
+      "gained": 0,
+      "lost": 3,
+      "both_correct": 47,
+      "both_wrong": 0
+    },
+    "DD + DD": {
+      "gained": 0,
+      "lost": 0,
+      "both_correct": 50,
+      "both_wrong": 0
+    },
+    "DD - DD": {
+      "gained": 0,
+      "lost": 0,
+      "both_correct": 50,
+      "both_wrong": 0
+    }
+  },
+  "holdout_failures": {
+    "original": {
+      "DD + DD": {
+        "missing_or_invalid": 0,
+        "parsed_wrong": 0,
+        "token_cap": 0
+      },
+      "DD - DD": {
+        "missing_or_invalid": 0,
+        "parsed_wrong": 0,
+        "token_cap": 0
+      },
+      "DD * D": {
+        "missing_or_invalid": 0,
+        "parsed_wrong": 0,
+        "token_cap": 0
+      },
+      "DD + D * D": {
+        "missing_or_invalid": 0,
+        "parsed_wrong": 0,
+        "token_cap": 0
+      },
+      "(DD - DD) * D": {
+        "missing_or_invalid": 0,
+        "parsed_wrong": 0,
+        "token_cap": 0
+      },
+      "DD * DD - DD": {
+        "missing_or_invalid": 0,
+        "parsed_wrong": 19,
+        "token_cap": 0
+      }
+    },
+    "conditional": {
+      "DD + DD": {
+        "missing_or_invalid": 0,
+        "parsed_wrong": 0,
+        "token_cap": 0
+      },
+      "DD - DD": {
+        "missing_or_invalid": 0,
+        "parsed_wrong": 0,
+        "token_cap": 0
+      },
+      "DD * D": {
+        "missing_or_invalid": 0,
+        "parsed_wrong": 0,
+        "token_cap": 0
+      },
+      "DD + D * D": {
+        "missing_or_invalid": 3,
+        "parsed_wrong": 0,
+        "token_cap": 3
+      },
+      "(DD - DD) * D": {
+        "missing_or_invalid": 0,
+        "parsed_wrong": 0,
+        "token_cap": 0
+      },
+      "DD * DD - DD": {
+        "missing_or_invalid": 0,
+        "parsed_wrong": 21,
+        "token_cap": 0
+      }
+    }
+  },
+  "finished_joint": 0,
+  "matched": 0,
+  "gate_passed": false,
+  "threshold": 30,
+  "source_files": {
+    "evaluations/holdout/12-06-21-02_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-prompts/conditional/predictions.jsonl": {
+      "id": "1ovuivuruli9G0uJxUsBgrisnKkcTXIiz",
+      "size": 57745,
+      "sha256": "f8271e33973224cc09b4911ac67bd5250eee12528435f3851b3cd928ca5c34a4"
+    },
+    "evaluations/holdout/12-06-21-02_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-prompts/conditional/predictions.csv": {
+      "id": "1F2DLRjh7S8akr1BzdVrO_-MjKlPW2kMh",
+      "size": 4708,
+      "sha256": "02a0c4e34a9c7ae3e4809ed987f2b29cbcdcc2c4c01190f9e6d31ae1bad5f0f8"
+    },
+    "evaluations/holdout/12-06-21-02_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-prompts/original/predictions.jsonl": {
+      "id": "14fnRIynTDhFrXGfZ_ZwERidPqFecuqWK",
+      "size": 56853,
+      "sha256": "9885c47a1c484d4ea34eb4f5f2b96295b322d74cba658c7f9b9c1b91f376489c"
+    },
+    "evaluations/holdout/12-06-21-02_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-prompts/original/predictions.csv": {
+      "id": "1G8iqySD-Zf8-lq_HpQq_H-LI6vEPbiY-",
+      "size": 4696,
+      "sha256": "65e82ac5908b487e2daeae599de20d25683eeb8f9e46e9d6544d75d88f12927b"
+    },
+    "evaluations/train/12-06-21-02_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-prompts/pairs.json": {
+      "id": "1zfgBekpvGeZpDFWzC_UuSb8qnreb0ZCf",
+      "size": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "evaluations/train/12-06-21-02_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-prompts/conditional.jsonl": {
+      "id": "1OUvojfBGz41vBaOpYGEDqOVsbkjZTQ6Z",
+      "size": 427215,
+      "sha256": "8c986750b20e9ef869da3afbbdc2eac07b9b246d390931c37d72a515d8d0c738"
+    },
+    "evaluations/train/12-06-21-02_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-prompts/original.jsonl": {
+      "id": "1tP0ApIC4C-eDpd78MSqTaRhhGamp9rO2",
+      "size": 429906,
+      "sha256": "0073691bbf53fb20a17ef128dafb8de4081b4fa1ebe00325a6146ac3dc1fe5a1"
+    },
+    "configs/12-06-21-02_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-prompts/run.json": {
+      "id": "1cx5REHvX1bFjlDbvGMt3bq_TyZy6M8rs",
+      "size": 5008,
+      "sha256": "3af2632bc2fcf6f1fdbf13e25e44aeeef2f572243da79fee24ec36f10b37d87f"
+    },
+    "configs/12-06-21-02_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-prompts/questions.json": {
+      "id": "16B1Hw56YfQxfuvjP4rW7k-S3_2m_7tPv",
+      "size": 11057,
+      "sha256": "fd477d567b4ea8f037d72be42b59da09d842801d7451ed7dc1505536bd1a0ccd"
+    }
+  },
+  "conditional_two_branch_examples": [
+    {
+      "expression": "13 * 49 - 47",
+      "draw": 1,
+      "completion": "Let's solve the expression step by step.\n13 * 49 - 47\nFirst, we perform the 13 * 49 multiplication.\nOR\n(13 * 40) + (13 * 9)\n13 * 40 = 520\n13 * 9 = 117\nNow we add these partial products.\nFINAL: 520 + 117\nFINAL: 637",
+      "finished": true,
+      "linked": false,
+      "supplied_final": 590
+    },
+    {
+      "expression": "28 * 44 - 85",
+      "draw": 6,
+      "completion": "First, we perform the multiplication operations:\n28 * 44 = (20 * 44) + (8 * 44) = 928 + 352\nNext, we perform the addition:\n928 + 352 = 1280\nFinally, we perform the subtraction:\n1280 - 85 = 1195\nFINAL: 1195",
+      "finished": true,
+      "linked": true,
+      "supplied_final": 1147
+    },
+    {
+      "expression": "77 * 86 - 61",
+      "draw": 6,
+      "completion": "Let's calculate step by step:\n1. **77 * 86**\n   - First, we multiply 77 by 80:\n     77 * 80 = 6160\n   - Then, we multiply 77 by 6:\n     77 * 6 = 462\n   - ADD the two products:\n     6160 + 462 = 6622\n2. **-61**\n   - Subtract 61 from the result of the multiplication:\n     6622 - 61 =",
+      "finished": false,
+      "linked": false,
+      "supplied_final": 6561
+    }
+  ],
+  "t76_original_replay": {
+    "run": "12-06-15-49_D_grpo-reward-sampling-T76-fromT67-split-bonus",
+    "identical": 1984,
+    "count": 1984
+  }
+}

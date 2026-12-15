@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "run_id": "12-03-22-02_E_training-curriculum-T11-fromT02-easy-first-900",
+  "kind": "training",
+  "group": "E",
+  "task": "T11",
+  "started_at": "2026-12-03T22:02:05.206461-05:00",
+  "from_task": "T02",
+  "seed": 42,
+  "source_run": null,
+  "controls": [
+    "12-03-20-04_A_baseline-optimization-T02-fromT00-grpo-900"
+  ],
+  "control_seeds": {
+    "12-03-20-04_A_baseline-optimization-T02-fromT00-grpo-900": 42
+  },
+  "pending_control_tasks": [],
+  "change": "easy-first-900",
+  "parameter_overrides": {},
+  "settings": {
+    "steps": 900,
+    "rank": 8,
+    "alpha": 16,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "lr": 2e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 2,
+    "accumulation": 4,
+    "group_size": 4,
+    "temperature": 0.9,
+    "beta": 0.02,
+    "training_tokens": 64,
+    "reward": "starter",
+    "sampling": "curriculum",
+    "prompt": "starter"
+  },
+  "status": "complete",
+  "prompt": "starter",
+  "greedy_max_new_tokens": 64,
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-03-22-02_E_training-curriculum-T11-fromT02-easy-first-900/predictions.csv"
+}

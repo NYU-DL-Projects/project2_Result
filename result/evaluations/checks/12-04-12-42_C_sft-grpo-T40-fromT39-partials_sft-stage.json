@@ -1,0 +1,218 @@
+{
+  "task": "T40",
+  "run_id": "12-04-12-42_C_sft-grpo-T40-fromT39-partials",
+  "stage": "SFT only, before GRPO checkpoint selection",
+  "original_sft_run": "12-04-10-15_C_sft-grpo-T38-fromT36-uniform",
+  "steps": 60,
+  "matched_training_ids": 480,
+  "verified_targets_replaced": 67,
+  "other_targets_identical": 413,
+  "metrics": {
+    "validation": {
+      "all": {
+        "rows": 300,
+        "correct": 287,
+        "accuracy": 0.9566666666666667,
+        "invalid": 0,
+        "valid_wrong": 13,
+        "wrong_42": 0
+      },
+      "easy": {
+        "rows": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "medium": {
+        "rows": 100,
+        "correct": 98,
+        "accuracy": 0.98,
+        "invalid": 0,
+        "valid_wrong": 2,
+        "wrong_42": 0
+      },
+      "hard": {
+        "rows": 100,
+        "correct": 89,
+        "accuracy": 0.89,
+        "invalid": 0,
+        "valid_wrong": 11,
+        "wrong_42": 0
+      },
+      "templates": {
+        "DD + DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD - DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * D": {
+          "rows": 50,
+          "correct": 49,
+          "accuracy": 0.98,
+          "invalid": 0,
+          "valid_wrong": 1,
+          "wrong_42": 0
+        },
+        "DD + D * D": {
+          "rows": 50,
+          "correct": 49,
+          "accuracy": 0.98,
+          "invalid": 0,
+          "valid_wrong": 1,
+          "wrong_42": 0
+        },
+        "(DD - DD) * D": {
+          "rows": 50,
+          "correct": 49,
+          "accuracy": 0.98,
+          "invalid": 0,
+          "valid_wrong": 1,
+          "wrong_42": 0
+        },
+        "DD * DD - DD": {
+          "rows": 50,
+          "correct": 40,
+          "accuracy": 0.8,
+          "invalid": 0,
+          "valid_wrong": 10,
+          "wrong_42": 0
+        }
+      }
+    },
+    "holdout": {
+      "all": {
+        "rows": 300,
+        "correct": 286,
+        "accuracy": 0.9533333333333334,
+        "invalid": 1,
+        "valid_wrong": 13,
+        "wrong_42": 0
+      },
+      "easy": {
+        "rows": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "medium": {
+        "rows": 100,
+        "correct": 98,
+        "accuracy": 0.98,
+        "invalid": 0,
+        "valid_wrong": 2,
+        "wrong_42": 0
+      },
+      "hard": {
+        "rows": 100,
+        "correct": 88,
+        "accuracy": 0.88,
+        "invalid": 1,
+        "valid_wrong": 11,
+        "wrong_42": 0
+      },
+      "templates": {
+        "DD + DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD - DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * D": {
+          "rows": 50,
+          "correct": 49,
+          "accuracy": 0.98,
+          "invalid": 0,
+          "valid_wrong": 1,
+          "wrong_42": 0
+        },
+        "DD + D * D": {
+          "rows": 50,
+          "correct": 49,
+          "accuracy": 0.98,
+          "invalid": 0,
+          "valid_wrong": 1,
+          "wrong_42": 0
+        },
+        "(DD - DD) * D": {
+          "rows": 50,
+          "correct": 49,
+          "accuracy": 0.98,
+          "invalid": 0,
+          "valid_wrong": 1,
+          "wrong_42": 0
+        },
+        "DD * DD - DD": {
+          "rows": 50,
+          "correct": 39,
+          "accuracy": 0.78,
+          "invalid": 1,
+          "valid_wrong": 10,
+          "wrong_42": 0
+        }
+      }
+    }
+  },
+  "paired_validation": {
+    "corrected": 13,
+    "newly_missed": 3,
+    "mcnemar_p_value": 0.021270751953125,
+    "corrected_ids": [
+      "validation_0009",
+      "validation_0065",
+      "validation_0126",
+      "validation_0130",
+      "validation_0137",
+      "validation_0156",
+      "validation_0188",
+      "validation_0191",
+      "validation_0208",
+      "validation_0221",
+      "validation_0235",
+      "validation_0248",
+      "validation_0279"
+    ],
+    "newly_missed_ids": [
+      "validation_0131",
+      "validation_0154",
+      "validation_0161"
+    ]
+  },
+  "strict_partial_product_solutions_of_50": {
+    "uniform_sft": 0,
+    "partial_sft": 39
+  },
+  "copied_file_sha256": {
+    "evaluations/validation/12-04-12-42_C_sft-grpo-T40-fromT39-partials/sft/predictions.csv": "ba2df27536cf23d6489b36b61e408fabfd26ffc90f08af62f5401bf29fe483aa",
+    "evaluations/validation/12-04-12-42_C_sft-grpo-T40-fromT39-partials/sft/predictions.jsonl": "9912ffb5102a691f778f9a6583580c7fcd8cccdf19bac2f115858f87fa0d8743",
+    "evaluations/validation/12-04-12-42_C_sft-grpo-T40-fromT39-partials/sft/predictions.metrics.json": "f1af5108b4262a33387dc25889fa1c8e7cd03247b6bf0aa36cf7ca735b4c62d5",
+    "evaluations/holdout/12-04-12-42_C_sft-grpo-T40-fromT39-partials/sft/predictions.csv": "e0a41935dff02077ae2233434a4cf88113267e943816de483637e94b56ef5a51",
+    "evaluations/holdout/12-04-12-42_C_sft-grpo-T40-fromT39-partials/sft/predictions.jsonl": "7111874c2acd2be9e44b67db66b5cae6ed612fa059cfec83a376079bb0b6e1ba",
+    "evaluations/holdout/12-04-12-42_C_sft-grpo-T40-fromT39-partials/sft/predictions.metrics.json": "3433af5c963b2a1fef532277d42b27755fea23027730d88da3dd42dafe2e3f38",
+    "logs/12-04-12-42_C_sft-grpo-T40-fromT39-partials/sft/stats.json": "b8c0dad2c64b12928954e1b1ebb5b694b3fffa813c9f9035c97405fe28970051"
+  }
+}

@@ -1,0 +1,1962 @@
+{
+  "run_id": "12-07-02-32_D_grpo-reward-sampling-T86-fromT84-retain-chain",
+  "task": "T86",
+  "parent": "12-07-02-09_D_grpo-reward-sampling-T84-fromT83-first-branch",
+  "parent_arm": "soft-control",
+  "source": "soft-control/step-0030",
+  "gpu": "NVIDIA L4",
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "source_hashes": {
+    "adapter_config.json": "49f372d442df3068f49813d1560125e4996e00b72bed52cc3cdec4c6a9c79d4d",
+    "adapter_model.safetensors": "585807a174d05fead2bcb4d0f710744b9bea5871621f93268a020083465e29fa"
+  },
+  "fit": {
+    "control": {
+      "seconds": 208.1803464370023,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "b0383ca6edf066f796837af4db7a026926fa448473015c8b7dac57b1f62b0b8b",
+        "adapter_model.safetensors": "a3fb50ab99427d57c1b0507e769fbaf87205a47ba4bca08ad408541165924b42"
+      },
+      "branch_sampling": {
+        "zero": {
+          "events": 456,
+          "sum_native_probability": 8.926589628144299e-06,
+          "sum_sampling_probability": 243.6737937927246
+        },
+        "equals": {
+          "events": 265,
+          "sum_native_probability": 40.50521211326122,
+          "sum_sampling_probability": 239.8990786075592
+        },
+        "space": {
+          "events": 249,
+          "sum_native_probability": 248.9995959997177,
+          "sum_sampling_probability": 245.50048649311066
+        }
+      }
+    },
+    "carry-chain": {
+      "seconds": 201.37263751200226,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "b0383ca6edf066f796837af4db7a026926fa448473015c8b7dac57b1f62b0b8b",
+        "adapter_model.safetensors": "52b8209451459a9787aae7b5eb6031bf02742fff1ceb5a0855d491de9ad14d2f"
+      },
+      "branch_sampling": {
+        "zero": {
+          "events": 456,
+          "sum_native_probability": 1.9605860887006443e-06,
+          "sum_sampling_probability": 229.49895811080933
+        },
+        "equals": {
+          "events": 239,
+          "sum_native_probability": 33.53462093695998,
+          "sum_sampling_probability": 215.95081108808517
+        },
+        "space": {
+          "events": 218,
+          "sum_native_probability": 217.99974822998047,
+          "sum_sampling_probability": 215.06640022993088
+        }
+      }
+    }
+  },
+  "arms": [
+    "control",
+    "carry-chain"
+  ],
+  "question_order_matched": true,
+  "training": {
+    "control": {
+      "totals": {
+        "draws": 960,
+        "exact": 787,
+        "strict_correct": 186,
+        "wrong_double_count": 3,
+        "invalid": 2,
+        "continued": 1,
+        "clean_stop": 282,
+        "groups": 120,
+        "mixed_exact": 42,
+        "all_wrong": 5,
+        "all_correct": 73,
+        "changed_groups": 20,
+        "changed_draws": 53,
+        "reward_spread": 61,
+        "any_strict_correct": 50
+      },
+      "templates": {
+        "DD * DD - DD": {
+          "draws": 480,
+          "exact": 311,
+          "strict_correct": 186,
+          "wrong_double_count": 3,
+          "invalid": 1,
+          "continued": 0,
+          "clean_stop": 0,
+          "groups": 60,
+          "mixed_exact": 38,
+          "all_wrong": 5,
+          "all_correct": 17,
+          "changed_groups": 20,
+          "changed_draws": 53,
+          "reward_spread": 57,
+          "any_strict_correct": 50
+        },
+        "DD * D": {
+          "draws": 96,
+          "exact": 94,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 1,
+          "continued": 1,
+          "clean_stop": 90,
+          "groups": 12,
+          "mixed_exact": 2,
+          "all_wrong": 0,
+          "all_correct": 10,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 2,
+          "any_strict_correct": 0
+        },
+        "DD + D * D": {
+          "draws": 96,
+          "exact": 96,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "groups": 12,
+          "mixed_exact": 0,
+          "all_wrong": 0,
+          "all_correct": 12,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 0,
+          "any_strict_correct": 0
+        },
+        "DD + DD": {
+          "draws": 96,
+          "exact": 96,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 0,
+          "continued": 0,
+          "clean_stop": 96,
+          "groups": 12,
+          "mixed_exact": 0,
+          "all_wrong": 0,
+          "all_correct": 12,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 0,
+          "any_strict_correct": 0
+        },
+        "(DD - DD) * D": {
+          "draws": 96,
+          "exact": 94,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "groups": 12,
+          "mixed_exact": 2,
+          "all_wrong": 0,
+          "all_correct": 10,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 2,
+          "any_strict_correct": 0
+        },
+        "DD - DD": {
+          "draws": 96,
+          "exact": 96,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 0,
+          "continued": 0,
+          "clean_stop": 96,
+          "groups": 12,
+          "mixed_exact": 0,
+          "all_wrong": 0,
+          "all_correct": 12,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 0,
+          "any_strict_correct": 0
+        }
+      },
+      "hist": {
+        "0.24": 14,
+        "1.1": 317,
+        "0.2": 112,
+        "1.4": 186,
+        "0.27": 4,
+        "1.2": 282,
+        "0.3": 35,
+        "0.0": 2,
+        "1.0": 2,
+        "0.02": 1,
+        "0.05": 3,
+        "0.1": 2
+      }
+    },
+    "carry-chain": {
+      "totals": {
+        "draws": 960,
+        "exact": 751,
+        "strict_correct": 142,
+        "wrong_double_count": 0,
+        "invalid": 2,
+        "continued": 0,
+        "clean_stop": 286,
+        "groups": 120,
+        "mixed_exact": 40,
+        "all_wrong": 6,
+        "all_correct": 74,
+        "changed_groups": 23,
+        "changed_draws": 67,
+        "reward_spread": 59,
+        "any_strict_correct": 44
+      },
+      "templates": {
+        "DD * DD - DD": {
+          "draws": 480,
+          "exact": 274,
+          "strict_correct": 142,
+          "wrong_double_count": 0,
+          "invalid": 2,
+          "continued": 0,
+          "clean_stop": 0,
+          "groups": 60,
+          "mixed_exact": 38,
+          "all_wrong": 6,
+          "all_correct": 16,
+          "changed_groups": 23,
+          "changed_draws": 67,
+          "reward_spread": 56,
+          "any_strict_correct": 44
+        },
+        "DD * D": {
+          "draws": 96,
+          "exact": 94,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 0,
+          "continued": 0,
+          "clean_stop": 94,
+          "groups": 12,
+          "mixed_exact": 1,
+          "all_wrong": 0,
+          "all_correct": 11,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 2,
+          "any_strict_correct": 0
+        },
+        "DD + D * D": {
+          "draws": 96,
+          "exact": 96,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "groups": 12,
+          "mixed_exact": 0,
+          "all_wrong": 0,
+          "all_correct": 12,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 0,
+          "any_strict_correct": 0
+        },
+        "DD + DD": {
+          "draws": 96,
+          "exact": 96,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 0,
+          "continued": 0,
+          "clean_stop": 96,
+          "groups": 12,
+          "mixed_exact": 0,
+          "all_wrong": 0,
+          "all_correct": 12,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 0,
+          "any_strict_correct": 0
+        },
+        "(DD - DD) * D": {
+          "draws": 96,
+          "exact": 95,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "groups": 12,
+          "mixed_exact": 1,
+          "all_wrong": 0,
+          "all_correct": 11,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 1,
+          "any_strict_correct": 0
+        },
+        "DD - DD": {
+          "draws": 96,
+          "exact": 96,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 0,
+          "continued": 0,
+          "clean_stop": 96,
+          "groups": 12,
+          "mixed_exact": 0,
+          "all_wrong": 0,
+          "all_correct": 12,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 0,
+          "any_strict_correct": 0
+        }
+      },
+      "hist": {
+        "0.2": 148,
+        "1.1": 323,
+        "1.4": 142,
+        "0.62": 13,
+        "1.2": 284,
+        "0.4": 2,
+        "0.78": 40,
+        "0.1": 4,
+        "0.0": 2,
+        "1.0": 2
+      }
+    }
+  },
+  "scores": {
+    "parent": {
+      "exact": 277,
+      "hard": 29,
+      "invalid": 0,
+      "capped": 0,
+      "by_template": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 48,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 29,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        }
+      },
+      "patterns": {
+        "simple_first_ok_then_wrong": 0,
+        "continued": 0,
+        "clean_stop": 150,
+        "simple": 150,
+        "simple_correct": 150,
+        "second_nonzero": 47,
+        "strict_correct": 0,
+        "either_correct": 0,
+        "nonzero_correct": 0,
+        "both_original": 0,
+        "wrong_double_count": 0
+      },
+      "per_template": {
+        "DD * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "DD + DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "DD - DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "(DD - DD) * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0
+        },
+        "DD + D * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0
+        },
+        "DD * DD - DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0,
+          "second_nonzero": 47,
+          "strict_correct": 0,
+          "either_correct": 0,
+          "nonzero_correct": 0,
+          "both_original": 0,
+          "wrong_double_count": 0
+        }
+      }
+    },
+    "control": {
+      "exact": 267,
+      "hard": 18,
+      "invalid": 0,
+      "capped": 0,
+      "by_template": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 49,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 18,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        }
+      },
+      "patterns": {
+        "simple_first_ok_then_wrong": 0,
+        "continued": 0,
+        "clean_stop": 150,
+        "simple": 150,
+        "simple_correct": 150,
+        "second_nonzero": 47,
+        "strict_correct": 0,
+        "either_correct": 0,
+        "nonzero_correct": 0,
+        "both_original": 0,
+        "wrong_double_count": 12
+      },
+      "per_template": {
+        "DD * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "DD + DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "DD - DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "(DD - DD) * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0
+        },
+        "DD + D * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0
+        },
+        "DD * DD - DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0,
+          "second_nonzero": 47,
+          "strict_correct": 0,
+          "either_correct": 0,
+          "nonzero_correct": 0,
+          "both_original": 0,
+          "wrong_double_count": 12
+        }
+      }
+    },
+    "carry-chain": {
+      "exact": 271,
+      "hard": 24,
+      "invalid": 0,
+      "capped": 0,
+      "by_template": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 49,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 48,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 24,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        }
+      },
+      "patterns": {
+        "simple_first_ok_then_wrong": 0,
+        "continued": 0,
+        "clean_stop": 150,
+        "simple": 150,
+        "simple_correct": 150,
+        "second_nonzero": 47,
+        "strict_correct": 0,
+        "either_correct": 0,
+        "nonzero_correct": 0,
+        "both_original": 0,
+        "wrong_double_count": 5
+      },
+      "per_template": {
+        "DD * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "DD + DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "DD - DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "(DD - DD) * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0
+        },
+        "DD + D * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0
+        },
+        "DD * DD - DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0,
+          "second_nonzero": 47,
+          "strict_correct": 0,
+          "either_correct": 0,
+          "nonzero_correct": 0,
+          "both_original": 0,
+          "wrong_double_count": 5
+        }
+      }
+    }
+  },
+  "paired": {
+    "parent to control": {
+      "all": {
+        "gains": 1,
+        "losses": 11,
+        "shared_misses": 22
+      },
+      "hard": {
+        "gains": 0,
+        "losses": 11,
+        "shared_misses": 21
+      }
+    },
+    "parent to carry-chain": {
+      "all": {
+        "gains": 0,
+        "losses": 6,
+        "shared_misses": 23
+      },
+      "hard": {
+        "gains": 0,
+        "losses": 5,
+        "shared_misses": 21
+      }
+    },
+    "control to carry-chain": {
+      "all": {
+        "gains": 6,
+        "losses": 2,
+        "shared_misses": 27
+      },
+      "hard": {
+        "gains": 6,
+        "losses": 0,
+        "shared_misses": 26
+      }
+    }
+  },
+  "failures": {
+    "parent": [
+      {
+        "id": "train_0055",
+        "expression": "26 * 86 - 32",
+        "template": "DD * DD - DD",
+        "expected": 2204,
+        "predicted": 2184,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0112",
+        "expression": "34 * 73 - 22",
+        "template": "DD * DD - DD",
+        "expected": 2460,
+        "predicted": 2380,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0211",
+        "expression": "52 * 94 - 95",
+        "template": "DD * DD - DD",
+        "expected": 4793,
+        "predicted": 4713,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0281",
+        "expression": "(97 - 18) * 2",
+        "template": "(DD - DD) * D",
+        "expected": 158,
+        "predicted": 178,
+        "invalid": false,
+        "capped": false,
+        "patterns": []
+      },
+      {
+        "id": "train_0313",
+        "expression": "58 * 89 - 53",
+        "template": "DD * DD - DD",
+        "expected": 5109,
+        "predicted": 4919,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "template": "DD * DD - DD",
+        "expected": 1900,
+        "predicted": 1890,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "template": "DD * DD - DD",
+        "expected": 3504,
+        "predicted": 3424,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0533",
+        "expression": "39 * 78 - 57",
+        "template": "DD * DD - DD",
+        "expected": 2985,
+        "predicted": 3025,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0810",
+        "expression": "76 * 96 - 89",
+        "template": "DD * DD - DD",
+        "expected": 7207,
+        "predicted": 7287,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0828",
+        "expression": "31 * 68 - 35",
+        "template": "DD * DD - DD",
+        "expected": 2073,
+        "predicted": 1993,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0861",
+        "expression": "27 * 59 - 23",
+        "template": "DD * DD - DD",
+        "expected": 1570,
+        "predicted": 1630,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "template": "DD * DD - DD",
+        "expected": 6804,
+        "predicted": 6864,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0926",
+        "expression": "57 * 65 - 45",
+        "template": "DD * DD - DD",
+        "expected": 3660,
+        "predicted": 3570,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "template": "DD * DD - DD",
+        "expected": 4720,
+        "predicted": 4680,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1058",
+        "expression": "47 * 76 - 36",
+        "template": "DD * DD - DD",
+        "expected": 3536,
+        "predicted": 3476,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1229",
+        "expression": "37 * 89 - 81",
+        "template": "DD * DD - DD",
+        "expected": 3212,
+        "predicted": 3172,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1269",
+        "expression": "41 * 73 - 89",
+        "template": "DD * DD - DD",
+        "expected": 2904,
+        "predicted": 2814,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1283",
+        "expression": "61 * 69 - 94",
+        "template": "DD * DD - DD",
+        "expected": 4115,
+        "predicted": 3985,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1288",
+        "expression": "37 * 64 - 31",
+        "template": "DD * DD - DD",
+        "expected": 2337,
+        "predicted": 2353,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1289",
+        "expression": "28 * 57 - 51",
+        "template": "DD * DD - DD",
+        "expected": 1545,
+        "predicted": 1645,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1305",
+        "expression": "(89 - 45) * 7",
+        "template": "(DD - DD) * D",
+        "expected": 308,
+        "predicted": 268,
+        "invalid": false,
+        "capped": false,
+        "patterns": []
+      },
+      {
+        "id": "train_1708",
+        "expression": "82 * 83 - 38",
+        "template": "DD * DD - DD",
+        "expected": 6768,
+        "predicted": 6668,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1795",
+        "expression": "58 * 93 - 12",
+        "template": "DD * DD - DD",
+        "expected": 5382,
+        "predicted": 5392,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      }
+    ],
+    "control": [
+      {
+        "id": "train_0055",
+        "expression": "26 * 86 - 32",
+        "template": "DD * DD - DD",
+        "expected": 2204,
+        "predicted": 2184,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0112",
+        "expression": "34 * 73 - 22",
+        "template": "DD * DD - DD",
+        "expected": 2460,
+        "predicted": 2380,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0114",
+        "expression": "21 * 27 - 73",
+        "template": "DD * DD - DD",
+        "expected": 494,
+        "predicted": 641,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "wrong_double_count"
+        ]
+      },
+      {
+        "id": "train_0211",
+        "expression": "52 * 94 - 95",
+        "template": "DD * DD - DD",
+        "expected": 4793,
+        "predicted": 4713,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0227",
+        "expression": "29 * 48 - 53",
+        "template": "DD * DD - DD",
+        "expected": 1339,
+        "predicted": 1571,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "wrong_double_count"
+        ]
+      },
+      {
+        "id": "train_0281",
+        "expression": "(97 - 18) * 2",
+        "template": "(DD - DD) * D",
+        "expected": 158,
+        "predicted": 178,
+        "invalid": false,
+        "capped": false,
+        "patterns": []
+      },
+      {
+        "id": "train_0313",
+        "expression": "58 * 89 - 53",
+        "template": "DD * DD - DD",
+        "expected": 5109,
+        "predicted": 5571,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "wrong_double_count"
+        ]
+      },
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "template": "DD * DD - DD",
+        "expected": 1900,
+        "predicted": 1800,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0385",
+        "expression": "19 * 82 - 76",
+        "template": "DD * DD - DD",
+        "expected": 1482,
+        "predicted": 1520,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "wrong_double_count"
+        ]
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "template": "DD * DD - DD",
+        "expected": 3504,
+        "predicted": 3424,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0533",
+        "expression": "39 * 78 - 57",
+        "template": "DD * DD - DD",
+        "expected": 2985,
+        "predicted": 3210,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0582",
+        "expression": "48 * 64 - 61",
+        "template": "DD * DD - DD",
+        "expected": 3011,
+        "predicted": 3299,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0730",
+        "expression": "37 * 45 - 91",
+        "template": "DD * DD - DD",
+        "expected": 1574,
+        "predicted": 1907,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0810",
+        "expression": "76 * 96 - 89",
+        "template": "DD * DD - DD",
+        "expected": 7207,
+        "predicted": 7287,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0828",
+        "expression": "31 * 68 - 35",
+        "template": "DD * DD - DD",
+        "expected": 2073,
+        "predicted": 1913,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0861",
+        "expression": "27 * 59 - 23",
+        "template": "DD * DD - DD",
+        "expected": 1570,
+        "predicted": 1873,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "wrong_double_count"
+        ]
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "template": "DD * DD - DD",
+        "expected": 6804,
+        "predicted": 7567,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "wrong_double_count"
+        ]
+      },
+      {
+        "id": "train_0926",
+        "expression": "57 * 65 - 45",
+        "template": "DD * DD - DD",
+        "expected": 3660,
+        "predicted": 3855,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "wrong_double_count"
+        ]
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "template": "DD * DD - DD",
+        "expected": 4720,
+        "predicted": 4680,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0968",
+        "expression": "23 * 45 - 87",
+        "template": "DD * DD - DD",
+        "expected": 948,
+        "predicted": 1063,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "wrong_double_count"
+        ]
+      },
+      {
+        "id": "train_1058",
+        "expression": "47 * 76 - 36",
+        "template": "DD * DD - DD",
+        "expected": 3536,
+        "predicted": 3476,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1081",
+        "expression": "13 * 69 - 46",
+        "template": "DD * DD - DD",
+        "expected": 851,
+        "predicted": 893,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1158",
+        "expression": "13 * 28 - 94",
+        "template": "DD * DD - DD",
+        "expected": 270,
+        "predicted": 387,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1229",
+        "expression": "37 * 89 - 81",
+        "template": "DD * DD - DD",
+        "expected": 3212,
+        "predicted": 6262,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "wrong_double_count"
+        ]
+      },
+      {
+        "id": "train_1269",
+        "expression": "41 * 73 - 89",
+        "template": "DD * DD - DD",
+        "expected": 2904,
+        "predicted": 2814,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1283",
+        "expression": "61 * 69 - 94",
+        "template": "DD * DD - DD",
+        "expected": 4115,
+        "predicted": 4644,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "wrong_double_count"
+        ]
+      },
+      {
+        "id": "train_1288",
+        "expression": "37 * 64 - 31",
+        "template": "DD * DD - DD",
+        "expected": 2337,
+        "predicted": 2353,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1289",
+        "expression": "28 * 57 - 51",
+        "template": "DD * DD - DD",
+        "expected": 1545,
+        "predicted": 1645,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1314",
+        "expression": "51 * 57 - 64",
+        "template": "DD * DD - DD",
+        "expected": 2843,
+        "predicted": 3149,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1342",
+        "expression": "87 * 95 - 33",
+        "template": "DD * DD - DD",
+        "expected": 8232,
+        "predicted": 8657,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "wrong_double_count"
+        ]
+      },
+      {
+        "id": "train_1609",
+        "expression": "17 * 51 - 98",
+        "template": "DD * DD - DD",
+        "expected": 769,
+        "predicted": 786,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "wrong_double_count"
+        ]
+      },
+      {
+        "id": "train_1708",
+        "expression": "82 * 83 - 38",
+        "template": "DD * DD - DD",
+        "expected": 6768,
+        "predicted": 9864,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1795",
+        "expression": "58 * 93 - 12",
+        "template": "DD * DD - DD",
+        "expected": 5382,
+        "predicted": 5392,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      }
+    ],
+    "carry-chain": [
+      {
+        "id": "train_0055",
+        "expression": "26 * 86 - 32",
+        "template": "DD * DD - DD",
+        "expected": 2204,
+        "predicted": 2184,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0112",
+        "expression": "34 * 73 - 22",
+        "template": "DD * DD - DD",
+        "expected": 2460,
+        "predicted": 2440,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0211",
+        "expression": "52 * 94 - 95",
+        "template": "DD * DD - DD",
+        "expected": 4793,
+        "predicted": 4713,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0227",
+        "expression": "29 * 48 - 53",
+        "template": "DD * DD - DD",
+        "expected": 1339,
+        "predicted": 1571,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "wrong_double_count"
+        ]
+      },
+      {
+        "id": "train_0281",
+        "expression": "(97 - 18) * 2",
+        "template": "(DD - DD) * D",
+        "expected": 158,
+        "predicted": 178,
+        "invalid": false,
+        "capped": false,
+        "patterns": []
+      },
+      {
+        "id": "train_0313",
+        "expression": "58 * 89 - 53",
+        "template": "DD * DD - DD",
+        "expected": 5109,
+        "predicted": 4919,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "template": "DD * DD - DD",
+        "expected": 1900,
+        "predicted": 1800,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "template": "DD * DD - DD",
+        "expected": 3504,
+        "predicted": 3424,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0533",
+        "expression": "39 * 78 - 57",
+        "template": "DD * DD - DD",
+        "expected": 2985,
+        "predicted": 3025,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0582",
+        "expression": "48 * 64 - 61",
+        "template": "DD * DD - DD",
+        "expected": 3011,
+        "predicted": 3299,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0730",
+        "expression": "37 * 45 - 91",
+        "template": "DD * DD - DD",
+        "expected": 1574,
+        "predicted": 1907,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0810",
+        "expression": "76 * 96 - 89",
+        "template": "DD * DD - DD",
+        "expected": 7207,
+        "predicted": 7287,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0828",
+        "expression": "31 * 68 - 35",
+        "template": "DD * DD - DD",
+        "expected": 2073,
+        "predicted": 1913,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0861",
+        "expression": "27 * 59 - 23",
+        "template": "DD * DD - DD",
+        "expected": 1570,
+        "predicted": 1630,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "template": "DD * DD - DD",
+        "expected": 6804,
+        "predicted": 6864,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0926",
+        "expression": "57 * 65 - 45",
+        "template": "DD * DD - DD",
+        "expected": 3660,
+        "predicted": 3855,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "wrong_double_count"
+        ]
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "template": "DD * DD - DD",
+        "expected": 4720,
+        "predicted": 4680,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_0968",
+        "expression": "23 * 45 - 87",
+        "template": "DD * DD - DD",
+        "expected": 948,
+        "predicted": 1063,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "wrong_double_count"
+        ]
+      },
+      {
+        "id": "train_1058",
+        "expression": "47 * 76 - 36",
+        "template": "DD * DD - DD",
+        "expected": 3536,
+        "predicted": 3476,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1229",
+        "expression": "37 * 89 - 81",
+        "template": "DD * DD - DD",
+        "expected": 3212,
+        "predicted": 3172,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1261",
+        "expression": "58 + 2 * 4",
+        "template": "DD + D * D",
+        "expected": 66,
+        "predicted": 60,
+        "invalid": false,
+        "capped": false,
+        "patterns": []
+      },
+      {
+        "id": "train_1269",
+        "expression": "41 * 73 - 89",
+        "template": "DD * DD - DD",
+        "expected": 2904,
+        "predicted": 2814,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1283",
+        "expression": "61 * 69 - 94",
+        "template": "DD * DD - DD",
+        "expected": 4115,
+        "predicted": 4644,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "wrong_double_count"
+        ]
+      },
+      {
+        "id": "train_1288",
+        "expression": "37 * 64 - 31",
+        "template": "DD * DD - DD",
+        "expected": 2337,
+        "predicted": 2353,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1289",
+        "expression": "28 * 57 - 51",
+        "template": "DD * DD - DD",
+        "expected": 1545,
+        "predicted": 1645,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1305",
+        "expression": "(89 - 45) * 7",
+        "template": "(DD - DD) * D",
+        "expected": 308,
+        "predicted": 268,
+        "invalid": false,
+        "capped": false,
+        "patterns": []
+      },
+      {
+        "id": "train_1342",
+        "expression": "87 * 95 - 33",
+        "template": "DD * DD - DD",
+        "expected": 8232,
+        "predicted": 8657,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "wrong_double_count"
+        ]
+      },
+      {
+        "id": "train_1708",
+        "expression": "82 * 83 - 38",
+        "template": "DD * DD - DD",
+        "expected": 6768,
+        "predicted": 6668,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      },
+      {
+        "id": "train_1795",
+        "expression": "58 * 93 - 12",
+        "template": "DD * DD - DD",
+        "expected": 5382,
+        "predicted": 5394,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero"
+        ]
+      }
+    ]
+  },
+  "drive_manifest": {
+    "configs/12-07-02-32_D_grpo-reward-sampling-T86-fromT84-retain-chain/run.json": {
+      "id": "1Fq21wTDXlKtqP0C5YiirOlLCW9XrdhnL",
+      "size": 11395,
+      "sha256": "d9ed06dce423afa39aac424a684a031af1d29a25503c05c1a589943c48e4de31"
+    },
+    "configs/12-07-02-32_D_grpo-reward-sampling-T86-fromT84-retain-chain/questions.json": {
+      "id": "10kzD5a88n_2zGu40nFwnb6X4xtHPazyG",
+      "size": 7599,
+      "sha256": "cf76028d9d83b796e90ff6b34305c32a5d8cd6ca612b536110adbccdf7ddd808"
+    },
+    "evaluations/holdout/12-07-02-32_D_grpo-reward-sampling-T86-fromT84-retain-chain/carry-chain/predictions.jsonl": {
+      "id": "1NLg6KafPYz15MkYUOPX_PK67y8EHhlMh",
+      "size": 36573,
+      "sha256": "8c91c0b8d92978a3e9cc1b4826831f376927332da0cf10292489a1a69d26a254"
+    },
+    "evaluations/holdout/12-07-02-32_D_grpo-reward-sampling-T86-fromT84-retain-chain/carry-chain/predictions.csv": {
+      "id": "1rvYtA2b5yThaK1Il-kOtK8mLjmY9WChk",
+      "size": 4697,
+      "sha256": "9964f5173ce6c2399122ffea6515b90c36f924cc223ac8ba2c4a231e0dd5073f"
+    },
+    "logs/12-07-02-32_D_grpo-reward-sampling-T86-fromT84-retain-chain/control.jsonl": {
+      "id": "1WewnHqHjZWtbIaPZTZYtueAdavo2MmNP",
+      "size": 63150,
+      "sha256": "fb071ad0998442528de64478ea37fb82ce7308d749f1c1dc1880bd2517c9d5a6"
+    },
+    "logs/12-07-02-32_D_grpo-reward-sampling-T86-fromT84-retain-chain/carry-chain.jsonl": {
+      "id": "1V-ApQ-TQon20SLrke6Nxhd9zbND1LIoC",
+      "size": 60583,
+      "sha256": "4ea4e4c38bb9b468540f41b80d11d7eb484179fef3a42863d6da033d4d0ee60e"
+    },
+    "evaluations/holdout/12-07-02-32_D_grpo-reward-sampling-T86-fromT84-retain-chain/control/predictions.jsonl": {
+      "id": "1EBF0Q6SVpPB52pEUUHBcS6FUpr8wZw_B",
+      "size": 36969,
+      "sha256": "8023d551bd987271e4678291814310063df2b26f3dfcfa652e4877c8bc7216be"
+    },
+    "evaluations/holdout/12-07-02-32_D_grpo-reward-sampling-T86-fromT84-retain-chain/control/predictions.csv": {
+      "id": "1vbF--YtHmv9Tt7qDHt_0mS3BU1yWgyak",
+      "size": 4697,
+      "sha256": "e7bdeadcc09ff6612418c54cdc64147761863613dc860e5c870d509984b4dee2"
+    },
+    "logs/12-07-02-32_D_grpo-reward-sampling-T86-fromT84-retain-chain/carry-chain-retention.jsonl": {
+      "id": "1sYNjn4c8rIE5MWou53B8O2K8SDTl7C81",
+      "size": 14640,
+      "sha256": "aae6f50666f35d579c7ecc265a52b199f6a2c78e4823c2ded8bf01df5ca84a3f"
+    },
+    "logs/12-07-02-32_D_grpo-reward-sampling-T86-fromT84-retain-chain/frozen-screen.jsonl": {
+      "id": "1YTsnGAM_AEcDdsTlT40fvsWMr5K2bfQ1",
+      "size": 15178,
+      "sha256": "e4239696a1ad68c49f3a44b4b7ac0b454b31291d3d20d9f0f26733c32fd4b415"
+    },
+    "logs/12-07-02-32_D_grpo-reward-sampling-T86-fromT84-retain-chain/control-retention.jsonl": {
+      "id": "1kEaSBXXnJMRaaL241MCoIyTK0_suUN-T",
+      "size": 14915,
+      "sha256": "3286d03e106b6780ad0ee886072593230a4b23f258ef95fb3b59ab6de5837ecf"
+    }
+  },
+  "frontend_sha256": "a8a625f84be56a5111b3e87aa4e0d70a21255950203b0e3f7824f88fb42135da",
+  "frozen_reward_screen": {
+    "run_id": "12-07-02-32_D_grpo-reward-sampling-T86-fromT84-retain-chain",
+    "source": "12-07-02-09_D_grpo-reward-sampling-T84-fromT83-first-branch",
+    "source_hashes": {
+      "adapter_config.json": "49f372d442df3068f49813d1560125e4996e00b72bed52cc3cdec4c6a9c79d4d",
+      "adapter_model.safetensors": "585807a174d05fead2bcb4d0f710744b9bea5871621f93268a020083465e29fa"
+    },
+    "gpu": "NVIDIA L4",
+    "gate": {
+      "groups": 16,
+      "draws": 128,
+      "changed_draws": 40,
+      "changed_preference_groups": 12,
+      "meaningful_groups": 10,
+      "exact_priority_violations": 0,
+      "seed": 8513,
+      "branch_sampling": {
+        "zero": {
+          "events": 128,
+          "sum_native_probability": 4.178188111048087e-07,
+          "sum_sampling_probability": 64.59150505065918
+        },
+        "equals": {
+          "events": 65,
+          "sum_native_probability": 10.96409985423088,
+          "sum_sampling_probability": 58.97893440723419
+        },
+        "space": {
+          "events": 56,
+          "sum_native_probability": 55.99992775917053,
+          "sum_sampling_probability": 55.191536486148834
+        }
+      },
+      "passed": true
+    },
+    "layout": {
+      "exact": 41,
+      "full": 63,
+      "tens_first": 56,
+      "tens_prefix": 65,
+      "both": 43,
+      "linked": 3,
+      "linked_exact": 3,
+      "tens_wrong": 53
+    },
+    "distinct": {
+      "exact": 14,
+      "full": 16,
+      "tens_first": 16,
+      "tens_prefix": 16,
+      "both": 15,
+      "linked": 3,
+      "linked_exact": 3,
+      "tens_wrong": 16
+    },
+    "examples": {
+      "both": {
+        "q": "68 * 93 - 97",
+        "t": "68 * 90 = 6120\n68 * 3 = 204\n6120 - 204 = 5916\nFINAL: 5916",
+        "correct": false
+      },
+      "linked": {
+        "q": "68 * 93 - 97",
+        "t": "68 * 90 = 6120\n68 * 3 = 204\n6120 + 204 = 6324\n6324 - 97 = 6227\nFINAL: 6227",
+        "correct": true
+      },
+      "direct": {
+        "q": "68 * 93 - 97",
+        "t": "68 * 93 - 97 = 6454 - 97 = 6357\nFINAL: 6357",
+        "correct": false
+      },
+      "tens": {
+        "q": "55 * 94 - 78",
+        "t": "55 * 90 = 4950\n4950 - 78 = 4872\nFINAL: 4872",
+        "correct": false
+      },
+      "other": {
+        "q": "70 * 94 - 25",
+        "t": "70 * 90 - 25 = 6300 - 25 = 6275\nFINAL: 6275",
+        "correct": false
+      }
+    },
+    "draws_sha256": "e4239696a1ad68c49f3a44b4b7ac0b454b31291d3d20d9f0f26733c32fd4b415"
+  },
+  "retention": {
+    "parent": {
+      "counts": {
+        "draws": 128,
+        "correct": 33,
+        "tens": 57,
+        "both": 49,
+        "added": 19,
+        "linked": 4,
+        "correct_linked": 3
+      },
+      "expressions": {
+        "draws": 16,
+        "correct": 10,
+        "tens": 16,
+        "both": 16,
+        "added": 10,
+        "linked": 4,
+        "correct_linked": 3
+      }
+    },
+    "control": {
+      "counts": {
+        "draws": 128,
+        "correct": 82,
+        "tens": 72,
+        "both": 72,
+        "added": 72,
+        "linked": 72,
+        "correct_linked": 69
+      },
+      "expressions": {
+        "draws": 16,
+        "correct": 16,
+        "tens": 16,
+        "both": 16,
+        "added": 16,
+        "linked": 16,
+        "correct_linked": 16
+      }
+    },
+    "carry-chain": {
+      "counts": {
+        "draws": 128,
+        "correct": 77,
+        "tens": 64,
+        "both": 64,
+        "added": 64,
+        "linked": 64,
+        "correct_linked": 59
+      },
+      "expressions": {
+        "draws": 16,
+        "correct": 16,
+        "tens": 16,
+        "both": 16,
+        "added": 16,
+        "linked": 16,
+        "correct_linked": 16
+      }
+    }
+  }
+}

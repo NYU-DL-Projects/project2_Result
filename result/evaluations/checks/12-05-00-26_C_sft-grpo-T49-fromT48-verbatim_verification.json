@@ -1,0 +1,342 @@
+{
+  "run_id": "12-05-00-26_C_sft-grpo-T49-fromT48-verbatim",
+  "owner": "H.W.",
+  "stage": "interrupted during GRPO",
+  "parent": "12-04-23-31_C_sft-grpo-T48-fromT35-chain",
+  "parent_checkpoint": "structure/step-0150",
+  "parent_hashes": {
+    "adapter_config.json": "52fcb6f0ebee4e3074d6c47375eec540d4e3342391bf5be6136c3222a8020f93",
+    "adapter_model.safetensors": "78db1fc5b09926734375dcf9d23244ee92209da14414620843360730fede8723"
+  },
+  "scores": {
+    "sft": {
+      "arm": "sft",
+      "parent": "12-04-23-31_C_sft-grpo-T48-fromT35-chain",
+      "device": "NVIDIA L4",
+      "parameters": 549888,
+      "collection": {
+        "training_pool": 1500,
+        "hard_questions": 250,
+        "hard_distinct_passing": 211,
+        "hard_draws": 3760,
+        "supervised_by_template": {
+          "DD * DD - DD": 210,
+          "DD * D": 160,
+          "DD - DD": 160,
+          "DD + D * D": 160,
+          "(DD - DD) * D": 160,
+          "DD + DD": 160
+        },
+        "verbatim_hard_examples_verified": 210,
+        "verbatim_nonhard_examples_verified": 800,
+        "parent_holdout_adoption": {
+          "questions": 50,
+          "linked_correct": 0,
+          "linked_wrong": 0,
+          "other_correct": 26,
+          "other_wrong": 24
+        }
+      },
+      "verified_at": "2026-12-05T05:37:56.908666+00:00",
+      "holdout": {
+        "metrics": {
+          "all": {
+            "rows": 300,
+            "correct": 291,
+            "accuracy": 0.97,
+            "invalid": 0,
+            "valid_wrong": 9,
+            "wrong_42": 0
+          },
+          "easy": {
+            "rows": 100,
+            "correct": 100,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "medium": {
+            "rows": 100,
+            "correct": 98,
+            "accuracy": 0.98,
+            "invalid": 0,
+            "valid_wrong": 2,
+            "wrong_42": 0
+          },
+          "hard": {
+            "rows": 100,
+            "correct": 93,
+            "accuracy": 0.93,
+            "invalid": 0,
+            "valid_wrong": 7,
+            "wrong_42": 0
+          },
+          "templates": {
+            "DD + DD": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD - DD": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD * D": {
+              "rows": 50,
+              "correct": 49,
+              "accuracy": 0.98,
+              "invalid": 0,
+              "valid_wrong": 1,
+              "wrong_42": 0
+            },
+            "DD + D * D": {
+              "rows": 50,
+              "correct": 49,
+              "accuracy": 0.98,
+              "invalid": 0,
+              "valid_wrong": 1,
+              "wrong_42": 0
+            },
+            "(DD - DD) * D": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD * DD - DD": {
+              "rows": 50,
+              "correct": 43,
+              "accuracy": 0.86,
+              "invalid": 0,
+              "valid_wrong": 7,
+              "wrong_42": 0
+            }
+          }
+        },
+        "paired_vs_T48": {
+          "corrected": 18,
+          "newly_missed": 2,
+          "corrected_ids": [
+            "train_0112",
+            "train_0211",
+            "train_0313",
+            "train_0810",
+            "train_0828",
+            "train_0861",
+            "train_0901",
+            "train_0926",
+            "train_0974",
+            "train_1058",
+            "train_1229",
+            "train_1269",
+            "train_1283",
+            "train_1288",
+            "train_1289",
+            "train_1342",
+            "train_1458",
+            "train_1795"
+          ],
+          "newly_missed_ids": [
+            "train_1139",
+            "train_1786"
+          ],
+          "delta_percentage_points": 5.333333333333333,
+          "mcnemar_p_value": 0.0004024505615234375
+        },
+        "output_lengths": {
+          "hard_count": 50,
+          "hard_at_cap": 0,
+          "hard_truncated": 0,
+          "connected_count": 50,
+          "connected_min_median_max": [
+            55,
+            63.0,
+            63
+          ]
+        },
+        "four_equation_adoption": {
+          "questions": 50,
+          "linked_correct": 43,
+          "linked_wrong": 7,
+          "other_correct": 0,
+          "other_wrong": 0
+        }
+      },
+      "validation": {
+        "metrics": {
+          "all": {
+            "rows": 300,
+            "correct": 296,
+            "accuracy": 0.9866666666666667,
+            "invalid": 0,
+            "valid_wrong": 4,
+            "wrong_42": 0
+          },
+          "easy": {
+            "rows": 100,
+            "correct": 100,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "medium": {
+            "rows": 100,
+            "correct": 99,
+            "accuracy": 0.99,
+            "invalid": 0,
+            "valid_wrong": 1,
+            "wrong_42": 0
+          },
+          "hard": {
+            "rows": 100,
+            "correct": 97,
+            "accuracy": 0.97,
+            "invalid": 0,
+            "valid_wrong": 3,
+            "wrong_42": 0
+          },
+          "templates": {
+            "DD + DD": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD - DD": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD * D": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD + D * D": {
+              "rows": 50,
+              "correct": 49,
+              "accuracy": 0.98,
+              "invalid": 0,
+              "valid_wrong": 1,
+              "wrong_42": 0
+            },
+            "(DD - DD) * D": {
+              "rows": 50,
+              "correct": 50,
+              "accuracy": 1.0,
+              "invalid": 0,
+              "valid_wrong": 0,
+              "wrong_42": 0
+            },
+            "DD * DD - DD": {
+              "rows": 50,
+              "correct": 47,
+              "accuracy": 0.94,
+              "invalid": 0,
+              "valid_wrong": 3,
+              "wrong_42": 0
+            }
+          }
+        },
+        "paired_vs_T48": {
+          "corrected": 15,
+          "newly_missed": 2,
+          "corrected_ids": [
+            "validation_0003",
+            "validation_0105",
+            "validation_0108",
+            "validation_0126",
+            "validation_0127",
+            "validation_0130",
+            "validation_0137",
+            "validation_0141",
+            "validation_0156",
+            "validation_0188",
+            "validation_0195",
+            "validation_0208",
+            "validation_0235",
+            "validation_0268",
+            "validation_0279"
+          ],
+          "newly_missed_ids": [
+            "validation_0212",
+            "validation_0264"
+          ],
+          "delta_percentage_points": 4.333333333333333,
+          "mcnemar_p_value": 0.002349853515625
+        },
+        "output_lengths": {
+          "hard_count": 50,
+          "hard_at_cap": 0,
+          "hard_truncated": 0,
+          "connected_count": 50,
+          "connected_min_median_max": [
+            55,
+            63.0,
+            63
+          ]
+        }
+      },
+      "training": {
+        "step": 127,
+        "train_runtime": 44.901,
+        "train_samples_per_second": 22.494,
+        "train_steps_per_second": 2.828,
+        "total_flos": 333477078528000.0,
+        "train_loss": 0.03655723790366819,
+        "epoch": 1.0
+      }
+    }
+  },
+  "files_sha256": {
+    "evaluations/holdout/12-05-00-26_C_sft-grpo-T49-fromT48-verbatim/sft/metrics.json": "03a7e9bba706ccf7d3f60789934be97db27d62647727815636114fb176a3abf3",
+    "evaluations/holdout/12-05-00-26_C_sft-grpo-T49-fromT48-verbatim/sft/predictions.jsonl": "c64ce0f19d1edce79542f86808de041eda6d737502e388388dd6b329119d4072",
+    "evaluations/holdout/12-05-00-26_C_sft-grpo-T49-fromT48-verbatim/sft/predictions.csv": "2deb52ef159e7987c2cf7fd94892188a431c197454be06174c0442339c7e962f",
+    "evaluations/train/12-05-00-26_C_sft-grpo-T49-fromT48-verbatim/examples.json": "53334aa09029d5bbdabdc8ec79e2abb7fdf14914bed0dddc9e6b26af14c4ef61",
+    "evaluations/train/12-05-00-26_C_sft-grpo-T49-fromT48-verbatim/candidates.jsonl": "8b58ea819ab371095872c9573e2dd99d88e61ba1e11ea1f90df552c4282238f7",
+    "evaluations/validation/12-05-00-26_C_sft-grpo-T49-fromT48-verbatim/sft/metrics.json": "242fb9e8fd75e7738de6bad29077fb930214d3e0dfc42b8345f3ed47e5798089",
+    "evaluations/validation/12-05-00-26_C_sft-grpo-T49-fromT48-verbatim/sft/predictions.jsonl": "6763c18f8ca3bd4151ad93638fad0854372646ea31ddaafb53781ea8ea8b60e0",
+    "evaluations/validation/12-05-00-26_C_sft-grpo-T49-fromT48-verbatim/sft/predictions.csv": "1367cb67b58c8689c470ae15ec4483c16c7ba59925a986ad2cfcbb6a899c19ee",
+    "logs/12-05-00-26_C_sft-grpo-T49-fromT48-verbatim/sft/initialization.json": "ae31a5b36eaff80b51e5edd591f6093cd65b353c189d3d4a57eddf4510593ebd",
+    "logs/12-05-00-26_C_sft-grpo-T49-fromT48-verbatim/sft/history.jsonl": "70d937d14698a7defbf2dc0e824ab621144f6d8929b3dd089f18f0d3fe68febe",
+    "configs/12-05-00-26_C_sft-grpo-T49-fromT48-verbatim/training_ids.json": "92bbf4ee9c7d9d25244faaa66736b13ef5ae4ca75ed1d79d22101e744e4ad791",
+    "configs/12-05-00-26_C_sft-grpo-T49-fromT48-verbatim/run.json": "815e146efb3ae5c7a2cb8ffaf42b120e46a82b068fe5661e41a865b32916eaee"
+  },
+  "stop_rule": {
+    "other_distinct_L4_experiment": "T45 298/300",
+    "triggered": false
+  },
+  "eligibility": {
+    "run_id": "12-05-00-26_C_sft-grpo-T49-fromT48-verbatim",
+    "decision_time": "2026-12-05T00:47:25.400624-05:00",
+    "training_status": "interrupted during GRPO",
+    "last_observed_grpo_update": 73,
+    "sft_official_score": 296,
+    "sft_official_count": 300,
+    "eligible_for_goal": false,
+    "eligible_for_submission": false,
+    "eligible_as_parent": false,
+    "reason": "The collection prompt supplied expression-specific split operands, including both partial-product left sides. The training procedure exceeds H.W.’s clarified boundary.",
+    "confirmation": "Notebook raised KeyboardInterrupt. VS Code displayed Run All and 0.00 / 22.49 GB GPU memory on P2-T48.",
+    "correction_email": "1a244bcc7f1d2d6b"
+  }
+}

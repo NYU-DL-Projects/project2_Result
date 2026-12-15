@@ -1,0 +1,4257 @@
+{
+  "run_id": "12-07-08-33_D_grpo-reward-sampling-T100-fromT92-terminal-flips",
+  "task": "T100",
+  "parent": "12-07-04-04_D_grpo-reward-sampling-T92-fromT90-history-forks",
+  "parent_arm": "fork",
+  "source": "fork/step-0030",
+  "gpu": "NVIDIA L4",
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "source_hashes": {
+    "adapter_config.json": "98d5980417c375ed72ad6b953bbb9761e2c5734f8d69108cfe32dd2deebb8737",
+    "adapter_model.safetensors": "d08fe7930d84cb8ad41ed4707c80449eb1b332afe710d29f95b3ef8a71895d3b"
+  },
+  "fit": {
+    "ordinary": {
+      "seconds": 210.33954162299779,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "3373eedb2f3a30104f3ab619127be52424a3a222292e704ae721ec332824f0e1",
+        "adapter_model.safetensors": "546b92112bbf2702284e513d22eebae6ef5b44b13556172d0b2175c73913afb9"
+      },
+      "branch_sampling": {
+        "zero_guided": {
+          "events": 228,
+          "sum_native_probability": 227.9987850189209,
+          "sum_sampling_probability": 224.72418594360352
+        },
+        "zero_native": {
+          "events": 228,
+          "sum_native_probability": 227.9987850189209,
+          "sum_sampling_probability": 227.9987850189209
+        },
+        "equals": {
+          "events": 452,
+          "sum_native_probability": 451.9846023321152,
+          "sum_sampling_probability": 442.7164639234543
+        },
+        "space": {
+          "events": 447,
+          "sum_native_probability": 446.9999849796295,
+          "sum_sampling_probability": 442.9544001817703
+        },
+        "greedy_flips": [
+          {
+            "expression": "93 * 99 - 24",
+            "shifts": [
+              0.0,
+              0.0,
+              0.0,
+              -1.0,
+              0.0,
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "positions": [
+              [],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ]
+            ],
+            "new_positions": 16
+          },
+          {
+            "expression": "34 * 96 - 70",
+            "shifts": [
+              -1.0,
+              -1.0,
+              -1.0,
+              -1.0,
+              -1.0,
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "positions": [
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ]
+            ],
+            "new_positions": 36
+          },
+          {
+            "expression": "53 * 99 - 45",
+            "shifts": [
+              0.0,
+              -1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "positions": [
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ]
+            ],
+            "new_positions": 14
+          },
+          {
+            "expression": "69 * 89 - 90",
+            "shifts": [
+              0.0,
+              0.0,
+              0.0,
+              -1.0,
+              0.0,
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "positions": [
+              [],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              []
+            ],
+            "new_positions": 14
+          },
+          {
+            "expression": "43 * 98 - 45",
+            "shifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "positions": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ]
+            ],
+            "new_positions": 8
+          },
+          {
+            "expression": "69 * 99 - 29",
+            "shifts": [
+              1.0,
+              0.0,
+              1.0,
+              0.0,
+              1.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            "positions": [
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              []
+            ],
+            "new_positions": 32
+          },
+          {
+            "expression": "84 * 88 - 52",
+            "shifts": [
+              -1.0,
+              0.0,
+              -1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positions": [
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "new_positions": 14
+          },
+          {
+            "expression": "36 * 53 - 69",
+            "shifts": [
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positions": [
+              [],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [],
+              [],
+              []
+            ],
+            "new_positions": 7
+          },
+          {
+            "expression": "73 * 84 - 67",
+            "shifts": [
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positions": [
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "new_positions": 7
+          },
+          {
+            "expression": "97 * 99 - 19",
+            "shifts": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "positions": [
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ]
+            ],
+            "new_positions": 64
+          },
+          {
+            "expression": "59 * 95 - 38",
+            "shifts": [
+              0.0,
+              -1.0,
+              0.0,
+              0.0,
+              -1.0,
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "positions": [
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              []
+            ],
+            "new_positions": 24
+          },
+          {
+            "expression": "22 * 92 - 40",
+            "shifts": [
+              -1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positions": [
+              [
+                15,
+                16,
+                17,
+                18,
+                25,
+                26,
+                27,
+                28
+              ],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "new_positions": 7
+          },
+          {
+            "expression": "42 * 73 - 50",
+            "shifts": [
+              0.0,
+              1.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "positions": [
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ]
+            ],
+            "new_positions": 28
+          },
+          {
+            "expression": "10 * 74 - 46",
+            "shifts": [
+              0.0,
+              -1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positions": [
+              [],
+              [
+                13,
+                14,
+                15,
+                21,
+                22,
+                23
+              ],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "new_positions": 5
+          },
+          {
+            "expression": "28 * 51 - 31",
+            "shifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -1.0,
+              -1.0
+            ],
+            "positions": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [
+                15,
+                16,
+                17,
+                18,
+                25,
+                26,
+                27,
+                28
+              ],
+              [
+                15,
+                16,
+                17,
+                18,
+                25,
+                26,
+                27,
+                28
+              ]
+            ],
+            "new_positions": 14
+          },
+          {
+            "expression": "79 * 93 - 55",
+            "shifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "positions": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              []
+            ],
+            "new_positions": 7
+          }
+        ],
+        "suffix_outcomes": [
+          {
+            "update": 1,
+            "groups": 1,
+            "positive": 6,
+            "negative": 2,
+            "positions": 8,
+            "applied": true
+          },
+          {
+            "update": 2,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 3,
+            "groups": 1,
+            "positive": 2,
+            "negative": 6,
+            "positions": 14,
+            "applied": true
+          },
+          {
+            "update": 4,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 5,
+            "groups": 1,
+            "positive": 6,
+            "negative": 2,
+            "positions": 8,
+            "applied": true
+          },
+          {
+            "update": 6,
+            "groups": 1,
+            "positive": 6,
+            "negative": 2,
+            "positions": 8,
+            "applied": true
+          },
+          {
+            "update": 7,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 8,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 9,
+            "groups": 1,
+            "positive": 7,
+            "negative": 1,
+            "positions": 8,
+            "applied": true
+          },
+          {
+            "update": 10,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 11,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 12,
+            "groups": 1,
+            "positive": 3,
+            "negative": 3,
+            "positions": 6,
+            "applied": true
+          },
+          {
+            "update": 13,
+            "groups": 1,
+            "positive": 6,
+            "negative": 2,
+            "positions": 8,
+            "applied": true
+          },
+          {
+            "update": 14,
+            "groups": 1,
+            "positive": 1,
+            "negative": 6,
+            "positions": 7,
+            "applied": true
+          },
+          {
+            "update": 15,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 16,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 17,
+            "groups": 2,
+            "positive": 6,
+            "negative": 10,
+            "positions": 19,
+            "applied": true
+          },
+          {
+            "update": 18,
+            "groups": 1,
+            "positive": 7,
+            "negative": 1,
+            "positions": 8,
+            "applied": true
+          },
+          {
+            "update": 19,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 20,
+            "groups": 2,
+            "positive": 11,
+            "negative": 5,
+            "positions": 16,
+            "applied": true
+          },
+          {
+            "update": 21,
+            "groups": 1,
+            "positive": 5,
+            "negative": 2,
+            "positions": 7,
+            "applied": true
+          },
+          {
+            "update": 22,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 23,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 24,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 25,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 26,
+            "groups": 1,
+            "positive": 7,
+            "negative": 1,
+            "positions": 8,
+            "applied": true
+          },
+          {
+            "update": 27,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 28,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 29,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 30,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          }
+        ],
+        "replayed_zero_events": {
+          "native": 228,
+          "guided": 228
+        },
+        "suffix_replay_positions": 125,
+        "first_choice_gradient": {
+          "backward_calls": 58,
+          "positions": 456
+        }
+      }
+    },
+    "late": {
+      "seconds": 213.91291143299895,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "3373eedb2f3a30104f3ab619127be52424a3a222292e704ae721ec332824f0e1",
+        "adapter_model.safetensors": "b251cf87ab983e3aec6372bf318bb588794c4d5485a30df0737752b26d73cd16"
+      },
+      "branch_sampling": {
+        "zero_guided": {
+          "events": 228,
+          "sum_native_probability": 227.99907207489014,
+          "sum_sampling_probability": 224.7847137451172
+        },
+        "zero_native": {
+          "events": 228,
+          "sum_native_probability": 227.99907207489014,
+          "sum_sampling_probability": 227.99907207489014
+        },
+        "equals": {
+          "events": 451,
+          "sum_native_probability": 450.9880670309067,
+          "sum_sampling_probability": 442.2678020000458
+        },
+        "space": {
+          "events": 446,
+          "sum_native_probability": 445.08349181711674,
+          "sum_sampling_probability": 442.0001124739647
+        },
+        "greedy_flips": [
+          {
+            "expression": "93 * 99 - 24",
+            "shifts": [
+              0.0,
+              0.0,
+              0.0,
+              -1.0,
+              0.0,
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "positions": [
+              [],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ]
+            ],
+            "new_positions": 16
+          },
+          {
+            "expression": "34 * 96 - 70",
+            "shifts": [
+              -1.0,
+              -1.0,
+              -1.0,
+              -1.0,
+              -1.0,
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "positions": [
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ]
+            ],
+            "new_positions": 36
+          },
+          {
+            "expression": "53 * 99 - 45",
+            "shifts": [
+              0.0,
+              -1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "positions": [
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ]
+            ],
+            "new_positions": 14
+          },
+          {
+            "expression": "69 * 89 - 90",
+            "shifts": [
+              0.0,
+              0.0,
+              0.0,
+              -1.0,
+              0.0,
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "positions": [
+              [],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              []
+            ],
+            "new_positions": 14
+          },
+          {
+            "expression": "43 * 98 - 45",
+            "shifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "positions": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ]
+            ],
+            "new_positions": 8
+          },
+          {
+            "expression": "69 * 99 - 29",
+            "shifts": [
+              1.0,
+              0.0,
+              1.0,
+              0.0,
+              1.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            "positions": [
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              []
+            ],
+            "new_positions": 32
+          },
+          {
+            "expression": "84 * 88 - 52",
+            "shifts": [
+              -1.0,
+              0.0,
+              -1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positions": [
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "new_positions": 14
+          },
+          {
+            "expression": "36 * 53 - 69",
+            "shifts": [
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positions": [
+              [],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [],
+              [],
+              []
+            ],
+            "new_positions": 7
+          },
+          {
+            "expression": "47 * 79 - 19",
+            "shifts": [
+              0.0,
+              0.0,
+              0.0,
+              -1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positions": [
+              [],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [],
+              [],
+              []
+            ],
+            "new_positions": 8
+          },
+          {
+            "expression": "97 * 99 - 19",
+            "shifts": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "positions": [
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ]
+            ],
+            "new_positions": 56
+          },
+          {
+            "expression": "59 * 95 - 38",
+            "shifts": [
+              0.0,
+              -1.0,
+              -1.0,
+              -1.0,
+              0.0,
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "positions": [
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ]
+            ],
+            "new_positions": 32
+          },
+          {
+            "expression": "42 * 73 - 50",
+            "shifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "positions": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              []
+            ],
+            "new_positions": 7
+          },
+          {
+            "expression": "28 * 51 - 31",
+            "shifts": [
+              -1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positions": [
+              [
+                15,
+                16,
+                17,
+                18,
+                25,
+                26,
+                27,
+                28
+              ],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "new_positions": 7
+          },
+          {
+            "expression": "32 * 95 - 53",
+            "shifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "positions": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              []
+            ],
+            "new_positions": 7
+          },
+          {
+            "expression": "35 * 58 - 41",
+            "shifts": [
+              0.0,
+              0.0,
+              -1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positions": [
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "new_positions": 7
+          },
+          {
+            "expression": "89 * 94 - 85",
+            "shifts": [
+              0.0,
+              0.0,
+              -1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positions": [
+              [],
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "new_positions": 8
+          },
+          {
+            "expression": "87 * 88 - 38",
+            "shifts": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positions": [
+              [],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                27,
+                28,
+                29,
+                30
+              ],
+              [],
+              [],
+              []
+            ],
+            "new_positions": 32
+          }
+        ],
+        "suffix_outcomes": [
+          {
+            "update": 1,
+            "groups": 1,
+            "positive": 6,
+            "negative": 2,
+            "positions": 24,
+            "applied": true
+          },
+          {
+            "update": 2,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 3,
+            "groups": 1,
+            "positive": 2,
+            "negative": 6,
+            "positions": 50,
+            "applied": true
+          },
+          {
+            "update": 4,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 5,
+            "groups": 1,
+            "positive": 6,
+            "negative": 2,
+            "positions": 22,
+            "applied": true
+          },
+          {
+            "update": 6,
+            "groups": 1,
+            "positive": 6,
+            "negative": 2,
+            "positions": 22,
+            "applied": true
+          },
+          {
+            "update": 7,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 8,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 9,
+            "groups": 1,
+            "positive": 7,
+            "negative": 1,
+            "positions": 16,
+            "applied": true
+          },
+          {
+            "update": 10,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 11,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 12,
+            "groups": 1,
+            "positive": 4,
+            "negative": 3,
+            "positions": 38,
+            "applied": true
+          },
+          {
+            "update": 13,
+            "groups": 1,
+            "positive": 6,
+            "negative": 2,
+            "positions": 22,
+            "applied": true
+          },
+          {
+            "update": 14,
+            "groups": 1,
+            "positive": 1,
+            "negative": 6,
+            "positions": 14,
+            "applied": true
+          },
+          {
+            "update": 15,
+            "groups": 1,
+            "positive": 7,
+            "negative": 1,
+            "positions": 16,
+            "applied": true
+          },
+          {
+            "update": 16,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 17,
+            "groups": 2,
+            "positive": 11,
+            "negative": 4,
+            "positions": 100,
+            "applied": true
+          },
+          {
+            "update": 18,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 19,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 20,
+            "groups": 1,
+            "positive": 1,
+            "negative": 7,
+            "positions": 22,
+            "applied": true
+          },
+          {
+            "update": 21,
+            "groups": 1,
+            "positive": 6,
+            "negative": 1,
+            "positions": 14,
+            "applied": true
+          },
+          {
+            "update": 22,
+            "groups": 1,
+            "positive": 6,
+            "negative": 1,
+            "positions": 14,
+            "applied": true
+          },
+          {
+            "update": 23,
+            "groups": 1,
+            "positive": 7,
+            "negative": 1,
+            "positions": 15,
+            "applied": true
+          },
+          {
+            "update": 24,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 25,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 26,
+            "groups": 1,
+            "positive": 7,
+            "negative": 1,
+            "positions": 16,
+            "applied": true
+          },
+          {
+            "update": 27,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 28,
+            "groups": 1,
+            "positive": 4,
+            "negative": 4,
+            "positions": 45,
+            "applied": true
+          },
+          {
+            "update": 29,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          },
+          {
+            "update": 30,
+            "groups": 0,
+            "positive": 0,
+            "negative": 0,
+            "positions": 0,
+            "applied": true
+          }
+        ],
+        "replayed_zero_events": {
+          "native": 228,
+          "guided": 228
+        },
+        "suffix_replay_positions": 450,
+        "first_choice_gradient": {
+          "backward_calls": 58,
+          "positions": 456
+        }
+      }
+    }
+  },
+  "arms": [
+    "ordinary",
+    "late"
+  ],
+  "question_order_matched": true,
+  "training": {
+    "ordinary": {
+      "totals": {
+        "draws": 960,
+        "exact": 835,
+        "strict_correct": 360,
+        "wrong_double_count": 9,
+        "invalid": 5,
+        "continued": 0,
+        "clean_stop": 274,
+        "groups": 120,
+        "mixed_exact": 25,
+        "all_wrong": 8,
+        "all_correct": 87,
+        "changed_groups": 0,
+        "changed_draws": 0,
+        "reward_spread": 28,
+        "any_strict_correct": 52
+      },
+      "templates": {
+        "(DD - DD) * D": {
+          "draws": 96,
+          "exact": 96,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "groups": 12,
+          "mixed_exact": 0,
+          "all_wrong": 0,
+          "all_correct": 12,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 0,
+          "any_strict_correct": 0
+        },
+        "DD + D * D": {
+          "draws": 96,
+          "exact": 96,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "groups": 12,
+          "mixed_exact": 0,
+          "all_wrong": 0,
+          "all_correct": 12,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 0,
+          "any_strict_correct": 0
+        },
+        "DD * DD - DD": {
+          "draws": 480,
+          "exact": 362,
+          "strict_correct": 360,
+          "wrong_double_count": 9,
+          "invalid": 2,
+          "continued": 0,
+          "clean_stop": 0,
+          "groups": 60,
+          "mixed_exact": 23,
+          "all_wrong": 8,
+          "all_correct": 29,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 24,
+          "any_strict_correct": 52
+        },
+        "DD - DD": {
+          "draws": 96,
+          "exact": 96,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 0,
+          "continued": 0,
+          "clean_stop": 96,
+          "groups": 12,
+          "mixed_exact": 0,
+          "all_wrong": 0,
+          "all_correct": 12,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 0,
+          "any_strict_correct": 0
+        },
+        "DD * D": {
+          "draws": 96,
+          "exact": 89,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 3,
+          "continued": 0,
+          "clean_stop": 85,
+          "groups": 12,
+          "mixed_exact": 2,
+          "all_wrong": 0,
+          "all_correct": 10,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 3,
+          "any_strict_correct": 0
+        },
+        "DD + DD": {
+          "draws": 96,
+          "exact": 96,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 0,
+          "continued": 0,
+          "clean_stop": 93,
+          "groups": 12,
+          "mixed_exact": 0,
+          "all_wrong": 0,
+          "all_correct": 12,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 1,
+          "any_strict_correct": 0
+        }
+      },
+      "hist": {
+        "1.1": 200,
+        "2.0": 344,
+        "0.78": 98,
+        "1.2": 274,
+        "0.05": 9,
+        "0.0": 5,
+        "0.62": 1,
+        "0.2": 7,
+        "0.1": 5,
+        "1.0": 1,
+        "1.4": 16
+      }
+    },
+    "late": {
+      "totals": {
+        "draws": 960,
+        "exact": 829,
+        "strict_correct": 358,
+        "wrong_double_count": 9,
+        "invalid": 7,
+        "continued": 0,
+        "clean_stop": 272,
+        "groups": 120,
+        "mixed_exact": 29,
+        "all_wrong": 8,
+        "all_correct": 83,
+        "changed_groups": 0,
+        "changed_draws": 0,
+        "reward_spread": 31,
+        "any_strict_correct": 52
+      },
+      "templates": {
+        "(DD - DD) * D": {
+          "draws": 96,
+          "exact": 96,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "groups": 12,
+          "mixed_exact": 0,
+          "all_wrong": 0,
+          "all_correct": 12,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 0,
+          "any_strict_correct": 0
+        },
+        "DD + D * D": {
+          "draws": 96,
+          "exact": 96,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "groups": 12,
+          "mixed_exact": 0,
+          "all_wrong": 0,
+          "all_correct": 12,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 0,
+          "any_strict_correct": 0
+        },
+        "DD * DD - DD": {
+          "draws": 480,
+          "exact": 359,
+          "strict_correct": 358,
+          "wrong_double_count": 9,
+          "invalid": 2,
+          "continued": 0,
+          "clean_stop": 0,
+          "groups": 60,
+          "mixed_exact": 24,
+          "all_wrong": 8,
+          "all_correct": 28,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 26,
+          "any_strict_correct": 52
+        },
+        "DD - DD": {
+          "draws": 96,
+          "exact": 96,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 0,
+          "continued": 0,
+          "clean_stop": 96,
+          "groups": 12,
+          "mixed_exact": 0,
+          "all_wrong": 0,
+          "all_correct": 12,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 0,
+          "any_strict_correct": 0
+        },
+        "DD * D": {
+          "draws": 96,
+          "exact": 87,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 5,
+          "continued": 0,
+          "clean_stop": 83,
+          "groups": 12,
+          "mixed_exact": 4,
+          "all_wrong": 0,
+          "all_correct": 8,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 4,
+          "any_strict_correct": 0
+        },
+        "DD + DD": {
+          "draws": 96,
+          "exact": 95,
+          "strict_correct": 0,
+          "wrong_double_count": 0,
+          "invalid": 0,
+          "continued": 0,
+          "clean_stop": 93,
+          "groups": 12,
+          "mixed_exact": 1,
+          "all_wrong": 0,
+          "all_correct": 11,
+          "changed_groups": 0,
+          "changed_draws": 0,
+          "reward_spread": 1,
+          "any_strict_correct": 0
+        }
+      },
+      "hist": {
+        "1.1": 199,
+        "2.0": 342,
+        "0.78": 98,
+        "1.2": 272,
+        "0.05": 9,
+        "0.2": 8,
+        "0.0": 7,
+        "0.1": 8,
+        "0.4": 1,
+        "1.4": 16
+      }
+    }
+  },
+  "scores": {
+    "parent": {
+      "exact": 292,
+      "hard": 44,
+      "invalid": 0,
+      "capped": 0,
+      "by_template": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 48,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 44,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 44
+        }
+      },
+      "patterns": {
+        "simple_first_ok_then_wrong": 0,
+        "continued": 0,
+        "clean_stop": 149,
+        "simple": 150,
+        "simple_correct": 150,
+        "second_nonzero": 47,
+        "strict_correct": 44,
+        "either_correct": 44,
+        "nonzero_correct": 41,
+        "both_original": 50,
+        "wrong_double_count": 0
+      },
+      "per_template": {
+        "DD * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "DD + DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 49,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "DD - DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "(DD - DD) * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0
+        },
+        "DD + D * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0
+        },
+        "DD * DD - DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0,
+          "second_nonzero": 47,
+          "strict_correct": 44,
+          "either_correct": 44,
+          "nonzero_correct": 41,
+          "both_original": 50,
+          "wrong_double_count": 0
+        }
+      }
+    },
+    "ordinary": {
+      "exact": 289,
+      "hard": 43,
+      "invalid": 0,
+      "capped": 0,
+      "by_template": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 49,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 47,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 43,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 43
+        }
+      },
+      "patterns": {
+        "simple_first_ok_then_wrong": 0,
+        "continued": 0,
+        "clean_stop": 140,
+        "simple": 150,
+        "simple_correct": 149,
+        "second_nonzero": 47,
+        "strict_correct": 43,
+        "either_correct": 43,
+        "nonzero_correct": 40,
+        "both_original": 50,
+        "wrong_double_count": 0
+      },
+      "per_template": {
+        "DD * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 49
+        },
+        "DD + DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 40,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "DD - DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "(DD - DD) * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0
+        },
+        "DD + D * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0
+        },
+        "DD * DD - DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0,
+          "second_nonzero": 47,
+          "strict_correct": 43,
+          "either_correct": 43,
+          "nonzero_correct": 40,
+          "both_original": 50,
+          "wrong_double_count": 0
+        }
+      }
+    },
+    "late": {
+      "exact": 289,
+      "hard": 43,
+      "invalid": 0,
+      "capped": 0,
+      "by_template": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 49,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 47,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 43,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 43
+        }
+      },
+      "patterns": {
+        "simple_first_ok_then_wrong": 0,
+        "continued": 0,
+        "clean_stop": 145,
+        "simple": 150,
+        "simple_correct": 149,
+        "second_nonzero": 47,
+        "strict_correct": 43,
+        "either_correct": 43,
+        "nonzero_correct": 40,
+        "both_original": 50,
+        "wrong_double_count": 0
+      },
+      "per_template": {
+        "DD * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 49
+        },
+        "DD + DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 45,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "DD - DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "(DD - DD) * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0
+        },
+        "DD + D * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0
+        },
+        "DD * DD - DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0,
+          "second_nonzero": 47,
+          "strict_correct": 43,
+          "either_correct": 43,
+          "nonzero_correct": 40,
+          "both_original": 50,
+          "wrong_double_count": 0
+        }
+      }
+    }
+  },
+  "paired": {
+    "parent to ordinary": {
+      "all": {
+        "gains": 0,
+        "losses": 3,
+        "shared_misses": 8
+      },
+      "hard": {
+        "gains": 0,
+        "losses": 1,
+        "shared_misses": 6
+      }
+    },
+    "parent to late": {
+      "all": {
+        "gains": 0,
+        "losses": 3,
+        "shared_misses": 8
+      },
+      "hard": {
+        "gains": 0,
+        "losses": 1,
+        "shared_misses": 6
+      }
+    },
+    "ordinary to late": {
+      "all": {
+        "gains": 0,
+        "losses": 0,
+        "shared_misses": 11
+      },
+      "hard": {
+        "gains": 0,
+        "losses": 0,
+        "shared_misses": 7
+      }
+    }
+  },
+  "failures": {
+    "parent": [
+      {
+        "id": "train_0281",
+        "expression": "(97 - 18) * 2",
+        "template": "(DD - DD) * D",
+        "expected": 158,
+        "predicted": 178,
+        "invalid": false,
+        "capped": false,
+        "patterns": []
+      },
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "template": "DD * DD - DD",
+        "expected": 1900,
+        "predicted": 1890,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "template": "DD * DD - DD",
+        "expected": 3504,
+        "predicted": 3404,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0582",
+        "expression": "48 * 64 - 61",
+        "template": "DD * DD - DD",
+        "expected": 3011,
+        "predicted": 2911,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "template": "DD * DD - DD",
+        "expected": 6804,
+        "predicted": 6844,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "template": "DD * DD - DD",
+        "expected": 4720,
+        "predicted": 4810,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_1305",
+        "expression": "(89 - 45) * 7",
+        "template": "(DD - DD) * D",
+        "expected": 308,
+        "predicted": 268,
+        "invalid": false,
+        "capped": false,
+        "patterns": []
+      },
+      {
+        "id": "train_1786",
+        "expression": "60 * 99 - 58",
+        "template": "DD * DD - DD",
+        "expected": 5882,
+        "predicted": 5982,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      }
+    ],
+    "ordinary": [
+      {
+        "id": "train_0055",
+        "expression": "26 * 86 - 32",
+        "template": "DD * DD - DD",
+        "expected": 2204,
+        "predicted": 2194,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0281",
+        "expression": "(97 - 18) * 2",
+        "template": "(DD - DD) * D",
+        "expected": 158,
+        "predicted": 178,
+        "invalid": false,
+        "capped": false,
+        "patterns": []
+      },
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "template": "DD * DD - DD",
+        "expected": 1900,
+        "predicted": 1890,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "template": "DD * DD - DD",
+        "expected": 3504,
+        "predicted": 3404,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0582",
+        "expression": "48 * 64 - 61",
+        "template": "DD * DD - DD",
+        "expected": 3011,
+        "predicted": 3001,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0754",
+        "expression": "87 * 8",
+        "template": "DD * D",
+        "expected": 696,
+        "predicted": 706,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "clean_stop",
+          "simple"
+        ]
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "template": "DD * DD - DD",
+        "expected": 6804,
+        "predicted": 6844,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "template": "DD * DD - DD",
+        "expected": 4720,
+        "predicted": 4810,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_1305",
+        "expression": "(89 - 45) * 7",
+        "template": "(DD - DD) * D",
+        "expected": 308,
+        "predicted": 208,
+        "invalid": false,
+        "capped": false,
+        "patterns": []
+      },
+      {
+        "id": "train_1635",
+        "expression": "(83 - 22) * 6",
+        "template": "(DD - DD) * D",
+        "expected": 366,
+        "predicted": 306,
+        "invalid": false,
+        "capped": false,
+        "patterns": []
+      },
+      {
+        "id": "train_1786",
+        "expression": "60 * 99 - 58",
+        "template": "DD * DD - DD",
+        "expected": 5882,
+        "predicted": 5982,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      }
+    ],
+    "late": [
+      {
+        "id": "train_0055",
+        "expression": "26 * 86 - 32",
+        "template": "DD * DD - DD",
+        "expected": 2204,
+        "predicted": 2194,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0281",
+        "expression": "(97 - 18) * 2",
+        "template": "(DD - DD) * D",
+        "expected": 158,
+        "predicted": 178,
+        "invalid": false,
+        "capped": false,
+        "patterns": []
+      },
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "template": "DD * DD - DD",
+        "expected": 1900,
+        "predicted": 1890,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "template": "DD * DD - DD",
+        "expected": 3504,
+        "predicted": 3404,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0582",
+        "expression": "48 * 64 - 61",
+        "template": "DD * DD - DD",
+        "expected": 3011,
+        "predicted": 3001,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0754",
+        "expression": "87 * 8",
+        "template": "DD * D",
+        "expected": 696,
+        "predicted": 706,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "clean_stop",
+          "simple"
+        ]
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "template": "DD * DD - DD",
+        "expected": 6804,
+        "predicted": 6844,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "template": "DD * DD - DD",
+        "expected": 4720,
+        "predicted": 4810,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_1305",
+        "expression": "(89 - 45) * 7",
+        "template": "(DD - DD) * D",
+        "expected": 308,
+        "predicted": 208,
+        "invalid": false,
+        "capped": false,
+        "patterns": []
+      },
+      {
+        "id": "train_1635",
+        "expression": "(83 - 22) * 6",
+        "template": "(DD - DD) * D",
+        "expected": 366,
+        "predicted": 306,
+        "invalid": false,
+        "capped": false,
+        "patterns": []
+      },
+      {
+        "id": "train_1786",
+        "expression": "60 * 99 - 58",
+        "template": "DD * DD - DD",
+        "expected": 5882,
+        "predicted": 5982,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      }
+    ]
+  },
+  "drive_manifest": {
+    "logs/12-07-08-33_D_grpo-reward-sampling-T100-fromT92-terminal-flips/late.jsonl": {
+      "id": "13mRsCx-USHjqimGDpIt44u67XZxYxWhZ",
+      "size": 70921,
+      "sha256": "99f7c8fea5a2cc09c9b39a0c5993a99002b3f1d560a6dc292e35ae9b49298887"
+    },
+    "configs/12-07-08-33_D_grpo-reward-sampling-T100-fromT92-terminal-flips/questions.json": {
+      "id": "1dQsA34P2sol4lrstQgLzU9ZZukI_IW6A",
+      "size": 7599,
+      "sha256": "cbdfcc2001a38bd5b07b6d95bee2660ad2b5bb0ec76964ea150c549827816dd6"
+    },
+    "configs/12-07-08-33_D_grpo-reward-sampling-T100-fromT92-terminal-flips/run.json": {
+      "id": "10OBt2SRKSFh4ssnVa5GDJG8aL7XmdQ1G",
+      "size": 53749,
+      "sha256": "b38c3d90ec22943723c1bac3236986504ec900a1b25de21dc6d7a4919cc2a6f1"
+    },
+    "logs/12-07-08-33_D_grpo-reward-sampling-T100-fromT92-terminal-flips/ordinary.jsonl": {
+      "id": "1F4vnU-dKDbGBMIa7WNcy2ilZXpooEslB",
+      "size": 70857,
+      "sha256": "2ddca5056ad82c51585e9bf5f56fb41b738771e61d1c06cbe1d844ff4815ffca"
+    },
+    "evaluations/holdout/12-07-08-33_D_grpo-reward-sampling-T100-fromT92-terminal-flips/ordinary/predictions.jsonl": {
+      "id": "1dzsMv4R0-qAgGij8C0Zb-ReJiS7DzqmN",
+      "size": 38208,
+      "sha256": "fa4399bd78da5363af356e60234a53419e3f4d5603dd4a5b773f45d9570dbd2b"
+    },
+    "evaluations/holdout/12-07-08-33_D_grpo-reward-sampling-T100-fromT92-terminal-flips/ordinary/predictions.csv": {
+      "id": "1bsBEgPfYZrCjDlhR80mnCoDbkjbZN_wg",
+      "size": 4696,
+      "sha256": "52d6aa1022e3ee70a82fd92bff83499b0f57a9dbd9af419cbbc367d90eba41bf"
+    },
+    "evaluations/holdout/12-07-08-33_D_grpo-reward-sampling-T100-fromT92-terminal-flips/late/predictions.csv": {
+      "id": "105j6PMsVw2xjliPwvrQ42dhbBTr6U5D7",
+      "size": 4696,
+      "sha256": "52d6aa1022e3ee70a82fd92bff83499b0f57a9dbd9af419cbbc367d90eba41bf"
+    },
+    "evaluations/holdout/12-07-08-33_D_grpo-reward-sampling-T100-fromT92-terminal-flips/late/predictions.jsonl": {
+      "id": "1RlhPwPappcCP81RtVAaVJxYuEYUbrJ82",
+      "size": 38152,
+      "sha256": "de244a388fd3473c7be5f3477d0d370ea8e82bcd665f538e0a58f47eba161496"
+    },
+    "logs/12-07-08-33_D_grpo-reward-sampling-T100-fromT92-terminal-flips/late-retention.jsonl": {
+      "id": "1uDAQvy0OF50vcBShfaP6PeKVLgMtoIqb",
+      "size": 16281,
+      "sha256": "f8e3e8caaa40a560d48c22a6544903affca22c47523305ea0e50214ce88c14fd"
+    },
+    "logs/12-07-08-33_D_grpo-reward-sampling-T100-fromT92-terminal-flips/ordinary-retention.jsonl": {
+      "id": "1nemQ6eAjZXx7chdywcZq2HRCe8E8Xkdy",
+      "size": 16290,
+      "sha256": "7a1623b18c74531977490d0aaa58133444c87fb11997ed97fe7b252e918f3c7a"
+    },
+    "logs/12-07-08-33_D_grpo-reward-sampling-T100-fromT92-terminal-flips/frozen-screen.jsonl": {
+      "id": "1iK9wMcILr-Gv90Pyhq8Ij2CUOriGXwy2",
+      "size": 37195,
+      "sha256": "39d2307a18266a90d69a5a644b5e767fa6bd5803d151e59b644dccc99a2f72e6"
+    }
+  },
+  "frontend_sha256": "8c79f5369256f5908d9512b4f715c35d3696ecdf96280fd2a57da2580de4af85",
+  "frozen_reward_screen": {
+    "run_id": "12-07-08-33_D_grpo-reward-sampling-T100-fromT92-terminal-flips",
+    "source": "12-07-04-04_D_grpo-reward-sampling-T92-fromT90-history-forks",
+    "gpu": "NVIDIA L4",
+    "source_hashes": {
+      "adapter_config.json": "98d5980417c375ed72ad6b953bbb9761e2c5734f8d69108cfe32dd2deebb8737",
+      "adapter_model.safetensors": "d08fe7930d84cb8ad41ed4707c80449eb1b332afe710d29f95b3ef8a71895d3b"
+    },
+    "historical_sha256": "ff04ba2f2fd3c953b412b4ef766f5af61e6f5cacef05576b2d14383499ca2fbc",
+    "gate": {
+      "groups": 36,
+      "draws": 288,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "seed": 8513,
+      "branch_sampling": {
+        "zero_guided": {
+          "events": 144,
+          "sum_native_probability": 143.99798774719238,
+          "sum_sampling_probability": 141.50354433059692
+        },
+        "zero_native": {
+          "events": 144,
+          "sum_native_probability": 143.99798774719238,
+          "sum_sampling_probability": 143.99798774719238
+        },
+        "equals": {
+          "events": 287,
+          "sum_native_probability": 286.97867053747177,
+          "sum_sampling_probability": 280.2304629087448
+        },
+        "space": {
+          "events": 283,
+          "sum_native_probability": 282.00101213285234,
+          "sum_sampling_probability": 280.0316336750984
+        }
+      },
+      "per_batch_seed": 10019,
+      "terminal_flips": {
+        "positive": 22,
+        "negative": 15,
+        "positions": 296,
+        "draws": 288,
+        "new_positions": 273,
+        "linked": 279,
+        "regressed": 5,
+        "rescued": 6
+      },
+      "passed": true
+    },
+    "frozen_sha256": "39d2307a18266a90d69a5a644b5e767fa6bd5803d151e59b644dccc99a2f72e6"
+  },
+  "retention": {
+    "parent": {
+      "counts": {
+        "draws": 128,
+        "correct": 118,
+        "tens": 119,
+        "both": 120,
+        "added": 120,
+        "linked": 120,
+        "correct_linked": 117
+      },
+      "expressions": {
+        "draws": 16,
+        "correct": 16,
+        "tens": 16,
+        "both": 16,
+        "added": 16,
+        "linked": 16,
+        "correct_linked": 16
+      }
+    },
+    "ordinary": {
+      "counts": {
+        "draws": 128,
+        "correct": 118,
+        "tens": 122,
+        "both": 124,
+        "added": 124,
+        "linked": 123,
+        "correct_linked": 118
+      },
+      "expressions": {
+        "draws": 16,
+        "correct": 16,
+        "tens": 16,
+        "both": 16,
+        "added": 16,
+        "linked": 16,
+        "correct_linked": 16
+      }
+    },
+    "late": {
+      "counts": {
+        "draws": 128,
+        "correct": 118,
+        "tens": 125,
+        "both": 125,
+        "added": 125,
+        "linked": 124,
+        "correct_linked": 117
+      },
+      "expressions": {
+        "draws": 16,
+        "correct": 16,
+        "tens": 16,
+        "both": 16,
+        "added": 16,
+        "linked": 16,
+        "correct_linked": 16
+      }
+    }
+  },
+  "guided_route_outcomes": {
+    "note": "Each draw is classified by its first line. A full-factor start can still add partial products later. Paths were chosen by the model under the same guidance. These conditional rates are descriptive.",
+    "arms": {
+      "parent": {
+        "totals": {
+          "tens_draws": 119,
+          "tens_correct": 117,
+          "tens_linked": 119,
+          "tens_correct_linked": 117,
+          "other_draws": 7,
+          "other_correct": 1,
+          "other_linked": 1,
+          "other_correct_linked": 0,
+          "full_draws": 2,
+          "full_correct": 0,
+          "full_linked": 0,
+          "full_correct_linked": 0
+        },
+        "within_expression_accuracy_comparison": {
+          "higher": 2
+        },
+        "questions": [
+          {
+            "expression": "52 * 59 - 51",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 7,
+                "linked": 8,
+                "correct_linked": 7
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "27 * 83 - 47",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "58 * 61 - 32",
+            "routes": {
+              "tens": {
+                "draws": 7,
+                "correct": 7,
+                "linked": 7,
+                "correct_linked": 7
+              },
+              "other": {
+                "draws": 1,
+                "correct": false,
+                "linked": true,
+                "correct_linked": false
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "13 * 49 - 47",
+            "routes": {
+              "full": {
+                "draws": 1,
+                "correct": false,
+                "linked": false,
+                "correct_linked": false
+              },
+              "tens": {
+                "draws": 6,
+                "correct": 6,
+                "linked": 6,
+                "correct_linked": 6
+              },
+              "other": {
+                "draws": 1,
+                "correct": false,
+                "linked": false,
+                "correct_linked": false
+              }
+            }
+          },
+          {
+            "expression": "44 * 69 - 31",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "79 * 93 - 15",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "20 * 93 - 66",
+            "routes": {
+              "full": {
+                "draws": 1,
+                "correct": false,
+                "linked": false,
+                "correct_linked": false
+              },
+              "tens": {
+                "draws": 7,
+                "correct": 7,
+                "linked": 7,
+                "correct_linked": 7
+              }
+            }
+          },
+          {
+            "expression": "14 * 62 - 62",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 7,
+                "linked": 8,
+                "correct_linked": 7
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "77 * 93 - 56",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "18 * 59 - 98",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "58 * 64 - 30",
+            "routes": {
+              "tens": {
+                "draws": 7,
+                "correct": 7,
+                "linked": 7,
+                "correct_linked": 7
+              },
+              "other": {
+                "draws": 1,
+                "correct": false,
+                "linked": false,
+                "correct_linked": false
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "16 * 27 - 25",
+            "routes": {
+              "tens": {
+                "draws": 7,
+                "correct": 7,
+                "linked": 7,
+                "correct_linked": 7
+              },
+              "other": {
+                "draws": 1,
+                "correct": false,
+                "linked": false,
+                "correct_linked": false
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "49 * 89 - 50",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "27 * 41 - 98",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "55 * 87 - 63",
+            "routes": {
+              "tens": {
+                "draws": 7,
+                "correct": 7,
+                "linked": 7,
+                "correct_linked": 7
+              },
+              "other": {
+                "draws": 1,
+                "correct": true,
+                "linked": false,
+                "correct_linked": false
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "59 * 62 - 12",
+            "routes": {
+              "other": {
+                "draws": 2,
+                "correct": 0,
+                "linked": 0,
+                "correct_linked": 0
+              },
+              "tens": {
+                "draws": 6,
+                "correct": 6,
+                "linked": 6,
+                "correct_linked": 6
+              },
+              "full": {}
+            }
+          }
+        ]
+      },
+      "ordinary": {
+        "totals": {
+          "tens_draws": 122,
+          "tens_correct": 117,
+          "tens_linked": 122,
+          "tens_correct_linked": 117,
+          "other_draws": 5,
+          "other_correct": 1,
+          "other_linked": 1,
+          "other_correct_linked": 1,
+          "full_draws": 1,
+          "full_correct": 0,
+          "full_linked": 0,
+          "full_correct_linked": 0
+        },
+        "within_expression_accuracy_comparison": {
+          "higher": 1
+        },
+        "questions": [
+          {
+            "expression": "52 * 59 - 51",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "27 * 83 - 47",
+            "routes": {
+              "tens": {
+                "draws": 7,
+                "correct": 7,
+                "linked": 7,
+                "correct_linked": 7
+              },
+              "other": {
+                "draws": 1,
+                "correct": false,
+                "linked": false,
+                "correct_linked": false
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "58 * 61 - 32",
+            "routes": {
+              "tens": {
+                "draws": 7,
+                "correct": 7,
+                "linked": 7,
+                "correct_linked": 7
+              },
+              "other": {
+                "draws": 1,
+                "correct": true,
+                "linked": true,
+                "correct_linked": true
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "13 * 49 - 47",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "44 * 69 - 31",
+            "routes": {
+              "tens": {
+                "draws": 7,
+                "correct": 7,
+                "linked": 7,
+                "correct_linked": 7
+              },
+              "full": {
+                "draws": 1,
+                "correct": false,
+                "linked": false,
+                "correct_linked": false
+              }
+            }
+          },
+          {
+            "expression": "79 * 93 - 15",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "20 * 93 - 66",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "14 * 62 - 62",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 3,
+                "linked": 8,
+                "correct_linked": 3
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "77 * 93 - 56",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "18 * 59 - 98",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "58 * 64 - 30",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "16 * 27 - 25",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "49 * 89 - 50",
+            "routes": {
+              "tens": {
+                "draws": 7,
+                "correct": 7,
+                "linked": 7,
+                "correct_linked": 7
+              },
+              "other": {
+                "draws": 1,
+                "correct": false,
+                "linked": false,
+                "correct_linked": false
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "27 * 41 - 98",
+            "routes": {
+              "other": {
+                "draws": 1,
+                "correct": false,
+                "linked": false,
+                "correct_linked": false
+              },
+              "tens": {
+                "draws": 7,
+                "correct": 7,
+                "linked": 7,
+                "correct_linked": 7
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "55 * 87 - 63",
+            "routes": {
+              "tens": {
+                "draws": 7,
+                "correct": 7,
+                "linked": 7,
+                "correct_linked": 7
+              },
+              "other": {
+                "draws": 1,
+                "correct": false,
+                "linked": false,
+                "correct_linked": false
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "59 * 62 - 12",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          }
+        ]
+      },
+      "late": {
+        "totals": {
+          "tens_draws": 125,
+          "tens_correct": 117,
+          "tens_linked": 124,
+          "tens_correct_linked": 117,
+          "other_draws": 2,
+          "other_correct": 1,
+          "other_linked": 0,
+          "other_correct_linked": 0,
+          "full_draws": 1,
+          "full_correct": 0,
+          "full_linked": 0,
+          "full_correct_linked": 0
+        },
+        "within_expression_accuracy_comparison": {
+          "higher": 1
+        },
+        "questions": [
+          {
+            "expression": "52 * 59 - 51",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "27 * 83 - 47",
+            "routes": {
+              "tens": {
+                "draws": 7,
+                "correct": 7,
+                "linked": 7,
+                "correct_linked": 7
+              },
+              "other": {
+                "draws": 1,
+                "correct": false,
+                "linked": false,
+                "correct_linked": false
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "58 * 61 - 32",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "13 * 49 - 47",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "44 * 69 - 31",
+            "routes": {
+              "tens": {
+                "draws": 7,
+                "correct": 6,
+                "linked": 7,
+                "correct_linked": 6
+              },
+              "full": {
+                "draws": 1,
+                "correct": false,
+                "linked": false,
+                "correct_linked": false
+              }
+            }
+          },
+          {
+            "expression": "79 * 93 - 15",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "20 * 93 - 66",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "14 * 62 - 62",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 3,
+                "linked": 8,
+                "correct_linked": 3
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "77 * 93 - 56",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "18 * 59 - 98",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 6,
+                "linked": 7,
+                "correct_linked": 6
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "58 * 64 - 30",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "16 * 27 - 25",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "49 * 89 - 50",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "27 * 41 - 98",
+            "routes": {
+              "other": {
+                "draws": 1,
+                "correct": true,
+                "linked": false,
+                "correct_linked": false
+              },
+              "tens": {
+                "draws": 7,
+                "correct": 7,
+                "linked": 7,
+                "correct_linked": 7
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "55 * 87 - 63",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          },
+          {
+            "expression": "59 * 62 - 12",
+            "routes": {
+              "tens": {
+                "draws": 8,
+                "correct": 8,
+                "linked": 8,
+                "correct_linked": 8
+              },
+              "full": {}
+            }
+          }
+        ]
+      }
+    }
+  },
+  "terminal_flip_audit": {
+    "ordinary": {
+      "credit": {
+        "groups": 16,
+        "positive": 18,
+        "negative": 23,
+        "positions": 326,
+        "new": 297
+      },
+      "replayed": 125,
+      "distinct_rescued": 5,
+      "distinct_regressed": 11
+    },
+    "late": {
+      "credit": {
+        "groups": 17,
+        "positive": 17,
+        "negative": 24,
+        "positions": 328,
+        "new": 305
+      },
+      "replayed": 450,
+      "distinct_rescued": 5,
+      "distinct_regressed": 12
+    }
+  },
+  "greedy_linked_coverage": {
+    "parent": {
+      "linked": 50,
+      "hard_correct": 44,
+      "correct_linked": 44,
+      "wrong_linked": 6
+    },
+    "ordinary": {
+      "linked": 50,
+      "hard_correct": 43,
+      "correct_linked": 43,
+      "wrong_linked": 7
+    },
+    "late": {
+      "linked": 50,
+      "hard_correct": 43,
+      "correct_linked": 43,
+      "wrong_linked": 7
+    }
+  },
+  "matched_text_changes": {
+    "changed_integers": 0,
+    "changed_traces": 6,
+    "changed_hard_integers": 0
+  },
+  "hard_final_error_profile": [
+    {
+      "expression": "26 * 86 - 32",
+      "expected": 2204,
+      "predicted": 2194,
+      "absolute_final_error": 10,
+      "units_match": true
+    },
+    {
+      "expression": "25 * 77 - 25",
+      "expected": 1900,
+      "predicted": 1890,
+      "absolute_final_error": 10,
+      "units_match": true
+    },
+    {
+      "expression": "52 * 69 - 84",
+      "expected": 3504,
+      "predicted": 3404,
+      "absolute_final_error": 100,
+      "units_match": true
+    },
+    {
+      "expression": "48 * 64 - 61",
+      "expected": 3011,
+      "predicted": 3001,
+      "absolute_final_error": 10,
+      "units_match": true
+    },
+    {
+      "expression": "77 * 89 - 49",
+      "expected": 6804,
+      "predicted": 6844,
+      "absolute_final_error": 40,
+      "units_match": true
+    },
+    {
+      "expression": "51 * 93 - 23",
+      "expected": 4720,
+      "predicted": 4810,
+      "absolute_final_error": 90,
+      "units_match": true
+    },
+    {
+      "expression": "60 * 99 - 58",
+      "expected": 5882,
+      "predicted": 5982,
+      "absolute_final_error": 100,
+      "units_match": true
+    }
+  ],
+  "training_trace_comparison": {
+    "frozen-screen": {
+      "training_strata": {
+        "historically_mixed": {
+          "draws": 192,
+          "linked": 187,
+          "correct": 173,
+          "correct_linked": 172,
+          "questions": 24,
+          "any_correct_linked": 24,
+          "mixed_linked": 5
+        },
+        "other": {
+          "draws": 96,
+          "linked": 92,
+          "correct": 22,
+          "correct_linked": 22,
+          "questions": 12,
+          "any_correct_linked": 6,
+          "mixed_linked": 6
+        }
+      },
+      "four_line_correct_wrong_pairs": {
+        "questions": 11,
+        "pairs": 118,
+        "first_difference_on_line_3": 7,
+        "same_first_two": 58,
+        "questions_with_identical_first_two": 6,
+        "first_difference_on_line_4": 51,
+        "first_difference_on_line_1": 21,
+        "first_difference_on_line_2": 39
+      }
+    },
+    "ordinary": {
+      "training_strata": {
+        "historically_mixed": {
+          "draws": 208,
+          "linked": 204,
+          "correct": 183,
+          "correct_linked": 182,
+          "questions": 26,
+          "any_correct_linked": 26,
+          "mixed_linked": 10
+        },
+        "other": {
+          "draws": 248,
+          "linked": 238,
+          "correct": 163,
+          "correct_linked": 162,
+          "questions": 31,
+          "any_correct_linked": 24,
+          "mixed_linked": 5
+        }
+      },
+      "four_line_correct_wrong_pairs": {
+        "questions": 15,
+        "pairs": 154,
+        "first_difference_on_line_2": 46,
+        "questions_with_identical_first_two": 11,
+        "first_difference_on_line_4": 101,
+        "same_first_two": 108,
+        "first_difference_on_line_3": 7
+      }
+    },
+    "late": {
+      "training_strata": {
+        "historically_mixed": {
+          "draws": 208,
+          "linked": 203,
+          "correct": 179,
+          "correct_linked": 179,
+          "questions": 26,
+          "any_correct_linked": 26,
+          "mixed_linked": 12
+        },
+        "other": {
+          "draws": 248,
+          "linked": 237,
+          "correct": 164,
+          "correct_linked": 163,
+          "questions": 31,
+          "any_correct_linked": 24,
+          "mixed_linked": 4
+        }
+      },
+      "four_line_correct_wrong_pairs": {
+        "questions": 16,
+        "pairs": 157,
+        "first_difference_on_line_2": 51,
+        "questions_with_identical_first_two": 9,
+        "first_difference_on_line_4": 73,
+        "same_first_two": 79,
+        "first_difference_on_line_1": 27,
+        "first_difference_on_line_3": 6
+      }
+    }
+  }
+}

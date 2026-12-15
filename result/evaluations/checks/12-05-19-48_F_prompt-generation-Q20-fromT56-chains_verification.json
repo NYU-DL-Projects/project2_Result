@@ -1,0 +1,129 @@
+{
+  "run_id": "12-05-19-48_F_prompt-generation-Q20-fromT56-chains",
+  "verified_at": "2026-12-05T19:51:05.511905-05:00",
+  "scope": "Frozen original T56 GRPO step 100. Same training holdout in both arms. No official split evaluated.",
+  "parent": "12-05-17-30_C_sft-grpo-T56-fromT48-equations",
+  "checkpoint": "step-0100",
+  "prompt_source": "12-05-19-32_C_sft-grpo-T58-fromT48-chains",
+  "gpu": "NVIDIA L4",
+  "training_steps": 0,
+  "decoding": {
+    "do_sample": false,
+    "num_beams": 1,
+    "num_return_sequences": 1,
+    "max_new_tokens": 128
+  },
+  "training_pool_sha256": "92bbf4ee9c7d9d25244faaa66736b13ef5ae4ca75ed1d79d22101e744e4ad791",
+  "source_hashes": {
+    "adapter_config.json": "0da756273f6767829fd3b776a8071722eb6e0c11c758862269539c8e65bf0b25",
+    "adapter_model.safetensors": "7bed763c9bb06d2cdbbf7daa5986933be02c5c331636ab20e2757980fcbe227f"
+  },
+  "scores": {
+    "strict": {
+      "correct": 277,
+      "invalid": 0,
+      "capped": 0,
+      "strict_format": 259,
+      "relaxed_format": 300,
+      "chained": 41,
+      "hard_rows": 50,
+      "hard_correct": 30,
+      "hard_chained": 0,
+      "product_only_wrong": 0,
+      "both_factors_written": 0,
+      "both_factors_written_and_final_correct": 0
+    },
+    "relaxed": {
+      "correct": 278,
+      "invalid": 0,
+      "capped": 0,
+      "strict_format": 246,
+      "relaxed_format": 299,
+      "chained": 53,
+      "hard_rows": 50,
+      "hard_correct": 29,
+      "hard_chained": 0,
+      "product_only_wrong": 0,
+      "both_factors_written": 0,
+      "both_factors_written_and_final_correct": 0
+    }
+  },
+  "paired_by_template": {
+    "all": {
+      "rows": 300,
+      "strict": 277,
+      "relaxed": 278,
+      "gains": 3,
+      "losses": 2,
+      "p_exact": 1.0
+    },
+    "DD + DD": {
+      "rows": 50,
+      "strict": 50,
+      "relaxed": 50,
+      "gains": 0,
+      "losses": 0,
+      "p_exact": 1.0
+    },
+    "DD - DD": {
+      "rows": 50,
+      "strict": 50,
+      "relaxed": 50,
+      "gains": 0,
+      "losses": 0,
+      "p_exact": 1.0
+    },
+    "DD * D": {
+      "rows": 50,
+      "strict": 50,
+      "relaxed": 50,
+      "gains": 0,
+      "losses": 0,
+      "p_exact": 1.0
+    },
+    "DD + D * D": {
+      "rows": 50,
+      "strict": 47,
+      "relaxed": 49,
+      "gains": 3,
+      "losses": 1,
+      "p_exact": 0.625
+    },
+    "(DD - DD) * D": {
+      "rows": 50,
+      "strict": 50,
+      "relaxed": 50,
+      "gains": 0,
+      "losses": 0,
+      "p_exact": 1.0
+    },
+    "DD * DD - DD": {
+      "rows": 50,
+      "strict": 30,
+      "relaxed": 29,
+      "gains": 0,
+      "losses": 1,
+      "p_exact": 1.0
+    }
+  },
+  "seconds": {
+    "strict": 92.68715105400042,
+    "relaxed": 76.78352295200057
+  },
+  "historical_strict_matches": {
+    "completion": 300,
+    "prediction": 300
+  },
+  "payload_sha256": {
+    "configs/12-05-19-48_F_prompt-generation-Q20-fromT56-chains/run.json": "97307d2f15e2d2f8bb1a545e764db072ade74627ad2db9776fd8a469c6ea5f2b",
+    "evaluations/holdout/12-05-19-48_F_prompt-generation-Q20-fromT56-chains/relaxed/metrics.json": "ad470606f4e57d8b634c15aa6caf251daa1b7d79b061406ac12b40c69096a680",
+    "evaluations/holdout/12-05-19-48_F_prompt-generation-Q20-fromT56-chains/relaxed/predictions.csv": "430d8d0200201f641aa553a97068be4222123b10f2eca9123bc907ed78760f84",
+    "evaluations/holdout/12-05-19-48_F_prompt-generation-Q20-fromT56-chains/relaxed/predictions.jsonl": "6db51caf38102b38476f3c204167f889f49a2227099255daf038f8d002a45119",
+    "evaluations/holdout/12-05-19-48_F_prompt-generation-Q20-fromT56-chains/strict/metrics.json": "f713850a2e27d5438f5debb9038a509f0072c4292b24189c008e00256b744ac3",
+    "evaluations/holdout/12-05-19-48_F_prompt-generation-Q20-fromT56-chains/strict/predictions.csv": "b08c660064c2ebe997fd5f41caacd658d5530d632720e672341d2e7210e3acf0",
+    "evaluations/holdout/12-05-19-48_F_prompt-generation-Q20-fromT56-chains/strict/predictions.jsonl": "73370b1a2efd540f53ca0b755381b5d34ca559aa08a35ae11512ff515360613b"
+  },
+  "executed_notebook_sha256": "20c030b40f375ee4da0a25795a8278c85828d00a5ae25b93a85ab3fba3866024",
+  "worker_sha256": "06bfc3ecd1e743b3223d50a5542861ec9a49f9b81a04b00242bfebc5c0dd6a2f",
+  "counting": "Chains require valid equation-line syntax and a repeated equals sign. The product-only indicator compares the written final to the model\u2019s own direct product when the original subtraction is absent. The partial-products indicator recognizes both written factor pairs. Neither checks intermediate values."
+}

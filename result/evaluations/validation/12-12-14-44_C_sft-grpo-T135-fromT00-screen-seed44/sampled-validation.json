@@ -1,0 +1,30 @@
+{
+  "samples": 16,
+  "temperature": 1.0,
+  "repetition_penalty": 1.0,
+  "sampling_seed": 42,
+  "max_new_tokens": 128,
+  "prompt": "one_step_per_line",
+  "gpu": "NVIDIA L4",
+  "precision": "bf16",
+  "adapters": {
+    "sft": {
+      "adapter": "checkpoints/12-12-14-44_C_sft-grpo-T135-fromT00-screen-seed44/sft-adapter",
+      "adapter_sha256": "c78aa3352a5fe0db97776217ace7ddb06bb855f5950213f5147fdbac96a15f09",
+      "pass_rate": 0.9952083333333334,
+      "standard_error": 0.0030757452426761005,
+      "all_correct": 294,
+      "below_half": 1,
+      "invalid": 0,
+      "finished": 1.0,
+      "templates": {
+        "DD + DD": 1.0,
+        "DD - DD": 1.0,
+        "DD * D": 1.0,
+        "DD + D * D": 0.99875,
+        "(DD - DD) * D": 1.0,
+        "DD * DD - DD": 0.9725
+      }
+    }
+  }
+}

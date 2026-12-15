@@ -1,0 +1,207 @@
+{
+  "run_id": "12-06-21-20_D_grpo-reward-sampling-Q24-fromT67-first-suffix-conditional",
+  "hardware": "NVIDIA L4",
+  "source": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups/distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "metrics": {
+    "free-digit": {
+      "all": {
+        "draws": 1984,
+        "counts": {
+          "finished": 1897,
+          "layout": 0,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 910,
+          "invalid": 133,
+          "capped": 87
+        },
+        "distinct": {
+          "finished": 248,
+          "layout": 0,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 183,
+          "invalid": 88,
+          "capped": 64
+        },
+        "joint_expressions": []
+      },
+      "neither_ends_zero": {
+        "draws": 1640,
+        "counts": {
+          "finished": 1568,
+          "layout": 0,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 642,
+          "invalid": 108,
+          "capped": 72
+        },
+        "distinct": {
+          "finished": 205,
+          "layout": 0,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 142,
+          "invalid": 73,
+          "capped": 54
+        },
+        "joint_expressions": []
+      }
+    },
+    "trailing-zero": {
+      "all": {
+        "draws": 1984,
+        "counts": {
+          "finished": 1872,
+          "layout": 1,
+          "both": 22,
+          "added": 9,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 166,
+          "invalid": 163,
+          "capped": 112
+        },
+        "distinct": {
+          "finished": 248,
+          "layout": 1,
+          "both": 20,
+          "added": 9,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 28,
+          "invalid": 103,
+          "capped": 79
+        },
+        "joint_expressions": []
+      },
+      "neither_ends_zero": {
+        "draws": 1640,
+        "counts": {
+          "finished": 1543,
+          "layout": 1,
+          "both": 20,
+          "added": 9,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 5,
+          "invalid": 144,
+          "capped": 97
+        },
+        "distinct": {
+          "finished": 205,
+          "layout": 1,
+          "both": 18,
+          "added": 9,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 4,
+          "invalid": 88,
+          "capped": 67
+        },
+        "joint_expressions": []
+      }
+    }
+  },
+  "training_questions": 248,
+  "neither_ends_zero_questions": 205,
+  "draws_per_question": 8,
+  "unconstrained_after_first_equals": true,
+  "intermediate_arithmetic_checked": false,
+  "disjoint_from_holdout_and_validation": true,
+  "profile": {
+    "free-digit": {
+      "first_lhs": 1898,
+      "retained_left_factor": 1732,
+      "written_zero": 175
+    },
+    "trailing-zero": {
+      "first_lhs": 1872,
+      "written_zero": 1872,
+      "retained_left_factor": 1722
+    }
+  },
+  "paired_exact_question_changes": {
+    "gained": 0,
+    "lost": 155,
+    "both": 28
+  },
+  "paired_exact_draw_difference_pp": -37.5,
+  "paired_question_bootstrap_95pct_pp": [
+    -42.288306451612904,
+    -32.86290322580645
+  ],
+  "finished_joint": 0,
+  "matched": 0,
+  "gate_passed": false,
+  "threshold": 30,
+  "drive_manifest": {
+    "configs/12-06-21-20_D_grpo-reward-sampling-Q24-fromT67-first-suffix-conditional/run.json": {
+      "id": "1Qypr-sJ7lJA4CnfMzJewLibTcLpz61M7",
+      "size": 4082,
+      "sha256": "32525f6cff5ce88780a054f4e58f80622030d948953a85cf824c17bcbed0b517"
+    },
+    "configs/12-06-21-20_D_grpo-reward-sampling-Q24-fromT67-first-suffix-conditional/questions.json": {
+      "id": "1C-Q81fFIhGvphD2BvQ-rUfSj4AkmNlvn",
+      "size": 5638,
+      "sha256": "d0f0860072365a8dcf70738cdcda957b7bad43d56e93dc9abb960e2ff27960a7"
+    },
+    "evaluations/train/12-06-21-20_D_grpo-reward-sampling-Q24-fromT67-first-suffix-conditional/pairs.json": {
+      "id": "1sj4TVFZKl0f5aQAj3dUQ7NM64rp82pZL",
+      "size": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "evaluations/train/12-06-21-20_D_grpo-reward-sampling-Q24-fromT67-first-suffix-conditional/trailing-zero.jsonl": {
+      "id": "1JTjc__KJOliteG3GRb4u7qzHMOakW58J",
+      "size": 283444,
+      "sha256": "caa66b1cfa6dd9a473f9cf85b9875cb189a5d6eda55f186aea4e30893d1ae902"
+    },
+    "evaluations/train/12-06-21-20_D_grpo-reward-sampling-Q24-fromT67-first-suffix-conditional/free-digit.jsonl": {
+      "id": "1H61zlSt9DHpNzEJ6lJ8eiFG2ewf4JFf9",
+      "size": 279053,
+      "sha256": "5813455dbb48974bdb1a4725606f2b0eee2ffa3a223d01c4d48ec7317ba11234"
+    }
+  },
+  "first_product_followup_on_205": {
+    "free-digit": {
+      "counts": {},
+      "example": null
+    },
+    "trailing-zero": {
+      "counts": {
+        "original_left_times_multiple_of_ten": 1410,
+        "written_product_followed_by_original_subtraction": 1095,
+        "correct_given_that_opening": 5
+      },
+      "example": {
+        "expression": "12 * 48 - 43",
+        "draw": 2,
+        "completion": "12 * 40 = 480\n480 - 43 = 437\nFINAL:437",
+        "supplied_final": 533
+      }
+    }
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line. When doing 2-digit multiplication (both factors have two digits), split the second factor into tens and ones. Multiply the first factor by the tens part and by the ones part. Add the two partial products before continuing with any remaining operations.",
+  "prompt_source": "12-06-21-02_D_grpo-reward-sampling-Q24-fromT67-first-suffix-free-prompts"
+}

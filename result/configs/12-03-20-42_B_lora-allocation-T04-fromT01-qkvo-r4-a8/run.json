@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "run_id": "12-03-20-42_B_lora-allocation-T04-fromT01-qkvo-r4-a8",
+  "kind": "training",
+  "group": "B",
+  "task": "T04",
+  "started_at": "2026-12-03T20:42:30.610633-05:00",
+  "from_task": "T01",
+  "seed": 42,
+  "source_run": null,
+  "controls": [
+    "12-03-19-48_A_baseline-optimization-T00-fromT00-grpo-r8"
+  ],
+  "control_seeds": {
+    "12-03-19-48_A_baseline-optimization-T00-fromT00-grpo-r8": 42
+  },
+  "pending_control_tasks": [
+    "T01"
+  ],
+  "settings": {
+    "steps": 150,
+    "rank": 4,
+    "alpha": 8,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "lr": 2e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 2,
+    "accumulation": 4,
+    "group_size": 4,
+    "temperature": 0.9,
+    "beta": 0.02,
+    "training_tokens": 64,
+    "reward": "starter",
+    "sampling": "shuffled",
+    "prompt": "starter"
+  },
+  "status": "complete",
+  "prompt": "starter",
+  "greedy_max_new_tokens": 64,
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-03-20-42_B_lora-allocation-T04-fromT01-qkvo-r4-a8/predictions.csv"
+}

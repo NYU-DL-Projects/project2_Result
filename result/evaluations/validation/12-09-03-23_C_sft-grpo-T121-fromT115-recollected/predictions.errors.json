@@ -1,0 +1,76 @@
+{
+  "split": "validation",
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-09-03-23_C_sft-grpo-T121-fromT115-recollected/predictions.csv",
+  "total": 300,
+  "errors": 5,
+  "by_template": {
+    "DD + DD": 0,
+    "DD - DD": 0,
+    "DD * D": 1,
+    "DD + D * D": 0,
+    "(DD - DD) * D": 0,
+    "DD * DD - DD": 4
+  },
+  "examples": [
+    {
+      "id": "validation_0095",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "57 * 79 - 22",
+      "gold": 4481,
+      "prediction": 4581,
+      "invalid": false,
+      "tokens": 63,
+      "finished": true,
+      "completion": "57 * 70 = 4090\n57 * 9 = 513\n4090 + 513 = 4603\n4603 - 22 = 4581\nFINAL: 4581"
+    },
+    {
+      "id": "validation_0105",
+      "template": "DD * D",
+      "difficulty": "medium",
+      "expression": "79 * 9",
+      "gold": 711,
+      "prediction": 693,
+      "invalid": false,
+      "tokens": 18,
+      "finished": true,
+      "completion": "79 * 9 = 693\nFINAL: 693"
+    },
+    {
+      "id": "validation_0108",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "78 * 97 - 68",
+      "gold": 7498,
+      "prediction": 7298,
+      "invalid": false,
+      "tokens": 63,
+      "finished": true,
+      "completion": "78 * 90 = 6820\n78 * 7 = 546\n6820 + 546 = 7366\n7366 - 68 = 7298\nFINAL: 7298"
+    },
+    {
+      "id": "validation_0195",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "79 * 97 - 43",
+      "gold": 7620,
+      "prediction": 7420,
+      "invalid": false,
+      "tokens": 63,
+      "finished": true,
+      "completion": "79 * 90 = 6910\n79 * 7 = 553\n6910 + 553 = 7463\n7463 - 43 = 7420\nFINAL: 7420"
+    },
+    {
+      "id": "validation_0268",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "27 * 71 - 58",
+      "gold": 1859,
+      "prediction": 1959,
+      "invalid": false,
+      "tokens": 61,
+      "finished": true,
+      "completion": "27 * 70 = 1890\n27 * 1 = 27\n1890 + 27 = 2017\n2017 - 58 = 1959\nFINAL: 1959"
+    }
+  ]
+}

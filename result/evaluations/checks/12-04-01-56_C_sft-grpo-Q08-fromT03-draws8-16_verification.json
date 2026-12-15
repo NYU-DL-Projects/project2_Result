@@ -1,0 +1,176 @@
+{
+  "task": "Q08",
+  "run_id": "12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16",
+  "sft_run": "12-03-23-22_C_sft-grpo-T03-fromT00-sft2-grpo150",
+  "adapter_stage": "sft-adapter",
+  "scope": "training split only",
+  "expression_template": "DD + D * D",
+  "seed": 42,
+  "server": "P2-T00",
+  "helper_revision": "15b017cbc38c0427fb12016b438ff705f19f288d",
+  "sampling": {
+    "samples": 16,
+    "temperature": 0.9,
+    "top_p": 1.0,
+    "max_new_tokens": 64,
+    "template": "DD + D * D",
+    "minimum_new_questions": 30
+  },
+  "draw_comparison": {
+    "questions": 300,
+    "first_8": 192,
+    "second_8": 204,
+    "all_16": 237,
+    "new_questions": 45,
+    "threshold": 30,
+    "run_g16": true
+  },
+  "completions_checked": 4800,
+  "parseable_completions": 4799,
+  "correct_completions": 1172,
+  "non_weight_artifacts": [
+    {
+      "id": "1iv8h0WCL7tDXfru8gThNJl-kl8iEsO_-",
+      "path": "result/configs/12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16/baseline.py",
+      "folder_id": "1j_52OfB9lVbX2hk61tgctNO5fr0ipOLC",
+      "run": "12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16",
+      "sha256": "a2c29325d8790dc055e6b4c9f8eba487816b46cc3073794dec1ffdea1bcc1284",
+      "bytes": 5573,
+      "url": "https://drive.google.com/file/d/1iv8h0WCL7tDXfru8gThNJl-kl8iEsO_-/view?usp=drivesdk"
+    },
+    {
+      "id": "1Ctzl9kU6uKn-F7Rg-_5TrJWdllnSktiM",
+      "path": "result/configs/12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16/commands.jsonl",
+      "folder_id": "1j_52OfB9lVbX2hk61tgctNO5fr0ipOLC",
+      "run": "12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16",
+      "sha256": "e3073e1a0bc665a990be5f730460a8da6414e8b15c8176d835872270d101a913",
+      "bytes": 754,
+      "url": "https://drive.google.com/file/d/1Ctzl9kU6uKn-F7Rg-_5TrJWdllnSktiM/view?usp=drivesdk"
+    },
+    {
+      "id": "1QroZ7BIb7rPhmEhiP3aw3dUqYWhBonsh",
+      "path": "result/configs/12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16/group_model.py",
+      "folder_id": "1j_52OfB9lVbX2hk61tgctNO5fr0ipOLC",
+      "run": "12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16",
+      "sha256": "c4b4a766bda1a309a709dad3e7496fdc9ca628be593f6d97a724b7ffb85f1cf2",
+      "bytes": 28150,
+      "url": "https://drive.google.com/file/d/1QroZ7BIb7rPhmEhiP3aw3dUqYWhBonsh/view?usp=drivesdk"
+    },
+    {
+      "id": "1O564fP28mqKUsQw2hmiRxDXK3E28CLNs",
+      "path": "result/configs/12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16/group_recipes.py",
+      "folder_id": "1j_52OfB9lVbX2hk61tgctNO5fr0ipOLC",
+      "run": "12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16",
+      "sha256": "983e09d09a7834a63a2ae8b490686a10baf0b28cbd0f246876bcc0852889a5e9",
+      "bytes": 24633,
+      "url": "https://drive.google.com/file/d/1O564fP28mqKUsQw2hmiRxDXK3E28CLNs/view?usp=drivesdk"
+    },
+    {
+      "id": "1ki3aNT6nmDo3qm1-aWMOw6-CQ8AYr_Hk",
+      "path": "result/configs/12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16/group_workflow.py",
+      "folder_id": "1j_52OfB9lVbX2hk61tgctNO5fr0ipOLC",
+      "run": "12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16",
+      "sha256": "0e602ea7be4538fbc7b499b0d5c5d3f8a75fc4d143cf5a8daa929fe1c7e9ed22",
+      "bytes": 46211,
+      "url": "https://drive.google.com/file/d/1ki3aNT6nmDo3qm1-aWMOw6-CQ8AYr_Hk/view?usp=drivesdk"
+    },
+    {
+      "id": "1wCQGDyNfz7fN4SWd_A9UwmZ12PVhxRty",
+      "path": "result/configs/12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16/requirements.txt",
+      "folder_id": "1j_52OfB9lVbX2hk61tgctNO5fr0ipOLC",
+      "run": "12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16",
+      "sha256": "20d0643050fe6ed5b33c2bd7cc4187245ab1df8c3c05faacbac313843bd73df9",
+      "bytes": 80,
+      "url": "https://drive.google.com/file/d/1wCQGDyNfz7fN4SWd_A9UwmZ12PVhxRty/view?usp=drivesdk"
+    },
+    {
+      "id": "1S0zmrVmHCgBsNZi6l0YpswazWfs-BRSw",
+      "path": "result/configs/12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16/reward.py",
+      "folder_id": "1j_52OfB9lVbX2hk61tgctNO5fr0ipOLC",
+      "run": "12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16",
+      "sha256": "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db",
+      "bytes": 1425,
+      "url": "https://drive.google.com/file/d/1S0zmrVmHCgBsNZi6l0YpswazWfs-BRSw/view?usp=drivesdk"
+    },
+    {
+      "id": "1qZrMR67O6GFXXet9bnwwcrVJWy_7lK-M",
+      "path": "result/configs/12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16/run.json",
+      "folder_id": "1j_52OfB9lVbX2hk61tgctNO5fr0ipOLC",
+      "run": "12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16",
+      "sha256": "7b48f20cb21942ec9fbfa5f716b0974340d39b476bc6a264ffda6a014bcd3e41",
+      "bytes": 973,
+      "url": "https://drive.google.com/file/d/1qZrMR67O6GFXXet9bnwwcrVJWy_7lK-M/view?usp=drivesdk"
+    },
+    {
+      "id": "17234rOdKdOxFLTKTqgcTox1-pW2Gg_kW",
+      "path": "result/configs/12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16/sample-12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16.json",
+      "folder_id": "1j_52OfB9lVbX2hk61tgctNO5fr0ipOLC",
+      "run": "12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16",
+      "sha256": "b12e35d7b2988b30f5fb165ea7db931710087d64cc398ca0e3326db6b48d4551",
+      "bytes": 4803,
+      "url": "https://drive.google.com/file/d/17234rOdKdOxFLTKTqgcTox1-pW2Gg_kW/view?usp=drivesdk"
+    },
+    {
+      "id": "1MDJUKw_9TietgxQsdzbAJftFxGaotOYI",
+      "path": "result/evaluations/train/12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16/completions.jsonl",
+      "folder_id": "1MruiR-kU4FmS0hwHCkr-Zf3osYz4ks_c",
+      "run": "12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16",
+      "sha256": "b33a15dc3e51d4b7ca2345ac8fc4309bb1baac4c37745c2355ce62877ef07c27",
+      "bytes": 618330,
+      "url": "https://drive.google.com/file/d/1MDJUKw_9TietgxQsdzbAJftFxGaotOYI/view?usp=drivesdk"
+    },
+    {
+      "id": "1rLld20hAGy28lkRaw3wpbN6MLXmmQUOq",
+      "path": "result/evaluations/train/12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16/draw-comparison.csv",
+      "folder_id": "1MruiR-kU4FmS0hwHCkr-Zf3osYz4ks_c",
+      "run": "12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16",
+      "sha256": "f5f32653817a8b6783e95a7a628b018695807c35aeb5ce4f70bfa8eeb2734160",
+      "bytes": 5459,
+      "url": "https://drive.google.com/file/d/1rLld20hAGy28lkRaw3wpbN6MLXmmQUOq/view?usp=drivesdk"
+    },
+    {
+      "id": "1NoJtJSR5k8Kq-H4AQfG6Bu0Sg_8k2hjK",
+      "path": "result/evaluations/train/12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16/draw-comparison.json",
+      "folder_id": "1MruiR-kU4FmS0hwHCkr-Zf3osYz4ks_c",
+      "run": "12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16",
+      "sha256": "fa3f77358d7902dd527572a2a4b278224e756b1b300c382d70f02d84c38f12ca",
+      "bytes": 138,
+      "url": "https://drive.google.com/file/d/1NoJtJSR5k8Kq-H4AQfG6Bu0Sg_8k2hjK/view?usp=drivesdk"
+    },
+    {
+      "id": "1MAqrgwdDlfYJR3my2aZsf7g1qrshZPoe",
+      "path": "result/evaluations/train/12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16/pass-at-k.json",
+      "folder_id": "1MruiR-kU4FmS0hwHCkr-Zf3osYz4ks_c",
+      "run": "12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16",
+      "sha256": "4296a8aa47c7f8ef43ee971ed36d40f39cc6b7d37cc3997aa27c2168512c6409",
+      "bytes": 398,
+      "url": "https://drive.google.com/file/d/1MAqrgwdDlfYJR3my2aZsf7g1qrshZPoe/view?usp=drivesdk"
+    },
+    {
+      "id": "1PRO98Yi6SjsxqQrempr0F0Zq7jwZKrP4",
+      "path": "result/evaluations/train/12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16/pass-rates.csv",
+      "folder_id": "1MruiR-kU4FmS0hwHCkr-Zf3osYz4ks_c",
+      "run": "12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16",
+      "sha256": "0ca3a46dd9b88a37c1dafb3ba137b75ab00bba2310e08ef76cdcd60bb5f165b3",
+      "bytes": 14657,
+      "url": "https://drive.google.com/file/d/1PRO98Yi6SjsxqQrempr0F0Zq7jwZKrP4/view?usp=drivesdk"
+    },
+    {
+      "id": "15cGemIDMKC9HeBJPfY-1k3Tn0_MSTXDC",
+      "path": "result/logs/12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16/console.log",
+      "folder_id": "1XCM_8Agum66esvVXJfBkUD_E9ET1pp6D",
+      "run": "12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16",
+      "sha256": "f26ae557cc765d21edcd3bf917448d5edff263b425bc6a700d215a5aa631d06d",
+      "bytes": 1383,
+      "url": "https://drive.google.com/file/d/15cGemIDMKC9HeBJPfY-1k3Tn0_MSTXDC/view?usp=drivesdk"
+    },
+    {
+      "path": "result/configs/12-04-01-56_C_sft-grpo-Q08-fromT03-draws8-16/C_sft-grpo-Q08-fromT03.ipynb",
+      "folder_id": "1j_52OfB9lVbX2hk61tgctNO5fr0ipOLC",
+      "id": "1YcVk8Okc5vTWJspdr-NGrSOqaVJVyRtl",
+      "url": "https://drive.google.com/file/d/1YcVk8Okc5vTWJspdr-NGrSOqaVJVyRtl/view?usp=drivesdk",
+      "sha256": "e3a3e812e7b27a082c11f626ad27d180fb6ac217087269856df2b473e672fcbf",
+      "bytes": 9780
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "split": "validation",
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-04-23-25_C_sft-grpo-T47-fromT45-clean-full1800/predictions.csv",
+  "total": 300,
+  "errors": 5,
+  "by_template": {
+    "DD + DD": 0,
+    "DD - DD": 0,
+    "DD * D": 1,
+    "DD + D * D": 0,
+    "(DD - DD) * D": 0,
+    "DD * DD - DD": 4
+  },
+  "examples": [
+    {
+      "id": "validation_0095",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "57 * 79 - 22",
+      "gold": 4481,
+      "prediction": 4581,
+      "invalid": false,
+      "tokens": 63,
+      "finished": true,
+      "completion": "57 * 70 = 4090\n57 * 9 = 513\n4090 + 513 = 4603\n4603 - 22 = 4581\nFINAL: 4581"
+    },
+    {
+      "id": "validation_0105",
+      "template": "DD * D",
+      "difficulty": "medium",
+      "expression": "79 * 9",
+      "gold": 711,
+      "prediction": 691,
+      "invalid": false,
+      "tokens": 18,
+      "finished": true,
+      "completion": "79 * 9 = 691\nFINAL: 691"
+    },
+    {
+      "id": "validation_0108",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "78 * 97 - 68",
+      "gold": 7498,
+      "prediction": 7598,
+      "invalid": false,
+      "tokens": 63,
+      "finished": true,
+      "completion": "78 * 90 = 7020\n78 * 7 = 546\n7020 + 546 = 7566\n7566 - 68 = 7598\nFINAL: 7598"
+    },
+    {
+      "id": "validation_0211",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "48 * 64 - 67",
+      "gold": 3005,
+      "prediction": 2905,
+      "invalid": false,
+      "tokens": 63,
+      "finished": true,
+      "completion": "48 * 60 = 2880\n48 * 4 = 192\n2880 + 192 = 3072\n3072 - 67 = 2905\nFINAL: 2905"
+    },
+    {
+      "id": "validation_0234",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "15 * 15 - 63",
+      "gold": 162,
+      "prediction": 150,
+      "invalid": false,
+      "tokens": 45,
+      "finished": true,
+      "completion": "15 * 10 = 150\n150 + 63 = 213\n213 - 63 = 150\nFINAL: 150"
+    }
+  ]
+}

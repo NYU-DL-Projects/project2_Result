@@ -1,0 +1,4461 @@
+{
+  "run_id": "12-07-00-35_D_grpo-reward-sampling-T81-fromT67-guided-split",
+  "reported_arm_runs": {
+    "guided-control": "12-07-00-35_D_grpo-reward-sampling-T81-fromT67-guided-split",
+    "guided-premium": "12-07-00-47_D_grpo-reward-sampling-T81-fromT67-guided-split-check-link"
+  },
+  "corrected_worker_commit": "4b01e78",
+  "primary_last_stage": "guided-premium training",
+  "parent": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "gpu": "NVIDIA L4",
+  "train_order_matched": true,
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "fit": {
+    "guided-control": {
+      "seconds": 297.6521628610026,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "c0b0e7af4f1e19721ac171cfa601d7c975d24708da7bf7203134d31fcd0222f4",
+        "adapter_model.safetensors": "a89e41fbebbf5cd827a0718594bc47e3da6f80e4ee06e9261ddbee24db798c03"
+      }
+    },
+    "guided-premium": {
+      "seconds": 294.6841157279996,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "d125befe717e2680826939c018bf01a9e424bd337b62f671d42555b996adda5a",
+        "adapter_model.safetensors": "8d6570375027909f95b0bc7441804a976026e84aec16cc1d96363c2078ec7a42"
+      }
+    }
+  },
+  "reference": "12-07-00-14_D_grpo-reward-sampling-T80-fromT67-q21-hierarchy",
+  "training": {
+    "unguided": {
+      "mixed_groups": 73,
+      "draws": 960,
+      "correct": 448,
+      "invalid": 41,
+      "complete_guided_prefix": 0,
+      "strict_linked": 1,
+      "eligible": 1,
+      "paid": 0,
+      "wrong_linked": 0,
+      "wrong_partial_credit": 0,
+      "two_product_lines": 0,
+      "requested_factor_eligible": 0,
+      "all_wrong_groups": 25,
+      "wrong_linked_reward_histogram": {},
+      "mean_normalized_premium_effect_on_qualifiers": 0.27806151252313205,
+      "qualifying_questions": 1,
+      "groups_with_correct_split_and_other_correct": 1,
+      "reward_frequencies": {
+        "0.0": 41,
+        "0.2": 434,
+        "1.1": 421,
+        "1.0": 27,
+        "0.1": 34,
+        "0.25": 3
+      }
+    },
+    "guided-control": {
+      "mixed_groups": 91,
+      "draws": 960,
+      "correct": 415,
+      "invalid": 58,
+      "complete_guided_prefix": 949,
+      "strict_linked": 484,
+      "eligible": 375,
+      "paid": 0,
+      "wrong_linked": 109,
+      "wrong_partial_credit": 103,
+      "two_product_lines": 642,
+      "requested_factor_eligible": 375,
+      "all_wrong_groups": 23,
+      "all_wrong_linked": 42,
+      "all_wrong_linked_above_group_mean": 32,
+      "wrong_linked_reward_histogram": {
+        "0.2": 2,
+        "0.3": 103,
+        "0.15": 4
+      },
+      "mean_normalized_premium_effect_on_qualifiers": 0.013479563773159176,
+      "qualifying_questions": 87,
+      "groups_with_correct_split_and_other_correct": 8,
+      "reward_frequencies": {
+        "0.2": 235,
+        "0.0": 56,
+        "0.1": 4,
+        "1.1": 376,
+        "0.3": 161,
+        "0.15": 87,
+        "0.05": 2,
+        "1.0": 39
+      }
+    },
+    "guided-premium": {
+      "mixed_groups": 88,
+      "draws": 960,
+      "correct": 465,
+      "invalid": 38,
+      "complete_guided_prefix": 951,
+      "strict_linked": 545,
+      "eligible": 430,
+      "paid": 430,
+      "wrong_linked": 115,
+      "wrong_partial_credit": 105,
+      "two_product_lines": 678,
+      "requested_factor_eligible": 430,
+      "all_wrong_groups": 18,
+      "all_wrong_linked": 27,
+      "all_wrong_linked_above_group_mean": 15,
+      "wrong_linked_reward_histogram": {
+        "0.3": 105,
+        "0.2": 2,
+        "0.15": 8
+      },
+      "mean_normalized_premium_effect_on_qualifiers": 0.007898649372686896,
+      "qualifying_questions": 92,
+      "groups_with_correct_split_and_other_correct": 6,
+      "reward_frequencies": {
+        "0.2": 215,
+        "0.0": 36,
+        "0.1": 3,
+        "1.4": 430,
+        "1.1": 32,
+        "0.3": 162,
+        "0.15": 75,
+        "0.05": 2,
+        "1.0": 3,
+        "0.25": 2
+      }
+    }
+  },
+  "scores": {
+    "unguided": {
+      "exact": 276,
+      "invalid": 0,
+      "capped": 0,
+      "by_type": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 49,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 47,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 30,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        }
+      },
+      "target": {
+        "questions": 50,
+        "correct": 30,
+        "correct_linked": 0,
+        "linked": 0,
+        "capped": 0,
+        "reached_128": 0,
+        "invalid": 0,
+        "prose": 50,
+        "one_or_more": 0,
+        "both": 0,
+        "summed": 0,
+        "full_product_plus_ones": 0,
+        "wrong_full_product_plus_ones": 0,
+        "strict_linked": 0,
+        "strict_correct": 0,
+        "requested_correct": 0,
+        "explicit_direct": 50,
+        "worked_correct": 30
+      }
+    },
+    "guided-control": {
+      "exact": 61,
+      "invalid": 12,
+      "capped": 0,
+      "by_type": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 1,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 4,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 0,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 4,
+          "invalid": 12,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 48,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 4,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        }
+      },
+      "target": {
+        "questions": 50,
+        "correct": 4,
+        "correct_linked": 0,
+        "linked": 0,
+        "capped": 0,
+        "reached_128": 0,
+        "invalid": 0,
+        "prose": 0,
+        "one_or_more": 12,
+        "both": 0,
+        "summed": 0,
+        "full_product_plus_ones": 10,
+        "wrong_full_product_plus_ones": 10,
+        "strict_linked": 0,
+        "strict_correct": 0,
+        "requested_correct": 0,
+        "explicit_direct": 44,
+        "worked_correct": 4
+      }
+    },
+    "guided-premium": {
+      "exact": 72,
+      "invalid": 0,
+      "capped": 0,
+      "by_type": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 3,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 9,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 1,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 11,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 48,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 0,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        }
+      },
+      "target": {
+        "questions": 50,
+        "correct": 0,
+        "correct_linked": 0,
+        "linked": 0,
+        "capped": 0,
+        "reached_128": 0,
+        "invalid": 0,
+        "prose": 0,
+        "one_or_more": 12,
+        "both": 0,
+        "summed": 0,
+        "full_product_plus_ones": 9,
+        "wrong_full_product_plus_ones": 9,
+        "strict_linked": 0,
+        "strict_correct": 0,
+        "requested_correct": 0,
+        "explicit_direct": 35,
+        "worked_correct": 0
+      }
+    }
+  },
+  "paired": {
+    "unguided to guided-control": {
+      "all": {
+        "corrected": 0,
+        "lost": 215,
+        "shared_wrong": 24,
+        "both_correct": 61
+      },
+      "hard": {
+        "corrected": 0,
+        "lost": 26,
+        "shared_wrong": 20,
+        "both_correct": 4
+      }
+    },
+    "unguided to guided-premium": {
+      "all": {
+        "corrected": 0,
+        "lost": 204,
+        "shared_wrong": 24,
+        "both_correct": 72
+      },
+      "hard": {
+        "corrected": 0,
+        "lost": 30,
+        "shared_wrong": 20,
+        "both_correct": 0
+      }
+    },
+    "guided-control to guided-premium": {
+      "all": {
+        "corrected": 19,
+        "lost": 8,
+        "shared_wrong": 220,
+        "both_correct": 53
+      },
+      "hard": {
+        "corrected": 0,
+        "lost": 4,
+        "shared_wrong": 46,
+        "both_correct": 0
+      }
+    }
+  },
+  "failure_records": {
+    "unguided": [
+      {
+        "id": "train_0055",
+        "expression": "26 * 86 - 32",
+        "expected": 2204,
+        "prediction": 2184,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0112",
+        "expression": "34 * 73 - 22",
+        "expected": 2460,
+        "prediction": 2480,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0211",
+        "expression": "52 * 94 - 95",
+        "expected": 4793,
+        "prediction": 4733,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0313",
+        "expression": "58 * 89 - 53",
+        "expected": 5109,
+        "prediction": 4919,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "expected": 1900,
+        "prediction": 1890,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "expected": 3504,
+        "prediction": 3424,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0533",
+        "expression": "39 * 78 - 57",
+        "expected": 2985,
+        "prediction": 2945,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0810",
+        "expression": "76 * 96 - 89",
+        "expected": 7207,
+        "prediction": 7287,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0861",
+        "expression": "27 * 59 - 23",
+        "expected": 1570,
+        "prediction": 1630,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "expected": 6804,
+        "prediction": 6864,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0926",
+        "expression": "57 * 65 - 45",
+        "expected": 3660,
+        "prediction": 3740,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "expected": 4720,
+        "prediction": 4760,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1058",
+        "expression": "47 * 76 - 36",
+        "expected": 3536,
+        "prediction": 3476,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1077",
+        "expression": "31 + 2 * 9",
+        "expected": 49,
+        "prediction": 297,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1229",
+        "expression": "37 * 89 - 81",
+        "expected": 3212,
+        "prediction": 3182,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1261",
+        "expression": "58 + 2 * 4",
+        "expected": 66,
+        "prediction": 60,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1269",
+        "expression": "41 * 73 - 89",
+        "expected": 2904,
+        "prediction": 2814,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1283",
+        "expression": "61 * 69 - 94",
+        "expected": 4115,
+        "prediction": 3965,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1289",
+        "expression": "28 * 57 - 51",
+        "expected": 1545,
+        "prediction": 1645,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1314",
+        "expression": "51 * 57 - 64",
+        "expected": 2843,
+        "prediction": 2873,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1526",
+        "expression": "70 * 6",
+        "expected": 420,
+        "prediction": 70,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1573",
+        "expression": "13 + 7 * 7",
+        "expected": 62,
+        "prediction": 140,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1708",
+        "expression": "82 * 83 - 38",
+        "expected": 6768,
+        "prediction": 6608,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1795",
+        "expression": "58 * 93 - 12",
+        "expected": 5382,
+        "prediction": 5252,
+        "invalid": false,
+        "capped": false
+      }
+    ],
+    "guided-control": [
+      {
+        "id": "train_0007",
+        "expression": "47 * 4",
+        "expected": 188,
+        "prediction": 216,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0008",
+        "expression": "16 + 37",
+        "expected": 53,
+        "prediction": 19,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0012",
+        "expression": "19 * 7",
+        "expected": 133,
+        "prediction": 143,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0017",
+        "expression": "99 - 98",
+        "expected": 1,
+        "prediction": 19,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0021",
+        "expression": "43 + 76",
+        "expected": 119,
+        "prediction": 195,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0049",
+        "expression": "49 + 2 * 3",
+        "expected": 55,
+        "prediction": 53,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0051",
+        "expression": "47 + 59",
+        "expected": 106,
+        "prediction": 47,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0055",
+        "expression": "26 * 86 - 32",
+        "expected": 2204,
+        "prediction": 2340,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0061",
+        "expression": "16 + 6 * 9",
+        "expected": 70,
+        "prediction": -999999,
+        "invalid": true,
+        "capped": false
+      },
+      {
+        "id": "train_0068",
+        "expression": "40 - 15",
+        "expected": 25,
+        "prediction": 40,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0071",
+        "expression": "99 * 2",
+        "expected": 198,
+        "prediction": 216,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0074",
+        "expression": "66 + 2 * 5",
+        "expected": 76,
+        "prediction": 94,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0087",
+        "expression": "68 - 17",
+        "expected": 51,
+        "prediction": 68,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0094",
+        "expression": "38 - 19",
+        "expected": 19,
+        "prediction": 38,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0095",
+        "expression": "96 + 2 * 9",
+        "expected": 114,
+        "prediction": 135,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0112",
+        "expression": "34 * 73 - 22",
+        "expected": 2460,
+        "prediction": 2380,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0114",
+        "expression": "21 * 27 - 73",
+        "expected": 494,
+        "prediction": 631,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0118",
+        "expression": "11 * 44 - 92",
+        "expected": 392,
+        "prediction": 1394,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0128",
+        "expression": "75 + 5 * 8",
+        "expected": 115,
+        "prediction": -999999,
+        "invalid": true,
+        "capped": false
+      },
+      {
+        "id": "train_0132",
+        "expression": "61 + 2 * 8",
+        "expected": 77,
+        "prediction": 72,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0134",
+        "expression": "68 * 4",
+        "expected": 272,
+        "prediction": 300,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0140",
+        "expression": "29 + 3 * 7",
+        "expected": 50,
+        "prediction": 31,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0175",
+        "expression": "40 * 80 - 22",
+        "expected": 3178,
+        "prediction": 3258,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0180",
+        "expression": "23 * 9",
+        "expected": 207,
+        "prediction": 228,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0190",
+        "expression": "29 + 59",
+        "expected": 88,
+        "prediction": 147,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0193",
+        "expression": "23 + 26",
+        "expected": 49,
+        "prediction": 62,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0211",
+        "expression": "52 * 94 - 95",
+        "expected": 4793,
+        "prediction": 9693,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0217",
+        "expression": "82 + 5 * 6",
+        "expected": 112,
+        "prediction": 101,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0219",
+        "expression": "21 * 34 - 67",
+        "expected": 647,
+        "prediction": 773,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0227",
+        "expression": "29 * 48 - 53",
+        "expected": 1339,
+        "prediction": 1412,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0229",
+        "expression": "91 + 3 * 6",
+        "expected": 109,
+        "prediction": -999999,
+        "invalid": true,
+        "capped": false
+      },
+      {
+        "id": "train_0236",
+        "expression": "55 + 63",
+        "expected": 118,
+        "prediction": 128,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0247",
+        "expression": "46 + 66",
+        "expected": 112,
+        "prediction": 178,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0254",
+        "expression": "42 + 90",
+        "expected": 132,
+        "prediction": 80,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0269",
+        "expression": "21 + 95",
+        "expected": 116,
+        "prediction": 21,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0275",
+        "expression": "56 * 4",
+        "expected": 224,
+        "prediction": 244,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0277",
+        "expression": "14 * 2",
+        "expected": 28,
+        "prediction": 30,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0279",
+        "expression": "47 - 28",
+        "expected": 19,
+        "prediction": 39,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0281",
+        "expression": "(97 - 18) * 2",
+        "expected": 158,
+        "prediction": 178,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0285",
+        "expression": "15 * 6",
+        "expected": 90,
+        "prediction": 96,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0291",
+        "expression": "58 * 6",
+        "expected": 348,
+        "prediction": 696,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0295",
+        "expression": "38 + 43",
+        "expected": 81,
+        "prediction": 119,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0297",
+        "expression": "74 * 7",
+        "expected": 518,
+        "prediction": 546,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0313",
+        "expression": "58 * 89 - 53",
+        "expected": 5109,
+        "prediction": 4675,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "expected": 1900,
+        "prediction": 1925,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0325",
+        "expression": "97 - 63",
+        "expected": 34,
+        "prediction": 55,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0332",
+        "expression": "12 + 23",
+        "expected": 35,
+        "prediction": 38,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0338",
+        "expression": "57 + 7 * 9",
+        "expected": 120,
+        "prediction": 95,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0345",
+        "expression": "14 + 70",
+        "expected": 84,
+        "prediction": 14,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0347",
+        "expression": "10 * 8",
+        "expected": 80,
+        "prediction": 88,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0357",
+        "expression": "72 - 47",
+        "expected": 25,
+        "prediction": 28,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0370",
+        "expression": "53 * 7",
+        "expected": 371,
+        "prediction": 405,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0385",
+        "expression": "19 * 82 - 76",
+        "expected": 1482,
+        "prediction": 2826,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "expected": 3504,
+        "prediction": 3840,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0389",
+        "expression": "55 * 9",
+        "expected": 495,
+        "prediction": 540,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0395",
+        "expression": "15 + 21",
+        "expected": 36,
+        "prediction": 34,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0397",
+        "expression": "37 - 12",
+        "expected": 25,
+        "prediction": 23,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0401",
+        "expression": "56 + 5 * 7",
+        "expected": 91,
+        "prediction": -999999,
+        "invalid": true,
+        "capped": false
+      },
+      {
+        "id": "train_0413",
+        "expression": "15 * 5",
+        "expected": 75,
+        "prediction": 80,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0427",
+        "expression": "55 * 3",
+        "expected": 165,
+        "prediction": 180,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0429",
+        "expression": "47 - 33",
+        "expected": 14,
+        "prediction": 24,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0437",
+        "expression": "98 + 4 * 8",
+        "expected": 130,
+        "prediction": 102,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0438",
+        "expression": "21 * 3",
+        "expected": 63,
+        "prediction": 66,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0440",
+        "expression": "25 * 3",
+        "expected": 75,
+        "prediction": 90,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0457",
+        "expression": "23 + 3 * 3",
+        "expected": 32,
+        "prediction": -999999,
+        "invalid": true,
+        "capped": false
+      },
+      {
+        "id": "train_0490",
+        "expression": "12 * 29 - 73",
+        "expected": 275,
+        "prediction": 359,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0501",
+        "expression": "61 + 4 * 7",
+        "expected": 89,
+        "prediction": 85,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0518",
+        "expression": "98 * 3",
+        "expected": 294,
+        "prediction": 321,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0533",
+        "expression": "39 * 78 - 57",
+        "expected": 2985,
+        "prediction": 3240,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0543",
+        "expression": "21 + 6 * 9",
+        "expected": 75,
+        "prediction": -999999,
+        "invalid": true,
+        "capped": false
+      },
+      {
+        "id": "train_0566",
+        "expression": "67 * 5",
+        "expected": 335,
+        "prediction": 365,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0571",
+        "expression": "82 + 2 * 8",
+        "expected": 98,
+        "prediction": 102,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0572",
+        "expression": "11 + 5 * 6",
+        "expected": 41,
+        "prediction": -999999,
+        "invalid": true,
+        "capped": false
+      },
+      {
+        "id": "train_0577",
+        "expression": "72 - 63",
+        "expected": 9,
+        "prediction": 12,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0580",
+        "expression": "91 - 47",
+        "expected": 44,
+        "prediction": 78,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0582",
+        "expression": "48 * 64 - 61",
+        "expected": 3011,
+        "prediction": 3001,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0584",
+        "expression": "48 * 6",
+        "expected": 288,
+        "prediction": 336,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0606",
+        "expression": "19 + 3 * 4",
+        "expected": 31,
+        "prediction": 22,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0617",
+        "expression": "75 + 4 * 7",
+        "expected": 103,
+        "prediction": 85,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0625",
+        "expression": "11 + 72",
+        "expected": 83,
+        "prediction": 11,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0654",
+        "expression": "90 - 61",
+        "expected": 29,
+        "prediction": 47,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0663",
+        "expression": "99 - 72",
+        "expected": 27,
+        "prediction": 30,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0668",
+        "expression": "77 * 6",
+        "expected": 462,
+        "prediction": 504,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0674",
+        "expression": "12 + 3 * 6",
+        "expected": 30,
+        "prediction": 39,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0699",
+        "expression": "30 + 45",
+        "expected": 75,
+        "prediction": 90,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0730",
+        "expression": "37 * 45 - 91",
+        "expected": 1574,
+        "prediction": 1907,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0734",
+        "expression": "30 - 25",
+        "expected": 5,
+        "prediction": 10,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0742",
+        "expression": "13 + 82",
+        "expected": 95,
+        "prediction": 13,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0747",
+        "expression": "15 + 5 * 9",
+        "expected": 60,
+        "prediction": -999999,
+        "invalid": true,
+        "capped": false
+      },
+      {
+        "id": "train_0754",
+        "expression": "87 * 8",
+        "expected": 696,
+        "prediction": 752,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0755",
+        "expression": "85 - 41",
+        "expected": 44,
+        "prediction": 83,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0771",
+        "expression": "61 * 9",
+        "expected": 549,
+        "prediction": 1098,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0784",
+        "expression": "98 - 45",
+        "expected": 53,
+        "prediction": 95,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0786",
+        "expression": "23 + 38",
+        "expected": 61,
+        "prediction": 11,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0793",
+        "expression": "65 * 5",
+        "expected": 325,
+        "prediction": 355,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0806",
+        "expression": "20 * 5",
+        "expected": 100,
+        "prediction": 105,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0810",
+        "expression": "76 * 96 - 89",
+        "expected": 7207,
+        "prediction": 7023,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0816",
+        "expression": "20 * 27 - 62",
+        "expected": 478,
+        "prediction": 598,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0828",
+        "expression": "31 * 68 - 35",
+        "expected": 2073,
+        "prediction": 2156,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0855",
+        "expression": "36 + 61",
+        "expected": 97,
+        "prediction": 158,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0861",
+        "expression": "27 * 59 - 23",
+        "expected": 1570,
+        "prediction": 2870,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0872",
+        "expression": "30 + 74",
+        "expected": 104,
+        "prediction": 178,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0875",
+        "expression": "64 + 4 * 6",
+        "expected": 88,
+        "prediction": 84,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0882",
+        "expression": "63 * 5",
+        "expected": 315,
+        "prediction": 345,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0891",
+        "expression": "60 - 21",
+        "expected": 39,
+        "prediction": 57,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "expected": 6804,
+        "prediction": 6864,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0926",
+        "expression": "57 * 65 - 45",
+        "expected": 3660,
+        "prediction": 3945,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0928",
+        "expression": "77 - 54",
+        "expected": 23,
+        "prediction": 42,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "expected": 4720,
+        "prediction": 4913,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0931",
+        "expression": "39 * 9",
+        "expected": 351,
+        "prediction": 432,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0938",
+        "expression": "69 + 94",
+        "expected": 163,
+        "prediction": 216,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0942",
+        "expression": "45 * 72 - 58",
+        "expected": 3182,
+        "prediction": 3227,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0947",
+        "expression": "42 * 2",
+        "expected": 84,
+        "prediction": 98,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0950",
+        "expression": "23 * 5",
+        "expected": 115,
+        "prediction": 130,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0959",
+        "expression": "22 + 40",
+        "expected": 62,
+        "prediction": 50,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0967",
+        "expression": "40 * 67 - 89",
+        "expected": 2591,
+        "prediction": 2753,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0968",
+        "expression": "23 * 45 - 87",
+        "expected": 948,
+        "prediction": 1132,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0972",
+        "expression": "21 + 2 * 5",
+        "expected": 31,
+        "prediction": -999999,
+        "invalid": true,
+        "capped": false
+      },
+      {
+        "id": "train_0974",
+        "expression": "80 * 88 - 65",
+        "expected": 6975,
+        "prediction": 12175,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0984",
+        "expression": "46 + 96",
+        "expected": 142,
+        "prediction": 92,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1015",
+        "expression": "21 * 26 - 10",
+        "expected": 536,
+        "prediction": 746,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1027",
+        "expression": "98 + 3 * 6",
+        "expected": 116,
+        "prediction": 99,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1051",
+        "expression": "50 + 2 * 7",
+        "expected": 64,
+        "prediction": 70,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1058",
+        "expression": "47 * 76 - 36",
+        "expected": 3536,
+        "prediction": 3476,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1061",
+        "expression": "18 + 33",
+        "expected": 51,
+        "prediction": 21,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1077",
+        "expression": "31 + 2 * 9",
+        "expected": 49,
+        "prediction": 72,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1081",
+        "expression": "13 * 69 - 46",
+        "expected": 851,
+        "prediction": 893,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1084",
+        "expression": "53 + 95",
+        "expected": 148,
+        "prediction": 243,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1094",
+        "expression": "18 + 51",
+        "expected": 69,
+        "prediction": 19,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1095",
+        "expression": "66 + 2 * 7",
+        "expected": 80,
+        "prediction": 84,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1098",
+        "expression": "81 * 2",
+        "expected": 162,
+        "prediction": 324,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1099",
+        "expression": "71 - 16",
+        "expected": 55,
+        "prediction": 71,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1107",
+        "expression": "45 + 78",
+        "expected": 123,
+        "prediction": 78,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1112",
+        "expression": "30 * 34 - 10",
+        "expected": 1010,
+        "prediction": 1020,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1119",
+        "expression": "62 + 81",
+        "expected": 143,
+        "prediction": 62,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1139",
+        "expression": "62 * 8",
+        "expected": 496,
+        "prediction": 536,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1143",
+        "expression": "41 + 76",
+        "expected": 117,
+        "prediction": 193,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1158",
+        "expression": "13 * 28 - 94",
+        "expected": 270,
+        "prediction": 387,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1162",
+        "expression": "27 + 4 * 5",
+        "expected": 47,
+        "prediction": 43,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1176",
+        "expression": "20 - 13",
+        "expected": 7,
+        "prediction": 10,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1179",
+        "expression": "80 - 58",
+        "expected": 22,
+        "prediction": 38,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1189",
+        "expression": "28 + 2 * 4",
+        "expected": 36,
+        "prediction": 38,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1204",
+        "expression": "14 + 71",
+        "expected": 85,
+        "prediction": 14,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1212",
+        "expression": "41 + 59",
+        "expected": 100,
+        "prediction": 159,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1213",
+        "expression": "62 * 3",
+        "expected": 186,
+        "prediction": 194,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1217",
+        "expression": "35 + 2 * 5",
+        "expected": 45,
+        "prediction": 55,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1229",
+        "expression": "37 * 89 - 81",
+        "expected": 3212,
+        "prediction": 6262,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1254",
+        "expression": "91 - 68",
+        "expected": 23,
+        "prediction": 29,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1261",
+        "expression": "58 + 2 * 4",
+        "expected": 66,
+        "prediction": 62,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1269",
+        "expression": "41 * 73 - 89",
+        "expected": 2904,
+        "prediction": 6673,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1281",
+        "expression": "33 * 7",
+        "expected": 231,
+        "prediction": 252,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1283",
+        "expression": "61 * 69 - 94",
+        "expected": 4115,
+        "prediction": 4644,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1287",
+        "expression": "52 - 40",
+        "expected": 12,
+        "prediction": 20,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1288",
+        "expression": "37 * 64 - 31",
+        "expected": 2337,
+        "prediction": 2491,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1289",
+        "expression": "28 * 57 - 51",
+        "expected": 1545,
+        "prediction": 1645,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1295",
+        "expression": "74 - 22",
+        "expected": 52,
+        "prediction": 44,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1296",
+        "expression": "18 - 13",
+        "expected": 5,
+        "prediction": 10,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1299",
+        "expression": "36 * 5",
+        "expected": 180,
+        "prediction": 210,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1304",
+        "expression": "95 + 4 * 6",
+        "expected": 119,
+        "prediction": 150,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1305",
+        "expression": "(89 - 45) * 7",
+        "expected": 308,
+        "prediction": 268,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1314",
+        "expression": "51 * 57 - 64",
+        "expected": 2843,
+        "prediction": 3149,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1320",
+        "expression": "95 * 4",
+        "expected": 380,
+        "prediction": 415,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1324",
+        "expression": "38 + 98",
+        "expected": 136,
+        "prediction": 38,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1334",
+        "expression": "61 + 73",
+        "expected": 134,
+        "prediction": 61,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1338",
+        "expression": "20 + 45",
+        "expected": 65,
+        "prediction": 110,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1342",
+        "expression": "87 * 95 - 33",
+        "expected": 8232,
+        "prediction": 8857,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1343",
+        "expression": "44 + 2 * 9",
+        "expected": 62,
+        "prediction": -999999,
+        "invalid": true,
+        "capped": false
+      },
+      {
+        "id": "train_1353",
+        "expression": "54 * 5",
+        "expected": 270,
+        "prediction": 295,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1361",
+        "expression": "58 + 2 * 7",
+        "expected": 72,
+        "prediction": 62,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1378",
+        "expression": "79 * 7",
+        "expected": 553,
+        "prediction": 560,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1382",
+        "expression": "98 * 2",
+        "expected": 196,
+        "prediction": 392,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1388",
+        "expression": "74 - 10",
+        "expected": 64,
+        "prediction": 74,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1390",
+        "expression": "80 - 40",
+        "expected": 40,
+        "prediction": 60,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1392",
+        "expression": "20 + 33",
+        "expected": 53,
+        "prediction": 40,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1402",
+        "expression": "28 * 5",
+        "expected": 140,
+        "prediction": 180,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1405",
+        "expression": "51 + 2 * 7",
+        "expected": 65,
+        "prediction": 61,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1407",
+        "expression": "29 + 58",
+        "expected": 87,
+        "prediction": 29,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1424",
+        "expression": "79 + 4 * 7",
+        "expected": 107,
+        "prediction": 87,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1426",
+        "expression": "21 + 33",
+        "expected": 54,
+        "prediction": 84,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1433",
+        "expression": "22 * 3",
+        "expected": 66,
+        "prediction": 72,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1434",
+        "expression": "42 + 75",
+        "expected": 117,
+        "prediction": 192,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1439",
+        "expression": "64 - 30",
+        "expected": 34,
+        "prediction": 46,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1445",
+        "expression": "91 - 22",
+        "expected": 69,
+        "prediction": 46,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1447",
+        "expression": "70 + 7 * 8",
+        "expected": 126,
+        "prediction": 119,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1458",
+        "expression": "11 * 97 - 76",
+        "expected": 991,
+        "prediction": 1068,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1472",
+        "expression": "70 - 49",
+        "expected": 21,
+        "prediction": 25,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1473",
+        "expression": "10 * 9",
+        "expected": 90,
+        "prediction": 99,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1477",
+        "expression": "52 - 14",
+        "expected": 38,
+        "prediction": 52,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1488",
+        "expression": "14 - 10",
+        "expected": 4,
+        "prediction": 8,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1490",
+        "expression": "62 + 8 * 8",
+        "expected": 126,
+        "prediction": 96,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1501",
+        "expression": "80 - 31",
+        "expected": 49,
+        "prediction": 78,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1502",
+        "expression": "97 * 5",
+        "expected": 485,
+        "prediction": 525,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1512",
+        "expression": "20 * 8",
+        "expected": 160,
+        "prediction": 168,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1526",
+        "expression": "70 * 6",
+        "expected": 420,
+        "prediction": 462,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1527",
+        "expression": "41 * 4",
+        "expected": 164,
+        "prediction": 168,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1531",
+        "expression": "36 + 5 * 9",
+        "expected": 81,
+        "prediction": -999999,
+        "invalid": true,
+        "capped": false
+      },
+      {
+        "id": "train_1532",
+        "expression": "78 - 76",
+        "expected": 2,
+        "prediction": 28,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1539",
+        "expression": "60 - 54",
+        "expected": 6,
+        "prediction": 12,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1541",
+        "expression": "80 * 7",
+        "expected": 560,
+        "prediction": 600,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1544",
+        "expression": "51 + 91",
+        "expected": 142,
+        "prediction": 51,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1560",
+        "expression": "76 + 8 * 8",
+        "expected": 140,
+        "prediction": 112,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1564",
+        "expression": "77 - 17",
+        "expected": 60,
+        "prediction": 70,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1568",
+        "expression": "74 - 27",
+        "expected": 47,
+        "prediction": 74,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1573",
+        "expression": "13 + 7 * 7",
+        "expected": 62,
+        "prediction": 55,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1574",
+        "expression": "92 + 98",
+        "expected": 190,
+        "prediction": 98,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1580",
+        "expression": "62 * 90 - 25",
+        "expected": 5555,
+        "prediction": 5580,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1584",
+        "expression": "58 + 90",
+        "expected": 148,
+        "prediction": 238,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1588",
+        "expression": "19 + 28",
+        "expected": 47,
+        "prediction": 57,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1595",
+        "expression": "81 - 48",
+        "expected": 33,
+        "prediction": 81,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1597",
+        "expression": "70 - 50",
+        "expected": 20,
+        "prediction": 30,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1600",
+        "expression": "71 - 59",
+        "expected": 12,
+        "prediction": 17,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1603",
+        "expression": "56 + 4 * 8",
+        "expected": 88,
+        "prediction": 112,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1604",
+        "expression": "43 + 64",
+        "expected": 107,
+        "prediction": 43,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1609",
+        "expression": "17 * 51 - 98",
+        "expected": 769,
+        "prediction": 922,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1612",
+        "expression": "28 + 2 * 7",
+        "expected": 42,
+        "prediction": 48,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1649",
+        "expression": "31 + 3 * 5",
+        "expected": 46,
+        "prediction": 43,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1651",
+        "expression": "67 * 2",
+        "expected": 134,
+        "prediction": 148,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1659",
+        "expression": "87 - 81",
+        "expected": 6,
+        "prediction": 15,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1661",
+        "expression": "45 + 2 * 7",
+        "expected": 59,
+        "prediction": 61,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1663",
+        "expression": "80 - 54",
+        "expected": 26,
+        "prediction": 42,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1688",
+        "expression": "97 - 83",
+        "expected": 14,
+        "prediction": 21,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1701",
+        "expression": "59 + 62",
+        "expected": 121,
+        "prediction": 61,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1708",
+        "expression": "82 * 83 - 38",
+        "expected": 6768,
+        "prediction": 6668,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1710",
+        "expression": "53 + 68",
+        "expected": 121,
+        "prediction": 53,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1711",
+        "expression": "49 + 54",
+        "expected": 103,
+        "prediction": 108,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1712",
+        "expression": "21 + 73",
+        "expected": 94,
+        "prediction": 21,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1724",
+        "expression": "60 - 56",
+        "expected": 4,
+        "prediction": 12,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1730",
+        "expression": "92 - 49",
+        "expected": 43,
+        "prediction": 47,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1735",
+        "expression": "87 * 2",
+        "expected": 174,
+        "prediction": 188,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1743",
+        "expression": "39 + 5 * 8",
+        "expected": 79,
+        "prediction": -999999,
+        "invalid": true,
+        "capped": false
+      },
+      {
+        "id": "train_1747",
+        "expression": "48 + 92",
+        "expected": 140,
+        "prediction": 90,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1758",
+        "expression": "91 + 93",
+        "expected": 184,
+        "prediction": 186,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1761",
+        "expression": "60 * 92 - 43",
+        "expected": 5477,
+        "prediction": 5520,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1762",
+        "expression": "90 - 52",
+        "expected": 38,
+        "prediction": 56,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1771",
+        "expression": "58 + 71",
+        "expected": 129,
+        "prediction": 200,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1786",
+        "expression": "60 * 99 - 58",
+        "expected": 5882,
+        "prediction": 5942,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1788",
+        "expression": "84 * 4",
+        "expected": 336,
+        "prediction": 368,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1790",
+        "expression": "34 * 8",
+        "expected": 272,
+        "prediction": 296,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1795",
+        "expression": "58 * 93 - 12",
+        "expected": 5382,
+        "prediction": 5568,
+        "invalid": false,
+        "capped": false
+      }
+    ],
+    "guided-premium": [
+      {
+        "id": "train_0007",
+        "expression": "47 * 4",
+        "expected": 188,
+        "prediction": 216,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0008",
+        "expression": "16 + 37",
+        "expected": 53,
+        "prediction": 16,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0012",
+        "expression": "19 * 7",
+        "expected": 133,
+        "prediction": 143,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0017",
+        "expression": "99 - 98",
+        "expected": 1,
+        "prediction": 73,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0021",
+        "expression": "43 + 76",
+        "expected": 119,
+        "prediction": 195,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0049",
+        "expression": "49 + 2 * 3",
+        "expected": 55,
+        "prediction": 51,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0051",
+        "expression": "47 + 59",
+        "expected": 106,
+        "prediction": 47,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0055",
+        "expression": "26 * 86 - 32",
+        "expected": 2204,
+        "prediction": 2340,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0068",
+        "expression": "40 - 15",
+        "expected": 25,
+        "prediction": 40,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0071",
+        "expression": "99 * 2",
+        "expected": 198,
+        "prediction": 216,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0074",
+        "expression": "66 + 2 * 5",
+        "expected": 76,
+        "prediction": 94,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0087",
+        "expression": "68 - 17",
+        "expected": 51,
+        "prediction": 44,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0094",
+        "expression": "38 - 19",
+        "expected": 19,
+        "prediction": 38,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0095",
+        "expression": "96 + 2 * 9",
+        "expected": 114,
+        "prediction": 135,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0112",
+        "expression": "34 * 73 - 22",
+        "expected": 2460,
+        "prediction": 2468,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0114",
+        "expression": "21 * 27 - 73",
+        "expected": 494,
+        "prediction": 631,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0118",
+        "expression": "11 * 44 - 92",
+        "expected": 392,
+        "prediction": 1304,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0128",
+        "expression": "75 + 5 * 8",
+        "expected": 115,
+        "prediction": 100,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0132",
+        "expression": "61 + 2 * 8",
+        "expected": 77,
+        "prediction": 84,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0134",
+        "expression": "68 * 4",
+        "expected": 272,
+        "prediction": 285,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0140",
+        "expression": "29 + 3 * 7",
+        "expected": 50,
+        "prediction": 31,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0175",
+        "expression": "40 * 80 - 22",
+        "expected": 3178,
+        "prediction": 3200,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0180",
+        "expression": "23 * 9",
+        "expected": 207,
+        "prediction": 228,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0190",
+        "expression": "29 + 59",
+        "expected": 88,
+        "prediction": 147,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0193",
+        "expression": "23 + 26",
+        "expected": 49,
+        "prediction": 62,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0211",
+        "expression": "52 * 94 - 95",
+        "expected": 4793,
+        "prediction": 4860,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0217",
+        "expression": "82 + 5 * 6",
+        "expected": 112,
+        "prediction": 101,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0219",
+        "expression": "21 * 34 - 67",
+        "expected": 647,
+        "prediction": 773,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0227",
+        "expression": "29 * 48 - 53",
+        "expected": 1339,
+        "prediction": 1455,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0247",
+        "expression": "46 + 66",
+        "expected": 112,
+        "prediction": 122,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0269",
+        "expression": "21 + 95",
+        "expected": 116,
+        "prediction": 211,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0275",
+        "expression": "56 * 4",
+        "expected": 224,
+        "prediction": 244,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0277",
+        "expression": "14 * 2",
+        "expected": 28,
+        "prediction": 30,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0279",
+        "expression": "47 - 28",
+        "expected": 19,
+        "prediction": 56,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0281",
+        "expression": "(97 - 18) * 2",
+        "expected": 158,
+        "prediction": 178,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0285",
+        "expression": "15 * 6",
+        "expected": 90,
+        "prediction": 96,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0291",
+        "expression": "58 * 6",
+        "expected": 348,
+        "prediction": 696,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0295",
+        "expression": "38 + 43",
+        "expected": 81,
+        "prediction": 119,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0297",
+        "expression": "74 * 7",
+        "expected": 518,
+        "prediction": 546,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0313",
+        "expression": "58 * 89 - 53",
+        "expected": 5109,
+        "prediction": 5571,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "expected": 1900,
+        "prediction": 1925,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0325",
+        "expression": "97 - 63",
+        "expected": 34,
+        "prediction": 54,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0332",
+        "expression": "12 + 23",
+        "expected": 35,
+        "prediction": 36,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0338",
+        "expression": "57 + 7 * 9",
+        "expected": 120,
+        "prediction": 102,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0345",
+        "expression": "14 + 70",
+        "expected": 84,
+        "prediction": 14,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0347",
+        "expression": "10 * 8",
+        "expected": 80,
+        "prediction": 88,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0351",
+        "expression": "45 * 82 - 70",
+        "expected": 3620,
+        "prediction": 3690,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0357",
+        "expression": "72 - 47",
+        "expected": 25,
+        "prediction": 28,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0370",
+        "expression": "53 * 7",
+        "expected": 371,
+        "prediction": 405,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0385",
+        "expression": "19 * 82 - 76",
+        "expected": 1482,
+        "prediction": 2826,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "expected": 3504,
+        "prediction": 3840,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0389",
+        "expression": "55 * 9",
+        "expected": 495,
+        "prediction": 540,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0395",
+        "expression": "15 + 21",
+        "expected": 36,
+        "prediction": 45,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0397",
+        "expression": "37 - 12",
+        "expected": 25,
+        "prediction": 23,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0413",
+        "expression": "15 * 5",
+        "expected": 75,
+        "prediction": 150,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0427",
+        "expression": "55 * 3",
+        "expected": 165,
+        "prediction": 180,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0429",
+        "expression": "47 - 33",
+        "expected": 14,
+        "prediction": 4,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0437",
+        "expression": "98 + 4 * 8",
+        "expected": 130,
+        "prediction": 102,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0438",
+        "expression": "21 * 3",
+        "expected": 63,
+        "prediction": 66,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0440",
+        "expression": "25 * 3",
+        "expected": 75,
+        "prediction": 90,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0490",
+        "expression": "12 * 29 - 73",
+        "expected": 275,
+        "prediction": 359,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0501",
+        "expression": "61 + 4 * 7",
+        "expected": 89,
+        "prediction": 85,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0518",
+        "expression": "98 * 3",
+        "expected": 294,
+        "prediction": 321,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0533",
+        "expression": "39 * 78 - 57",
+        "expected": 2985,
+        "prediction": 5288,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0566",
+        "expression": "67 * 5",
+        "expected": 335,
+        "prediction": 365,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0571",
+        "expression": "82 + 2 * 8",
+        "expected": 98,
+        "prediction": 120,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0572",
+        "expression": "11 + 5 * 6",
+        "expected": 41,
+        "prediction": 36,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0577",
+        "expression": "72 - 63",
+        "expected": 9,
+        "prediction": 12,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0580",
+        "expression": "91 - 47",
+        "expected": 44,
+        "prediction": 78,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0582",
+        "expression": "48 * 64 - 61",
+        "expected": 3011,
+        "prediction": 3299,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0584",
+        "expression": "48 * 6",
+        "expected": 288,
+        "prediction": 312,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0606",
+        "expression": "19 + 3 * 4",
+        "expected": 31,
+        "prediction": 28,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0617",
+        "expression": "75 + 4 * 7",
+        "expected": 103,
+        "prediction": 132,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0625",
+        "expression": "11 + 72",
+        "expected": 83,
+        "prediction": 11,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0639",
+        "expression": "79 + 5 * 9",
+        "expected": 124,
+        "prediction": 98,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0654",
+        "expression": "90 - 61",
+        "expected": 29,
+        "prediction": 48,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0663",
+        "expression": "99 - 72",
+        "expected": 27,
+        "prediction": 48,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0666",
+        "expression": "55 * 88 - 89",
+        "expected": 4751,
+        "prediction": 9586,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0668",
+        "expression": "77 * 6",
+        "expected": 462,
+        "prediction": 504,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0674",
+        "expression": "12 + 3 * 6",
+        "expected": 30,
+        "prediction": 39,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0699",
+        "expression": "30 + 45",
+        "expected": 75,
+        "prediction": 90,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0718",
+        "expression": "20 + 3 * 8",
+        "expected": 44,
+        "prediction": 56,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0730",
+        "expression": "37 * 45 - 91",
+        "expected": 1574,
+        "prediction": 1907,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0734",
+        "expression": "30 - 25",
+        "expected": 5,
+        "prediction": 10,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0742",
+        "expression": "13 + 82",
+        "expected": 95,
+        "prediction": 13,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0747",
+        "expression": "15 + 5 * 9",
+        "expected": 60,
+        "prediction": 75,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0754",
+        "expression": "87 * 8",
+        "expected": 696,
+        "prediction": 752,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0755",
+        "expression": "85 - 41",
+        "expected": 44,
+        "prediction": 78,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0771",
+        "expression": "61 * 9",
+        "expected": 549,
+        "prediction": 1098,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0784",
+        "expression": "98 - 45",
+        "expected": 53,
+        "prediction": 95,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0786",
+        "expression": "23 + 38",
+        "expected": 61,
+        "prediction": 11,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0793",
+        "expression": "65 * 5",
+        "expected": 325,
+        "prediction": 355,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0806",
+        "expression": "20 * 5",
+        "expected": 100,
+        "prediction": 105,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0810",
+        "expression": "76 * 96 - 89",
+        "expected": 7207,
+        "prediction": 7023,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0816",
+        "expression": "20 * 27 - 62",
+        "expected": 478,
+        "prediction": 598,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0828",
+        "expression": "31 * 68 - 35",
+        "expected": 2073,
+        "prediction": 2156,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0855",
+        "expression": "36 + 61",
+        "expected": 97,
+        "prediction": 158,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0861",
+        "expression": "27 * 59 - 23",
+        "expected": 1570,
+        "prediction": 2870,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0872",
+        "expression": "30 + 74",
+        "expected": 104,
+        "prediction": 178,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0875",
+        "expression": "64 + 4 * 6",
+        "expected": 88,
+        "prediction": 84,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0882",
+        "expression": "63 * 5",
+        "expected": 315,
+        "prediction": 345,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0891",
+        "expression": "60 - 21",
+        "expected": 39,
+        "prediction": 36,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0895",
+        "expression": "86 - 32",
+        "expected": 54,
+        "prediction": 52,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "expected": 6804,
+        "prediction": 6864,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0926",
+        "expression": "57 * 65 - 45",
+        "expected": 3660,
+        "prediction": 3855,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0928",
+        "expression": "77 - 54",
+        "expected": 23,
+        "prediction": -12,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "expected": 4720,
+        "prediction": 4788,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0931",
+        "expression": "39 * 9",
+        "expected": 351,
+        "prediction": 375,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0938",
+        "expression": "69 + 94",
+        "expected": 163,
+        "prediction": 216,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0942",
+        "expression": "45 * 72 - 58",
+        "expected": 3182,
+        "prediction": 3240,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0947",
+        "expression": "42 * 2",
+        "expected": 84,
+        "prediction": 98,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0959",
+        "expression": "22 + 40",
+        "expected": 62,
+        "prediction": 50,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0960",
+        "expression": "30 * 60 - 77",
+        "expected": 1723,
+        "prediction": 1753,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0967",
+        "expression": "40 * 67 - 89",
+        "expected": 2591,
+        "prediction": 2733,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0968",
+        "expression": "23 * 45 - 87",
+        "expected": 948,
+        "prediction": 1063,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0972",
+        "expression": "21 + 2 * 5",
+        "expected": 31,
+        "prediction": 37,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0974",
+        "expression": "80 * 88 - 65",
+        "expected": 6975,
+        "prediction": 12175,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_0984",
+        "expression": "46 + 96",
+        "expected": 142,
+        "prediction": 46,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1015",
+        "expression": "21 * 26 - 10",
+        "expected": 536,
+        "prediction": 746,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1027",
+        "expression": "98 + 3 * 6",
+        "expected": 116,
+        "prediction": 99,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1051",
+        "expression": "50 + 2 * 7",
+        "expected": 64,
+        "prediction": 70,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1058",
+        "expression": "47 * 76 - 36",
+        "expected": 3536,
+        "prediction": 3476,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1061",
+        "expression": "18 + 33",
+        "expected": 51,
+        "prediction": 81,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1077",
+        "expression": "31 + 2 * 9",
+        "expected": 49,
+        "prediction": 72,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1081",
+        "expression": "13 * 69 - 46",
+        "expected": 851,
+        "prediction": 1631,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1084",
+        "expression": "53 + 95",
+        "expected": 148,
+        "prediction": 243,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1094",
+        "expression": "18 + 51",
+        "expected": 69,
+        "prediction": 120,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1095",
+        "expression": "66 + 2 * 7",
+        "expected": 80,
+        "prediction": 84,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1098",
+        "expression": "81 * 2",
+        "expected": 162,
+        "prediction": 324,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1107",
+        "expression": "45 + 78",
+        "expected": 123,
+        "prediction": 78,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1112",
+        "expression": "30 * 34 - 10",
+        "expected": 1010,
+        "prediction": 1020,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1119",
+        "expression": "62 + 81",
+        "expected": 143,
+        "prediction": 81,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1139",
+        "expression": "62 * 8",
+        "expected": 496,
+        "prediction": 536,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1143",
+        "expression": "41 + 76",
+        "expected": 117,
+        "prediction": 193,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1158",
+        "expression": "13 * 28 - 94",
+        "expected": 270,
+        "prediction": 387,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1162",
+        "expression": "27 + 4 * 5",
+        "expected": 47,
+        "prediction": 43,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1176",
+        "expression": "20 - 13",
+        "expected": 7,
+        "prediction": 10,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1179",
+        "expression": "80 - 58",
+        "expected": 22,
+        "prediction": 34,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1189",
+        "expression": "28 + 2 * 4",
+        "expected": 36,
+        "prediction": 38,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1204",
+        "expression": "14 + 71",
+        "expected": 85,
+        "prediction": 14,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1212",
+        "expression": "41 + 59",
+        "expected": 100,
+        "prediction": 159,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1213",
+        "expression": "62 * 3",
+        "expected": 186,
+        "prediction": 194,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1217",
+        "expression": "35 + 2 * 5",
+        "expected": 45,
+        "prediction": 55,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1229",
+        "expression": "37 * 89 - 81",
+        "expected": 3212,
+        "prediction": 6262,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1254",
+        "expression": "91 - 68",
+        "expected": 23,
+        "prediction": 35,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1261",
+        "expression": "58 + 2 * 4",
+        "expected": 66,
+        "prediction": 62,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1269",
+        "expression": "41 * 73 - 89",
+        "expected": 2904,
+        "prediction": 3142,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1281",
+        "expression": "33 * 7",
+        "expected": 231,
+        "prediction": 252,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1283",
+        "expression": "61 * 69 - 94",
+        "expected": 4115,
+        "prediction": 9669,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1287",
+        "expression": "52 - 40",
+        "expected": 12,
+        "prediction": 20,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1288",
+        "expression": "37 * 64 - 31",
+        "expected": 2337,
+        "prediction": 2491,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1289",
+        "expression": "28 * 57 - 51",
+        "expected": 1545,
+        "prediction": 2573,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1295",
+        "expression": "74 - 22",
+        "expected": 52,
+        "prediction": 44,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1296",
+        "expression": "18 - 13",
+        "expected": 5,
+        "prediction": 10,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1299",
+        "expression": "36 * 5",
+        "expected": 180,
+        "prediction": 210,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1304",
+        "expression": "95 + 4 * 6",
+        "expected": 119,
+        "prediction": 106,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1305",
+        "expression": "(89 - 45) * 7",
+        "expected": 308,
+        "prediction": 268,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1314",
+        "expression": "51 * 57 - 64",
+        "expected": 2843,
+        "prediction": 3149,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1320",
+        "expression": "95 * 4",
+        "expected": 380,
+        "prediction": 415,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1324",
+        "expression": "38 + 98",
+        "expected": 136,
+        "prediction": 234,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1334",
+        "expression": "61 + 73",
+        "expected": 134,
+        "prediction": 207,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1338",
+        "expression": "20 + 45",
+        "expected": 65,
+        "prediction": 110,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1342",
+        "expression": "87 * 95 - 33",
+        "expected": 8232,
+        "prediction": 8657,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1353",
+        "expression": "54 * 5",
+        "expected": 270,
+        "prediction": 295,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1361",
+        "expression": "58 + 2 * 7",
+        "expected": 72,
+        "prediction": 70,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1377",
+        "expression": "62 + 5 * 8",
+        "expected": 102,
+        "prediction": 101,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1378",
+        "expression": "79 * 7",
+        "expected": 553,
+        "prediction": 602,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1382",
+        "expression": "98 * 2",
+        "expected": 196,
+        "prediction": 392,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1390",
+        "expression": "80 - 40",
+        "expected": 40,
+        "prediction": 70,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1392",
+        "expression": "20 + 33",
+        "expected": 53,
+        "prediction": 56,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1402",
+        "expression": "28 * 5",
+        "expected": 140,
+        "prediction": 180,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1407",
+        "expression": "29 + 58",
+        "expected": 87,
+        "prediction": 145,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1424",
+        "expression": "79 + 4 * 7",
+        "expected": 107,
+        "prediction": 87,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1426",
+        "expression": "21 + 33",
+        "expected": 54,
+        "prediction": 84,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1433",
+        "expression": "22 * 3",
+        "expected": 66,
+        "prediction": 72,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1434",
+        "expression": "42 + 75",
+        "expected": 117,
+        "prediction": 192,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1439",
+        "expression": "64 - 30",
+        "expected": 34,
+        "prediction": 50,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1445",
+        "expression": "91 - 22",
+        "expected": 69,
+        "prediction": 67,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1447",
+        "expression": "70 + 7 * 8",
+        "expected": 126,
+        "prediction": 119,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1453",
+        "expression": "27 * 32 - 88",
+        "expected": 776,
+        "prediction": 864,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1458",
+        "expression": "11 * 97 - 76",
+        "expected": 991,
+        "prediction": 1068,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1472",
+        "expression": "70 - 49",
+        "expected": 21,
+        "prediction": 126,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1473",
+        "expression": "10 * 9",
+        "expected": 90,
+        "prediction": 99,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1488",
+        "expression": "14 - 10",
+        "expected": 4,
+        "prediction": 8,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1490",
+        "expression": "62 + 8 * 8",
+        "expected": 126,
+        "prediction": 96,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1501",
+        "expression": "80 - 31",
+        "expected": 49,
+        "prediction": 47,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1502",
+        "expression": "97 * 5",
+        "expected": 485,
+        "prediction": 525,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1512",
+        "expression": "20 * 8",
+        "expected": 160,
+        "prediction": 168,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1526",
+        "expression": "70 * 6",
+        "expected": 420,
+        "prediction": 460,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1527",
+        "expression": "41 * 4",
+        "expected": 164,
+        "prediction": 168,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1532",
+        "expression": "78 - 76",
+        "expected": 2,
+        "prediction": 10,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1539",
+        "expression": "60 - 54",
+        "expected": 6,
+        "prediction": 12,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1541",
+        "expression": "80 * 7",
+        "expected": 560,
+        "prediction": 600,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1544",
+        "expression": "51 + 91",
+        "expected": 142,
+        "prediction": 233,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1560",
+        "expression": "76 + 8 * 8",
+        "expected": 140,
+        "prediction": 112,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1564",
+        "expression": "77 - 17",
+        "expected": 60,
+        "prediction": 53,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1573",
+        "expression": "13 + 7 * 7",
+        "expected": 62,
+        "prediction": 55,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1574",
+        "expression": "92 + 98",
+        "expected": 190,
+        "prediction": 98,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1580",
+        "expression": "62 * 90 - 25",
+        "expected": 5555,
+        "prediction": 5580,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1584",
+        "expression": "58 + 90",
+        "expected": 148,
+        "prediction": 238,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1588",
+        "expression": "19 + 28",
+        "expected": 47,
+        "prediction": 57,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1597",
+        "expression": "70 - 50",
+        "expected": 20,
+        "prediction": 30,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1600",
+        "expression": "71 - 59",
+        "expected": 12,
+        "prediction": 17,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1603",
+        "expression": "56 + 4 * 8",
+        "expected": 88,
+        "prediction": 112,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1604",
+        "expression": "43 + 64",
+        "expected": 107,
+        "prediction": 43,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1609",
+        "expression": "17 * 51 - 98",
+        "expected": 769,
+        "prediction": 922,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1612",
+        "expression": "28 + 2 * 7",
+        "expected": 42,
+        "prediction": 48,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1651",
+        "expression": "67 * 2",
+        "expected": 134,
+        "prediction": 148,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1659",
+        "expression": "87 - 81",
+        "expected": 6,
+        "prediction": 15,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1661",
+        "expression": "45 + 2 * 7",
+        "expected": 59,
+        "prediction": 83,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1663",
+        "expression": "80 - 54",
+        "expected": 26,
+        "prediction": 42,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1688",
+        "expression": "97 - 83",
+        "expected": 14,
+        "prediction": 21,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1701",
+        "expression": "59 + 62",
+        "expected": 121,
+        "prediction": 61,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1708",
+        "expression": "82 * 83 - 38",
+        "expected": 6768,
+        "prediction": 9864,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1710",
+        "expression": "53 + 68",
+        "expected": 121,
+        "prediction": 53,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1711",
+        "expression": "49 + 54",
+        "expected": 103,
+        "prediction": 108,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1712",
+        "expression": "21 + 73",
+        "expected": 94,
+        "prediction": 21,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1724",
+        "expression": "60 - 56",
+        "expected": 4,
+        "prediction": 12,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1735",
+        "expression": "87 * 2",
+        "expected": 174,
+        "prediction": 188,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1747",
+        "expression": "48 + 92",
+        "expected": 140,
+        "prediction": 232,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1758",
+        "expression": "91 + 93",
+        "expected": 184,
+        "prediction": 186,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1761",
+        "expression": "60 * 92 - 43",
+        "expected": 5477,
+        "prediction": 5520,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1762",
+        "expression": "90 - 52",
+        "expected": 38,
+        "prediction": 172,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1771",
+        "expression": "58 + 71",
+        "expected": 129,
+        "prediction": 200,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1786",
+        "expression": "60 * 99 - 58",
+        "expected": 5882,
+        "prediction": 5942,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1788",
+        "expression": "84 * 4",
+        "expected": 336,
+        "prediction": 349,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1790",
+        "expression": "34 * 8",
+        "expected": 272,
+        "prediction": 296,
+        "invalid": false,
+        "capped": false
+      },
+      {
+        "id": "train_1795",
+        "expression": "58 * 93 - 12",
+        "expected": 5382,
+        "prediction": 5406,
+        "invalid": false,
+        "capped": false
+      }
+    ]
+  },
+  "correct_linked_examples": {
+    "unguided": [
+      {
+        "expression": "61 * 94 - 87",
+        "completion": "Let's calculate step by step:\n1. First, perform the multiplication:\n   61 * 94 = (60 + 1) * 94\n   = 60 * 94 + 1 * 94\n   = 5640 + 94\n   = 5734\n2. Then, perform the subtraction:\n   5734 - 87 = 5647\nFINAL: 5647",
+        "reward": 1.1,
+        "update": 28
+      }
+    ],
+    "guided-control": [
+      {
+        "expression": "22 * 67 - 17",
+        "completion": "22 * 60 = 1320\n22 * 7 = 154\n1320 + 154 = 1474\n1474 - 17 = 1457\nFINAL: 1457",
+        "reward": 1.1,
+        "update": 1
+      },
+      {
+        "expression": "15 * 43 - 20",
+        "completion": "15 * 40 = 600\n15 * 3 = 45\n600 + 45 = 645\n645 - 20 = 625\nFINAL: 625",
+        "reward": 1.1,
+        "update": 2
+      },
+      {
+        "expression": "24 * 44 - 97",
+        "completion": "24 * 40 = 960\n24 * 4 = 96\n960 + 96 = 1056\n1056 - 97 = 959\nFINAL: 959",
+        "reward": 1.1,
+        "update": 4
+      }
+    ],
+    "guided-premium": [
+      {
+        "expression": "22 * 67 - 17",
+        "completion": "22 * 60 = 1320\n22 * 7 = 154\n1320 + 154 = 1474\n1474 - 17 = 1457\nFINAL: 1457",
+        "reward": 1.4,
+        "update": 1
+      },
+      {
+        "expression": "15 * 43 - 20",
+        "completion": "15 * 40 = 600\n15 * 3 = 45\n600 + 45 = 645\n645 - 20 = 625\nFINAL: 625",
+        "reward": 1.4,
+        "update": 2
+      },
+      {
+        "expression": "24 * 44 - 97",
+        "completion": "24 * 40 = 960\n24 * 4 = 96\n960 + 96 = 1056\n1056 - 97 = 959\nFINAL: 959",
+        "reward": 1.4,
+        "update": 4
+      }
+    ]
+  },
+  "wrong_linked_examples": {
+    "unguided": {},
+    "guided-control": {
+      "expression": "13 * 21 - 74",
+      "completion": "13 * 20 = 260\n13 * 1 = 13\n260 + 13 = 273\n273 - 74 = 209\nFinal: 209",
+      "reward": 0.2
+    },
+    "guided-premium": {
+      "expression": "42 * 73 - 50",
+      "completion": "42 * 70 = 2940\n42 * 3 = 126\n2940 + 126 = 3066\n3066 - 50 = 2916\nFINAL: 2916",
+      "reward": 0.3
+    }
+  },
+  "drive_manifest": {
+    "configs/12-07-00-35_D_grpo-reward-sampling-T81-fromT67-guided-split/run.json": {
+      "id": "1ne5w8JwtOKz9frq6FHonKqgyo3U9oLMo",
+      "size": 4407,
+      "sha256": "21b27d1adcd66b3c1a698688bd6a4d4cb1605416d415518f2ea5b5efc411aa88"
+    },
+    "configs/12-07-00-35_D_grpo-reward-sampling-T81-fromT67-guided-split/questions.json": {
+      "id": "1U2zc4vZ9Do-w4-go_3l08v6-TdeDoTwk",
+      "size": 7599,
+      "sha256": "1db40eb17fffa56cc45213596aad25cfff49467c9cb414a57d5a4945c216932e"
+    },
+    "logs/12-07-00-35_D_grpo-reward-sampling-T81-fromT67-guided-split/guided-premium.jsonl": {
+      "id": "14vseXzxmlT6EVWI71VLRvEzd7cPqa0MY",
+      "size": 6117,
+      "sha256": "ace7394f555f51634824ba6ea6351ead6644b22b46f795c1d893b26974776ad3"
+    },
+    "evaluations/holdout/12-07-00-35_D_grpo-reward-sampling-T81-fromT67-guided-split/guided-control/predictions.jsonl": {
+      "id": "1skf3FlEbKmT8ZSlFS06Cgb9rIRks-7GM",
+      "size": 41944,
+      "sha256": "878029ff08f0eb3998f63e68d3c874fb289eb930981d0c42e121f7f47ec3f350"
+    },
+    "evaluations/holdout/12-07-00-35_D_grpo-reward-sampling-T81-fromT67-guided-split/guided-control/predictions.csv": {
+      "id": "1tKvzFVjGQxvvZ6iJotCz1QEW2IZx5HJR",
+      "size": 4755,
+      "sha256": "38e528155b54a29093d36401ab84aa315849458e4cee1ce11184a21acc03575b"
+    },
+    "logs/12-07-00-35_D_grpo-reward-sampling-T81-fromT67-guided-split/guided-control.jsonl": {
+      "id": "1NcEh-6S_HmVjWgvlJEk-M2tSkXEF_S8f",
+      "size": 96021,
+      "sha256": "7bc8a3c6b2ab1050f606070116d619d4828ec9db1bb8a91ba32ae95f47b6731f"
+    },
+    "logs/12-07-00-47_D_grpo-reward-sampling-T81-fromT67-guided-split-check-link/guided-premium.jsonl": {
+      "id": "1unPYEoM5sXwDqC01z142jya_rc0A3iFk",
+      "size": 95033,
+      "sha256": "105f83ca67d8185b43452fe1f2a29435719546c3e6a0a13ff03f081a6a76982c"
+    },
+    "configs/12-07-00-47_D_grpo-reward-sampling-T81-fromT67-guided-split-check-link/run.json": {
+      "id": "1vnChdctcE_879AGf1NoadR9UdcmRgh1s",
+      "size": 4555,
+      "sha256": "f15094c4ad7b8c97ef6970f38b35f770c99f384a13d6296a9e6b5b6fdc19da0a"
+    },
+    "configs/12-07-00-47_D_grpo-reward-sampling-T81-fromT67-guided-split-check-link/questions.json": {
+      "id": "1LnZCjIOlHsN0tvFBA3K4dG9RvQqR-KU2",
+      "size": 7599,
+      "sha256": "1db40eb17fffa56cc45213596aad25cfff49467c9cb414a57d5a4945c216932e"
+    },
+    "evaluations/holdout/12-07-00-47_D_grpo-reward-sampling-T81-fromT67-guided-split-check-link/guided-premium/predictions.jsonl": {
+      "id": "1vs0KpbOc-MQRp027Au7rglYs51kBatXg",
+      "size": 40134,
+      "sha256": "8a06b4a9e2e0d2459dad178f71003b52ea105fa0dcaf94c6e876ee5ea56c2dac"
+    },
+    "evaluations/holdout/12-07-00-47_D_grpo-reward-sampling-T81-fromT67-guided-split-check-link/guided-premium/predictions.csv": {
+      "id": "1nm0mQJsKNoHvRwnl16sjWRabxnsJc4pA",
+      "size": 4710,
+      "sha256": "663073834032b9f226487ac332fa3912f02eb2ceaa9f9886697824f606f01a2f"
+    }
+  },
+  "registered_commit": "97520ed",
+  "superseded_worker": {
+    "partial_rollout_groups": 8,
+    "last_logged_update": 2,
+    "endpoint_saved": false,
+    "excluded_from_comparison": true,
+    "reason": "The initial checker forgot provenance when a direct-product equation confirmed an already-written split sum."
+  },
+  "control_frontend_sha256": "a0944f98473dd1464eacd846a6ee7bcf72fc7829e3ffc2e2a49763a11868cb29",
+  "frontend_completion": "VS Code lost its notebook session after the L4 worker started. Drive independently records all updates, both greedy prediction files and a complete worker status.",
+  "premium_frontend_sha256": "a4b0026fff10486d3655912ae4648451153735de3052a64bfc790d8e15883763"
+}

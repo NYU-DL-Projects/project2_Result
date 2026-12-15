@@ -1,0 +1,264 @@
+{
+  "run_id": "12-06-21-59_D_grpo-reward-sampling-Q24-fromT67-first-suffix-relaxed-q21",
+  "parent": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "reference": "12-06-17-26_D_grpo-reward-sampling-Q21-fromT67-staged-split",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "seed": 119,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": null,
+  "draws": 8,
+  "max_new_tokens": 128,
+  "change": "relaxed-q21",
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "threshold": 30,
+  "stage": "complete",
+  "updated_at": "2026-12-07T03:12:05.971675+00:00",
+  "prompt_tokens": {
+    "min": 196,
+    "max": 196,
+    "context_window": 32768
+  },
+  "decoding_arms": [
+    "unrestricted",
+    "free-digit",
+    "trailing-zero"
+  ],
+  "arm": "trailing-zero",
+  "completed_expressions": 248,
+  "metrics": {
+    "unrestricted": {
+      "all": {
+        "draws": 1984,
+        "counts": {
+          "finished": 1510,
+          "layout": 0,
+          "both": 9,
+          "added": 7,
+          "subtracted": 5,
+          "linked": 4,
+          "joint": 3,
+          "correct": 401,
+          "invalid": 414,
+          "capped": 474
+        },
+        "distinct": {
+          "finished": 248,
+          "layout": 0,
+          "both": 8,
+          "added": 6,
+          "subtracted": 4,
+          "linked": 3,
+          "joint": 2,
+          "correct": 162,
+          "invalid": 202,
+          "capped": 209
+        },
+        "joint_expressions": [
+          "36 * 50 - 41",
+          "49 * 80 - 10"
+        ]
+      },
+      "neither_ends_zero": {
+        "draws": 1640,
+        "counts": {
+          "finished": 1262,
+          "layout": 0,
+          "both": 4,
+          "added": 2,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 298,
+          "invalid": 331,
+          "capped": 378
+        },
+        "distinct": {
+          "finished": 205,
+          "layout": 0,
+          "both": 4,
+          "added": 2,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 125,
+          "invalid": 165,
+          "capped": 172
+        },
+        "joint_expressions": []
+      }
+    },
+    "free-digit": {
+      "all": {
+        "draws": 1984,
+        "counts": {
+          "finished": 1868,
+          "layout": 7,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 741,
+          "invalid": 179,
+          "capped": 116
+        },
+        "distinct": {
+          "finished": 248,
+          "layout": 7,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 180,
+          "invalid": 117,
+          "capped": 88
+        },
+        "joint_expressions": []
+      },
+      "neither_ends_zero": {
+        "draws": 1640,
+        "counts": {
+          "finished": 1543,
+          "layout": 3,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 527,
+          "invalid": 143,
+          "capped": 97
+        },
+        "distinct": {
+          "finished": 205,
+          "layout": 3,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 139,
+          "invalid": 97,
+          "capped": 75
+        },
+        "joint_expressions": []
+      }
+    },
+    "trailing-zero": {
+      "all": {
+        "draws": 1984,
+        "counts": {
+          "finished": 1853,
+          "layout": 60,
+          "both": 221,
+          "added": 90,
+          "subtracted": 30,
+          "linked": 30,
+          "joint": 23,
+          "correct": 139,
+          "invalid": 214,
+          "capped": 131
+        },
+        "distinct": {
+          "finished": 248,
+          "layout": 48,
+          "both": 127,
+          "added": 69,
+          "subtracted": 29,
+          "linked": 29,
+          "joint": 23,
+          "correct": 54,
+          "invalid": 130,
+          "capped": 89
+        },
+        "joint_expressions": [
+          "15 * 72 - 74",
+          "15 * 83 - 76",
+          "17 * 54 - 71",
+          "24 * 83 - 14",
+          "25 * 66 - 87",
+          "39 * 95 - 36",
+          "41 * 93 - 59",
+          "43 * 45 - 75",
+          "47 * 72 - 75",
+          "52 * 59 - 51",
+          "52 * 95 - 41",
+          "53 * 58 - 35",
+          "55 * 98 - 31",
+          "57 * 98 - 30",
+          "58 * 84 - 23",
+          "58 * 96 - 36",
+          "60 * 87 - 51",
+          "65 * 97 - 60",
+          "74 * 75 - 99",
+          "75 * 83 - 86",
+          "83 * 93 - 37",
+          "84 * 88 - 52",
+          "89 * 94 - 85"
+        ]
+      },
+      "neither_ends_zero": {
+        "draws": 1640,
+        "counts": {
+          "finished": 1526,
+          "layout": 55,
+          "both": 200,
+          "added": 81,
+          "subtracted": 29,
+          "linked": 29,
+          "joint": 22,
+          "correct": 31,
+          "invalid": 188,
+          "capped": 114
+        },
+        "distinct": {
+          "finished": 205,
+          "layout": 44,
+          "both": 115,
+          "added": 63,
+          "subtracted": 28,
+          "linked": 28,
+          "joint": 22,
+          "correct": 31,
+          "invalid": 109,
+          "capped": 75
+        },
+        "joint_expressions": [
+          "15 * 72 - 74",
+          "15 * 83 - 76",
+          "17 * 54 - 71",
+          "24 * 83 - 14",
+          "25 * 66 - 87",
+          "39 * 95 - 36",
+          "41 * 93 - 59",
+          "43 * 45 - 75",
+          "47 * 72 - 75",
+          "52 * 59 - 51",
+          "52 * 95 - 41",
+          "53 * 58 - 35",
+          "55 * 98 - 31",
+          "57 * 98 - 30",
+          "58 * 84 - 23",
+          "58 * 96 - 36",
+          "65 * 97 - 60",
+          "74 * 75 - 99",
+          "75 * 83 - 86",
+          "83 * 93 - 37",
+          "84 * 88 - 52",
+          "89 * 94 - 85"
+        ]
+      }
+    }
+  },
+  "finished_joint": 23,
+  "matched": 16,
+  "gate_passed": false
+}

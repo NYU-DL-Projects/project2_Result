@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "run_id": "12-04-02-16_C_sft-grpo-T03-fromT03-g8-wide",
+  "kind": "training",
+  "group": "C",
+  "task": "T03",
+  "started_at": "2026-12-04T02:16:51.145353-05:00",
+  "from_task": "T03",
+  "seed": 42,
+  "source_run": "12-03-23-22_C_sft-grpo-T03-fromT00-sft2-grpo150",
+  "controls": [
+    "12-03-19-48_A_baseline-optimization-T00-fromT00-grpo-r8"
+  ],
+  "control_seeds": {
+    "12-03-19-48_A_baseline-optimization-T00-fromT00-grpo-r8": 42
+  },
+  "pending_control_tasks": [],
+  "change": "g8-wide",
+  "parameter_overrides": {
+    "group_size": 8,
+    "accumulation": 8
+  },
+  "settings": {
+    "sft_epochs": 1,
+    "steps": 150,
+    "rank": 8,
+    "alpha": 16,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "lr": 2e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 2,
+    "accumulation": 8,
+    "group_size": 8,
+    "temperature": 0.9,
+    "beta": 0.02,
+    "training_tokens": 64,
+    "reward": "starter",
+    "sampling": "shuffled",
+    "prompt": "starter"
+  },
+  "status": "complete",
+  "prompt": "starter",
+  "greedy_max_new_tokens": 64,
+  "sft_run": "12-03-23-22_C_sft-grpo-T03-fromT00-sft2-grpo150",
+  "sft_settings": {
+    "epochs": 2,
+    "optimizer": "adamw_torch",
+    "lr": 5e-05,
+    "scheduler": "linear",
+    "warmup_steps": 0,
+    "effective_batch": 8,
+    "updates": 450,
+    "targets": "FINAL: <provided answer> followed by EOS"
+  },
+  "sft_evaluation_run": "12-04-02-16_C_sft-grpo-Q02-fromT03-sft-only",
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-04-02-16_C_sft-grpo-T03-fromT03-g8-wide/predictions.csv"
+}

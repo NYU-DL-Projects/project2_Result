@@ -1,0 +1,387 @@
+{
+  "run_id": "12-06-18-59_C_sft-grpo-T78-fromT67-reuse-repeat",
+  "gpu": "NVIDIA L4",
+  "source_run": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "fit": {
+    "final": {
+      "steps": 62,
+      "parameters": 549888,
+      "eligible_sites": {
+        "structure": 6182,
+        "reuse": 44,
+        "repeat": 10,
+        "newline": 1984
+      },
+      "hashes": {
+        "adapter_config.json": "47e9046e6928293b055ce46e997bfc58f7a5b4f54922c3baaa155fa3466cb508",
+        "adapter_model.safetensors": "ceada0f23f45f0582dd1247353bfd2ce324a3c24fd3a4cb3eb068301bb49dfd5"
+      }
+    },
+    "structure": {
+      "steps": 62,
+      "parameters": 549888,
+      "eligible_sites": {
+        "structure": 6182,
+        "reuse": 44,
+        "repeat": 10,
+        "newline": 1984
+      },
+      "hashes": {
+        "adapter_config.json": "47e9046e6928293b055ce46e997bfc58f7a5b4f54922c3baaa155fa3466cb508",
+        "adapter_model.safetensors": "26cecaa188c7f2837903e353b824a462d02d38834d4f6ba6b1137b1272e9beee"
+      }
+    },
+    "reuse-repeat": {
+      "steps": 62,
+      "parameters": 549888,
+      "eligible_sites": {
+        "structure": 6182,
+        "reuse": 44,
+        "repeat": 10,
+        "newline": 1984
+      },
+      "hashes": {
+        "adapter_config.json": "47e9046e6928293b055ce46e997bfc58f7a5b4f54922c3baaa155fa3466cb508",
+        "adapter_model.safetensors": "4e235a77cdb9f74d08a670c04536df8e56fb7a19588ada1ae5868f89da236e4a"
+      }
+    }
+  },
+  "holdout": {
+    "parent": {
+      "questions": 50,
+      "correct": 3,
+      "correct_linked": 0,
+      "linked": 0,
+      "capped": 40,
+      "reached_128": 41,
+      "invalid": 44,
+      "prose": 50,
+      "one_or_more": 1,
+      "both": 0,
+      "summed": 0,
+      "useful_reuse": 0,
+      "duplicate_equation": 0
+    },
+    "final": {
+      "questions": 50,
+      "correct": 0,
+      "correct_linked": 0,
+      "linked": 0,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 0,
+      "both": 0,
+      "summed": 0,
+      "useful_reuse": 0,
+      "duplicate_equation": 0
+    },
+    "structure": {
+      "questions": 50,
+      "correct": 0,
+      "correct_linked": 0,
+      "linked": 0,
+      "capped": 3,
+      "reached_128": 3,
+      "invalid": 7,
+      "prose": 4,
+      "one_or_more": 0,
+      "both": 0,
+      "summed": 0,
+      "useful_reuse": 0,
+      "duplicate_equation": 0
+    },
+    "reuse-repeat": {
+      "questions": 50,
+      "correct": 2,
+      "correct_linked": 0,
+      "linked": 0,
+      "capped": 2,
+      "reached_128": 2,
+      "invalid": 6,
+      "prose": 4,
+      "one_or_more": 0,
+      "both": 0,
+      "summed": 0,
+      "useful_reuse": 0,
+      "duplicate_equation": 0
+    }
+  },
+  "trace_format": {
+    "parent": {
+      "correct_with_1_to_4_equations": 3,
+      "valid_with_1_to_4_equations": 6,
+      "correct_with_productive_reuse": 0,
+      "correct_no_standalone_equations": 0,
+      "median_tokens": 128.0
+    },
+    "final": {
+      "correct_with_1_to_4_equations": 0,
+      "valid_with_1_to_4_equations": 0,
+      "correct_with_productive_reuse": 0,
+      "correct_no_standalone_equations": 0,
+      "median_tokens": 8.0
+    },
+    "structure": {
+      "correct_with_1_to_4_equations": 0,
+      "valid_with_1_to_4_equations": 10,
+      "correct_with_productive_reuse": 0,
+      "correct_no_standalone_equations": 0,
+      "median_tokens": 13.0
+    },
+    "reuse-repeat": {
+      "correct_with_1_to_4_equations": 0,
+      "valid_with_1_to_4_equations": 11,
+      "correct_with_productive_reuse": 0,
+      "correct_no_standalone_equations": 2,
+      "median_tokens": 13.0
+    }
+  },
+  "failures": {
+    "parent": {
+      "wrong_integer": 3,
+      "invalid": 44,
+      "error_at_token_cap": 40,
+      "wrong_integer_within_10": 0,
+      "wrong_units_digit": 0
+    },
+    "final": {
+      "wrong_integer": 50,
+      "invalid": 0,
+      "error_at_token_cap": 0,
+      "wrong_integer_within_10": 8,
+      "wrong_units_digit": 33
+    },
+    "structure": {
+      "wrong_integer": 43,
+      "invalid": 7,
+      "error_at_token_cap": 3,
+      "wrong_integer_within_10": 4,
+      "wrong_units_digit": 28
+    },
+    "reuse-repeat": {
+      "wrong_integer": 42,
+      "invalid": 6,
+      "error_at_token_cap": 2,
+      "wrong_integer_within_10": 4,
+      "wrong_units_digit": 26
+    }
+  },
+  "paired": {
+    "final_vs_parent": {
+      "gained": 0,
+      "lost": 3,
+      "shared_wrong": 47,
+      "gained_ids": [],
+      "lost_ids": [
+        "train_0730",
+        "train_1609",
+        "train_1786"
+      ]
+    },
+    "structure_vs_parent": {
+      "gained": 0,
+      "lost": 3,
+      "shared_wrong": 47,
+      "gained_ids": [],
+      "lost_ids": [
+        "train_0730",
+        "train_1609",
+        "train_1786"
+      ]
+    },
+    "reuse-repeat_vs_parent": {
+      "gained": 2,
+      "lost": 3,
+      "shared_wrong": 45,
+      "gained_ids": [
+        "train_0316",
+        "train_0828"
+      ],
+      "lost_ids": [
+        "train_0730",
+        "train_1609",
+        "train_1786"
+      ]
+    },
+    "structure_vs_final": {
+      "gained": 0,
+      "lost": 0,
+      "shared_wrong": 50,
+      "gained_ids": [],
+      "lost_ids": []
+    },
+    "reuse-repeat_vs_structure": {
+      "gained": 2,
+      "lost": 0,
+      "shared_wrong": 48,
+      "gained_ids": [
+        "train_0316",
+        "train_0828"
+      ],
+      "lost_ids": []
+    },
+    "reuse-repeat_vs_final": {
+      "gained": 2,
+      "lost": 0,
+      "shared_wrong": 48,
+      "gained_ids": [
+        "train_0316",
+        "train_0828"
+      ],
+      "lost_ids": []
+    }
+  },
+  "training": {
+    "final": {
+      "eligible_sites": {
+        "structure": 6182,
+        "reuse": 44,
+        "repeat": 10,
+        "newline": 1984
+      },
+      "batches_with_reuse": 17,
+      "batches_with_duplicate": 9,
+      "mean_loss": 1.2007957264300315
+    },
+    "structure": {
+      "eligible_sites": {
+        "structure": 6182,
+        "reuse": 44,
+        "repeat": 10,
+        "newline": 1984
+      },
+      "batches_with_reuse": 17,
+      "batches_with_duplicate": 9,
+      "mean_loss": 1.6933262011697214
+    },
+    "reuse-repeat": {
+      "eligible_sites": {
+        "structure": 6182,
+        "reuse": 44,
+        "repeat": 10,
+        "newline": 1984
+      },
+      "batches_with_reuse": 17,
+      "batches_with_duplicate": 9,
+      "mean_loss": 1.6945945409036451
+    }
+  },
+  "questions_per_pass": 248,
+  "passes": 2,
+  "updates_per_arm": 62,
+  "matched_training_contexts_per_step": true,
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "evidence_source": "Mounted Drive bytes verified against each provider SHA-256. The VS Code execution stream disconnected after launch.",
+  "drive_manifest": {
+    "configs/12-06-18-59_C_sft-grpo-T78-fromT67-reuse-repeat/run.json": {
+      "id": "1MsQFGazgauNTiuL77lhl9SHpxc7_GfpL",
+      "size": 4152,
+      "sha256": "796a4ea052c1daee3f970417bc562b8f7edf4fb949818c0f026af8816866de87"
+    },
+    "configs/12-06-18-59_C_sft-grpo-T78-fromT67-reuse-repeat/questions.json": {
+      "id": "1S6qIJb_KHuwk6LLwfF6cpwXI6LBZPeLQ",
+      "size": 6557,
+      "sha256": "ff37298c6bf8556ad724c6534cc5aeac0e3d6194059cdcf090001ada5f2ed53a"
+    },
+    "logs/12-06-18-59_C_sft-grpo-T78-fromT67-reuse-repeat/reuse-repeat.jsonl": {
+      "id": "1GL3HZL0CYjSTAn_26EoTf4ISsVtOnIUB",
+      "size": 19978,
+      "sha256": "5aa0d508f00c29e37e0dffa430cf61a96c6bebc0edc93228a54e2656c5930ad7"
+    },
+    "logs/12-06-18-59_C_sft-grpo-T78-fromT67-reuse-repeat/structure.jsonl": {
+      "id": "1A8BYaKETA8sh0pNEwBvD8FGS0I9FvhpU",
+      "size": 19961,
+      "sha256": "046b43b105514f55306986062bf61c70c6cf7e67503f35b967774f9dae9ff504"
+    },
+    "logs/12-06-18-59_C_sft-grpo-T78-fromT67-reuse-repeat/final.jsonl": {
+      "id": "1WJhrs9BgHEe_ODH6JPB-9QldfXm9Yf7b",
+      "size": 19976,
+      "sha256": "b2fc6397c8ba90881ae9badd318e0f8818a58767572c4e1319ac71bfed5154c3"
+    },
+    "evaluations/holdout/12-06-18-59_C_sft-grpo-T78-fromT67-reuse-repeat/reuse-repeat/predictions.jsonl": {
+      "id": "1OZBmbOjU-8km45A-i3aGqHPDfkvuKLmt",
+      "size": 5881,
+      "sha256": "faf15ecda1eb01b09d6c8d6227a8baf6020c162b33da0accbf4e15283a82a94d"
+    },
+    "evaluations/holdout/12-06-18-59_C_sft-grpo-T78-fromT67-reuse-repeat/reuse-repeat/predictions.csv": {
+      "id": "1I0qd2DPTK6nmapjYnF5f3wQ3bXxySyWf",
+      "size": 867,
+      "sha256": "7d8f688c56c395a9e675389a5ae921f7ec2e3c1b41cfc7bb284bd6a8bc0fc64f"
+    },
+    "evaluations/holdout/12-06-18-59_C_sft-grpo-T78-fromT67-reuse-repeat/structure/predictions.jsonl": {
+      "id": "1bNoFVJRyeZq2G9AlyvwTPJF00G0qk_8r",
+      "size": 6005,
+      "sha256": "aa94ce5e74b6665c460291f06aaf4edd80d1ba66e736afbf8c7d4bdf60b817f4"
+    },
+    "evaluations/holdout/12-06-18-59_C_sft-grpo-T78-fromT67-reuse-repeat/structure/predictions.csv": {
+      "id": "1DhKs7mJq2vQV5U0RIdm5SwGrBpNdM8bP",
+      "size": 871,
+      "sha256": "47122cc401ba8c23222cbbc6ecce48d97734e961653d7570e403e94b86449aff"
+    },
+    "evaluations/holdout/12-06-18-59_C_sft-grpo-T78-fromT67-reuse-repeat/final/predictions.jsonl": {
+      "id": "1pN2u-UZSXVKoqnPC4n5dh_ufur96yS4z",
+      "size": 5026,
+      "sha256": "8cd61cb636f8dd875f22deb2e65b49e268dedff7b63b4fd8a353807e74f69c80"
+    },
+    "evaluations/holdout/12-06-18-59_C_sft-grpo-T78-fromT67-reuse-repeat/final/predictions.csv": {
+      "id": "1N9VQq6RJ_S5Sw-oP_HLpXq0vaRDxijUe",
+      "size": 849,
+      "sha256": "299d9f3ce9f8aeccbe043c2fd5674e8a9a837bc2e2b00dae24e317c3108e6b94"
+    },
+    "evaluations/holdout/12-06-18-59_C_sft-grpo-T78-fromT67-reuse-repeat/parent/predictions.jsonl": {
+      "id": "1YC5eSJRmg0Zf9bxYtKF0uk1LQqNkZh_C",
+      "size": 21630,
+      "sha256": "2478a40821d2acf9500f12cb0d64b2ffa5aee24cae7ab4323088e3f683569338"
+    },
+    "evaluations/holdout/12-06-18-59_C_sft-grpo-T78-fromT67-reuse-repeat/parent/predictions.csv": {
+      "id": "1W-1QOv6UOEn-OejOOp4aqJ9cAE3nAqUG",
+      "size": 991,
+      "sha256": "d7c66e0b1ecd17e8d98bae8e4be908af0bb42bfbdef2717bee97df2050cbce16"
+    }
+  },
+  "drive_checkpoint_metadata": {
+    "reuse-repeat": {
+      "adapter_config.json": {
+        "id": "1T7QtHCTe2K_ZN3BqoLdXIN2vzZ-9yrRy",
+        "sha256": "47e9046e6928293b055ce46e997bfc58f7a5b4f54922c3baaa155fa3466cb508",
+        "size": 946
+      },
+      "adapter_model.safetensors": {
+        "id": "13ZVl3T2_hmoK6mXtfiuFmurOYFggkvZa",
+        "sha256": "4e235a77cdb9f74d08a670c04536df8e56fb7a19588ada1ae5868f89da236e4a",
+        "size": 2242680
+      }
+    },
+    "structure": {
+      "adapter_config.json": {
+        "id": "1pt75ifQ-95dp2CIHblbd_QPz22TrNGfq",
+        "sha256": "47e9046e6928293b055ce46e997bfc58f7a5b4f54922c3baaa155fa3466cb508",
+        "size": 946
+      },
+      "adapter_model.safetensors": {
+        "id": "1o_vNnfRM25BtvMCSDlu_lcvCycdOlHxY",
+        "sha256": "26cecaa188c7f2837903e353b824a462d02d38834d4f6ba6b1137b1272e9beee",
+        "size": 2242680
+      }
+    },
+    "final": {
+      "adapter_config.json": {
+        "id": "1u1-AWRRwQWHYuQR5EjFYniF4ELueHAsR",
+        "sha256": "47e9046e6928293b055ce46e997bfc58f7a5b4f54922c3baaa155fa3466cb508",
+        "size": 946
+      },
+      "adapter_model.safetensors": {
+        "id": "1cDTP8-aBpTHW-h4Fl3q9XzT2M43schkR",
+        "sha256": "ceada0f23f45f0582dd1247353bfd2ce324a3c24fd3a4cb3eb068301bb49dfd5",
+        "size": 2242680
+      }
+    }
+  }
+}

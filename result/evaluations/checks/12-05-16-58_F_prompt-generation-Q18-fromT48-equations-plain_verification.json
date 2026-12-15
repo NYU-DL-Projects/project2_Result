@@ -1,0 +1,179 @@
+{
+  "run_id": "12-05-16-58_F_prompt-generation-Q18-fromT48-equations-plain",
+  "stage": "verified",
+  "gpu": "NVIDIA L4",
+  "source": "12-04-23-31_C_sft-grpo-T48-fromT35-chain",
+  "checkpoint": "structure/step-0150",
+  "adapter_sha256": "78db1fc5b09926734375dcf9d23244ee92209da14414620843360730fede8723",
+  "metrics": {
+    "original": {
+      "all": {
+        "correct": 144,
+        "valid_final": 180,
+        "all_lines": 72,
+        "formatted_lines": 90,
+        "working_lines": 198,
+        "both": 0,
+        "rows": 180
+      },
+      "hard": {
+        "correct": 54,
+        "valid_final": 90,
+        "all_lines": 0,
+        "formatted_lines": 0,
+        "working_lines": 90,
+        "both": 0,
+        "rows": 90
+      }
+    },
+    "plain": {
+      "all": {
+        "correct": 146,
+        "valid_final": 180,
+        "all_lines": 72,
+        "formatted_lines": 90,
+        "working_lines": 198,
+        "both": 0,
+        "rows": 180
+      },
+      "hard": {
+        "correct": 56,
+        "valid_final": 90,
+        "all_lines": 0,
+        "formatted_lines": 0,
+        "working_lines": 90,
+        "both": 0,
+        "rows": 90
+      }
+    }
+  },
+  "paired": {
+    "all": {
+      "correct": {
+        "gains": 4,
+        "losses": 2
+      },
+      "all_lines": {
+        "gains": 0,
+        "losses": 0
+      },
+      "both": {
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "hard": {
+      "correct": {
+        "gains": 4,
+        "losses": 2
+      },
+      "all_lines": {
+        "gains": 0,
+        "losses": 0
+      },
+      "both": {
+        "gains": 0,
+        "losses": 0
+      }
+    }
+  },
+  "capped": {
+    "original": 0,
+    "plain": 0
+  },
+  "source_file_sha256": {
+    "configs/12-05-16-58_F_prompt-generation-Q18-fromT48-equations-plain/run.json": "1061dbc18d316ce5d5717e8b239294491f0e61d0e135affcfc8312178c1bfc45",
+    "evaluations/train/12-05-16-58_F_prompt-generation-Q18-fromT48-equations-plain/original/predictions.csv": "26962ba84766f15fd1548f1ed8728d2d8f657115414d334d52410a2a6489f469",
+    "evaluations/train/12-05-16-58_F_prompt-generation-Q18-fromT48-equations-plain/original/predictions.jsonl": "255a73977b60d1087e43f47aff0baa3104b9c9684e391f6454bb64565e4bbc31",
+    "evaluations/train/12-05-16-58_F_prompt-generation-Q18-fromT48-equations-plain/plain/predictions.csv": "1014fbd5f64483883ba5c3568265b68c633e1f2f0ff4b4f1a93c4b0fa4c8772b",
+    "evaluations/train/12-05-16-58_F_prompt-generation-Q18-fromT48-equations-plain/plain/predictions.jsonl": "3f8e8685478db3f672cbe7e8facd2a0fb1eb3b94574fda9e8aa2b9ee58e4b078"
+  },
+  "control_replay_identical_completions": 180,
+  "control_reference": "12-05-16-51_F_prompt-generation-Q18-fromT48-equations-replace",
+  "prompt_addition": "Write each operation as number operator number = number.",
+  "diagnostics": {
+    "original": {
+      "invalid": {},
+      "inline_formula_tag": 0,
+      "shapes": [
+        [
+          "N*N-N=N-N=N\nFINAL:N",
+          89
+        ],
+        [
+          "N-N=N\nN*N=N\nFINAL:N",
+          18
+        ],
+        [
+          "N+N=N\nFINAL:N",
+          18
+        ],
+        [
+          "N+N*N=N+N=N\nFINAL:N",
+          18
+        ],
+        [
+          "N*N=N\nFINAL:N",
+          18
+        ],
+        [
+          "N-N=N\nFINAL:N",
+          18
+        ]
+      ]
+    },
+    "plain": {
+      "invalid": {},
+      "inline_formula_tag": 0,
+      "shapes": [
+        [
+          "N*N-N=N-N=N\nFINAL:N",
+          89
+        ],
+        [
+          "N-N=N\nN*N=N\nFINAL:N",
+          18
+        ],
+        [
+          "N+N=N\nFINAL:N",
+          18
+        ],
+        [
+          "N+N*N=N+N=N\nFINAL:N",
+          18
+        ],
+        [
+          "N*N=N\nFINAL:N",
+          18
+        ],
+        [
+          "N-N=N\nFINAL:N",
+          18
+        ]
+      ]
+    }
+  },
+  "examples": {
+    "hard same": {
+      "id": "train_0233",
+      "expression": "77 * 86 - 61",
+      "answer": "6561",
+      "original": "77 * 86 - 61 = 6702 - 61 = 6641\nFINAL: 6641",
+      "plain": "77 * 86 - 61 = 6732 - 61 = 6671\nFINAL: 6671"
+    },
+    "hard loss": {
+      "id": "train_1680",
+      "expression": "49 * 63 - 53",
+      "answer": "3034",
+      "original": "49 * 63 - 53 = 3087 - 53 = 3034\nFINAL: 3034",
+      "plain": "49 * 63 - 53 = 2987 - 53 = 2934\nFINAL: 2934"
+    },
+    "hard gain": {
+      "id": "train_0396",
+      "expression": "90 * 94 - 60",
+      "answer": "8400",
+      "original": "90 * 94 - 60 = 8360 - 60 = 8300\nFINAL: 8300",
+      "plain": "90 * 94 - 60 = 8460 - 60 = 8400\nFINAL: 8400"
+    }
+  }
+}

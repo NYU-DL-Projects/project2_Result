@@ -1,0 +1,43 @@
+{
+  "samples": 16,
+  "temperature": 1.0,
+  "repetition_penalty": 1.0,
+  "sampling_seed": 42,
+  "max_new_tokens": 128,
+  "prompt": "one_step_per_line",
+  "gpu": "NVIDIA L4",
+  "precision": "bf16",
+  "adapters": {
+    "averaged": {
+      "adapter": "checkpoints/12-12-16-19_F_prompt-generation-Q34-fromT133-checkpoint-average/averaged",
+      "adapter_sha256": "8d9bf3e6b2d95bba9f79d2bb6c1043bf7d068357f91367161125a5b690d77588",
+      "pass_rate": 0.9864583333333333,
+      "standard_error": 0.005634076454353174,
+      "all_correct": 290,
+      "below_half": 4,
+      "invalid": 2,
+      "finished": 0.9997916666666666,
+      "templates": {
+        "DD + DD": 0.99875,
+        "DD - DD": 1.0,
+        "DD * D": 0.9675,
+        "DD + D * D": 1.0,
+        "(DD - DD) * D": 0.9925,
+        "DD * DD - DD": 0.96
+      }
+    }
+  },
+  "checkpoints": [
+    "step-0180",
+    "step-0240",
+    "step-0300"
+  ],
+  "greedy": {
+    "rows": 300,
+    "correct": 299,
+    "accuracy": 0.9966666666666667,
+    "invalid": 0,
+    "valid_wrong": 1,
+    "wrong_42": 0
+  }
+}

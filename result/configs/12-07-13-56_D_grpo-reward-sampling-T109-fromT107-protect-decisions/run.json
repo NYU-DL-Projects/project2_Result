@@ -1,0 +1,1129 @@
+{
+  "run_id": "12-07-13-56_D_grpo-reward-sampling-T109-fromT107-protect-decisions",
+  "parent": "12-07-13-15_D_grpo-reward-sampling-T107-fromT106-greedy-decisions",
+  "source": "diffuse/step-0003",
+  "source_hashes": {
+    "adapter_config.json": "67a7b9db8c036c90961aa90273e540e211e607c0cdaaf69ea3dc038ca1e45e0e",
+    "adapter_model.safetensors": "e86ed2d7e2770b972850e25f8f1bbf6caa0a659bbada1a820e670fa5b8d1f554"
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "parent_training_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "question_seed": 10701,
+  "train_seed": 10903,
+  "counts": {
+    "DD + DD": 250,
+    "DD - DD": 250,
+    "DD * D": 250,
+    "DD + D * D": 250,
+    "(DD - DD) * D": 250,
+    "DD * DD - DD": 234
+  },
+  "arms": [
+    "repair",
+    "protected"
+  ],
+  "steps": 3,
+  "group_size": 8,
+  "temperature": 1,
+  "beta": 0,
+  "learning_rate": 1e-05,
+  "max_prompt_length": 512,
+  "longest_prompt": 269,
+  "max_new_tokens": 128,
+  "train_guidance": "Paired natural samples on greedy errors and training-only anchors, independent final-outcome confirmation",
+  "decoding": "unconstrained single-pass greedy",
+  "protocol": "Start from T107 diffuse step 3. Greedily recheck the 1,484 eligible training expressions. Sample G8 on every greedy miss and on a fixed 60 anchor candidates per template. On misses retry up to twice if necessary. For an error, seek an alternative model-written result digit with a higher terminal exact-answer rate than the greedy digit after the same prefix. For a correct anchor, seek a competing digit whose terminal exact-answer rate is lower. Require a gap of at least 0.5 both in ordinary samples and in fresh independent groups of four per digit. Proceed with at least six confirmed repairs and six guards, including three hard repairs and two hard guards. Both arms use three full-batch diffuse GRPO updates with identical weights on repair questions. Measure native digit margins at the same prefixes before and after each arm. Protected adds guard gradients with one quarter of the repair weight in aggregate. Compare exact accuracy, hard accuracy, and which greedy answers changed. Promote one endpoint only if it improves on T107's 295/300 development score, or ties 295 with at least 47 correct linked hard answers. Require all 50 hard traces linked and at least 46 correct linked in either case. Rank by overall, correct linked, then repair.",
+  "fit": {
+    "repair": {
+      "seconds": 29.660640874993987,
+      "parameters": 549888,
+      "updates": 3,
+      "repairs": 8,
+      "guards": 7,
+      "margins_before": {
+        "(99 - 87) * 3": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            30.5,
+            29.625
+          ],
+          "winner_margin": 0.875,
+          "greedy_token": 16
+        },
+        "85 * 7": {
+          "choices": [
+            20,
+            21
+          ],
+          "winner": 0,
+          "logits": [
+            24.375,
+            23.0
+          ],
+          "winner_margin": 1.375,
+          "greedy_token": 20
+        },
+        "52 * 59 - 93": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            27.625,
+            31.5
+          ],
+          "winner_margin": -3.875,
+          "greedy_token": 18
+        },
+        "53 * 58 - 35": {
+          "choices": [
+            18,
+            19
+          ],
+          "winner": 0,
+          "logits": [
+            31.5,
+            28.5
+          ],
+          "winner_margin": 3.0,
+          "greedy_token": 18
+        },
+        "34 * 60 - 28": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 1,
+          "logits": [
+            29.75,
+            31.625
+          ],
+          "winner_margin": 1.875,
+          "greedy_token": 17
+        },
+        "58 * 84 - 23": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            31.25,
+            31.125
+          ],
+          "winner_margin": 0.125,
+          "greedy_token": 19
+        },
+        "55 * 69 - 28": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            22.875,
+            20.75
+          ],
+          "winner_margin": 2.125,
+          "greedy_token": 19
+        },
+        "41 * 57 - 43": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            23.375,
+            27.25
+          ],
+          "winner_margin": -3.875,
+          "greedy_token": 18
+        },
+        "30 * 96 - 79": {
+          "choices": [
+            22,
+            23
+          ],
+          "winner": 1,
+          "logits": [
+            28.375,
+            24.0
+          ],
+          "winner_margin": -4.375,
+          "greedy_token": 22
+        },
+        "77 * 8": {
+          "choices": [
+            16,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            20.875,
+            14.875
+          ],
+          "winner_margin": 6.0,
+          "greedy_token": 16
+        },
+        "22 * 24 - 32": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            26.25,
+            26.625
+          ],
+          "winner_margin": -0.375,
+          "greedy_token": 20
+        },
+        "73 * 84 - 67": {
+          "choices": [
+            20,
+            21
+          ],
+          "winner": 1,
+          "logits": [
+            30.875,
+            28.25
+          ],
+          "winner_margin": -2.625,
+          "greedy_token": 20
+        },
+        "49 * 6": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            21.875,
+            21.375
+          ],
+          "winner_margin": 0.5,
+          "greedy_token": 17
+        },
+        "34 * 96 - 70": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            26.625,
+            28.625
+          ],
+          "winner_margin": -2.0,
+          "greedy_token": 17
+        },
+        "67 * 89 - 98": {
+          "choices": [
+            15,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            27.25,
+            24.0
+          ],
+          "winner_margin": 3.25,
+          "greedy_token": 15
+        }
+      },
+      "margins_after": {
+        "(99 - 87) * 3": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            34.0,
+            25.75
+          ],
+          "winner_margin": 8.25,
+          "greedy_token": 16
+        },
+        "85 * 7": {
+          "choices": [
+            20,
+            21
+          ],
+          "winner": 0,
+          "logits": [
+            26.625,
+            21.625
+          ],
+          "winner_margin": 5.0,
+          "greedy_token": 20
+        },
+        "52 * 59 - 93": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            29.625,
+            30.5
+          ],
+          "winner_margin": -0.875,
+          "greedy_token": 18
+        },
+        "53 * 58 - 35": {
+          "choices": [
+            18,
+            19
+          ],
+          "winner": 0,
+          "logits": [
+            31.75,
+            27.875
+          ],
+          "winner_margin": 3.875,
+          "greedy_token": 18
+        },
+        "34 * 60 - 28": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 1,
+          "logits": [
+            29.0,
+            32.0
+          ],
+          "winner_margin": 3.0,
+          "greedy_token": 17
+        },
+        "58 * 84 - 23": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            31.25,
+            30.375
+          ],
+          "winner_margin": 0.875,
+          "greedy_token": 19
+        },
+        "55 * 69 - 28": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            23.5,
+            20.375
+          ],
+          "winner_margin": 3.125,
+          "greedy_token": 19
+        },
+        "41 * 57 - 43": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            26.25,
+            26.375
+          ],
+          "winner_margin": -0.125,
+          "greedy_token": 18
+        },
+        "30 * 96 - 79": {
+          "choices": [
+            22,
+            23
+          ],
+          "winner": 1,
+          "logits": [
+            28.0,
+            24.75
+          ],
+          "winner_margin": -3.25,
+          "greedy_token": 22
+        },
+        "77 * 8": {
+          "choices": [
+            16,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            21.375,
+            14.875
+          ],
+          "winner_margin": 6.5,
+          "greedy_token": 16
+        },
+        "22 * 24 - 32": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            27.0,
+            26.75
+          ],
+          "winner_margin": 0.25,
+          "greedy_token": 19
+        },
+        "73 * 84 - 67": {
+          "choices": [
+            20,
+            21
+          ],
+          "winner": 1,
+          "logits": [
+            30.375,
+            28.875
+          ],
+          "winner_margin": -1.5,
+          "greedy_token": 20
+        },
+        "49 * 6": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            23.25,
+            20.125
+          ],
+          "winner_margin": 3.125,
+          "greedy_token": 17
+        },
+        "34 * 96 - 70": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            27.625,
+            28.5
+          ],
+          "winner_margin": -0.875,
+          "greedy_token": 17
+        },
+        "67 * 89 - 98": {
+          "choices": [
+            15,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            27.125,
+            24.125
+          ],
+          "winner_margin": 3.0,
+          "greedy_token": 15
+        }
+      },
+      "hashes": {
+        "adapter_config.json": "1d33cb66b3fcdc11472e9865201e0a2d3d81a26827263948b9fcf753c8676845",
+        "adapter_model.safetensors": "d0ae821d1e66d61f00ae40d0f10856506fbae2523faf9f4e20965b9c793ae39a"
+      },
+      "rollout_sha256": "32304980695a2bb5c38af9456f98b478f4fad1007b7eee5825b0a5b7965edf7a"
+    },
+    "protected": {
+      "seconds": 43.35554254699673,
+      "parameters": 549888,
+      "updates": 3,
+      "repairs": 8,
+      "guards": 7,
+      "margins_before": {
+        "(99 - 87) * 3": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            30.5,
+            29.625
+          ],
+          "winner_margin": 0.875,
+          "greedy_token": 16
+        },
+        "85 * 7": {
+          "choices": [
+            20,
+            21
+          ],
+          "winner": 0,
+          "logits": [
+            24.375,
+            23.0
+          ],
+          "winner_margin": 1.375,
+          "greedy_token": 20
+        },
+        "52 * 59 - 93": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            27.625,
+            31.5
+          ],
+          "winner_margin": -3.875,
+          "greedy_token": 18
+        },
+        "53 * 58 - 35": {
+          "choices": [
+            18,
+            19
+          ],
+          "winner": 0,
+          "logits": [
+            31.5,
+            28.5
+          ],
+          "winner_margin": 3.0,
+          "greedy_token": 18
+        },
+        "34 * 60 - 28": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 1,
+          "logits": [
+            29.75,
+            31.625
+          ],
+          "winner_margin": 1.875,
+          "greedy_token": 17
+        },
+        "58 * 84 - 23": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            31.25,
+            31.125
+          ],
+          "winner_margin": 0.125,
+          "greedy_token": 19
+        },
+        "55 * 69 - 28": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            22.875,
+            20.75
+          ],
+          "winner_margin": 2.125,
+          "greedy_token": 19
+        },
+        "41 * 57 - 43": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            23.375,
+            27.25
+          ],
+          "winner_margin": -3.875,
+          "greedy_token": 18
+        },
+        "30 * 96 - 79": {
+          "choices": [
+            22,
+            23
+          ],
+          "winner": 1,
+          "logits": [
+            28.375,
+            24.0
+          ],
+          "winner_margin": -4.375,
+          "greedy_token": 22
+        },
+        "77 * 8": {
+          "choices": [
+            16,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            20.875,
+            14.875
+          ],
+          "winner_margin": 6.0,
+          "greedy_token": 16
+        },
+        "22 * 24 - 32": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            26.25,
+            26.625
+          ],
+          "winner_margin": -0.375,
+          "greedy_token": 20
+        },
+        "73 * 84 - 67": {
+          "choices": [
+            20,
+            21
+          ],
+          "winner": 1,
+          "logits": [
+            30.875,
+            28.25
+          ],
+          "winner_margin": -2.625,
+          "greedy_token": 20
+        },
+        "49 * 6": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            21.875,
+            21.375
+          ],
+          "winner_margin": 0.5,
+          "greedy_token": 17
+        },
+        "34 * 96 - 70": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            26.625,
+            28.625
+          ],
+          "winner_margin": -2.0,
+          "greedy_token": 17
+        },
+        "67 * 89 - 98": {
+          "choices": [
+            15,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            27.25,
+            24.0
+          ],
+          "winner_margin": 3.25,
+          "greedy_token": 15
+        }
+      },
+      "margins_after": {
+        "(99 - 87) * 3": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            34.0,
+            26.0
+          ],
+          "winner_margin": 8.0,
+          "greedy_token": 16
+        },
+        "85 * 7": {
+          "choices": [
+            20,
+            21
+          ],
+          "winner": 0,
+          "logits": [
+            26.75,
+            21.75
+          ],
+          "winner_margin": 5.0,
+          "greedy_token": 20
+        },
+        "52 * 59 - 93": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            29.25,
+            30.5
+          ],
+          "winner_margin": -1.25,
+          "greedy_token": 18
+        },
+        "53 * 58 - 35": {
+          "choices": [
+            18,
+            19
+          ],
+          "winner": 0,
+          "logits": [
+            32.25,
+            27.375
+          ],
+          "winner_margin": 4.875,
+          "greedy_token": 18
+        },
+        "34 * 60 - 28": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 1,
+          "logits": [
+            29.75,
+            31.125
+          ],
+          "winner_margin": 1.375,
+          "greedy_token": 17
+        },
+        "58 * 84 - 23": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            31.375,
+            30.125
+          ],
+          "winner_margin": 1.25,
+          "greedy_token": 19
+        },
+        "55 * 69 - 28": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            23.75,
+            19.875
+          ],
+          "winner_margin": 3.875,
+          "greedy_token": 19
+        },
+        "41 * 57 - 43": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            26.25,
+            26.25
+          ],
+          "winner_margin": 0.0,
+          "greedy_token": 17
+        },
+        "30 * 96 - 79": {
+          "choices": [
+            22,
+            23
+          ],
+          "winner": 1,
+          "logits": [
+            28.5,
+            24.75
+          ],
+          "winner_margin": -3.75,
+          "greedy_token": 22
+        },
+        "77 * 8": {
+          "choices": [
+            16,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            21.5,
+            14.8125
+          ],
+          "winner_margin": 6.6875,
+          "greedy_token": 16
+        },
+        "22 * 24 - 32": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            27.5,
+            25.75
+          ],
+          "winner_margin": 1.75,
+          "greedy_token": 19
+        },
+        "73 * 84 - 67": {
+          "choices": [
+            20,
+            21
+          ],
+          "winner": 1,
+          "logits": [
+            30.75,
+            28.375
+          ],
+          "winner_margin": -2.375,
+          "greedy_token": 20
+        },
+        "49 * 6": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            23.75,
+            19.875
+          ],
+          "winner_margin": 3.875,
+          "greedy_token": 17
+        },
+        "34 * 96 - 70": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            28.375,
+            27.75
+          ],
+          "winner_margin": 0.625,
+          "greedy_token": 16
+        },
+        "67 * 89 - 98": {
+          "choices": [
+            15,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            27.25,
+            23.0
+          ],
+          "winner_margin": 4.25,
+          "greedy_token": 15
+        }
+      },
+      "hashes": {
+        "adapter_config.json": "1d33cb66b3fcdc11472e9865201e0a2d3d81a26827263948b9fcf753c8676845",
+        "adapter_model.safetensors": "131e888ea316bd16932d8f23a71159b658285a44fe4d1dd4ed6b84f0f7cb8077"
+      },
+      "rollout_sha256": "32304980695a2bb5c38af9456f98b478f4fad1007b7eee5825b0a5b7965edf7a"
+    }
+  },
+  "metrics": {
+    "repair": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 49,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 46,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 46
+      }
+    },
+    "protected": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 49,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 49,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 46,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 46
+      }
+    }
+  },
+  "target": {
+    "repair": {
+      "questions": 50,
+      "correct": 46,
+      "correct_linked": 46,
+      "linked": 50,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 47,
+      "both": 47,
+      "summed": 47
+    },
+    "protected": {
+      "questions": 50,
+      "correct": 46,
+      "correct_linked": 46,
+      "linked": 50,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 47,
+      "both": 47,
+      "summed": 47
+    }
+  },
+  "retention_run": "12-07-02-26_D_grpo-reward-sampling-T85-fromT84-branch-odds",
+  "retention": {
+    "repair": {
+      "groups": 16,
+      "draws": 128,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "seed": 8513,
+      "branch_sampling": {
+        "zero": {
+          "events": 128,
+          "sum_native_probability": 127.98781299591064,
+          "sum_sampling_probability": 126.41155481338501
+        },
+        "equals": {
+          "events": 125,
+          "sum_native_probability": 124.99990963935852,
+          "sum_sampling_probability": 123.3258409500122
+        },
+        "space": {
+          "events": 125,
+          "sum_native_probability": 122.01335084857419,
+          "sum_sampling_probability": 123.77710753679276
+        }
+      }
+    },
+    "protected": {
+      "groups": 16,
+      "draws": 128,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "seed": 8513,
+      "branch_sampling": {
+        "zero": {
+          "events": 128,
+          "sum_native_probability": 127.97444248199463,
+          "sum_sampling_probability": 126.32995557785034
+        },
+        "equals": {
+          "events": 125,
+          "sum_native_probability": 124.99990010261536,
+          "sum_sampling_probability": 123.32959777116776
+        },
+        "space": {
+          "events": 125,
+          "sum_native_probability": 123.0126441642642,
+          "sum_sampling_probability": 123.91302537918091
+        }
+      }
+    }
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-07T19:23:00.366523+00:00",
+  "reward_screen": {
+    "passed": true,
+    "counts": {
+      "groups": 1484,
+      "greedy_misses": 14,
+      "draws": 3104,
+      "probed": 15,
+      "changed_groups": 15,
+      "repairs": 8,
+      "guards": 7,
+      "hard_repairs": 6,
+      "hard_guards": 5,
+      "positive": 57,
+      "negative": 104
+    },
+    "by_template": {
+      "DD + DD": {
+        "groups": 250,
+        "greedy_misses": 0,
+        "draws": 480,
+        "probed": 0,
+        "changed_groups": 0,
+        "repairs": 0,
+        "guards": 0,
+        "hard_repairs": 0,
+        "hard_guards": 0,
+        "positive": 0,
+        "negative": 0
+      },
+      "DD - DD": {
+        "groups": 250,
+        "greedy_misses": 0,
+        "draws": 480,
+        "probed": 0,
+        "changed_groups": 0,
+        "repairs": 0,
+        "guards": 0,
+        "hard_repairs": 0,
+        "hard_guards": 0,
+        "positive": 0,
+        "negative": 0
+      },
+      "DD * D": {
+        "groups": 250,
+        "greedy_misses": 2,
+        "draws": 504,
+        "probed": 3,
+        "changed_groups": 3,
+        "repairs": 1,
+        "guards": 2,
+        "hard_repairs": 0,
+        "hard_guards": 0,
+        "positive": 18,
+        "negative": 6
+      },
+      "DD + D * D": {
+        "groups": 250,
+        "greedy_misses": 0,
+        "draws": 480,
+        "probed": 0,
+        "changed_groups": 0,
+        "repairs": 0,
+        "guards": 0,
+        "hard_repairs": 0,
+        "hard_guards": 0,
+        "positive": 0,
+        "negative": 0
+      },
+      "(DD - DD) * D": {
+        "groups": 250,
+        "greedy_misses": 1,
+        "draws": 488,
+        "probed": 1,
+        "changed_groups": 1,
+        "repairs": 1,
+        "guards": 0,
+        "hard_repairs": 0,
+        "hard_guards": 0,
+        "positive": 7,
+        "negative": 1
+      },
+      "DD * DD - DD": {
+        "groups": 234,
+        "greedy_misses": 11,
+        "draws": 672,
+        "probed": 11,
+        "changed_groups": 11,
+        "repairs": 6,
+        "guards": 5,
+        "hard_repairs": 6,
+        "hard_guards": 5,
+        "positive": 32,
+        "negative": 97
+      }
+    },
+    "rollout_sha256": "32304980695a2bb5c38af9456f98b478f4fad1007b7eee5825b0a5b7965edf7a"
+  },
+  "groups_generated": 0,
+  "optimizer_step": 3,
+  "repairs": 8,
+  "guards": 7,
+  "gradient_norm": 1.5549894571304321
+}

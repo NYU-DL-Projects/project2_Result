@@ -1,0 +1,765 @@
+{
+  "run_id": "12-07-14-26_D_grpo-reward-sampling-T110-fromT106-repeat-margin",
+  "parent": "12-07-13-06_D_grpo-reward-sampling-T106-fromT104-confirmed-forks",
+  "source": "diffuse/step-0003",
+  "source_hashes": {
+    "adapter_config.json": "afd922ffd314878e82bc87fc71cf5519ec287df38cff109608cc608bafc1650a",
+    "adapter_model.safetensors": "1cdb3949ea9baddfe035f01b08c7d194e6c6c2d6a6b55c98889d9333cd04c043"
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "parent_training_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "question_seed": 10701,
+  "train_seed": 11003,
+  "counts": {
+    "DD + DD": 250,
+    "DD - DD": 250,
+    "DD * D": 250,
+    "DD + D * D": 250,
+    "(DD - DD) * D": 250,
+    "DD * DD - DD": 234
+  },
+  "arms": [
+    "equal",
+    "weighted"
+  ],
+  "steps": 6,
+  "group_size": 8,
+  "temperature": 1,
+  "beta": 0,
+  "learning_rate": 1e-05,
+  "max_prompt_length": 512,
+  "longest_prompt": 269,
+  "max_new_tokens": 128,
+  "train_guidance": "T108 model-proposed pairs; independent final rewards under the actual 1.1 repetition processor",
+  "decoding": "unconstrained single-pass greedy",
+  "protocol": "Start at the same T106 diffuse checkpoint as T108 and replay its 17 previously confirmed model-proposed training choices. Request raw logits and actual processed greedy scores at each prefix. For each candidate, draw four fresh continuations per digit at temperature 1 with the deployed repetition penalty. Require the alternative to improve terminal outcomes by at least two of four. On multiply–subtract require a correctly formatted linked split and exact final answer. Confirm at least six questions, including four where the decoder reduces the alternative's margin by at least one logit and two below that cutoff. Both arms use the same balanced G8 draws. Give equal weight per question or multiply the weight by one plus the margin reduction capped between zero and two, then normalize to the same total. Six clipped GRPO updates train the sampled digit. Measure changes to actual greedy choices. Keep the course greedy settings during evaluation. Promote one endpoint only above 295/300 development, or at 295 with 47 correct linked hard answers. Require all 50 linked and at least 46 correct linked. Rank by overall, correct linked, then equal.",
+  "fit": {
+    "equal": {
+      "seconds": 33.16640943099628,
+      "parameters": 549888,
+      "updates": 6,
+      "active_questions": 17,
+      "after": {
+        "35 * 58 - 41": {
+          "raw": [
+            28.875,
+            30.5
+          ],
+          "processed": [
+            26.25,
+            27.72727394104004
+          ],
+          "suppression": 0.14772605895996094,
+          "picked": 16,
+          "raw_argmax": 16
+        },
+        "52 * 59 - 93": {
+          "raw": [
+            31.125,
+            28.5
+          ],
+          "processed": [
+            28.295455932617188,
+            25.90909194946289
+          ],
+          "suppression": -0.23863601684570312,
+          "picked": 18,
+          "raw_argmax": 18
+        },
+        "(73 - 44) * 7": {
+          "raw": [
+            18.25,
+            26.75
+          ],
+          "processed": [
+            18.25,
+            24.31818199157715
+          ],
+          "suppression": 2.4318180084228516,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "16 * 69 - 52": {
+          "raw": [
+            23.125,
+            25.0
+          ],
+          "processed": [
+            21.022727966308594,
+            22.72727394104004
+          ],
+          "suppression": 0.1704540252685547,
+          "picked": 16,
+          "raw_argmax": 16
+        },
+        "(88 - 40) * 9": {
+          "raw": [
+            18.625,
+            27.5
+          ],
+          "processed": [
+            18.625,
+            25.0
+          ],
+          "suppression": 2.5,
+          "picked": 19,
+          "raw_argmax": 19
+        },
+        "75 * 83 - 86": {
+          "raw": [
+            23.25,
+            31.625
+          ],
+          "processed": [
+            23.25,
+            28.75
+          ],
+          "suppression": 2.875,
+          "picked": 18,
+          "raw_argmax": 18
+        },
+        "30 * 96 - 79": {
+          "raw": [
+            25.0,
+            27.25
+          ],
+          "processed": [
+            22.72727394104004,
+            24.772727966308594
+          ],
+          "suppression": 0.2045459747314453,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "89 + 90": {
+          "raw": [
+            22.25,
+            30.125
+          ],
+          "processed": [
+            20.22727394104004,
+            30.125
+          ],
+          "suppression": -2.022726058959961,
+          "picked": 22,
+          "raw_argmax": 22
+        },
+        "22 * 24 - 32": {
+          "raw": [
+            25.75,
+            27.5
+          ],
+          "processed": [
+            23.40909194946289,
+            25.0
+          ],
+          "suppression": 0.15909194946289062,
+          "picked": 19,
+          "raw_argmax": 19
+        },
+        "73 * 84 - 67": {
+          "raw": [
+            29.625,
+            29.75
+          ],
+          "processed": [
+            26.931819915771484,
+            27.045455932617188
+          ],
+          "suppression": 0.011363983154296875,
+          "picked": 21,
+          "raw_argmax": 21
+        },
+        "79 * 93 - 55": {
+          "raw": [
+            18.375,
+            23.375
+          ],
+          "processed": [
+            18.375,
+            21.25
+          ],
+          "suppression": 2.125,
+          "picked": 22,
+          "raw_argmax": 22
+        },
+        "89 * 9": {
+          "raw": [
+            21.375,
+            28.0
+          ],
+          "processed": [
+            21.375,
+            25.454545974731445
+          ],
+          "suppression": 2.5454540252685547,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "89 * 94 - 85": {
+          "raw": [
+            20.0,
+            25.25
+          ],
+          "processed": [
+            20.0,
+            22.954545974731445
+          ],
+          "suppression": 2.2954540252685547,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "36 * 53 - 69": {
+          "raw": [
+            29.625,
+            26.375
+          ],
+          "processed": [
+            29.625,
+            23.97727394104004
+          ],
+          "suppression": 2.397726058959961,
+          "picked": 19,
+          "raw_argmax": 19
+        },
+        "(77 - 24) * 8": {
+          "raw": [
+            24.375,
+            31.625
+          ],
+          "processed": [
+            24.375,
+            28.75
+          ],
+          "suppression": 2.875,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "16 * 69 - 87": {
+          "raw": [
+            22.75,
+            25.375
+          ],
+          "processed": [
+            20.68181800842285,
+            23.06818199157715
+          ],
+          "suppression": 0.23863601684570312,
+          "picked": 16,
+          "raw_argmax": 16
+        },
+        "17 + 83": {
+          "raw": [
+            24.625,
+            31.75
+          ],
+          "processed": [
+            24.625,
+            28.863637924194336
+          ],
+          "suppression": 2.886362075805664,
+          "picked": 16,
+          "raw_argmax": 16
+        }
+      },
+      "hashes": {
+        "adapter_config.json": "f99d198b9e9e59be8480a90038eb5d25951c96c620e4394758986862669d69ec",
+        "adapter_model.safetensors": "815f9088a95f3d1f8afae8fb6e15c4231582eb2ca6532e03172210f003813f2a"
+      },
+      "rollout_sha256": "b786e8f736708af910dfa2ed697cd0cb052829dd5875e8e128aa4d426aa62b07"
+    },
+    "weighted": {
+      "seconds": 33.1399434240011,
+      "parameters": 549888,
+      "updates": 6,
+      "active_questions": 17,
+      "after": {
+        "35 * 58 - 41": {
+          "raw": [
+            29.5,
+            30.25
+          ],
+          "processed": [
+            26.81818199157715,
+            27.5
+          ],
+          "suppression": 0.06818199157714844,
+          "picked": 16,
+          "raw_argmax": 16
+        },
+        "52 * 59 - 93": {
+          "raw": [
+            31.25,
+            28.375
+          ],
+          "processed": [
+            28.40909194946289,
+            25.795455932617188
+          ],
+          "suppression": -0.2613639831542969,
+          "picked": 18,
+          "raw_argmax": 18
+        },
+        "(73 - 44) * 7": {
+          "raw": [
+            17.375,
+            26.875
+          ],
+          "processed": [
+            17.375,
+            24.43181800842285
+          ],
+          "suppression": 2.4431819915771484,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "16 * 69 - 52": {
+          "raw": [
+            23.375,
+            24.25
+          ],
+          "processed": [
+            21.25,
+            22.045455932617188
+          ],
+          "suppression": 0.0795440673828125,
+          "picked": 16,
+          "raw_argmax": 16
+        },
+        "(88 - 40) * 9": {
+          "raw": [
+            18.625,
+            28.0
+          ],
+          "processed": [
+            18.625,
+            25.454545974731445
+          ],
+          "suppression": 2.5454540252685547,
+          "picked": 19,
+          "raw_argmax": 19
+        },
+        "75 * 83 - 86": {
+          "raw": [
+            21.5,
+            32.5
+          ],
+          "processed": [
+            21.5,
+            29.545455932617188
+          ],
+          "suppression": 2.9545440673828125,
+          "picked": 18,
+          "raw_argmax": 18
+        },
+        "30 * 96 - 79": {
+          "raw": [
+            25.375,
+            27.0
+          ],
+          "processed": [
+            23.06818199157715,
+            24.545455932617188
+          ],
+          "suppression": 0.14772605895996094,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "89 + 90": {
+          "raw": [
+            26.125,
+            26.25
+          ],
+          "processed": [
+            23.75,
+            26.25
+          ],
+          "suppression": -2.375,
+          "picked": 22,
+          "raw_argmax": 22
+        },
+        "22 * 24 - 32": {
+          "raw": [
+            25.25,
+            28.125
+          ],
+          "processed": [
+            22.954545974731445,
+            25.56818199157715
+          ],
+          "suppression": 0.2613639831542969,
+          "picked": 19,
+          "raw_argmax": 19
+        },
+        "73 * 84 - 67": {
+          "raw": [
+            30.5,
+            28.5
+          ],
+          "processed": [
+            27.72727394104004,
+            25.90909194946289
+          ],
+          "suppression": -0.18181800842285156,
+          "picked": 20,
+          "raw_argmax": 20
+        },
+        "79 * 93 - 55": {
+          "raw": [
+            17.0,
+            24.0
+          ],
+          "processed": [
+            17.0,
+            21.81818199157715
+          ],
+          "suppression": 2.1818180084228516,
+          "picked": 22,
+          "raw_argmax": 22
+        },
+        "89 * 9": {
+          "raw": [
+            20.875,
+            28.25
+          ],
+          "processed": [
+            20.875,
+            25.68181800842285
+          ],
+          "suppression": 2.5681819915771484,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "89 * 94 - 85": {
+          "raw": [
+            19.25,
+            25.5
+          ],
+          "processed": [
+            19.25,
+            23.18181800842285
+          ],
+          "suppression": 2.3181819915771484,
+          "picked": 23,
+          "raw_argmax": 23
+        },
+        "36 * 53 - 69": {
+          "raw": [
+            29.5,
+            26.375
+          ],
+          "processed": [
+            29.5,
+            23.97727394104004
+          ],
+          "suppression": 2.397726058959961,
+          "picked": 19,
+          "raw_argmax": 19
+        },
+        "(77 - 24) * 8": {
+          "raw": [
+            24.5,
+            32.25
+          ],
+          "processed": [
+            24.5,
+            29.31818199157715
+          ],
+          "suppression": 2.9318180084228516,
+          "picked": 17,
+          "raw_argmax": 17
+        },
+        "16 * 69 - 87": {
+          "raw": [
+            23.25,
+            24.5
+          ],
+          "processed": [
+            21.136363983154297,
+            22.272727966308594
+          ],
+          "suppression": 0.11363601684570312,
+          "picked": 16,
+          "raw_argmax": 16
+        },
+        "17 + 83": {
+          "raw": [
+            23.875,
+            31.75
+          ],
+          "processed": [
+            23.875,
+            28.863637924194336
+          ],
+          "suppression": 2.886362075805664,
+          "picked": 16,
+          "raw_argmax": 16
+        }
+      },
+      "hashes": {
+        "adapter_config.json": "f99d198b9e9e59be8480a90038eb5d25951c96c620e4394758986862669d69ec",
+        "adapter_model.safetensors": "15bfdc3f3a8f56fd6cd65ebc403c5c6943666532a5728711a12f19f461eca733"
+      },
+      "rollout_sha256": "b786e8f736708af910dfa2ed697cd0cb052829dd5875e8e128aa4d426aa62b07"
+    }
+  },
+  "metrics": {
+    "equal": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 49,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 46,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 46
+      }
+    },
+    "weighted": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 49,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 46,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 46
+      }
+    }
+  },
+  "target": {
+    "equal": {
+      "questions": 50,
+      "correct": 46,
+      "correct_linked": 46,
+      "linked": 50,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 47,
+      "both": 47,
+      "summed": 47
+    },
+    "weighted": {
+      "questions": 50,
+      "correct": 46,
+      "correct_linked": 46,
+      "linked": 50,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 47,
+      "both": 47,
+      "summed": 47
+    }
+  },
+  "retention_run": "12-07-02-26_D_grpo-reward-sampling-T85-fromT84-branch-odds",
+  "retention": {
+    "equal": {
+      "groups": 16,
+      "draws": 128,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "seed": 8513,
+      "branch_sampling": {
+        "zero": {
+          "events": 128,
+          "sum_native_probability": 127.99416923522949,
+          "sum_sampling_probability": 126.37516689300537
+        },
+        "equals": {
+          "events": 125,
+          "sum_native_probability": 124.99991118907928,
+          "sum_sampling_probability": 123.33549469709396
+        },
+        "space": {
+          "events": 125,
+          "sum_native_probability": 125.0,
+          "sum_sampling_probability": 124.17309105396271
+        }
+      }
+    },
+    "weighted": {
+      "groups": 16,
+      "draws": 128,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "seed": 8513,
+      "branch_sampling": {
+        "zero": {
+          "events": 128,
+          "sum_native_probability": 127.9710111618042,
+          "sum_sampling_probability": 126.26831293106079
+        },
+        "equals": {
+          "events": 125,
+          "sum_native_probability": 124.99990379810333,
+          "sum_sampling_probability": 123.32118552923203
+        },
+        "space": {
+          "events": 125,
+          "sum_native_probability": 125.0,
+          "sum_sampling_probability": 124.18308389186859
+        }
+      }
+    }
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-07T19:33:28.124971+00:00",
+  "reward_screen": {
+    "passed": true,
+    "counts": {
+      "groups": 1484,
+      "probed": 17,
+      "draws": 136,
+      "changed_groups": 17,
+      "suppressed": 9,
+      "changed_ranking": 8,
+      "positive": 68,
+      "negative": 68
+    },
+    "by_template": {
+      "DD + DD": {
+        "groups": 250,
+        "probed": 2,
+        "draws": 16,
+        "changed_groups": 2,
+        "suppressed": 1,
+        "changed_ranking": 1,
+        "positive": 8,
+        "negative": 8
+      },
+      "DD - DD": {
+        "groups": 250,
+        "probed": 0,
+        "draws": 0,
+        "changed_groups": 0,
+        "suppressed": 0,
+        "changed_ranking": 0,
+        "positive": 0,
+        "negative": 0
+      },
+      "DD * D": {
+        "groups": 250,
+        "probed": 1,
+        "draws": 8,
+        "changed_groups": 1,
+        "suppressed": 1,
+        "changed_ranking": 1,
+        "positive": 4,
+        "negative": 4
+      },
+      "DD + D * D": {
+        "groups": 250,
+        "probed": 0,
+        "draws": 0,
+        "changed_groups": 0,
+        "suppressed": 0,
+        "changed_ranking": 0,
+        "positive": 0,
+        "negative": 0
+      },
+      "(DD - DD) * D": {
+        "groups": 250,
+        "probed": 3,
+        "draws": 24,
+        "changed_groups": 3,
+        "suppressed": 3,
+        "changed_ranking": 3,
+        "positive": 12,
+        "negative": 12
+      },
+      "DD * DD - DD": {
+        "groups": 234,
+        "probed": 11,
+        "draws": 88,
+        "changed_groups": 11,
+        "suppressed": 4,
+        "changed_ranking": 3,
+        "positive": 44,
+        "negative": 44
+      }
+    },
+    "repetition_penalty": 1.1,
+    "source_rollout_sha256": "76c14225d9d55334f4929aaea80f9e751db701061cdac200074d4cc1b5d67dfd",
+    "rollout_sha256": "b786e8f736708af910dfa2ed697cd0cb052829dd5875e8e128aa4d426aa62b07"
+  },
+  "groups_generated": 0,
+  "optimizer_step": 6,
+  "active_questions": 17,
+  "gradient_norm": 0.0
+}

@@ -1,0 +1,207 @@
+{
+  "run_id": "12-06-21-41_D_grpo-reward-sampling-Q24-fromT67-first-suffix-verbal-zero",
+  "hardware": "NVIDIA L4",
+  "source": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups/distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "metrics": {
+    "free-digit": {
+      "all": {
+        "draws": 1984,
+        "counts": {
+          "finished": 1943,
+          "layout": 0,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 486,
+          "invalid": 888,
+          "capped": 41
+        },
+        "distinct": {
+          "finished": 248,
+          "layout": 0,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 165,
+          "invalid": 243,
+          "capped": 37
+        },
+        "joint_expressions": []
+      },
+      "neither_ends_zero": {
+        "draws": 1640,
+        "counts": {
+          "finished": 1608,
+          "layout": 0,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 325,
+          "invalid": 761,
+          "capped": 32
+        },
+        "distinct": {
+          "finished": 205,
+          "layout": 0,
+          "both": 0,
+          "added": 0,
+          "subtracted": 0,
+          "linked": 0,
+          "joint": 0,
+          "correct": 123,
+          "invalid": 200,
+          "capped": 29
+        },
+        "joint_expressions": []
+      }
+    },
+    "trailing-zero": {
+      "all": {
+        "draws": 1984,
+        "counts": {
+          "finished": 1934,
+          "layout": 2,
+          "both": 9,
+          "added": 1,
+          "subtracted": 1,
+          "linked": 1,
+          "joint": 0,
+          "correct": 98,
+          "invalid": 637,
+          "capped": 50
+        },
+        "distinct": {
+          "finished": 248,
+          "layout": 2,
+          "both": 8,
+          "added": 1,
+          "subtracted": 1,
+          "linked": 1,
+          "joint": 0,
+          "correct": 28,
+          "invalid": 233,
+          "capped": 45
+        },
+        "joint_expressions": []
+      },
+      "neither_ends_zero": {
+        "draws": 1640,
+        "counts": {
+          "finished": 1596,
+          "layout": 2,
+          "both": 9,
+          "added": 1,
+          "subtracted": 1,
+          "linked": 1,
+          "joint": 0,
+          "correct": 6,
+          "invalid": 523,
+          "capped": 44
+        },
+        "distinct": {
+          "finished": 205,
+          "layout": 2,
+          "both": 8,
+          "added": 1,
+          "subtracted": 1,
+          "linked": 1,
+          "joint": 0,
+          "correct": 6,
+          "invalid": 193,
+          "capped": 40
+        },
+        "joint_expressions": []
+      }
+    }
+  },
+  "training_questions": 248,
+  "neither_ends_zero_questions": 205,
+  "draws_per_question": 8,
+  "unconstrained_after_first_equals": true,
+  "intermediate_arithmetic_checked": false,
+  "disjoint_from_holdout_and_validation": true,
+  "profile": {
+    "free-digit": {
+      "first_lhs": 1944,
+      "retained_left_factor": 1793,
+      "written_zero": 188
+    },
+    "trailing-zero": {
+      "first_lhs": 1935,
+      "written_zero": 1935,
+      "retained_left_factor": 1764
+    }
+  },
+  "paired_exact_question_changes": {
+    "gained": 0,
+    "lost": 137,
+    "both": 28
+  },
+  "paired_exact_draw_difference_pp": -19.556451612903224,
+  "paired_question_bootstrap_95pct_pp": [
+    -22.530241935483872,
+    -16.633064516129032
+  ],
+  "finished_joint": 0,
+  "matched": 0,
+  "gate_passed": false,
+  "threshold": 30,
+  "drive_manifest": {
+    "configs/12-06-21-41_D_grpo-reward-sampling-Q24-fromT67-first-suffix-verbal-zero/run.json": {
+      "id": "1fVszMV4My72yOh9lyR7tMxRIFIbYJEI0",
+      "size": 3768,
+      "sha256": "505a5762b12d8140209cae4cd5ad8864e776434ac1179403a1a1834701742e7c"
+    },
+    "configs/12-06-21-41_D_grpo-reward-sampling-Q24-fromT67-first-suffix-verbal-zero/questions.json": {
+      "id": "1rEyww0m1NsW4qq20RmpWAdnxD5bMONLq",
+      "size": 5638,
+      "sha256": "d0f0860072365a8dcf70738cdcda957b7bad43d56e93dc9abb960e2ff27960a7"
+    },
+    "evaluations/train/12-06-21-41_D_grpo-reward-sampling-Q24-fromT67-first-suffix-verbal-zero/pairs.json": {
+      "id": "1syRiamagOa14PquVmC4gFb4hDdclWzrU",
+      "size": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "evaluations/train/12-06-21-41_D_grpo-reward-sampling-Q24-fromT67-first-suffix-verbal-zero/trailing-zero.jsonl": {
+      "id": "1WoSFF6G2-GF4L5n19LJqtqVNId65ZgXQ",
+      "size": 290785,
+      "sha256": "8c7c36d2b28b6f0f1312fbeb99f513c55998d7eec01f921a816f659881317277"
+    },
+    "evaluations/train/12-06-21-41_D_grpo-reward-sampling-Q24-fromT67-first-suffix-verbal-zero/free-digit.jsonl": {
+      "id": "1XydagQDsQ_Ect-U3VXVx2TMmEsZVswQx",
+      "size": 281604,
+      "sha256": "7b56c89daccffec2ca0956f55fb59259971dc8b68409dd6fb2a328b8e4acc6f2"
+    }
+  },
+  "first_product_followup_on_205": {
+    "free-digit": {
+      "counts": {},
+      "example": null
+    },
+    "trailing-zero": {
+      "counts": {
+        "original_left_times_multiple_of_ten": 1464,
+        "written_product_followed_by_original_subtraction": 988,
+        "correct_given_that_opening": 5
+      },
+      "example": {
+        "expression": "19 * 29 - 99",
+        "draw": 2,
+        "completion": "19 * 20 = 380 - 99 = 281\nFINAL: 281",
+        "supplied_final": 452
+      }
+    }
+  },
+  "prompt": "Calculate {expression}. Use equations only. For the tens multiplication, write the tens value with its trailing zero. Multiply by the ones digit separately. Add the two products, then subtract. End with FINAL: and your answer.",
+  "prompt_source": "12-06-17-52_D_grpo-reward-sampling-Q22-fromT67-trailing-zero"
+}

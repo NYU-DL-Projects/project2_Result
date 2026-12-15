@@ -1,0 +1,690 @@
+{
+  "run_id": "12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression",
+  "source_run": "12-06-06-05_D_grpo-reward-sampling-T70-fromT62-token-entropy",
+  "source_hashes": {
+    "adapter_config.json": "8c06a876201eb2da0d2c8821e52b9752ff1fa85aef46057e2090f180f1034e1d",
+    "adapter_model.safetensors": "b84bd95b0bab423cb845d8e99b1afc354bba86329490e5ae96fd257893b46038"
+  },
+  "selection": "parent",
+  "metrics": {
+    "holdout": {
+      "parent": {
+        "all": {
+          "rows": 300,
+          "correct": 282,
+          "accuracy": 0.94,
+          "invalid": 0,
+          "valid_wrong": 18,
+          "wrong_42": 0
+        },
+        "easy": {
+          "rows": 100,
+          "correct": 100,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "medium": {
+          "rows": 100,
+          "correct": 100,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "hard": {
+          "rows": 100,
+          "correct": 82,
+          "accuracy": 0.82,
+          "invalid": 0,
+          "valid_wrong": 18,
+          "wrong_42": 0
+        },
+        "templates": {
+          "DD + DD": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD - DD": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD + D * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "(DD - DD) * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD * DD - DD": {
+            "rows": 50,
+            "correct": 32,
+            "accuracy": 0.64,
+            "invalid": 0,
+            "valid_wrong": 18,
+            "wrong_42": 0
+          }
+        }
+      },
+      "control": {
+        "all": {
+          "rows": 300,
+          "correct": 279,
+          "accuracy": 0.93,
+          "invalid": 0,
+          "valid_wrong": 21,
+          "wrong_42": 0
+        },
+        "easy": {
+          "rows": 100,
+          "correct": 100,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "medium": {
+          "rows": 100,
+          "correct": 100,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "hard": {
+          "rows": 100,
+          "correct": 79,
+          "accuracy": 0.79,
+          "invalid": 0,
+          "valid_wrong": 21,
+          "wrong_42": 0
+        },
+        "templates": {
+          "DD + DD": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD - DD": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD + D * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "(DD - DD) * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD * DD - DD": {
+            "rows": 50,
+            "correct": 29,
+            "accuracy": 0.58,
+            "invalid": 0,
+            "valid_wrong": 21,
+            "wrong_42": 0
+          }
+        }
+      },
+      "omit": {
+        "all": {
+          "rows": 300,
+          "correct": 279,
+          "accuracy": 0.93,
+          "invalid": 0,
+          "valid_wrong": 21,
+          "wrong_42": 0
+        },
+        "easy": {
+          "rows": 100,
+          "correct": 100,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "medium": {
+          "rows": 100,
+          "correct": 100,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "hard": {
+          "rows": 100,
+          "correct": 79,
+          "accuracy": 0.79,
+          "invalid": 0,
+          "valid_wrong": 21,
+          "wrong_42": 0
+        },
+        "templates": {
+          "DD + DD": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD - DD": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD + D * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "(DD - DD) * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD * DD - DD": {
+            "rows": 50,
+            "correct": 29,
+            "accuracy": 0.58,
+            "invalid": 0,
+            "valid_wrong": 21,
+            "wrong_42": 0
+          }
+        }
+      },
+      "negative": {
+        "all": {
+          "rows": 300,
+          "correct": 278,
+          "accuracy": 0.9266666666666666,
+          "invalid": 0,
+          "valid_wrong": 22,
+          "wrong_42": 0
+        },
+        "easy": {
+          "rows": 100,
+          "correct": 100,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "medium": {
+          "rows": 100,
+          "correct": 100,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "hard": {
+          "rows": 100,
+          "correct": 78,
+          "accuracy": 0.78,
+          "invalid": 0,
+          "valid_wrong": 22,
+          "wrong_42": 0
+        },
+        "templates": {
+          "DD + DD": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD - DD": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD + D * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "(DD - DD) * D": {
+            "rows": 50,
+            "correct": 50,
+            "accuracy": 1.0,
+            "invalid": 0,
+            "valid_wrong": 0,
+            "wrong_42": 0
+          },
+          "DD * DD - DD": {
+            "rows": 50,
+            "correct": 28,
+            "accuracy": 0.56,
+            "invalid": 0,
+            "valid_wrong": 22,
+            "wrong_42": 0
+          }
+        }
+      }
+    },
+    "validation": {}
+  },
+  "fit": {
+    "control": {
+      "seconds": 448.67762857499474,
+      "parameters": 549888,
+      "updates": 125,
+      "hashes": {
+        "adapter_config.json": "fc37387de50e9269888a3bd74868a0896377f11989e06cf51469dd540e0c9aa9",
+        "adapter_model.safetensors": "e5f31c63f7ff61e0bd51ed087c19f4dbe28f1f73db24489540692c54bf657cf6"
+      }
+    },
+    "omit": {
+      "seconds": 454.83402156500233,
+      "parameters": 549888,
+      "updates": 125,
+      "hashes": {
+        "adapter_config.json": "fc37387de50e9269888a3bd74868a0896377f11989e06cf51469dd540e0c9aa9",
+        "adapter_model.safetensors": "c551a8d4639099b3baad7777bc5705f5ea3d230337f21cc238d7c8380290e9b8"
+      }
+    },
+    "negative": {
+      "seconds": 462.7488749780023,
+      "parameters": 549888,
+      "updates": 125,
+      "hashes": {
+        "adapter_config.json": "fc37387de50e9269888a3bd74868a0896377f11989e06cf51469dd540e0c9aa9",
+        "adapter_model.safetensors": "6768d4694cef7e5672ae75ce3873f65b737a86fe920f37aa585b3dc5f6d1dbb7"
+      }
+    }
+  },
+  "hardware": "NVIDIA L4",
+  "source_training_questions_per_arm": 500,
+  "rollouts_per_arm": 4000,
+  "overlap_with_evaluation_expressions": 0,
+  "training_group_counts": {
+    "control": {
+      "target_groups": 250,
+      "correct_draws": 1419,
+      "all_wrong_groups": 48,
+      "all_correct_groups": 140,
+      "mixed_groups": 62,
+      "invalid_draws": 0
+    },
+    "omit": {
+      "target_groups": 250,
+      "correct_draws": 1405,
+      "all_wrong_groups": 48,
+      "all_correct_groups": 139,
+      "mixed_groups": 63,
+      "invalid_draws": 1
+    },
+    "negative": {
+      "target_groups": 250,
+      "correct_draws": 1397,
+      "all_wrong_groups": 48,
+      "all_correct_groups": 136,
+      "mixed_groups": 66,
+      "invalid_draws": 1
+    }
+  },
+  "token_weight_audit": {
+    "control": {
+      "counts": {
+        "rows": 2000,
+        "tokens": 70432,
+        "selected": 15563,
+        "eligible_top": 15563,
+        "selected_in_top": 15563,
+        "zero_advantage": 1206
+      },
+      "token_classes": {
+        "working_digit": {
+          "tokens": 34864,
+          "top_entropy": 7124,
+          "selected": 7124
+        },
+        "other": {
+          "tokens": 26008,
+          "top_entropy": 6578,
+          "selected": 6578
+        },
+        "final_digit": {
+          "tokens": 7560,
+          "top_entropy": 0,
+          "selected": 0
+        },
+        "end_token": {
+          "tokens": 2000,
+          "top_entropy": 1861,
+          "selected": 1861
+        }
+      }
+    },
+    "omit": {
+      "counts": {
+        "rows": 2000,
+        "tokens": 70469,
+        "selected": 15568,
+        "eligible_top": 15568,
+        "selected_in_top": 15568,
+        "zero_advantage": 1496
+      },
+      "token_classes": {
+        "working_digit": {
+          "tokens": 34881,
+          "top_entropy": 7501,
+          "selected": 7501
+        },
+        "other": {
+          "tokens": 26028,
+          "top_entropy": 6110,
+          "selected": 6110
+        },
+        "final_digit": {
+          "tokens": 7560,
+          "top_entropy": 0,
+          "selected": 0
+        },
+        "end_token": {
+          "tokens": 2000,
+          "top_entropy": 1957,
+          "selected": 1957
+        }
+      }
+    },
+    "negative": {
+      "counts": {
+        "rows": 2000,
+        "tokens": 70522,
+        "selected": 15581,
+        "eligible_top": 15581,
+        "selected_in_top": 15581,
+        "zero_advantage": 1270
+      },
+      "token_classes": {
+        "working_digit": {
+          "tokens": 34921,
+          "top_entropy": 7293,
+          "selected": 7293
+        },
+        "other": {
+          "tokens": 26048,
+          "top_entropy": 6385,
+          "selected": 6385
+        },
+        "final_digit": {
+          "tokens": 7554,
+          "top_entropy": 0,
+          "selected": 0
+        },
+        "end_token": {
+          "tokens": 1999,
+          "top_entropy": 1903,
+          "selected": 1903
+        }
+      }
+    }
+  },
+  "group_intervention": {
+    "control": {
+      "groups": 48,
+      "nonflat": 38,
+      "positive_before": 143,
+      "positive_after": 143,
+      "negative_before": 154,
+      "negative_after": 154,
+      "original_mass": 59.53671420325094,
+      "applied_mass": 59.53671420325094
+    },
+    "omit": {
+      "groups": 48,
+      "nonflat": 39,
+      "positive_before": 155,
+      "positive_after": 0,
+      "negative_before": 146,
+      "negative_after": 0,
+      "original_mass": 59.50189705519006,
+      "applied_mass": 0.0
+    },
+    "negative": {
+      "groups": 48,
+      "nonflat": 39,
+      "positive_before": 158,
+      "positive_after": 0,
+      "negative_before": 152,
+      "negative_after": 202,
+      "original_mass": 63.197166403755546,
+      "applied_mass": 63.19716665521264
+    }
+  },
+  "token_policy": "entropy",
+  "first_update_matching_texts_of_32": 32,
+  "training_sequence_identical": true,
+  "train_seed": 109,
+  "parent_replay_identical_predictions": 300,
+  "hard_holdout_details": {
+    "parent": {
+      "exact": 32,
+      "worked_exact": 32,
+      "worked": 50,
+      "parsed": 50,
+      "missing": 0,
+      "parseable_wrong": 18,
+      "same_units_wrong": 17,
+      "within_ten_wrong": 1,
+      "truncated": 0
+    },
+    "control": {
+      "exact": 29,
+      "worked_exact": 29,
+      "worked": 50,
+      "parsed": 50,
+      "missing": 0,
+      "parseable_wrong": 21,
+      "same_units_wrong": 20,
+      "within_ten_wrong": 1,
+      "truncated": 0
+    },
+    "omit": {
+      "exact": 29,
+      "worked_exact": 29,
+      "worked": 50,
+      "parsed": 50,
+      "missing": 0,
+      "parseable_wrong": 21,
+      "same_units_wrong": 20,
+      "within_ten_wrong": 2,
+      "truncated": 0
+    },
+    "negative": {
+      "exact": 28,
+      "worked_exact": 28,
+      "worked": 50,
+      "parsed": 50,
+      "missing": 0,
+      "parseable_wrong": 22,
+      "same_units_wrong": 21,
+      "within_ten_wrong": 1,
+      "truncated": 0
+    }
+  },
+  "holdout_paired": {
+    "control_vs_parent": {
+      "corrected": 0,
+      "newly_missed": 3,
+      "corrected_ids": [],
+      "newly_missed_ids": [
+        "train_0666",
+        "train_1342",
+        "train_1708"
+      ],
+      "delta_percentage_points": -1.0,
+      "mcnemar_p_value": 0.25
+    },
+    "omit_vs_parent": {
+      "corrected": 1,
+      "newly_missed": 4,
+      "corrected_ids": [
+        "train_1314"
+      ],
+      "newly_missed_ids": [
+        "train_0316",
+        "train_0666",
+        "train_0930",
+        "train_1342"
+      ],
+      "delta_percentage_points": -1.0,
+      "mcnemar_p_value": 0.375
+    },
+    "negative_vs_parent": {
+      "corrected": 0,
+      "newly_missed": 4,
+      "corrected_ids": [],
+      "newly_missed_ids": [
+        "train_0666",
+        "train_0930",
+        "train_1342",
+        "train_1708"
+      ],
+      "delta_percentage_points": -1.3333333333333333,
+      "mcnemar_p_value": 0.125
+    },
+    "omit_vs_control": {
+      "corrected": 2,
+      "newly_missed": 2,
+      "corrected_ids": [
+        "train_1314",
+        "train_1708"
+      ],
+      "newly_missed_ids": [
+        "train_0316",
+        "train_0930"
+      ],
+      "delta_percentage_points": 0.0,
+      "mcnemar_p_value": 1.0
+    },
+    "negative_vs_control": {
+      "corrected": 0,
+      "newly_missed": 1,
+      "corrected_ids": [],
+      "newly_missed_ids": [
+        "train_0930"
+      ],
+      "delta_percentage_points": -0.3333333333333333,
+      "mcnemar_p_value": 1.0
+    },
+    "negative_vs_omit": {
+      "corrected": 1,
+      "newly_missed": 2,
+      "corrected_ids": [
+        "train_0316"
+      ],
+      "newly_missed_ids": [
+        "train_1314",
+        "train_1708"
+      ],
+      "delta_percentage_points": -0.3333333333333333,
+      "mcnemar_p_value": 1.0
+    }
+  },
+  "hashes": {
+    "configs/12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression/questions.json": "94f0ae91d7c0a467bae3a9c215e0c0efead312767696b684cf3ccc82585302c6",
+    "configs/12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression/run.json": "fe2772294f3285d52552742dcc75d245e1c8fc5b0cdb711078555e4c578882d8",
+    "evaluations/holdout/12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression/control/predictions.csv": "0e2d07715b2a3183a48ff762f61bc8285d137aec8b7f2c0be509edb374e7e452",
+    "evaluations/holdout/12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression/control/predictions.jsonl": "b6442267571f679270ee3b0b3e47ddc709518ce15f1fd46a9385049d977b5619",
+    "evaluations/holdout/12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression/negative/predictions.csv": "72c540411e61a49f8232ac12b0f0c6cdbb2b0eaef66f500c72889de9fe6e3740",
+    "evaluations/holdout/12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression/negative/predictions.jsonl": "7c86da4e3d212d91fbc4f10eb75ac3e3ed449f98b070cab7e97f4f3885c6728c",
+    "evaluations/holdout/12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression/omit/predictions.csv": "8da122737edfaa268b3572971114c5dba10a595481b2b2f274f556fd6536c195",
+    "evaluations/holdout/12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression/omit/predictions.jsonl": "2d1d947ba43e92b442576f085266e6d1475b9831ef8cd5eb303498324f211801",
+    "evaluations/holdout/12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression/parent/predictions.csv": "d6720f6ea4f68a43b522e6c0cb9039932b8097f1918b5d92296f2c53300b867b",
+    "evaluations/holdout/12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression/parent/predictions.jsonl": "b597ad9c77c203d44861a6b9aa486485030bca9c510cab0cd7eacf478d20b979",
+    "logs/12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression/control-advantages.jsonl": "725535fd470c744394335d8ee9669ed69b5b4d6ad83fe756cfff9bf5d3d066cb",
+    "logs/12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression/control-tokens.jsonl": "0891a8ec1a4a6488c0840c1ab4e2f488c626eada01383cb0f5952a7461c2a15c",
+    "logs/12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression/control.jsonl": "93cb7663f5f9bd1d0b81f964b695f9fca4844623176817f496d52510431c0cdf",
+    "logs/12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression/negative-advantages.jsonl": "89bdb6ecb978b14029324eff80c055522a416978a915077bf234c5bd19789db2",
+    "logs/12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression/negative-tokens.jsonl": "9abf9ac7793b0807aefc7cfa6a37c64e576f51acf5662a10946f42584da15ed2",
+    "logs/12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression/negative.jsonl": "d88478770ec22ba158bc44dc07fc743f53cf4beb85ae7d37965c6880ba4bbe0f",
+    "logs/12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression/omit-advantages.jsonl": "c3d3e269ef3f8d03d9526558506d91fd587c658270b66a75f900324447fa37e3",
+    "logs/12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression/omit-tokens.jsonl": "bf91795b6d9812de247ac2708ba5e6e60fe571432e9659c02c2b1f40cb2beb56",
+    "logs/12-06-06-36_D_grpo-reward-sampling-T71-fromT70-miss-suppression/omit.jsonl": "5afc60f4278dad7460ad3fb2b20e2ae1a8fa9f2598cc545132af28506a36d87d"
+  }
+}

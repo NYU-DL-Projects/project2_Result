@@ -1,0 +1,676 @@
+{
+  "run_id": "12-05-16-33_F_prompt-generation-Q18-fromT48-equations",
+  "stage": "verified",
+  "gpu": "NVIDIA L4",
+  "source": "12-04-23-31_C_sft-grpo-T48-fromT35-chain",
+  "checkpoint": "structure/step-0150",
+  "adapter_sha256": "78db1fc5b09926734375dcf9d23244ee92209da14414620843360730fede8723",
+  "metrics": {
+    "original": {
+      "all": {
+        "correct": 144,
+        "valid_final": 180,
+        "all_lines": 72,
+        "formatted_lines": 90,
+        "working_lines": 198,
+        "both": 0,
+        "rows": 180
+      },
+      "hard": {
+        "correct": 54,
+        "valid_final": 90,
+        "all_lines": 0,
+        "formatted_lines": 0,
+        "working_lines": 90,
+        "both": 0,
+        "rows": 90
+      }
+    },
+    "template": {
+      "all": {
+        "correct": 76,
+        "valid_final": 113,
+        "all_lines": 25,
+        "formatted_lines": 38,
+        "working_lines": 193,
+        "both": 0,
+        "rows": 180
+      },
+      "hard": {
+        "correct": 55,
+        "valid_final": 86,
+        "all_lines": 0,
+        "formatted_lines": 0,
+        "working_lines": 90,
+        "both": 0,
+        "rows": 90
+      }
+    }
+  },
+  "paired": {
+    "all": {
+      "correct": {
+        "gains": 4,
+        "losses": 72
+      },
+      "all_lines": {
+        "gains": 0,
+        "losses": 47
+      },
+      "both": {
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "hard": {
+      "correct": {
+        "gains": 4,
+        "losses": 3
+      },
+      "all_lines": {
+        "gains": 0,
+        "losses": 0
+      },
+      "both": {
+        "gains": 0,
+        "losses": 0
+      }
+    }
+  },
+  "capped": {
+    "original": 0,
+    "template": 0
+  },
+  "source_file_sha256": {
+    "configs/12-05-16-33_F_prompt-generation-Q18-fromT48-equations/run.json": "531b6410421568e2fe61fd144ab84998f7bbf84448a2c2984ef60152c371362f",
+    "evaluations/train/12-05-16-33_F_prompt-generation-Q18-fromT48-equations/original/predictions.csv": "26962ba84766f15fd1548f1ed8728d2d8f657115414d334d52410a2a6489f469",
+    "evaluations/train/12-05-16-33_F_prompt-generation-Q18-fromT48-equations/original/predictions.jsonl": "255a73977b60d1087e43f47aff0baa3104b9c9684e391f6454bb64565e4bbc31",
+    "evaluations/train/12-05-16-33_F_prompt-generation-Q18-fromT48-equations/template/predictions.csv": "b34abfb0f846c91efb4cbfe9fba56b76e700c355b27fb33ed304872838581d06",
+    "evaluations/train/12-05-16-33_F_prompt-generation-Q18-fromT48-equations/template/predictions.jsonl": "c39977c58bb0a9fc0cc2f5a180b023c0d52ba3927583843e5f1dcf572808600f"
+  },
+  "q16_control_replay": {
+    "identical_answers": 180,
+    "identical_completions": 180,
+    "rows": 180
+  },
+  "by_template": {
+    "(DD - DD) * D": {
+      "n": 18,
+      "original_correct": 18,
+      "template_correct": 11
+    },
+    "DD * DD - DD": {
+      "n": 90,
+      "original_correct": 54,
+      "template_correct": 55
+    },
+    "DD + DD": {
+      "n": 18,
+      "original_correct": 18,
+      "template_correct": 0
+    },
+    "DD + D * D": {
+      "n": 18,
+      "original_correct": 18,
+      "template_correct": 2
+    },
+    "DD * D": {
+      "n": 18,
+      "original_correct": 18,
+      "template_correct": 0
+    },
+    "DD - DD": {
+      "n": 18,
+      "original_correct": 18,
+      "template_correct": 8
+    }
+  },
+  "accuracy_changes": [
+    {
+      "id": "train_0054",
+      "expression": "43 + 83",
+      "answer": 126,
+      "original": 126,
+      "template": -999999
+    },
+    {
+      "id": "train_1066",
+      "expression": "(70 - 33) * 3",
+      "answer": 111,
+      "original": 111,
+      "template": 9
+    },
+    {
+      "id": "train_0199",
+      "expression": "78 + 5 * 7",
+      "answer": 113,
+      "original": 113,
+      "template": -999999
+    },
+    {
+      "id": "train_0137",
+      "expression": "48 + 6 * 8",
+      "answer": 96,
+      "original": 96,
+      "template": -999999
+    },
+    {
+      "id": "train_1117",
+      "expression": "97 * 4",
+      "answer": 388,
+      "original": 388,
+      "template": -999999
+    },
+    {
+      "id": "train_0361",
+      "expression": "39 + 50",
+      "answer": 89,
+      "original": 89,
+      "template": -999999
+    },
+    {
+      "id": "train_0228",
+      "expression": "(34 - 11) * 2",
+      "answer": 46,
+      "original": 46,
+      "template": 23
+    },
+    {
+      "id": "train_0903",
+      "expression": "(69 - 40) * 6",
+      "answer": 174,
+      "original": 174,
+      "template": -999999
+    },
+    {
+      "id": "train_0142",
+      "expression": "59 * 63 - 54",
+      "answer": 3663,
+      "original": 3573,
+      "template": 3663
+    },
+    {
+      "id": "train_1220",
+      "expression": "71 + 7 * 9",
+      "answer": 134,
+      "original": 134,
+      "template": -999999
+    },
+    {
+      "id": "train_0169",
+      "expression": "69 * 3",
+      "answer": 207,
+      "original": 207,
+      "template": -999999
+    },
+    {
+      "id": "train_1223",
+      "expression": "91 + 6 * 9",
+      "answer": 145,
+      "original": 145,
+      "template": -999999
+    },
+    {
+      "id": "train_0124",
+      "expression": "51 * 2",
+      "answer": 102,
+      "original": 102,
+      "template": -999999
+    },
+    {
+      "id": "train_0510",
+      "expression": "12 * 3",
+      "answer": 36,
+      "original": 36,
+      "template": -999999
+    },
+    {
+      "id": "train_0620",
+      "expression": "84 - 10",
+      "answer": 74,
+      "original": 74,
+      "template": -999999
+    },
+    {
+      "id": "train_1239",
+      "expression": "99 * 5",
+      "answer": 495,
+      "original": 495,
+      "template": -999999
+    },
+    {
+      "id": "train_1132",
+      "expression": "43 + 89",
+      "answer": 132,
+      "original": 132,
+      "template": -999999
+    },
+    {
+      "id": "train_0396",
+      "expression": "90 * 94 - 60",
+      "answer": 8400,
+      "original": 8300,
+      "template": 8400
+    },
+    {
+      "id": "train_1732",
+      "expression": "13 + 15",
+      "answer": 28,
+      "original": 28,
+      "template": -999999
+    },
+    {
+      "id": "train_0321",
+      "expression": "58 * 8",
+      "answer": 464,
+      "original": 464,
+      "template": -999999
+    },
+    {
+      "id": "train_1714",
+      "expression": "52 * 59 - 51",
+      "answer": 3017,
+      "original": 3037,
+      "template": 3017
+    },
+    {
+      "id": "train_0909",
+      "expression": "48 + 8 * 9",
+      "answer": 120,
+      "original": 120,
+      "template": -999999
+    },
+    {
+      "id": "train_0551",
+      "expression": "70 * 2",
+      "answer": 140,
+      "original": 140,
+      "template": -999999
+    },
+    {
+      "id": "train_1759",
+      "expression": "40 + 87",
+      "answer": 127,
+      "original": 127,
+      "template": -999999
+    },
+    {
+      "id": "train_1687",
+      "expression": "18 + 5 * 8",
+      "answer": 58,
+      "original": 58,
+      "template": -999999
+    },
+    {
+      "id": "train_0488",
+      "expression": "12 + 19",
+      "answer": 31,
+      "original": 31,
+      "template": -999999
+    },
+    {
+      "id": "train_0348",
+      "expression": "21 + 30",
+      "answer": 51,
+      "original": 51,
+      "template": -999999
+    },
+    {
+      "id": "train_1467",
+      "expression": "28 + 29",
+      "answer": 57,
+      "original": 57,
+      "template": -999999
+    },
+    {
+      "id": "train_1108",
+      "expression": "88 * 6",
+      "answer": 528,
+      "original": 528,
+      "template": -999999
+    },
+    {
+      "id": "train_0091",
+      "expression": "32 * 6",
+      "answer": 192,
+      "original": 192,
+      "template": -999999
+    },
+    {
+      "id": "train_1742",
+      "expression": "(51 - 30) * 2",
+      "answer": 42,
+      "original": 42,
+      "template": 21
+    },
+    {
+      "id": "train_0856",
+      "expression": "90 + 3 * 4",
+      "answer": 102,
+      "original": 102,
+      "template": -999999
+    },
+    {
+      "id": "train_0811",
+      "expression": "(35 - 16) * 6",
+      "answer": 114,
+      "original": 114,
+      "template": 19
+    },
+    {
+      "id": "train_0346",
+      "expression": "54 + 55",
+      "answer": 109,
+      "original": 109,
+      "template": -999999
+    },
+    {
+      "id": "train_1619",
+      "expression": "(45 - 11) * 5",
+      "answer": 170,
+      "original": 170,
+      "template": 34
+    },
+    {
+      "id": "train_0741",
+      "expression": "85 - 57",
+      "answer": 28,
+      "original": 28,
+      "template": -999999
+    },
+    {
+      "id": "train_1586",
+      "expression": "84 - 23",
+      "answer": 61,
+      "original": 61,
+      "template": -999999
+    },
+    {
+      "id": "train_1332",
+      "expression": "16 * 28 - 88",
+      "answer": 360,
+      "original": 360,
+      "template": -999999
+    },
+    {
+      "id": "train_0312",
+      "expression": "76 + 4 * 6",
+      "answer": 100,
+      "original": 100,
+      "template": -999999
+    },
+    {
+      "id": "train_0459",
+      "expression": "59 + 4 * 8",
+      "answer": 91,
+      "original": 91,
+      "template": -999999
+    },
+    {
+      "id": "train_0392",
+      "expression": "23 + 6 * 9",
+      "answer": 77,
+      "original": 77,
+      "template": -999999
+    },
+    {
+      "id": "train_1367",
+      "expression": "25 + 30",
+      "answer": 55,
+      "original": 55,
+      "template": -999999
+    },
+    {
+      "id": "train_0425",
+      "expression": "68 + 88",
+      "answer": 156,
+      "original": 156,
+      "template": -999999
+    },
+    {
+      "id": "train_0330",
+      "expression": "73 * 8",
+      "answer": 584,
+      "original": 584,
+      "template": -999999
+    },
+    {
+      "id": "train_0314",
+      "expression": "49 - 29",
+      "answer": 20,
+      "original": 20,
+      "template": -999999
+    },
+    {
+      "id": "train_0171",
+      "expression": "67 - 67",
+      "answer": 0,
+      "original": 0,
+      "template": -999999
+    },
+    {
+      "id": "train_0050",
+      "expression": "19 + 5 * 5",
+      "answer": 44,
+      "original": 44,
+      "template": -999999
+    },
+    {
+      "id": "train_0525",
+      "expression": "43 + 5 * 9",
+      "answer": 88,
+      "original": 88,
+      "template": -999999
+    },
+    {
+      "id": "train_1480",
+      "expression": "13 * 49 - 47",
+      "answer": 590,
+      "original": 590,
+      "template": -999999
+    },
+    {
+      "id": "train_1087",
+      "expression": "17 * 54 - 71",
+      "answer": 847,
+      "original": 865,
+      "template": 847
+    },
+    {
+      "id": "train_0716",
+      "expression": "11 + 96",
+      "answer": 107,
+      "original": 107,
+      "template": -999999
+    },
+    {
+      "id": "train_1057",
+      "expression": "49 - 22",
+      "answer": 27,
+      "original": 27,
+      "template": -999999
+    },
+    {
+      "id": "train_1606",
+      "expression": "78 * 6",
+      "answer": 468,
+      "original": 468,
+      "template": -999999
+    },
+    {
+      "id": "train_1417",
+      "expression": "73 - 34",
+      "answer": 39,
+      "original": 39,
+      "template": -999999
+    },
+    {
+      "id": "train_1026",
+      "expression": "19 + 48",
+      "answer": 67,
+      "original": 67,
+      "template": -999999
+    },
+    {
+      "id": "train_1414",
+      "expression": "54 * 2",
+      "answer": 108,
+      "original": 108,
+      "template": -999999
+    },
+    {
+      "id": "train_1481",
+      "expression": "30 + 9 * 9",
+      "answer": 111,
+      "original": 111,
+      "template": -999999
+    },
+    {
+      "id": "train_0432",
+      "expression": "60 * 2",
+      "answer": 120,
+      "original": 120,
+      "template": -999999
+    },
+    {
+      "id": "train_1421",
+      "expression": "72 * 2",
+      "answer": 144,
+      "original": 144,
+      "template": -999999
+    },
+    {
+      "id": "train_0513",
+      "expression": "(94 - 44) * 5",
+      "answer": 250,
+      "original": 250,
+      "template": 25
+    },
+    {
+      "id": "train_0300",
+      "expression": "28 * 48 - 99",
+      "answer": 1245,
+      "original": 1245,
+      "template": -999999
+    },
+    {
+      "id": "train_0010",
+      "expression": "85 - 22",
+      "answer": 63,
+      "original": 63,
+      "template": -999999
+    },
+    {
+      "id": "train_1264",
+      "expression": "30 + 6 * 9",
+      "answer": 84,
+      "original": 84,
+      "template": -999999
+    },
+    {
+      "id": "train_0494",
+      "expression": "59 + 5 * 6",
+      "answer": 89,
+      "original": 89,
+      "template": -999999
+    },
+    {
+      "id": "train_1341",
+      "expression": "76 * 8",
+      "answer": 608,
+      "original": 608,
+      "template": -999999
+    },
+    {
+      "id": "train_0593",
+      "expression": "61 + 76",
+      "answer": 137,
+      "original": 137,
+      "template": -999999
+    },
+    {
+      "id": "train_0352",
+      "expression": "77 + 93",
+      "answer": 170,
+      "original": 170,
+      "template": -999999
+    },
+    {
+      "id": "train_1277",
+      "expression": "68 - 45",
+      "answer": 23,
+      "original": 23,
+      "template": -999999
+    },
+    {
+      "id": "train_0235",
+      "expression": "66 * 9",
+      "answer": 594,
+      "original": 594,
+      "template": -999999
+    },
+    {
+      "id": "train_1729",
+      "expression": "76 + 95",
+      "answer": 171,
+      "original": 171,
+      "template": -999999
+    },
+    {
+      "id": "train_1627",
+      "expression": "86 + 88",
+      "answer": 174,
+      "original": 174,
+      "template": -999999
+    },
+    {
+      "id": "train_0255",
+      "expression": "74 + 4 * 6",
+      "answer": 98,
+      "original": 98,
+      "template": -999999
+    },
+    {
+      "id": "train_0854",
+      "expression": "62 - 22",
+      "answer": 40,
+      "original": 40,
+      "template": -999999
+    },
+    {
+      "id": "train_1386",
+      "expression": "46 * 3",
+      "answer": 138,
+      "original": 138,
+      "template": -999999
+    },
+    {
+      "id": "train_0799",
+      "expression": "20 + 22",
+      "answer": 42,
+      "original": 42,
+      "template": -999999
+    },
+    {
+      "id": "train_0541",
+      "expression": "45 * 5",
+      "answer": 225,
+      "original": 225,
+      "template": -999999
+    }
+  ],
+  "invalid_format_diagnostic": {
+    "original": {
+      "invalid": 0,
+      "inline_final": 0,
+      "equals_before_inline_final": 0,
+      "correct_integer_after_inline_final": 0
+    },
+    "template": {
+      "invalid": 67,
+      "inline_final": 67,
+      "equals_before_inline_final": 67,
+      "correct_integer_after_inline_final": 65
+    }
+  }
+}

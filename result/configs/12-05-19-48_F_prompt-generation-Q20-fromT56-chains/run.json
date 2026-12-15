@@ -1,0 +1,201 @@
+{
+  "run_id": "12-05-19-48_F_prompt-generation-Q20-fromT56-chains",
+  "parent": "12-05-17-30_C_sft-grpo-T56-fromT48-equations",
+  "checkpoint": "step-0100",
+  "prompt_source": "12-05-19-32_C_sft-grpo-T58-fromT48-chains",
+  "source_hashes": {
+    "adapter_config.json": "0da756273f6767829fd3b776a8071722eb6e0c11c758862269539c8e65bf0b25",
+    "adapter_model.safetensors": "7bed763c9bb06d2cdbbf7daa5986933be02c5c331636ab20e2757980fcbe227f"
+  },
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "prompts": {
+    "strict": "Calculate {expression}. Use standard order of operations. Write one or more calculation lines. Write each operation as number operator number = number. Use one equation per line. On a separate last line write FINAL: followed by the integer answer. To multiply two two-digit numbers, split the second number into tens and ones, multiply by each part, then add the partial products.",
+    "relaxed": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line. To multiply two two-digit numbers, split the second number into tens and ones, multiply by each part, then add the partial products."
+  },
+  "metrics": {
+    "strict": {
+      "all": {
+        "rows": 300,
+        "correct": 277,
+        "accuracy": 0.9233333333333333,
+        "invalid": 0,
+        "valid_wrong": 23,
+        "wrong_42": 0
+      },
+      "easy": {
+        "rows": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "medium": {
+        "rows": 100,
+        "correct": 97,
+        "accuracy": 0.97,
+        "invalid": 0,
+        "valid_wrong": 3,
+        "wrong_42": 0
+      },
+      "hard": {
+        "rows": 100,
+        "correct": 80,
+        "accuracy": 0.8,
+        "invalid": 0,
+        "valid_wrong": 20,
+        "wrong_42": 0
+      },
+      "templates": {
+        "DD + DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD - DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD + D * D": {
+          "rows": 50,
+          "correct": 47,
+          "accuracy": 0.94,
+          "invalid": 0,
+          "valid_wrong": 3,
+          "wrong_42": 0
+        },
+        "(DD - DD) * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * DD - DD": {
+          "rows": 50,
+          "correct": 30,
+          "accuracy": 0.6,
+          "invalid": 0,
+          "valid_wrong": 20,
+          "wrong_42": 0
+        }
+      }
+    },
+    "relaxed": {
+      "all": {
+        "rows": 300,
+        "correct": 278,
+        "accuracy": 0.9266666666666666,
+        "invalid": 0,
+        "valid_wrong": 22,
+        "wrong_42": 0
+      },
+      "easy": {
+        "rows": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "medium": {
+        "rows": 100,
+        "correct": 99,
+        "accuracy": 0.99,
+        "invalid": 0,
+        "valid_wrong": 1,
+        "wrong_42": 0
+      },
+      "hard": {
+        "rows": 100,
+        "correct": 79,
+        "accuracy": 0.79,
+        "invalid": 0,
+        "valid_wrong": 21,
+        "wrong_42": 0
+      },
+      "templates": {
+        "DD + DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD - DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD + D * D": {
+          "rows": 50,
+          "correct": 49,
+          "accuracy": 0.98,
+          "invalid": 0,
+          "valid_wrong": 1,
+          "wrong_42": 0
+        },
+        "(DD - DD) * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * DD - DD": {
+          "rows": 50,
+          "correct": 29,
+          "accuracy": 0.58,
+          "invalid": 0,
+          "valid_wrong": 21,
+          "wrong_42": 0
+        }
+      }
+    }
+  },
+  "split": "holdout",
+  "training_pool_sha256": "92bbf4ee9c7d9d25244faaa66736b13ef5ae4ca75ed1d79d22101e744e4ad791",
+  "decoding": {
+    "do_sample": false,
+    "num_beams": 1,
+    "num_return_sequences": 1,
+    "max_new_tokens": 128
+  },
+  "training_steps": 0,
+  "seconds": {
+    "strict": 92.68715105400042,
+    "relaxed": 76.78352295200057
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-06T00:50:52.466886+00:00"
+}

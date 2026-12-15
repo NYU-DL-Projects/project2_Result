@@ -1,0 +1,203 @@
+{
+  "run_id": "12-06-15-49_D_grpo-reward-sampling-T76-fromT67-split-bonus",
+  "kind": "retrospective training-draw rescore",
+  "source_draw_sha256": {
+    "first.jsonl": "343d9b69b07421b63ceb8989374fd6d35b3526a7e54e0e54b877a694ca4bf11f",
+    "second.jsonl": "0073691bbf53fb20a17ef128dafb8de4081b4fa1ebe00325a6146ac3dc1fe5a1",
+    "either.jsonl": "a73f4cf0e9ba4db617a73e0e9d974661335bd5277bc272ab6e39f9f14852502b",
+    "wide-ordinary.jsonl": "eef531ab0f1b700c70cc70b162a343eb9acf33eea5412f6ef5ea5f821b259ee9",
+    "wide-hot.jsonl": "22f496d560d350d3be157e878adb97bc5dc9cfd28e5bb9943d82ef1a6651c774"
+  },
+  "original_checker_sha256": "5138844115c8a6406aebdb954a80d921cd509659b62c26d3df51a4125e9f2e60",
+  "revised_checker_sha256": "1d22ecaf20a2515845bfec8be8dfb037fef1eff66503f671a27d47366b34b119",
+  "eligibility": "The final integer matches the supplied label and the split has two linked products, including the ones operand. Adjacent equation lines may supply the product-result symbols in order; their values are not evaluated.",
+  "duplicated_baseline_draws": 1984,
+  "unique_sampled_completions": 19840,
+  "distinct_training_questions": 248,
+  "original_distinct": 1,
+  "revised_distinct": 5,
+  "newly_qualifying_expressions": [
+    "22 * 67 - 17",
+    "28 * 48 - 99",
+    "47 * 55 - 32",
+    "79 * 93 - 55"
+  ],
+  "qualifying_expressions": [
+    "22 * 67 - 17",
+    "28 * 48 - 99",
+    "36 * 53 - 69",
+    "47 * 55 - 32",
+    "79 * 93 - 55"
+  ],
+  "eligible_unique_draws": 5,
+  "panels": {
+    "first": {
+      "8": {
+        "draws": 1984,
+        "exact_final": 1117,
+        "old_linked": 0,
+        "new_linked": 0,
+        "old_eligible_draws": 0,
+        "new_eligible_draws": 0,
+        "old_distinct": 0,
+        "new_distinct": 0,
+        "qualifying_expressions": []
+      }
+    },
+    "second": {
+      "8": {
+        "draws": 1984,
+        "exact_final": 1106,
+        "old_linked": 0,
+        "new_linked": 0,
+        "old_eligible_draws": 0,
+        "new_eligible_draws": 0,
+        "old_distinct": 0,
+        "new_distinct": 0,
+        "qualifying_expressions": []
+      }
+    },
+    "either": {
+      "8": {
+        "draws": 1984,
+        "exact_final": 1111,
+        "old_linked": 1,
+        "new_linked": 1,
+        "old_eligible_draws": 0,
+        "new_eligible_draws": 0,
+        "old_distinct": 0,
+        "new_distinct": 0,
+        "qualifying_expressions": []
+      }
+    },
+    "wide-ordinary": {
+      "8": {
+        "draws": 1984,
+        "exact_final": 1111,
+        "old_linked": 1,
+        "new_linked": 1,
+        "old_eligible_draws": 0,
+        "new_eligible_draws": 0,
+        "old_distinct": 0,
+        "new_distinct": 0,
+        "qualifying_expressions": []
+      },
+      "16": {
+        "draws": 3968,
+        "exact_final": 2198,
+        "old_linked": 1,
+        "new_linked": 2,
+        "old_eligible_draws": 0,
+        "new_eligible_draws": 1,
+        "old_distinct": 0,
+        "new_distinct": 1,
+        "qualifying_expressions": [
+          "28 * 48 - 99"
+        ]
+      },
+      "32": {
+        "draws": 7936,
+        "exact_final": 4356,
+        "old_linked": 1,
+        "new_linked": 3,
+        "old_eligible_draws": 0,
+        "new_eligible_draws": 2,
+        "old_distinct": 0,
+        "new_distinct": 2,
+        "qualifying_expressions": [
+          "28 * 48 - 99",
+          "79 * 93 - 55"
+        ]
+      }
+    },
+    "wide-hot": {
+      "8": {
+        "draws": 1984,
+        "exact_final": 730,
+        "old_linked": 0,
+        "new_linked": 0,
+        "old_eligible_draws": 0,
+        "new_eligible_draws": 0,
+        "old_distinct": 0,
+        "new_distinct": 0,
+        "qualifying_expressions": []
+      },
+      "16": {
+        "draws": 3968,
+        "exact_final": 1450,
+        "old_linked": 0,
+        "new_linked": 2,
+        "old_eligible_draws": 0,
+        "new_eligible_draws": 2,
+        "old_distinct": 0,
+        "new_distinct": 2,
+        "qualifying_expressions": [
+          "22 * 67 - 17",
+          "47 * 55 - 32"
+        ]
+      },
+      "32": {
+        "draws": 7936,
+        "exact_final": 2898,
+        "old_linked": 2,
+        "new_linked": 4,
+        "old_eligible_draws": 1,
+        "new_eligible_draws": 3,
+        "old_distinct": 1,
+        "new_distinct": 3,
+        "qualifying_expressions": [
+          "22 * 67 - 17",
+          "36 * 53 - 69",
+          "47 * 55 - 32"
+        ]
+      }
+    }
+  },
+  "eligible_draws": [
+    {
+      "prompt": "either",
+      "temperature": 1.0,
+      "expression": "28 * 48 - 99",
+      "draw_one_based": 9,
+      "provided_final": 1245,
+      "qualified_originally": false,
+      "completion": "First, we calculate the multiplication:\n28 * 48\n28 * (40 + 8) = 28 * 40 + 28 * 8\n1120 + 224 = 1344\n\nNext, we subtract 99 from the result:\n1344 - 99 = 1245\n\nFINAL: 1245"
+    },
+    {
+      "prompt": "either",
+      "temperature": 1.0,
+      "expression": "79 * 93 - 55",
+      "draw_one_based": 19,
+      "provided_final": 7292,
+      "qualified_originally": false,
+      "completion": "First, calculate \\( 79 \\times 93 \\):\n\\[ 79 \\times 93 = 79 \\times (90 + 3) = 79 \\times 90 + 79 \\times 3 \\]\n\\[ = 7110 + 237 \\]\n\\[ = 7347 \\]\nNow, subtract 55 from the result:\n\\[ 7347 - 55 = 7292 \\]\nFINAL: 7292"
+    },
+    {
+      "prompt": "either",
+      "temperature": 1.4,
+      "expression": "22 * 67 - 17",
+      "draw_one_based": 16,
+      "provided_final": 1457,
+      "qualified_originally": false,
+      "completion": "First, we calculate \\( 22 \\times 67 \\):\n\\[ 22 \\times 67 = 22 \\times (60 + 7) = 22 \\times 60 + 22 \\times 7 \\]\n\\[ = 1320 + 154 \\]\n\\[ = 1474 \\]\n\nNext, we perform the subtraction minus 17 from 1474:\n\\[ 1474 - 17 = 1457 \\]\nFINAL: 1457"
+    },
+    {
+      "prompt": "either",
+      "temperature": 1.4,
+      "expression": "36 * 53 - 69",
+      "draw_one_based": 28,
+      "provided_final": 1839,
+      "qualified_originally": true,
+      "completion": "First, we calculate \\(36 \\times 53\\):\n\\[36 \\times 53 = 36 \\times (50 + 3) = (36 \\times 50) + (36 \\times 3) = 1800 + 108 = 1908\\]\nThen, we subtract 69 from the result:\n\\[1908 - 69 = 1839\\]\nFINAL: 1839"
+    },
+    {
+      "prompt": "either",
+      "temperature": 1.4,
+      "expression": "47 * 55 - 32",
+      "draw_one_based": 10,
+      "provided_final": 2553,
+      "qualified_originally": false,
+      "completion": "First, we calculate the multiplication inside the expression:\n47 * 55\n47 * (50 + 5) = 47 * 50 + 47 * 5\n2350 + 235 = 2585\n\nNow, we subtract the intermediate result from the main expression:\n2585 - 32\n2585 - 32 = 2553\n\nFINAL: 2553"
+    }
+  ]
+}

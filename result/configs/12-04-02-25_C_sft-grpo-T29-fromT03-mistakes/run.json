@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "run_id": "12-04-02-25_C_sft-grpo-T29-fromT03-mistakes",
+  "kind": "training",
+  "group": "C",
+  "task": "T29",
+  "started_at": "2026-12-04T02:25:05.258733-05:00",
+  "from_task": "T03",
+  "seed": 42,
+  "source_run": "12-03-23-22_C_sft-grpo-T03-fromT00-sft2-grpo150",
+  "controls": [
+    "12-04-01-15_C_sft-grpo-T03-fromT03-sft2-g8"
+  ],
+  "control_seeds": {
+    "12-04-01-15_C_sft-grpo-T03-fromT03-sft2-g8": 42
+  },
+  "pending_control_tasks": [],
+  "notebook_feature": "",
+  "change": "mistakes",
+  "parameter_overrides": {},
+  "settings": {
+    "sft_epochs": 1,
+    "steps": 150,
+    "rank": 8,
+    "alpha": 16,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "lr": 2e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 2,
+    "accumulation": 4,
+    "group_size": 8,
+    "temperature": 0.9,
+    "beta": 0.02,
+    "training_tokens": 64,
+    "reward": "starter",
+    "sampling": "shuffled",
+    "prompt": "starter",
+    "greedy_tokens": 64,
+    "max_prompt_length": 128,
+    "loss_type": "grpo",
+    "epsilon_high": null,
+    "scale_rewards": true,
+    "mask_truncated": false,
+    "pool": "all",
+    "passes": 0,
+    "save_every": 0
+  },
+  "status": "complete",
+  "prompt": "starter",
+  "greedy_max_new_tokens": 64,
+  "sft_run": "12-04-02-25_C_sft-grpo-T29-fromT03-mistakes",
+  "sft_settings": {
+    "epochs": 1,
+    "optimizer": "adamw_torch",
+    "lr": 5e-05,
+    "scheduler": "linear",
+    "warmup_steps": 0,
+    "microbatch": 2,
+    "accumulation": 4,
+    "effective_batch": 8,
+    "updates": 60,
+    "targets": "FINAL: <provided answer> followed by EOS",
+    "examples": 480
+  },
+  "initial_sft_run": "12-03-23-22_C_sft-grpo-T03-fromT00-sft2-grpo150",
+  "sft_arm": "mistakes",
+  "predict_scripts": {
+    "evaluations/train/12-04-02-25_C_sft-grpo-T29-fromT03-mistakes/initial/predictions.csv": "configs/12-04-02-25_C_sft-grpo-T29-fromT03-mistakes/group_model.py",
+    "evaluations/validation/12-04-02-25_C_sft-grpo-T29-fromT03-mistakes/predictions.csv": "configs/12-04-02-25_C_sft-grpo-T29-fromT03-mistakes/group_model.py"
+  },
+  "sft_evaluation_run": "12-04-02-27_C_sft-grpo-Q02-fromT29-mistakes",
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-04-02-25_C_sft-grpo-T29-fromT03-mistakes/predictions.csv"
+}

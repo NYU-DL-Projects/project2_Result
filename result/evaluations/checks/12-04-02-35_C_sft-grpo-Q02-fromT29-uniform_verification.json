@@ -1,0 +1,394 @@
+{
+  "run_id": "12-04-02-35_C_sft-grpo-Q02-fromT29-uniform",
+  "task": "Q02",
+  "from_task": "T29",
+  "source_run": "12-04-02-33_C_sft-grpo-T29-fromT03-uniform",
+  "sft_run": "12-04-02-33_C_sft-grpo-T29-fromT03-uniform",
+  "sft_evaluation_run": null,
+  "change": "uniform",
+  "parameter_overrides": {},
+  "seed": 42,
+  "server": "P2-T00",
+  "helper_revision": "98eccc102d7bbbe4f12c6773eb1f1de499a7ba11",
+  "validation": {
+    "all": {
+      "rows": 300,
+      "correct": 168,
+      "accuracy": 0.56,
+      "invalid": 0,
+      "valid_wrong": 132,
+      "wrong_42": 0
+    },
+    "easy": {
+      "rows": 100,
+      "correct": 98,
+      "accuracy": 0.98,
+      "invalid": 0,
+      "valid_wrong": 2,
+      "wrong_42": 0
+    },
+    "medium": {
+      "rows": 100,
+      "correct": 65,
+      "accuracy": 0.65,
+      "invalid": 0,
+      "valid_wrong": 35,
+      "wrong_42": 0
+    },
+    "hard": {
+      "rows": 100,
+      "correct": 5,
+      "accuracy": 0.05,
+      "invalid": 0,
+      "valid_wrong": 95,
+      "wrong_42": 0
+    },
+    "templates": {
+      "DD + DD": {
+        "rows": 50,
+        "correct": 48,
+        "accuracy": 0.96,
+        "invalid": 0,
+        "valid_wrong": 2,
+        "wrong_42": 0
+      },
+      "DD - DD": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD * D": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD + D * D": {
+        "rows": 50,
+        "correct": 15,
+        "accuracy": 0.3,
+        "invalid": 0,
+        "valid_wrong": 35,
+        "wrong_42": 0
+      },
+      "(DD - DD) * D": {
+        "rows": 50,
+        "correct": 4,
+        "accuracy": 0.08,
+        "invalid": 0,
+        "valid_wrong": 46,
+        "wrong_42": 0
+      },
+      "DD * DD - DD": {
+        "rows": 50,
+        "correct": 1,
+        "accuracy": 0.02,
+        "invalid": 0,
+        "valid_wrong": 49,
+        "wrong_42": 0
+      }
+    }
+  },
+  "correct_by_shape": {
+    "DD + DD": 48,
+    "DD - DD": 50,
+    "DD * D": 50,
+    "DD + D * D": 15,
+    "(DD - DD) * D": 4,
+    "DD * DD - DD": 1
+  },
+  "one_operation_correct": 148,
+  "two_operation_correct": 20,
+  "paired": {
+    "12-03-23-29_C_sft-grpo-Q02-fromT03-sft-only": {
+      "corrected": 4,
+      "newly_missed": 1,
+      "corrected_ids": [
+        "validation_0105",
+        "validation_0210",
+        "validation_0218",
+        "validation_0280"
+      ],
+      "newly_missed_ids": [
+        "validation_0129"
+      ],
+      "delta_percentage_points": 1.0,
+      "mcnemar_p_value": 0.375,
+      "by_template": {
+        "DD + DD": {
+          "corrected": 0,
+          "newly_missed": 1
+        },
+        "DD - DD": {
+          "corrected": 1,
+          "newly_missed": 0
+        },
+        "DD * D": {
+          "corrected": 1,
+          "newly_missed": 0
+        },
+        "DD + D * D": {
+          "corrected": 2,
+          "newly_missed": 0
+        },
+        "(DD - DD) * D": {
+          "corrected": 0,
+          "newly_missed": 0
+        },
+        "DD * DD - DD": {
+          "corrected": 0,
+          "newly_missed": 0
+        }
+      }
+    },
+    "12-04-01-15_C_sft-grpo-T03-fromT03-sft2-g8": {
+      "corrected": 6,
+      "newly_missed": 1,
+      "corrected_ids": [
+        "validation_0088",
+        "validation_0105",
+        "validation_0210",
+        "validation_0218",
+        "validation_0253",
+        "validation_0284"
+      ],
+      "newly_missed_ids": [
+        "validation_0129"
+      ],
+      "delta_percentage_points": 1.6666666666666667,
+      "mcnemar_p_value": 0.125,
+      "by_template": {
+        "DD + DD": {
+          "corrected": 0,
+          "newly_missed": 1
+        },
+        "DD - DD": {
+          "corrected": 1,
+          "newly_missed": 0
+        },
+        "DD * D": {
+          "corrected": 1,
+          "newly_missed": 0
+        },
+        "DD + D * D": {
+          "corrected": 4,
+          "newly_missed": 0
+        },
+        "(DD - DD) * D": {
+          "corrected": 0,
+          "newly_missed": 0
+        },
+        "DD * DD - DD": {
+          "corrected": 0,
+          "newly_missed": 0
+        }
+      }
+    },
+    "12-04-01-59_C_sft-grpo-T03-fromT03-sft2-g16": {
+      "corrected": 10,
+      "newly_missed": 2,
+      "corrected_ids": [
+        "validation_0059",
+        "validation_0088",
+        "validation_0105",
+        "validation_0158",
+        "validation_0191",
+        "validation_0197",
+        "validation_0210",
+        "validation_0218",
+        "validation_0253",
+        "validation_0284"
+      ],
+      "newly_missed_ids": [
+        "validation_0193",
+        "validation_0224"
+      ],
+      "delta_percentage_points": 2.6666666666666665,
+      "mcnemar_p_value": 0.03857421875,
+      "by_template": {
+        "DD + DD": {
+          "corrected": 0,
+          "newly_missed": 0
+        },
+        "DD - DD": {
+          "corrected": 1,
+          "newly_missed": 0
+        },
+        "DD * D": {
+          "corrected": 2,
+          "newly_missed": 0
+        },
+        "DD + D * D": {
+          "corrected": 7,
+          "newly_missed": 1
+        },
+        "(DD - DD) * D": {
+          "corrected": 0,
+          "newly_missed": 1
+        },
+        "DD * DD - DD": {
+          "corrected": 0,
+          "newly_missed": 0
+        }
+      }
+    },
+    "12-04-02-27_C_sft-grpo-Q02-fromT29-mistakes": {
+      "corrected": 4,
+      "newly_missed": 1,
+      "corrected_ids": [
+        "validation_0088",
+        "validation_0105",
+        "validation_0218",
+        "validation_0284"
+      ],
+      "newly_missed_ids": [
+        "validation_0129"
+      ],
+      "delta_percentage_points": 1.0,
+      "mcnemar_p_value": 0.375,
+      "by_template": {
+        "DD + DD": {
+          "corrected": 0,
+          "newly_missed": 1
+        },
+        "DD - DD": {
+          "corrected": 0,
+          "newly_missed": 0
+        },
+        "DD * D": {
+          "corrected": 1,
+          "newly_missed": 0
+        },
+        "DD + D * D": {
+          "corrected": 3,
+          "newly_missed": 0
+        },
+        "(DD - DD) * D": {
+          "corrected": 0,
+          "newly_missed": 0
+        },
+        "DD * DD - DD": {
+          "corrected": 0,
+          "newly_missed": 0
+        }
+      }
+    }
+  },
+  "stages": {},
+  "drive_adapter_metadata": {},
+  "non_weight_artifacts": [
+    {
+      "id": "1i0a0YrElq9H1AstbRFhMTB9KGYPGEUye",
+      "path": "result/configs/12-04-02-35_C_sft-grpo-Q02-fromT29-uniform/baseline.py",
+      "folder_id": "1edm8c2Jh0z6Xs99GuYFvjLojm1tbO9KJ",
+      "run": "12-04-02-35_C_sft-grpo-Q02-fromT29-uniform",
+      "sha256": "a2c29325d8790dc055e6b4c9f8eba487816b46cc3073794dec1ffdea1bcc1284",
+      "bytes": 5573,
+      "url": "https://drive.google.com/file/d/1i0a0YrElq9H1AstbRFhMTB9KGYPGEUye/view?usp=drivesdk"
+    },
+    {
+      "id": "1BJH1-y8Gv0YLIW8Gsemf6pXW-0IlYVZk",
+      "path": "result/configs/12-04-02-35_C_sft-grpo-Q02-fromT29-uniform/commands.jsonl",
+      "folder_id": "1edm8c2Jh0z6Xs99GuYFvjLojm1tbO9KJ",
+      "run": "12-04-02-35_C_sft-grpo-Q02-fromT29-uniform",
+      "sha256": "0861a6ebb7cb9ee9f924c1bd650397bb27ed686f4f41bc15d843761368caafac",
+      "bytes": 542,
+      "url": "https://drive.google.com/file/d/1BJH1-y8Gv0YLIW8Gsemf6pXW-0IlYVZk/view?usp=drivesdk"
+    },
+    {
+      "id": "1CX-LfTo8uSTOM-uZZJB-u6hq_9rzAeQw",
+      "path": "result/configs/12-04-02-35_C_sft-grpo-Q02-fromT29-uniform/group_model.py",
+      "folder_id": "1edm8c2Jh0z6Xs99GuYFvjLojm1tbO9KJ",
+      "run": "12-04-02-35_C_sft-grpo-Q02-fromT29-uniform",
+      "sha256": "14a6c947183034d2e0b95efeb1d5a0b405b208b591a915bc43f1ad50872a61bf",
+      "bytes": 29007,
+      "url": "https://drive.google.com/file/d/1CX-LfTo8uSTOM-uZZJB-u6hq_9rzAeQw/view?usp=drivesdk"
+    },
+    {
+      "id": "1tQulTvI0tZwDkDpAMyiFayl9Y-XHP8Xf",
+      "path": "result/configs/12-04-02-35_C_sft-grpo-Q02-fromT29-uniform/group_recipes.py",
+      "folder_id": "1edm8c2Jh0z6Xs99GuYFvjLojm1tbO9KJ",
+      "run": "12-04-02-35_C_sft-grpo-Q02-fromT29-uniform",
+      "sha256": "06e6b98ff257d78815ec995a44c55ffeffaee0ca969091d4779785ee3e2c06e8",
+      "bytes": 25972,
+      "url": "https://drive.google.com/file/d/1tQulTvI0tZwDkDpAMyiFayl9Y-XHP8Xf/view?usp=drivesdk"
+    },
+    {
+      "id": "1ulfzBz8xUfZBJmVdbp945udVguMmcZ_W",
+      "path": "result/configs/12-04-02-35_C_sft-grpo-Q02-fromT29-uniform/group_workflow.py",
+      "folder_id": "1edm8c2Jh0z6Xs99GuYFvjLojm1tbO9KJ",
+      "run": "12-04-02-35_C_sft-grpo-Q02-fromT29-uniform",
+      "sha256": "7637d9ecf38416e2633c730d78e8401cc1a1ac7b929b5285a5507154bd22153c",
+      "bytes": 48140,
+      "url": "https://drive.google.com/file/d/1ulfzBz8xUfZBJmVdbp945udVguMmcZ_W/view?usp=drivesdk"
+    },
+    {
+      "id": "1I16V2lGjvfj0pAVdYXRaMjuDmVn5y6Vv",
+      "path": "result/configs/12-04-02-35_C_sft-grpo-Q02-fromT29-uniform/requirements.txt",
+      "folder_id": "1edm8c2Jh0z6Xs99GuYFvjLojm1tbO9KJ",
+      "run": "12-04-02-35_C_sft-grpo-Q02-fromT29-uniform",
+      "sha256": "20d0643050fe6ed5b33c2bd7cc4187245ab1df8c3c05faacbac313843bd73df9",
+      "bytes": 80,
+      "url": "https://drive.google.com/file/d/1I16V2lGjvfj0pAVdYXRaMjuDmVn5y6Vv/view?usp=drivesdk"
+    },
+    {
+      "id": "1hYm4K4tcK_ciFq0711AU5wnEcppcgUaY",
+      "path": "result/configs/12-04-02-35_C_sft-grpo-Q02-fromT29-uniform/reward.py",
+      "folder_id": "1edm8c2Jh0z6Xs99GuYFvjLojm1tbO9KJ",
+      "run": "12-04-02-35_C_sft-grpo-Q02-fromT29-uniform",
+      "sha256": "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db",
+      "bytes": 1425,
+      "url": "https://drive.google.com/file/d/1hYm4K4tcK_ciFq0711AU5wnEcppcgUaY/view?usp=drivesdk"
+    },
+    {
+      "id": "1zE19cfr58jIKNcn7tI4J8wHe16zOmy-k",
+      "path": "result/configs/12-04-02-35_C_sft-grpo-Q02-fromT29-uniform/run.json",
+      "folder_id": "1edm8c2Jh0z6Xs99GuYFvjLojm1tbO9KJ",
+      "run": "12-04-02-35_C_sft-grpo-Q02-fromT29-uniform",
+      "sha256": "c13ef412d666ecef10c788a5049548686cd2b518c37890d6ae7a4ecf29fd31a7",
+      "bytes": 919,
+      "url": "https://drive.google.com/file/d/1zE19cfr58jIKNcn7tI4J8wHe16zOmy-k/view?usp=drivesdk"
+    },
+    {
+      "id": "1hXjdGS2myj2OAvb93udcrDY5fa2wt3WD",
+      "path": "result/evaluations/validation/12-04-02-35_C_sft-grpo-Q02-fromT29-uniform/predictions.csv",
+      "folder_id": "1wk8ks_UnoMHsxz-VLAU8Ha6Bg95TzGr5",
+      "run": "12-04-02-35_C_sft-grpo-Q02-fromT29-uniform",
+      "sha256": "0f66de7581659fed5dffb136b96c2a5dbb432bb9ac0324fdb5e6bfff0d906750",
+      "bytes": 6216,
+      "url": "https://drive.google.com/file/d/1hXjdGS2myj2OAvb93udcrDY5fa2wt3WD/view?usp=drivesdk"
+    },
+    {
+      "id": "1PtA9tVUV4pkFmJj6o9ZIZspAu0mBnvf1",
+      "path": "result/evaluations/validation/12-04-02-35_C_sft-grpo-Q02-fromT29-uniform/predictions.jsonl",
+      "folder_id": "1wk8ks_UnoMHsxz-VLAU8Ha6Bg95TzGr5",
+      "run": "12-04-02-35_C_sft-grpo-Q02-fromT29-uniform",
+      "sha256": "7887b00a77ed0b946a8675c7b9cd25d5571d0abc46cc8f1be8503c7e16e0cceb",
+      "bytes": 31010,
+      "url": "https://drive.google.com/file/d/1PtA9tVUV4pkFmJj6o9ZIZspAu0mBnvf1/view?usp=drivesdk"
+    },
+    {
+      "id": "1B28mjgh3kmQIyCHnKm6yUITftkVz_I0o",
+      "path": "result/evaluations/validation/12-04-02-35_C_sft-grpo-Q02-fromT29-uniform/predictions.metrics.json",
+      "folder_id": "1wk8ks_UnoMHsxz-VLAU8Ha6Bg95TzGr5",
+      "run": "12-04-02-35_C_sft-grpo-Q02-fromT29-uniform",
+      "sha256": "6369f2ed96e4a5dfcb6d3d79589e32c236a652ace164960ed940fcc8a0374f7b",
+      "bytes": 1478,
+      "url": "https://drive.google.com/file/d/1B28mjgh3kmQIyCHnKm6yUITftkVz_I0o/view?usp=drivesdk"
+    },
+    {
+      "id": "1L9QMkaWw30WQLdoFxfptXqbYx-7R_yqy",
+      "path": "result/logs/12-04-02-35_C_sft-grpo-Q02-fromT29-uniform/console.log",
+      "folder_id": "1N3XuCuLsOv3kHVDf8Tm2kn44Ba1WF3E4",
+      "run": "12-04-02-35_C_sft-grpo-Q02-fromT29-uniform",
+      "sha256": "2037dce9138e9ff135f47ead8a1ec8f8ce2d184da53bad461b8164112db546c9",
+      "bytes": 7129,
+      "url": "https://drive.google.com/file/d/1L9QMkaWw30WQLdoFxfptXqbYx-7R_yqy/view?usp=drivesdk"
+    }
+  ]
+}

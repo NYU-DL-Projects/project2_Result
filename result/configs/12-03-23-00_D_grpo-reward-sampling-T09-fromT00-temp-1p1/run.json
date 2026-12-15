@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "run_id": "12-03-23-00_D_grpo-reward-sampling-T09-fromT00-temp-1p1",
+  "kind": "training",
+  "group": "D",
+  "task": "T09",
+  "started_at": "2026-12-03T23:00:51.145208-05:00",
+  "from_task": "T00",
+  "seed": 42,
+  "source_run": null,
+  "controls": [
+    "12-03-19-48_A_baseline-optimization-T00-fromT00-grpo-r8"
+  ],
+  "control_seeds": {
+    "12-03-19-48_A_baseline-optimization-T00-fromT00-grpo-r8": 42
+  },
+  "pending_control_tasks": [],
+  "change": "temp-1p1",
+  "parameter_overrides": {},
+  "settings": {
+    "steps": 150,
+    "rank": 8,
+    "alpha": 16,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "lr": 2e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 2,
+    "accumulation": 4,
+    "group_size": 4,
+    "temperature": 1.1,
+    "beta": 0.02,
+    "training_tokens": 64,
+    "reward": "starter",
+    "sampling": "shuffled",
+    "prompt": "starter"
+  },
+  "status": "complete",
+  "prompt": "starter",
+  "greedy_max_new_tokens": 64,
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-03-23-00_D_grpo-reward-sampling-T09-fromT00-temp-1p1/predictions.csv"
+}

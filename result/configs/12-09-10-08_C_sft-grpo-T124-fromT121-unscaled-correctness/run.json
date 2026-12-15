@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "run_id": "12-09-10-08_C_sft-grpo-T124-fromT121-unscaled-correctness",
+  "kind": "training",
+  "group": "C",
+  "task": "T124",
+  "started_at": "2026-12-09T10:08:10.135603-05:00",
+  "from_task": "T121",
+  "seed": 42,
+  "source_run": "12-09-03-23_C_sft-grpo-T121-fromT115-recollected",
+  "controls": [
+    "12-09-03-23_C_sft-grpo-T121-fromT115-recollected"
+  ],
+  "control_seeds": {
+    "12-09-03-23_C_sft-grpo-T121-fromT115-recollected": 42
+  },
+  "pending_control_tasks": [
+    "T124"
+  ],
+  "notebook_feature": "",
+  "change": "unscaled-correctness",
+  "parameter_overrides": {},
+  "settings": {
+    "sft_epochs": 1,
+    "steps": 450,
+    "rank": 1,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 3e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 16,
+    "accumulation": 8,
+    "group_size": 16,
+    "temperature": 1.0,
+    "beta": 0.0,
+    "training_tokens": 128,
+    "reward": "correctness",
+    "sampling": "shuffled",
+    "prompt": "one_step_per_line",
+    "greedy_tokens": 128,
+    "max_prompt_length": 256,
+    "loss_type": "bnpo",
+    "epsilon_high": 0.28,
+    "scale_rewards": false,
+    "mask_truncated": false,
+    "pool": "full_all",
+    "passes": 2,
+    "save_every": 25,
+    "mlp_rank": 2
+  },
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "sft_run": "12-09-03-23_C_sft-grpo-T121-fromT115-recollected",
+  "initial_sft_run": "12-09-03-23_C_sft-grpo-T121-fromT115-recollected",
+  "reward_arm": "reference",
+  "prompt_order_seed": 42,
+  "sft_adapter_file_sha256": "0041e3a3b070e8d1ed83c59e8ee2c1527d3c73405a71636d970d561b5c1f038b",
+  "stages": [
+    {
+      "stage": "grpo",
+      "pool": {
+        "pool": 1800
+      },
+      "planned_steps": 450,
+      "steps": 450,
+      "prompt_groups": 3600,
+      "mixed_reward_groups": 172,
+      "mixed_reward_fraction": 0.04777777777777778,
+      "groups_with_correct_answer": 3571
+    }
+  ],
+  "selected_checkpoint": {
+    "stage": "grpo",
+    "checkpoint": "step-0450",
+    "path": "/content/drive/MyDrive/DL_Project2/result/checkpoints/12-09-10-08_C_sft-grpo-T124-fromT121-unscaled-correctness/grpo/step-0450",
+    "rule": "final annealed checkpoint (full 1,800 train pool; no holdout)"
+  },
+  "predict_scripts": {
+    "evaluations/validation/12-09-10-08_C_sft-grpo-T124-fromT121-unscaled-correctness/predictions.csv": "configs/12-09-10-08_C_sft-grpo-T124-fromT121-unscaled-correctness/group_model.py"
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-09-10-08_C_sft-grpo-T124-fromT121-unscaled-correctness/predictions.csv",
+  "error_traces": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-09-10-08_C_sft-grpo-T124-fromT121-unscaled-correctness/predictions.errors.json"
+}

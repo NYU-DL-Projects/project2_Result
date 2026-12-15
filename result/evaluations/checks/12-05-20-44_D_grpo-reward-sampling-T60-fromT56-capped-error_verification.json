@@ -1,0 +1,181 @@
+{
+  "run_id": "12-05-20-44_D_grpo-reward-sampling-T60-fromT56-capped-error",
+  "verified_at": "2026-12-06T02:00:53.766636+00:00",
+  "gpu": "NVIDIA L4",
+  "source": "12-05-17-30_C_sft-grpo-T56-fromT48-equations",
+  "source_checkpoint": "step-0100",
+  "source_hashes": {
+    "adapter_model.safetensors": "7bed763c9bb06d2cdbbf7daa5986933be02c5c331636ab20e2757980fcbe227f",
+    "adapter_config.json": "0da756273f6767829fd3b776a8071722eb6e0c11c758862269539c8e65bf0b25"
+  },
+  "fit": {
+    "control": {
+      "seconds": 359.40399129900106,
+      "steps": 75,
+      "parameters": 549888,
+      "hashes": {
+        "adapter_config.json": "e010dd7899fbef51f246a64004cca910c88fbbe255bf4bfb8ab2ea125a7cbca3",
+        "adapter_model.safetensors": "b7987f764245221a1cdddab74f5e423eb55854d9b3f8310be2aa886d6c24e717"
+      }
+    },
+    "capped": {
+      "seconds": 365.8432697059998,
+      "steps": 75,
+      "parameters": 549888,
+      "hashes": {
+        "adapter_config.json": "e010dd7899fbef51f246a64004cca910c88fbbe255bf4bfb8ab2ea125a7cbca3",
+        "adapter_model.safetensors": "23e2c2ec91b72e7e0c6199303d5fea783b755ca661af8ea719ce6ce860bd1449"
+      }
+    }
+  },
+  "holdout": {
+    "parent": {
+      "correct": 277,
+      "multiply_subtract": 30,
+      "invalid": 0,
+      "templates": {
+        "DD + DD": 50,
+        "DD - DD": 50,
+        "DD * D": 50,
+        "DD + D * D": 47,
+        "(DD - DD) * D": 50,
+        "DD * DD - DD": 30
+      }
+    },
+    "control": {
+      "correct": 278,
+      "multiply_subtract": 29,
+      "invalid": 0,
+      "templates": {
+        "DD + DD": 50,
+        "DD - DD": 50,
+        "DD * D": 50,
+        "DD + D * D": 49,
+        "(DD - DD) * D": 50,
+        "DD * DD - DD": 29
+      }
+    },
+    "capped": {
+      "correct": 281,
+      "multiply_subtract": 31,
+      "invalid": 0,
+      "templates": {
+        "DD + DD": 50,
+        "DD - DD": 50,
+        "DD * D": 50,
+        "DD + D * D": 50,
+        "(DD - DD) * D": 50,
+        "DD * DD - DD": 31
+      }
+    }
+  },
+  "paired": {
+    "control_vs_parent": {
+      "all": {
+        "gained": 2,
+        "lost": 1
+      },
+      "multiply_subtract": {
+        "gained": 0,
+        "lost": 1
+      }
+    },
+    "capped_vs_parent": {
+      "all": {
+        "gained": 5,
+        "lost": 1
+      },
+      "multiply_subtract": {
+        "gained": 2,
+        "lost": 1
+      }
+    },
+    "capped_vs_control": {
+      "all": {
+        "gained": 3,
+        "lost": 0
+      },
+      "multiply_subtract": {
+        "gained": 2,
+        "lost": 0
+      }
+    }
+  },
+  "groups": {
+    "control": {
+      "target_groups": 300,
+      "all_wrong": 54,
+      "mixed_exact": 85,
+      "target_correct_draws": 1656,
+      "shaped_with_varying_rewards": 0,
+      "target_groups_with_gradient_signal": 85
+    },
+    "capped": {
+      "target_groups": 300,
+      "all_wrong": 54,
+      "mixed_exact": 90,
+      "target_correct_draws": 1625,
+      "shaped_with_varying_rewards": 48,
+      "target_groups_with_gradient_signal": 138
+    }
+  },
+  "first_64_parsed_finals_identical": true,
+  "schedule_sha256": "7bb93e14305fd7cc38169cbda31e341d27dbd8e6dedf2d1c9ed8b0990dac07de",
+  "sft_steps": 0,
+  "advance_capped": true,
+  "official_validation": {
+    "correct": 282,
+    "multiply_subtract": 34,
+    "invalid": 0,
+    "templates": {
+      "DD + DD": 50,
+      "DD - DD": 50,
+      "DD * D": 49,
+      "DD + D * D": 49,
+      "(DD - DD) * D": 50,
+      "DD * DD - DD": 34
+    }
+  },
+  "parent_official_validation": {
+    "correct": 279,
+    "multiply_subtract": 32,
+    "invalid": 0,
+    "templates": {
+      "DD + DD": 50,
+      "DD - DD": 50,
+      "DD * D": 49,
+      "DD + D * D": 48,
+      "(DD - DD) * D": 50,
+      "DD * DD - DD": 32
+    }
+  },
+  "official_paired_vs_parent": {
+    "all": {
+      "gained": 3,
+      "lost": 0
+    },
+    "multiply_subtract": {
+      "gained": 2,
+      "lost": 0
+    }
+  },
+  "payload_sha256": {
+    "configs/12-05-20-44_D_grpo-reward-sampling-T60-fromT56-capped-error/run.json": "5580b605ea467babbf8e05148b30b120541b38a7f6fdb5333187d2dc253fb73c",
+    "configs/12-05-20-44_D_grpo-reward-sampling-T60-fromT56-capped-error/schedule.json": "7bb93e14305fd7cc38169cbda31e341d27dbd8e6dedf2d1c9ed8b0990dac07de",
+    "logs/12-05-20-44_D_grpo-reward-sampling-T60-fromT56-capped-error/capped-groups.jsonl": "7ac713ea342135b66fab25856decff934c2308f373877d14c09f3dd7753ad558",
+    "logs/12-05-20-44_D_grpo-reward-sampling-T60-fromT56-capped-error/capped-training.jsonl": "b0a866cacb6d648fd0509124ad5b34016db2efdb0fa0c8620ae99a5aee2b4323",
+    "logs/12-05-20-44_D_grpo-reward-sampling-T60-fromT56-capped-error/control-groups.jsonl": "90df037a8ce08c9e4e1d6e525951117a0b26e03b9225a0349cf3894d86180933",
+    "logs/12-05-20-44_D_grpo-reward-sampling-T60-fromT56-capped-error/control-training.jsonl": "8dfb2f0341f37f5494ce067376d895f8f170b6707202baa695614ecab1e16a41",
+    "evaluations/holdout/12-05-20-44_D_grpo-reward-sampling-T60-fromT56-capped-error/capped/metrics.json": "08adb631b4330e5775387c1bec903981fbf354f7116c4268fe6ccbc3115c5df5",
+    "evaluations/holdout/12-05-20-44_D_grpo-reward-sampling-T60-fromT56-capped-error/capped/predictions.csv": "2b7948c288b803c0e6bcb7f2db53f48f5cd158448a81e092a7e9d72edb7af2c8",
+    "evaluations/holdout/12-05-20-44_D_grpo-reward-sampling-T60-fromT56-capped-error/capped/predictions.jsonl": "71934bc95917b1ae00dfd68418f2bee925ca26edf5363881b4dd9db6b91191f1",
+    "evaluations/holdout/12-05-20-44_D_grpo-reward-sampling-T60-fromT56-capped-error/control/metrics.json": "ad470606f4e57d8b634c15aa6caf251daa1b7d79b061406ac12b40c69096a680",
+    "evaluations/holdout/12-05-20-44_D_grpo-reward-sampling-T60-fromT56-capped-error/control/predictions.csv": "1857d60870bb166800f4dc0e3656c91b14c016eff84ebf334e10ccc9297d7f33",
+    "evaluations/holdout/12-05-20-44_D_grpo-reward-sampling-T60-fromT56-capped-error/control/predictions.jsonl": "4cafa0f283ce5a0aba9783a732e6a12d1b251c450f240d21650e9a03fc23601b",
+    "evaluations/validation/12-05-20-44_D_grpo-reward-sampling-T60-fromT56-capped-error/capped/metrics.json": "d8256f553def44f4f03480301eeab27d372a8f342f54031e3d4dc66a7f38a205",
+    "evaluations/validation/12-05-20-44_D_grpo-reward-sampling-T60-fromT56-capped-error/capped/predictions.csv": "d496546b7b1e84d49f8e847d1ac6b8034d89e8168baa87e12b869a939f5496b2",
+    "evaluations/validation/12-05-20-44_D_grpo-reward-sampling-T60-fromT56-capped-error/capped/predictions.jsonl": "7efe122a609e840954b04cec573b053b0613f982bb29d39cdabc984305983c48"
+  },
+  "executed_notebook_sha256": "bf7acf47a214bb2f00e4fb2d1d399d2d093a3aebea66de80dfacfff1e07bbe1b",
+  "worker_sha256": "c1b7feafb5b965d923e80a1c74739b8b8b16b34b2022abef1e31620eb2b4f9c8"
+}

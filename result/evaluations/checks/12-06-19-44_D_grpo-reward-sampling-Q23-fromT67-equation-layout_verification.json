@@ -1,0 +1,137 @@
+{
+  "run_id": "12-06-19-44_D_grpo-reward-sampling-Q23-fromT67-equation-layout",
+  "hardware": "NVIDIA L4",
+  "parent": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "ordinary": {
+    "draws": 1984,
+    "counts": {
+      "finished": 1087,
+      "layout": 0,
+      "both": 15,
+      "added": 11,
+      "subtracted": 5,
+      "linked": 1,
+      "joint": 1,
+      "correct": 144,
+      "invalid": 1038,
+      "capped": 897
+    },
+    "distinct": {
+      "finished": 245,
+      "layout": 0,
+      "both": 15,
+      "added": 11,
+      "subtracted": 5,
+      "linked": 1,
+      "joint": 1,
+      "correct": 91,
+      "invalid": 248,
+      "capped": 245
+    },
+    "joint_expressions": [
+      "36 * 50 - 41"
+    ]
+  },
+  "layout": {
+    "draws": 1984,
+    "counts": {
+      "finished": 1370,
+      "layout": 1372,
+      "both": 0,
+      "added": 0,
+      "subtracted": 0,
+      "linked": 0,
+      "joint": 0,
+      "correct": 4,
+      "invalid": 715,
+      "capped": 614
+    },
+    "distinct": {
+      "finished": 246,
+      "layout": 246,
+      "both": 0,
+      "added": 0,
+      "subtracted": 0,
+      "linked": 0,
+      "joint": 0,
+      "correct": 4,
+      "invalid": 192,
+      "capped": 185
+    },
+    "joint_expressions": []
+  },
+  "finished_joint": 0,
+  "matched": 0,
+  "threshold": 30,
+  "gate_passed": false,
+  "paired_question_changes": {
+    "correct": {
+      "gained": 2,
+      "lost": 89,
+      "both": 2
+    },
+    "joint": {
+      "gained": 0,
+      "lost": 1,
+      "both": 0
+    }
+  },
+  "constrained_shape_patterns": {
+    "first_product_uses_both_original_factors": 1027,
+    "second_product_uses_both_original_factors": 41,
+    "second_product_repeats_first_operands": 34,
+    "last_rhs_copied_to_final": 1336
+  },
+  "examples": {
+    "other": {
+      "expression": "10 * 23 - 81",
+      "draw": 0,
+      "completion": "10 * 23 = 230\n230 * 2 = 460\n460 + 81 = 541\n541 - 81 = 460\nFINAL: 460",
+      "provided_answer": 149
+    },
+    "repeated_original_factors": {
+      "expression": "13 * 68 - 54",
+      "draw": 7,
+      "completion": "13 * 68 = 884\n13 * 68 = 884\n884 + 54 = 938\n938 - 54 = 884\nFINAL: 884",
+      "provided_answer": 830
+    }
+  },
+  "median_tokens": {
+    "ordinary": 124.0,
+    "layout": 72.0
+  },
+  "saved_reference": "12-06-17-26_D_grpo-reward-sampling-Q21-fromT67-staged-split",
+  "reference_sha256": "ba3815480e333b0f518d7d538a7ef9a5ffd939451c8325f0294d8c3689f7390e",
+  "training_questions": 248,
+  "draws_per_question": 8,
+  "max_new_tokens": 128,
+  "disjoint_from_holdout_and_validation": true,
+  "intermediate_arithmetic_checked": false,
+  "drive_manifest": {
+    "configs/12-06-19-44_D_grpo-reward-sampling-Q23-fromT67-equation-layout/run.json": {
+      "id": "1UsSHStExRNo3Ro0Lm3FaEpVQSSdsd4jS",
+      "size": 2793,
+      "sha256": "081fb95e0c5ce644f2efe5e63b039d63715ac063e8a44156dd5bd9ff29330b8a"
+    },
+    "configs/12-06-19-44_D_grpo-reward-sampling-Q23-fromT67-equation-layout/questions.json": {
+      "id": "1qFG3JhSnU4gBhhoWc0y_4ajNpNJ0OMix",
+      "size": 5638,
+      "sha256": "d0f0860072365a8dcf70738cdcda957b7bad43d56e93dc9abb960e2ff27960a7"
+    },
+    "evaluations/train/12-06-19-44_D_grpo-reward-sampling-Q23-fromT67-equation-layout/pairs.json": {
+      "id": "1MCG7ZqXyZ6fZ_AkbfUwYU5WPyk9NQLHU",
+      "size": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "evaluations/train/12-06-19-44_D_grpo-reward-sampling-Q23-fromT67-equation-layout/layout.jsonl": {
+      "id": "15fucd53rKdzZ-tU86yo_ZK7ET1WCTcKL",
+      "size": 376900,
+      "sha256": "e8537661afb2613996c6504673a6f68900c55f9918c44bab678367b2cd25c201"
+    }
+  }
+}

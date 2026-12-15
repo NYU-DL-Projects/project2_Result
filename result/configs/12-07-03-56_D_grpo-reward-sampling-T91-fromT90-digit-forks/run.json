@@ -1,0 +1,83 @@
+{
+  "run_id": "12-07-03-56_D_grpo-reward-sampling-T91-fromT90-digit-forks",
+  "parent": "12-07-03-35_D_grpo-reward-sampling-T90-fromT89-linked-outcomes",
+  "source": "control/step-0030",
+  "source_hashes": {
+    "adapter_config.json": "e762994a1b46c892fc85d93eafb2052454191c624a970ac25daf108e9dcc143b",
+    "adapter_model.safetensors": "0b77fcbea99153304c4fbf15948ffa9bc970e43fb498a9389bc3700e5227af38"
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "parent_training_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "question_seed": 9101,
+  "train_seed": 229,
+  "counts": {
+    "DD + DD": 12,
+    "DD - DD": 12,
+    "DD * D": 12,
+    "DD + D * D": 12,
+    "(DD - DD) * D": 12,
+    "DD * DD - DD": 60
+  },
+  "arms": [
+    "diffuse",
+    "fork"
+  ],
+  "steps": 30,
+  "group_size": 8,
+  "temperature": 1,
+  "beta": 0,
+  "learning_rate": 1e-05,
+  "max_prompt_length": 512,
+  "longest_prompt": 269,
+  "max_new_tokens": 128,
+  "train_guidance": "4 guided and 4 native first-zero choices per G8, common guided punctuation",
+  "decoding": "unconstrained single-pass greedy",
+  "protocol": "Continue T90 control with its split reward, mixed G8 sampler and opening credit. Use the identical written prefix of linked completions to find the positions where draws sampled different decimal digits in an equation result. In groups where participating draws include both correct and wrong final answers, assign each draw twice its final-hit indicator minus twice their mean. Both arms distribute eight units of token weight per participating draw. The diffuse arm spreads it across all written result digits before FINAL. The fork arm limits it to actual digit disagreements. Locations depend only on generated text. Only the supplied final answer determines the sign. Before updates, require a change of at least one unit of token advantage in at least 8 of 48 frozen training groups, correct linked coverage in at least 36 and zero final-priority violations. Run one official confirmation only for an endpoint above 291/300 development that keeps at least 40 correct linked finals and at least 45 linked splits on the 47 eligible development questions. Rank eligible arms by overall accuracy, correct linked finals on all 50, multiply–subtract accuracy and then the diffuse arm.",
+  "fit": {},
+  "metrics": {},
+  "target": {},
+  "retention_run": "12-07-02-26_D_grpo-reward-sampling-T85-fromT84-branch-odds",
+  "retention": {},
+  "stage": "screened-out",
+  "updated_at": "2026-12-07T08:58:32.711718+00:00",
+  "reward_screen": {
+    "groups": 48,
+    "draws": 384,
+    "changed_draws": 0,
+    "changed_preference_groups": 0,
+    "meaningful_groups": 0,
+    "exact_priority_violations": 0,
+    "seed": 8513,
+    "branch_sampling": {
+      "zero_guided": {
+        "events": 192,
+        "sum_native_probability": 191.94322633743286,
+        "sum_sampling_probability": 187.0994131565094
+      },
+      "zero_native": {
+        "events": 192,
+        "sum_native_probability": 191.94322633743286,
+        "sum_sampling_probability": 191.94322633743286
+      },
+      "equals": {
+        "events": 379,
+        "sum_native_probability": 378.669880092144,
+        "sum_sampling_probability": 367.57339358329773
+      },
+      "space": {
+        "events": 372,
+        "sum_native_probability": 371.99985456466675,
+        "sum_sampling_probability": 367.3867263197899
+      }
+    },
+    "contrast_groups": 4,
+    "correct_linked_questions": 48,
+    "credited_draws": 26,
+    "debited_draws": 5,
+    "diffuse_positions": 442,
+    "fork_positions": 31,
+    "passed": false
+  }
+}

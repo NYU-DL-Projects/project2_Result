@@ -1,0 +1,116 @@
+{
+  "task": "T41",
+  "official_validation_rows": 300,
+  "multiply_subtract_rows": 50,
+  "reference_lr": 3e-05,
+  "lower_lr": 1e-05,
+  "matched_seed": 42,
+  "score_order": [
+    "overall_correct",
+    "multiply_subtract_correct"
+  ],
+  "unstarted_reference_seed43": [
+    "uniform-ref43",
+    "targeted-ref43"
+  ],
+  "comparisons": [
+    {
+      "sft_start": "uniform",
+      "reference_42": "12-04-10-15_C_sft-grpo-T38-fromT36-uniform",
+      "lower_42": "12-04-14-00_A_baseline-optimization-T41-fromT39-uniform-low42",
+      "lower_43": "12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43",
+      "reference_42_scores": [
+        285,
+        35
+      ],
+      "lower_42_scores": [
+        280,
+        32
+      ],
+      "lower_43_scores": [
+        278,
+        31
+      ],
+      "paired_rate_seed42": {
+        "corrected": 1,
+        "newly_missed": 6,
+        "corrected_ids": [
+          "validation_0160"
+        ],
+        "newly_missed_ids": [
+          "validation_0009",
+          "validation_0065",
+          "validation_0105",
+          "validation_0208",
+          "validation_0221",
+          "validation_0264"
+        ],
+        "mcnemar_p_value": 0.125
+      },
+      "paired_seeds_lower_rate": {
+        "corrected": 2,
+        "newly_missed": 4,
+        "corrected_ids": [
+          "validation_0208",
+          "validation_0264"
+        ],
+        "newly_missed_ids": [
+          "validation_0160",
+          "validation_0191",
+          "validation_0248",
+          "validation_0274"
+        ],
+        "mcnemar_p_value": 0.6875
+      }
+    },
+    {
+      "sft_start": "targeted",
+      "reference_42": "12-04-11-14_C_sft-grpo-T38-fromT36-targeted",
+      "lower_42": "12-04-14-52_A_baseline-optimization-T41-fromT39-targeted-low42",
+      "lower_43": "12-04-16-38_A_baseline-optimization-T41-fromT39-targeted-low43",
+      "reference_42_scores": [
+        281,
+        31
+      ],
+      "lower_42_scores": [
+        278,
+        32
+      ],
+      "lower_43_scores": [
+        278,
+        32
+      ],
+      "paired_rate_seed42": {
+        "corrected": 3,
+        "newly_missed": 6,
+        "corrected_ids": [
+          "validation_0160",
+          "validation_0227",
+          "validation_0244"
+        ],
+        "newly_missed_ids": [
+          "validation_0105",
+          "validation_0155",
+          "validation_0191",
+          "validation_0221",
+          "validation_0241",
+          "validation_0274"
+        ],
+        "mcnemar_p_value": 0.5078125
+      },
+      "paired_seeds_lower_rate": {
+        "corrected": 2,
+        "newly_missed": 2,
+        "corrected_ids": [
+          "validation_0126",
+          "validation_0155"
+        ],
+        "newly_missed_ids": [
+          "validation_0065",
+          "validation_0160"
+        ],
+        "mcnemar_p_value": 1.0
+      }
+    }
+  ]
+}

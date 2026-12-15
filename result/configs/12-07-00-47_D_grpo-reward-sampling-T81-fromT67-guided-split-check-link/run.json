@@ -1,0 +1,106 @@
+{
+  "run_id": "12-07-00-47_D_grpo-reward-sampling-T81-fromT67-guided-split-check-link",
+  "parent": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "parent_training_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line. To multiply two two-digit numbers, split the second number into tens and ones, multiply by each part, then add the partial products.",
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "reference": "12-07-00-14_D_grpo-reward-sampling-T80-fromT67-q21-hierarchy",
+  "frozen_reference": "12-06-23-56_D_grpo-reward-sampling-Q24-fromT67-first-suffix-q21-check",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "max_train_prompt_tokens": 269,
+  "max_prompt_length": 512,
+  "max_new_tokens": 128,
+  "train_seed": 211,
+  "steps": 30,
+  "group_size": 8,
+  "temperature": 1,
+  "beta": 0,
+  "learning_rate": 1e-05,
+  "train_guidance": "Q24 FirstProduct(force_zero=True), support-normalized likelihood on prefix",
+  "decoding": "unconstrained single-pass greedy",
+  "worked_reward": 1.1,
+  "linked_premium": 1.4,
+  "change": "check-link",
+  "reused_control": "12-07-00-35_D_grpo-reward-sampling-T81-fromT67-guided-split",
+  "confirmed_split_sum_preserved": true,
+  "fit": {
+    "guided-premium": {
+      "seconds": 294.6841157279996,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "d125befe717e2680826939c018bf01a9e424bd337b62f671d42555b996adda5a",
+        "adapter_model.safetensors": "8d6570375027909f95b0bc7441804a976026e84aec16cc1d96363c2078ec7a42"
+      }
+    }
+  },
+  "metrics": {
+    "guided-premium": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 3,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 9,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 1,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 11,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 48,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 0,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      }
+    }
+  },
+  "target": {
+    "guided-premium": {
+      "questions": 50,
+      "correct": 0,
+      "correct_linked": 0,
+      "linked": 0,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 12,
+      "both": 0,
+      "summed": 0
+    }
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-07T05:55:11.732624+00:00",
+  "groups_generated": 120
+}

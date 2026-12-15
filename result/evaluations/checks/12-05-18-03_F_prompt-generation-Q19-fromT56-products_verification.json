@@ -1,0 +1,58 @@
+{
+  "run_id": "12-05-18-03_F_prompt-generation-Q19-fromT56-products",
+  "task": "Q19",
+  "source": "12-05-17-30_C_sft-grpo-T56-fromT48-equations",
+  "checkpoint": "step-0100",
+  "source_hashes": {
+    "adapter_config.json": "0da756273f6767829fd3b776a8071722eb6e0c11c758862269539c8e65bf0b25",
+    "adapter_model.safetensors": "7bed763c9bb06d2cdbbf7daa5986933be02c5c331636ab20e2757980fcbe227f"
+  },
+  "gpu": "NVIDIA L4",
+  "verified_at": "2026-12-05T18:06:59.101520-05:00",
+  "source_split": "92bbf4ee9c7d9d25244faaa66736b13ef5ae4ca75ed1d79d22101e744e4ad791",
+  "rows_per_arm": 2000,
+  "expressions_per_arm": 250,
+  "draws_per_question": 8,
+  "threshold": 50,
+  "qualifying": 0,
+  "gate_passed": false,
+  "metrics": {
+    "original": {
+      "draws": {
+        "correct": 1320,
+        "both": 0,
+        "joint": 0,
+        "strict": 1993,
+        "capped": 0
+      },
+      "distinct": {
+        "correct": 186,
+        "both": 0,
+        "joint": 0
+      }
+    },
+    "digit_steps": {
+      "draws": {
+        "correct": 773,
+        "both": 7,
+        "joint": 0,
+        "strict": 1982,
+        "capped": 0
+      },
+      "distinct": {
+        "correct": 163,
+        "both": 1,
+        "joint": 0
+      }
+    }
+  },
+  "payload_sha256": {
+    "configs/12-05-18-03_F_prompt-generation-Q19-fromT56-products/run.json": "cb5876f67d2cff0abbe415958fe39083bba9f4aeadd9ef50c259fae8fc37922a",
+    "evaluations/train/12-05-18-03_F_prompt-generation-Q19-fromT56-products/original.jsonl": "a1ede77a471f7901da91804a8d4c32605ff554f552af59ef30a1401cd1f47a6c",
+    "evaluations/train/12-05-18-03_F_prompt-generation-Q19-fromT56-products/digit_steps.jsonl": "18b3ee0d2785aa538504735b80618391e1c6d34a7721b5b056f8d088ca562350"
+  },
+  "worker_sha256": "5eb1bbcb6664de85d94123a97f31c3d9277334024b025fd0fdc859bd38ae121f",
+  "notebook_delivery": "VS Code canceled the request before delivering the worker response; completed artifacts retrieved directly from Drive.",
+  "id_use": "Split membership only. Both arms used the same expression-only order and matched by literal expression.",
+  "evaluation": "Only course train.csv scored. Working values not checked; course final parser and two written factors inspected."
+}

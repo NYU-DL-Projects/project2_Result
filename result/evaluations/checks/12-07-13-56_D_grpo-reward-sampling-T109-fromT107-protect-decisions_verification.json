@@ -1,0 +1,1831 @@
+{
+  "run_id": "12-07-13-56_D_grpo-reward-sampling-T109-fromT107-protect-decisions",
+  "task": "T109",
+  "parent": "12-07-13-15_D_grpo-reward-sampling-T107-fromT106-greedy-decisions",
+  "parent_arm": "diffuse",
+  "source": "diffuse/step-0003",
+  "gpu": "NVIDIA L4",
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "source_hashes": {
+    "adapter_config.json": "67a7b9db8c036c90961aa90273e540e211e607c0cdaaf69ea3dc038ca1e45e0e",
+    "adapter_model.safetensors": "e86ed2d7e2770b972850e25f8f1bbf6caa0a659bbada1a820e670fa5b8d1f554"
+  },
+  "fit": {
+    "repair": {
+      "seconds": 29.660640874993987,
+      "parameters": 549888,
+      "updates": 3,
+      "repairs": 8,
+      "guards": 7,
+      "margins_before": {
+        "(99 - 87) * 3": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            30.5,
+            29.625
+          ],
+          "winner_margin": 0.875,
+          "greedy_token": 16
+        },
+        "85 * 7": {
+          "choices": [
+            20,
+            21
+          ],
+          "winner": 0,
+          "logits": [
+            24.375,
+            23.0
+          ],
+          "winner_margin": 1.375,
+          "greedy_token": 20
+        },
+        "52 * 59 - 93": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            27.625,
+            31.5
+          ],
+          "winner_margin": -3.875,
+          "greedy_token": 18
+        },
+        "53 * 58 - 35": {
+          "choices": [
+            18,
+            19
+          ],
+          "winner": 0,
+          "logits": [
+            31.5,
+            28.5
+          ],
+          "winner_margin": 3.0,
+          "greedy_token": 18
+        },
+        "34 * 60 - 28": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 1,
+          "logits": [
+            29.75,
+            31.625
+          ],
+          "winner_margin": 1.875,
+          "greedy_token": 17
+        },
+        "58 * 84 - 23": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            31.25,
+            31.125
+          ],
+          "winner_margin": 0.125,
+          "greedy_token": 19
+        },
+        "55 * 69 - 28": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            22.875,
+            20.75
+          ],
+          "winner_margin": 2.125,
+          "greedy_token": 19
+        },
+        "41 * 57 - 43": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            23.375,
+            27.25
+          ],
+          "winner_margin": -3.875,
+          "greedy_token": 18
+        },
+        "30 * 96 - 79": {
+          "choices": [
+            22,
+            23
+          ],
+          "winner": 1,
+          "logits": [
+            28.375,
+            24.0
+          ],
+          "winner_margin": -4.375,
+          "greedy_token": 22
+        },
+        "77 * 8": {
+          "choices": [
+            16,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            20.875,
+            14.875
+          ],
+          "winner_margin": 6.0,
+          "greedy_token": 16
+        },
+        "22 * 24 - 32": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            26.25,
+            26.625
+          ],
+          "winner_margin": -0.375,
+          "greedy_token": 20
+        },
+        "73 * 84 - 67": {
+          "choices": [
+            20,
+            21
+          ],
+          "winner": 1,
+          "logits": [
+            30.875,
+            28.25
+          ],
+          "winner_margin": -2.625,
+          "greedy_token": 20
+        },
+        "49 * 6": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            21.875,
+            21.375
+          ],
+          "winner_margin": 0.5,
+          "greedy_token": 17
+        },
+        "34 * 96 - 70": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            26.625,
+            28.625
+          ],
+          "winner_margin": -2.0,
+          "greedy_token": 17
+        },
+        "67 * 89 - 98": {
+          "choices": [
+            15,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            27.25,
+            24.0
+          ],
+          "winner_margin": 3.25,
+          "greedy_token": 15
+        }
+      },
+      "margins_after": {
+        "(99 - 87) * 3": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            34.0,
+            25.75
+          ],
+          "winner_margin": 8.25,
+          "greedy_token": 16
+        },
+        "85 * 7": {
+          "choices": [
+            20,
+            21
+          ],
+          "winner": 0,
+          "logits": [
+            26.625,
+            21.625
+          ],
+          "winner_margin": 5.0,
+          "greedy_token": 20
+        },
+        "52 * 59 - 93": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            29.625,
+            30.5
+          ],
+          "winner_margin": -0.875,
+          "greedy_token": 18
+        },
+        "53 * 58 - 35": {
+          "choices": [
+            18,
+            19
+          ],
+          "winner": 0,
+          "logits": [
+            31.75,
+            27.875
+          ],
+          "winner_margin": 3.875,
+          "greedy_token": 18
+        },
+        "34 * 60 - 28": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 1,
+          "logits": [
+            29.0,
+            32.0
+          ],
+          "winner_margin": 3.0,
+          "greedy_token": 17
+        },
+        "58 * 84 - 23": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            31.25,
+            30.375
+          ],
+          "winner_margin": 0.875,
+          "greedy_token": 19
+        },
+        "55 * 69 - 28": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            23.5,
+            20.375
+          ],
+          "winner_margin": 3.125,
+          "greedy_token": 19
+        },
+        "41 * 57 - 43": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            26.25,
+            26.375
+          ],
+          "winner_margin": -0.125,
+          "greedy_token": 18
+        },
+        "30 * 96 - 79": {
+          "choices": [
+            22,
+            23
+          ],
+          "winner": 1,
+          "logits": [
+            28.0,
+            24.75
+          ],
+          "winner_margin": -3.25,
+          "greedy_token": 22
+        },
+        "77 * 8": {
+          "choices": [
+            16,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            21.375,
+            14.875
+          ],
+          "winner_margin": 6.5,
+          "greedy_token": 16
+        },
+        "22 * 24 - 32": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            27.0,
+            26.75
+          ],
+          "winner_margin": 0.25,
+          "greedy_token": 19
+        },
+        "73 * 84 - 67": {
+          "choices": [
+            20,
+            21
+          ],
+          "winner": 1,
+          "logits": [
+            30.375,
+            28.875
+          ],
+          "winner_margin": -1.5,
+          "greedy_token": 20
+        },
+        "49 * 6": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            23.25,
+            20.125
+          ],
+          "winner_margin": 3.125,
+          "greedy_token": 17
+        },
+        "34 * 96 - 70": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            27.625,
+            28.5
+          ],
+          "winner_margin": -0.875,
+          "greedy_token": 17
+        },
+        "67 * 89 - 98": {
+          "choices": [
+            15,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            27.125,
+            24.125
+          ],
+          "winner_margin": 3.0,
+          "greedy_token": 15
+        }
+      },
+      "hashes": {
+        "adapter_config.json": "1d33cb66b3fcdc11472e9865201e0a2d3d81a26827263948b9fcf753c8676845",
+        "adapter_model.safetensors": "d0ae821d1e66d61f00ae40d0f10856506fbae2523faf9f4e20965b9c793ae39a"
+      },
+      "rollout_sha256": "32304980695a2bb5c38af9456f98b478f4fad1007b7eee5825b0a5b7965edf7a"
+    },
+    "protected": {
+      "seconds": 43.35554254699673,
+      "parameters": 549888,
+      "updates": 3,
+      "repairs": 8,
+      "guards": 7,
+      "margins_before": {
+        "(99 - 87) * 3": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            30.5,
+            29.625
+          ],
+          "winner_margin": 0.875,
+          "greedy_token": 16
+        },
+        "85 * 7": {
+          "choices": [
+            20,
+            21
+          ],
+          "winner": 0,
+          "logits": [
+            24.375,
+            23.0
+          ],
+          "winner_margin": 1.375,
+          "greedy_token": 20
+        },
+        "52 * 59 - 93": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            27.625,
+            31.5
+          ],
+          "winner_margin": -3.875,
+          "greedy_token": 18
+        },
+        "53 * 58 - 35": {
+          "choices": [
+            18,
+            19
+          ],
+          "winner": 0,
+          "logits": [
+            31.5,
+            28.5
+          ],
+          "winner_margin": 3.0,
+          "greedy_token": 18
+        },
+        "34 * 60 - 28": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 1,
+          "logits": [
+            29.75,
+            31.625
+          ],
+          "winner_margin": 1.875,
+          "greedy_token": 17
+        },
+        "58 * 84 - 23": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            31.25,
+            31.125
+          ],
+          "winner_margin": 0.125,
+          "greedy_token": 19
+        },
+        "55 * 69 - 28": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            22.875,
+            20.75
+          ],
+          "winner_margin": 2.125,
+          "greedy_token": 19
+        },
+        "41 * 57 - 43": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            23.375,
+            27.25
+          ],
+          "winner_margin": -3.875,
+          "greedy_token": 18
+        },
+        "30 * 96 - 79": {
+          "choices": [
+            22,
+            23
+          ],
+          "winner": 1,
+          "logits": [
+            28.375,
+            24.0
+          ],
+          "winner_margin": -4.375,
+          "greedy_token": 22
+        },
+        "77 * 8": {
+          "choices": [
+            16,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            20.875,
+            14.875
+          ],
+          "winner_margin": 6.0,
+          "greedy_token": 16
+        },
+        "22 * 24 - 32": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            26.25,
+            26.625
+          ],
+          "winner_margin": -0.375,
+          "greedy_token": 20
+        },
+        "73 * 84 - 67": {
+          "choices": [
+            20,
+            21
+          ],
+          "winner": 1,
+          "logits": [
+            30.875,
+            28.25
+          ],
+          "winner_margin": -2.625,
+          "greedy_token": 20
+        },
+        "49 * 6": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            21.875,
+            21.375
+          ],
+          "winner_margin": 0.5,
+          "greedy_token": 17
+        },
+        "34 * 96 - 70": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            26.625,
+            28.625
+          ],
+          "winner_margin": -2.0,
+          "greedy_token": 17
+        },
+        "67 * 89 - 98": {
+          "choices": [
+            15,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            27.25,
+            24.0
+          ],
+          "winner_margin": 3.25,
+          "greedy_token": 15
+        }
+      },
+      "margins_after": {
+        "(99 - 87) * 3": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            34.0,
+            26.0
+          ],
+          "winner_margin": 8.0,
+          "greedy_token": 16
+        },
+        "85 * 7": {
+          "choices": [
+            20,
+            21
+          ],
+          "winner": 0,
+          "logits": [
+            26.75,
+            21.75
+          ],
+          "winner_margin": 5.0,
+          "greedy_token": 20
+        },
+        "52 * 59 - 93": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            29.25,
+            30.5
+          ],
+          "winner_margin": -1.25,
+          "greedy_token": 18
+        },
+        "53 * 58 - 35": {
+          "choices": [
+            18,
+            19
+          ],
+          "winner": 0,
+          "logits": [
+            32.25,
+            27.375
+          ],
+          "winner_margin": 4.875,
+          "greedy_token": 18
+        },
+        "34 * 60 - 28": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 1,
+          "logits": [
+            29.75,
+            31.125
+          ],
+          "winner_margin": 1.375,
+          "greedy_token": 17
+        },
+        "58 * 84 - 23": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            31.375,
+            30.125
+          ],
+          "winner_margin": 1.25,
+          "greedy_token": 19
+        },
+        "55 * 69 - 28": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            23.75,
+            19.875
+          ],
+          "winner_margin": 3.875,
+          "greedy_token": 19
+        },
+        "41 * 57 - 43": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            26.25,
+            26.25
+          ],
+          "winner_margin": 0.0,
+          "greedy_token": 17
+        },
+        "30 * 96 - 79": {
+          "choices": [
+            22,
+            23
+          ],
+          "winner": 1,
+          "logits": [
+            28.5,
+            24.75
+          ],
+          "winner_margin": -3.75,
+          "greedy_token": 22
+        },
+        "77 * 8": {
+          "choices": [
+            16,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            21.5,
+            14.8125
+          ],
+          "winner_margin": 6.6875,
+          "greedy_token": 16
+        },
+        "22 * 24 - 32": {
+          "choices": [
+            19,
+            20
+          ],
+          "winner": 0,
+          "logits": [
+            27.5,
+            25.75
+          ],
+          "winner_margin": 1.75,
+          "greedy_token": 19
+        },
+        "73 * 84 - 67": {
+          "choices": [
+            20,
+            21
+          ],
+          "winner": 1,
+          "logits": [
+            30.75,
+            28.375
+          ],
+          "winner_margin": -2.375,
+          "greedy_token": 20
+        },
+        "49 * 6": {
+          "choices": [
+            17,
+            18
+          ],
+          "winner": 0,
+          "logits": [
+            23.75,
+            19.875
+          ],
+          "winner_margin": 3.875,
+          "greedy_token": 17
+        },
+        "34 * 96 - 70": {
+          "choices": [
+            16,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            28.375,
+            27.75
+          ],
+          "winner_margin": 0.625,
+          "greedy_token": 16
+        },
+        "67 * 89 - 98": {
+          "choices": [
+            15,
+            17
+          ],
+          "winner": 0,
+          "logits": [
+            27.25,
+            23.0
+          ],
+          "winner_margin": 4.25,
+          "greedy_token": 15
+        }
+      },
+      "hashes": {
+        "adapter_config.json": "1d33cb66b3fcdc11472e9865201e0a2d3d81a26827263948b9fcf753c8676845",
+        "adapter_model.safetensors": "131e888ea316bd16932d8f23a71159b658285a44fe4d1dd4ed6b84f0f7cb8077"
+      },
+      "rollout_sha256": "32304980695a2bb5c38af9456f98b478f4fad1007b7eee5825b0a5b7965edf7a"
+    }
+  },
+  "arms": [
+    "repair",
+    "protected"
+  ],
+  "question_order_matched": true,
+  "training": {
+    "repair": {
+      "totals": {
+        "groups": 24,
+        "draws": 336,
+        "exact": 60,
+        "mixed_exact": 24,
+        "clipped": 114,
+        "tokens": 19167
+      }
+    },
+    "protected": {
+      "totals": {
+        "groups": 45,
+        "draws": 504,
+        "exact": 174,
+        "mixed_exact": 45,
+        "clipped": 206,
+        "tokens": 27405
+      }
+    }
+  },
+  "scores": {
+    "parent": {
+      "exact": 295,
+      "hard": 46,
+      "invalid": 0,
+      "capped": 0,
+      "by_template": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 49,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 46,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 46
+        }
+      },
+      "patterns": {
+        "simple_first_ok_then_wrong": 0,
+        "continued": 0,
+        "clean_stop": 150,
+        "simple": 150,
+        "simple_correct": 150,
+        "second_nonzero": 47,
+        "strict_correct": 46,
+        "either_correct": 46,
+        "nonzero_correct": 43,
+        "both_original": 50,
+        "wrong_double_count": 0
+      },
+      "per_template": {
+        "DD * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "DD + DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "DD - DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "(DD - DD) * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0
+        },
+        "DD + D * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0
+        },
+        "DD * DD - DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0,
+          "second_nonzero": 47,
+          "strict_correct": 46,
+          "either_correct": 46,
+          "nonzero_correct": 43,
+          "both_original": 50,
+          "wrong_double_count": 0
+        }
+      }
+    },
+    "repair": {
+      "exact": 295,
+      "hard": 46,
+      "invalid": 0,
+      "capped": 0,
+      "by_template": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 49,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 46,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 46
+        }
+      },
+      "patterns": {
+        "simple_first_ok_then_wrong": 0,
+        "continued": 0,
+        "clean_stop": 150,
+        "simple": 150,
+        "simple_correct": 150,
+        "second_nonzero": 47,
+        "strict_correct": 46,
+        "either_correct": 46,
+        "nonzero_correct": 43,
+        "both_original": 50,
+        "wrong_double_count": 0
+      },
+      "per_template": {
+        "DD * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "DD + DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "DD - DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "(DD - DD) * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0
+        },
+        "DD + D * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0
+        },
+        "DD * DD - DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0,
+          "second_nonzero": 47,
+          "strict_correct": 46,
+          "either_correct": 46,
+          "nonzero_correct": 43,
+          "both_original": 50,
+          "wrong_double_count": 0
+        }
+      }
+    },
+    "protected": {
+      "exact": 294,
+      "hard": 46,
+      "invalid": 0,
+      "capped": 0,
+      "by_template": {
+        "DD + DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD - DD": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * D": {
+          "n": 50,
+          "exact": 50,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD + D * D": {
+          "n": 50,
+          "exact": 49,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "(DD - DD) * D": {
+          "n": 50,
+          "exact": 49,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 0
+        },
+        "DD * DD - DD": {
+          "n": 50,
+          "exact": 46,
+          "invalid": 0,
+          "capped": 0,
+          "linked_correct": 46
+        }
+      },
+      "patterns": {
+        "simple_first_ok_then_wrong": 0,
+        "continued": 0,
+        "clean_stop": 150,
+        "simple": 150,
+        "simple_correct": 150,
+        "second_nonzero": 47,
+        "strict_correct": 46,
+        "either_correct": 46,
+        "nonzero_correct": 43,
+        "both_original": 50,
+        "wrong_double_count": 0
+      },
+      "per_template": {
+        "DD * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "DD + DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "DD - DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 50,
+          "simple": 50,
+          "simple_correct": 50
+        },
+        "(DD - DD) * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0
+        },
+        "DD + D * D": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0
+        },
+        "DD * DD - DD": {
+          "simple_first_ok_then_wrong": 0,
+          "continued": 0,
+          "clean_stop": 0,
+          "simple": 0,
+          "simple_correct": 0,
+          "second_nonzero": 47,
+          "strict_correct": 46,
+          "either_correct": 46,
+          "nonzero_correct": 43,
+          "both_original": 50,
+          "wrong_double_count": 0
+        }
+      }
+    }
+  },
+  "paired": {
+    "parent to repair": {
+      "all": {
+        "gains": 0,
+        "losses": 0,
+        "shared_misses": 5
+      },
+      "hard": {
+        "gains": 0,
+        "losses": 0,
+        "shared_misses": 4
+      }
+    },
+    "parent to protected": {
+      "all": {
+        "gains": 0,
+        "losses": 1,
+        "shared_misses": 5
+      },
+      "hard": {
+        "gains": 0,
+        "losses": 0,
+        "shared_misses": 4
+      }
+    },
+    "repair to protected": {
+      "all": {
+        "gains": 0,
+        "losses": 1,
+        "shared_misses": 5
+      },
+      "hard": {
+        "gains": 0,
+        "losses": 0,
+        "shared_misses": 4
+      }
+    }
+  },
+  "failures": {
+    "parent": [
+      {
+        "id": "train_0281",
+        "expression": "(97 - 18) * 2",
+        "template": "(DD - DD) * D",
+        "expected": 158,
+        "predicted": 178,
+        "invalid": false,
+        "capped": false,
+        "patterns": []
+      },
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "template": "DD * DD - DD",
+        "expected": 1900,
+        "predicted": 1890,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "template": "DD * DD - DD",
+        "expected": 3504,
+        "predicted": 3404,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "template": "DD * DD - DD",
+        "expected": 6804,
+        "predicted": 6844,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "template": "DD * DD - DD",
+        "expected": 4720,
+        "predicted": 4740,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      }
+    ],
+    "repair": [
+      {
+        "id": "train_0281",
+        "expression": "(97 - 18) * 2",
+        "template": "(DD - DD) * D",
+        "expected": 158,
+        "predicted": 178,
+        "invalid": false,
+        "capped": false,
+        "patterns": []
+      },
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "template": "DD * DD - DD",
+        "expected": 1900,
+        "predicted": 1890,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "template": "DD * DD - DD",
+        "expected": 3504,
+        "predicted": 3404,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "template": "DD * DD - DD",
+        "expected": 6804,
+        "predicted": 6844,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "template": "DD * DD - DD",
+        "expected": 4720,
+        "predicted": 4740,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      }
+    ],
+    "protected": [
+      {
+        "id": "train_0281",
+        "expression": "(97 - 18) * 2",
+        "template": "(DD - DD) * D",
+        "expected": 158,
+        "predicted": 178,
+        "invalid": false,
+        "capped": false,
+        "patterns": []
+      },
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "template": "DD * DD - DD",
+        "expected": 1900,
+        "predicted": 1890,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "template": "DD * DD - DD",
+        "expected": 3504,
+        "predicted": 3404,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "template": "DD * DD - DD",
+        "expected": 6804,
+        "predicted": 6844,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "template": "DD * DD - DD",
+        "expected": 4720,
+        "predicted": 4740,
+        "invalid": false,
+        "capped": false,
+        "patterns": [
+          "second_nonzero",
+          "both_original"
+        ]
+      },
+      {
+        "id": "train_1095",
+        "expression": "66 + 2 * 7",
+        "template": "DD + D * D",
+        "expected": 80,
+        "predicted": 78,
+        "invalid": false,
+        "capped": false,
+        "patterns": []
+      }
+    ]
+  },
+  "drive_manifest": {
+    "evaluations/holdout/12-07-13-56_D_grpo-reward-sampling-T109-fromT107-protect-decisions/protected/predictions.jsonl": {
+      "id": "1tOFf80t1kytZ-eDlCgOh70Vf0H_wx6UZ",
+      "size": 38081,
+      "sha256": "3b55178eee302cefc0aa23bdaf72d63e639752abc7b2394692cfe88d7159e7f7"
+    },
+    "evaluations/holdout/12-07-13-56_D_grpo-reward-sampling-T109-fromT107-protect-decisions/protected/predictions.csv": {
+      "id": "1i_YWkkS2_FPg7nu9V5z_X251dxe6ZmUm",
+      "size": 4696,
+      "sha256": "604661f50368f409c6e1c24227235845a90bdc22854e8431dbbd46a470a78875"
+    },
+    "evaluations/holdout/12-07-13-56_D_grpo-reward-sampling-T109-fromT107-protect-decisions/repair/predictions.jsonl": {
+      "id": "1or6-2JVed4s3e3Wz2hCA0vwP9_2wATZC",
+      "size": 38081,
+      "sha256": "e61cd892c8a7a1d8c9713d90f8a0d6b4385f3cd9d3315d82465c404396437d5b"
+    },
+    "evaluations/holdout/12-07-13-56_D_grpo-reward-sampling-T109-fromT107-protect-decisions/repair/predictions.csv": {
+      "id": "116EKfNmjr3ZPNGog2_hc4BvPF9uQGM71",
+      "size": 4696,
+      "sha256": "64bc82fffdf97a10e4bbeaaa9bd3301397a7afcf55733b9f871382b484742d73"
+    },
+    "logs/12-07-13-56_D_grpo-reward-sampling-T109-fromT107-protect-decisions/protected-retention.jsonl": {
+      "id": "1NMu0Yx7KlLznpyy4mla7iV5XuNW9ikny",
+      "size": 16321,
+      "sha256": "ae56fc55ae93c0ace8274366d7f909b8b28925f003c931ae8fb3ff4ee0b3e794"
+    },
+    "logs/12-07-13-56_D_grpo-reward-sampling-T109-fromT107-protect-decisions/protected.jsonl": {
+      "id": "15EWCUEtfOeyxckzs6Du2QWkLvYer8ckG",
+      "size": 14574,
+      "sha256": "d19ae1246effc59a2918becdd25353555bad068d5b19a269f436639c46b64a51"
+    },
+    "logs/12-07-13-56_D_grpo-reward-sampling-T109-fromT107-protect-decisions/repair-retention.jsonl": {
+      "id": "1h1lZUyI-nScAkB7Ev-_N5M7QoKNxHdnw",
+      "size": 16319,
+      "sha256": "2f79f05332eff9bd63e8f04ce5b7915a1732372a05a452664364b9db5e0a7e12"
+    },
+    "logs/12-07-13-56_D_grpo-reward-sampling-T109-fromT107-protect-decisions/repair.jsonl": {
+      "id": "1IbCu92Cp0QBW9TvPrskKBsSQ11jerqB-",
+      "size": 11721,
+      "sha256": "63d8c7a67254e3c36263b28e8f907398006884dab98bf8f5ba2d3f1e2a328d0f"
+    },
+    "logs/12-07-13-56_D_grpo-reward-sampling-T109-fromT107-protect-decisions/common-rollouts.jsonl": {
+      "id": "17aQvGkxIT0i-o4p6BfrDO9grRLOtsz_H",
+      "size": 1838733,
+      "sha256": "32304980695a2bb5c38af9456f98b478f4fad1007b7eee5825b0a5b7965edf7a"
+    },
+    "configs/12-07-13-56_D_grpo-reward-sampling-T109-fromT107-protect-decisions/run.json": {
+      "id": "1kkd5VLUEBJ-t_TyJsTD-MTf2Vkb2NiyV",
+      "size": 27937,
+      "sha256": "2b7c5242be635a2521105e1744db188f5291dedcdf3b5d326e4e87f0abf96cc0"
+    },
+    "configs/12-07-13-56_D_grpo-reward-sampling-T109-fromT107-protect-decisions/questions.json": {
+      "id": "1oaDzP9Kv6fsan-x9cCKNp3n7WGUdo5ig",
+      "size": 121255,
+      "sha256": "46a7ac7146fae1e71ccd9a1ec83178647e32784aa89838520c8f023b75faed46"
+    }
+  },
+  "frontend_sha256": "6885341b312a553dabd3d4b74e6faccbec2da1a90347c271f49aca6d659dba3b",
+  "frozen_reward_screen": {
+    "passed": true,
+    "counts": {
+      "groups": 1484,
+      "greedy_misses": 14,
+      "draws": 3104,
+      "probed": 15,
+      "changed_groups": 15,
+      "repairs": 8,
+      "guards": 7,
+      "hard_repairs": 6,
+      "hard_guards": 5,
+      "positive": 57,
+      "negative": 104
+    },
+    "by_template": {
+      "DD + DD": {
+        "groups": 250,
+        "greedy_misses": 0,
+        "draws": 480,
+        "probed": 0,
+        "changed_groups": 0,
+        "repairs": 0,
+        "guards": 0,
+        "hard_repairs": 0,
+        "hard_guards": 0,
+        "positive": 0,
+        "negative": 0
+      },
+      "DD - DD": {
+        "groups": 250,
+        "greedy_misses": 0,
+        "draws": 480,
+        "probed": 0,
+        "changed_groups": 0,
+        "repairs": 0,
+        "guards": 0,
+        "hard_repairs": 0,
+        "hard_guards": 0,
+        "positive": 0,
+        "negative": 0
+      },
+      "DD * D": {
+        "groups": 250,
+        "greedy_misses": 2,
+        "draws": 504,
+        "probed": 3,
+        "changed_groups": 3,
+        "repairs": 1,
+        "guards": 2,
+        "hard_repairs": 0,
+        "hard_guards": 0,
+        "positive": 18,
+        "negative": 6
+      },
+      "DD + D * D": {
+        "groups": 250,
+        "greedy_misses": 0,
+        "draws": 480,
+        "probed": 0,
+        "changed_groups": 0,
+        "repairs": 0,
+        "guards": 0,
+        "hard_repairs": 0,
+        "hard_guards": 0,
+        "positive": 0,
+        "negative": 0
+      },
+      "(DD - DD) * D": {
+        "groups": 250,
+        "greedy_misses": 1,
+        "draws": 488,
+        "probed": 1,
+        "changed_groups": 1,
+        "repairs": 1,
+        "guards": 0,
+        "hard_repairs": 0,
+        "hard_guards": 0,
+        "positive": 7,
+        "negative": 1
+      },
+      "DD * DD - DD": {
+        "groups": 234,
+        "greedy_misses": 11,
+        "draws": 672,
+        "probed": 11,
+        "changed_groups": 11,
+        "repairs": 6,
+        "guards": 5,
+        "hard_repairs": 6,
+        "hard_guards": 5,
+        "positive": 32,
+        "negative": 97
+      }
+    },
+    "rollout_sha256": "32304980695a2bb5c38af9456f98b478f4fad1007b7eee5825b0a5b7965edf7a"
+  },
+  "retention": {
+    "repair": {
+      "groups": 16,
+      "draws": 128,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "seed": 8513,
+      "branch_sampling": {
+        "zero": {
+          "events": 128,
+          "sum_native_probability": 127.98781299591064,
+          "sum_sampling_probability": 126.41155481338501
+        },
+        "equals": {
+          "events": 125,
+          "sum_native_probability": 124.99990963935852,
+          "sum_sampling_probability": 123.3258409500122
+        },
+        "space": {
+          "events": 125,
+          "sum_native_probability": 122.01335084857419,
+          "sum_sampling_probability": 123.77710753679276
+        }
+      }
+    },
+    "protected": {
+      "groups": 16,
+      "draws": 128,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "seed": 8513,
+      "branch_sampling": {
+        "zero": {
+          "events": 128,
+          "sum_native_probability": 127.97444248199463,
+          "sum_sampling_probability": 126.32995557785034
+        },
+        "equals": {
+          "events": 125,
+          "sum_native_probability": 124.99990010261536,
+          "sum_sampling_probability": 123.32959777116776
+        },
+        "space": {
+          "events": 125,
+          "sum_native_probability": 123.0126441642642,
+          "sum_sampling_probability": 123.91302537918091
+        }
+      }
+    }
+  },
+  "greedy_linked_coverage": {
+    "parent": {
+      "linked": 50,
+      "hard_correct": 46
+    },
+    "repair": {
+      "linked": 50,
+      "hard_correct": 46
+    },
+    "protected": {
+      "linked": 50,
+      "hard_correct": 46
+    }
+  },
+  "posthoc_greedy_errors": {
+    "parent": [
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "first_incorrect_written_equation": "subtraction",
+        "final_error": -10
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "first_incorrect_written_equation": "subtraction",
+        "final_error": -100
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "first_incorrect_written_equation": "second product",
+        "final_error": 40
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "first_incorrect_written_equation": "first product",
+        "final_error": 20
+      }
+    ],
+    "repair": [
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "first_incorrect_written_equation": "subtraction",
+        "final_error": -10
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "first_incorrect_written_equation": "subtraction",
+        "final_error": -100
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "first_incorrect_written_equation": "second product",
+        "final_error": 40
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "first_incorrect_written_equation": "first product",
+        "final_error": 20
+      }
+    ],
+    "protected": [
+      {
+        "id": "train_0316",
+        "expression": "25 * 77 - 25",
+        "first_incorrect_written_equation": "subtraction",
+        "final_error": -10
+      },
+      {
+        "id": "train_0387",
+        "expression": "52 * 69 - 84",
+        "first_incorrect_written_equation": "subtraction",
+        "final_error": -100
+      },
+      {
+        "id": "train_0901",
+        "expression": "77 * 89 - 49",
+        "first_incorrect_written_equation": "second product",
+        "final_error": 40
+      },
+      {
+        "id": "train_0930",
+        "expression": "51 * 93 - 23",
+        "first_incorrect_written_equation": "first product",
+        "final_error": 20
+      }
+    ]
+  },
+  "changed_training_groups": [
+    {
+      "expression": "(99 - 87) * 3",
+      "greedy": 66,
+      "role": "repair"
+    },
+    {
+      "expression": "85 * 7",
+      "greedy": 615,
+      "role": "repair"
+    },
+    {
+      "expression": "52 * 59 - 93",
+      "greedy": 3075,
+      "role": "repair"
+    },
+    {
+      "expression": "53 * 58 - 35",
+      "greedy": 3039,
+      "role": "guard"
+    },
+    {
+      "expression": "34 * 60 - 28",
+      "greedy": 1912,
+      "role": "repair"
+    },
+    {
+      "expression": "58 * 84 - 23",
+      "greedy": 4849,
+      "role": "guard"
+    },
+    {
+      "expression": "55 * 69 - 28",
+      "greedy": 3767,
+      "role": "guard"
+    },
+    {
+      "expression": "41 * 57 - 43",
+      "greedy": 2394,
+      "role": "repair"
+    },
+    {
+      "expression": "30 * 96 - 79",
+      "greedy": 2701,
+      "role": "repair"
+    },
+    {
+      "expression": "77 * 8",
+      "greedy": 616,
+      "role": "guard"
+    },
+    {
+      "expression": "22 * 24 - 32",
+      "greedy": 496,
+      "role": "guard"
+    },
+    {
+      "expression": "73 * 84 - 67",
+      "greedy": 5465,
+      "role": "repair"
+    },
+    {
+      "expression": "49 * 6",
+      "greedy": 294,
+      "role": "guard"
+    },
+    {
+      "expression": "34 * 96 - 70",
+      "greedy": 3294,
+      "role": "repair"
+    },
+    {
+      "expression": "67 * 89 - 98",
+      "greedy": 5865,
+      "role": "guard"
+    }
+  ],
+  "training_census_transition": {
+    "previous_misses": 22,
+    "fixed": 13,
+    "introduced": 5,
+    "previous_confirmed": 15,
+    "confirmed_now_correct": 13
+  },
+  "training_census_first_error": {
+    "source": "T107 diffuse on training; retrospective trace reading only",
+    "multiply_subtract_misses": 11,
+    "subtraction_after_correct_sum": 9,
+    "double_counted_product_on_zero_ones_input": 1,
+    "correct_integer_with_malformed_final": 1
+  }
+}

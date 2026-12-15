@@ -1,0 +1,88 @@
+{
+  "split": "validation",
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-09-14-52_C_sft-grpo-T123-fromT120-seed43/sft/predictions.csv",
+  "total": 300,
+  "errors": 6,
+  "by_template": {
+    "DD + DD": 0,
+    "DD - DD": 0,
+    "DD * D": 2,
+    "DD + D * D": 0,
+    "(DD - DD) * D": 0,
+    "DD * DD - DD": 4
+  },
+  "examples": [
+    {
+      "id": "validation_0068",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "27 * 56 - 19",
+      "gold": 1493,
+      "prediction": 1503,
+      "invalid": false,
+      "tokens": 91,
+      "finished": true,
+      "completion": "27 * 50 = 1350\n27 * 6 = 162\n1350 + 162 = 1512\n1512 - 100 = 1412\n100 - 19 = 81\n1412 + 81 = 1503\nFINAL: 1503"
+    },
+    {
+      "id": "validation_0105",
+      "template": "DD * D",
+      "difficulty": "medium",
+      "expression": "79 * 9",
+      "gold": 711,
+      "prediction": 693,
+      "invalid": false,
+      "tokens": 18,
+      "finished": true,
+      "completion": "79 * 9 = 693\nFINAL: 693"
+    },
+    {
+      "id": "validation_0106",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "21 * 62 - 88",
+      "gold": 1214,
+      "prediction": 1174,
+      "invalid": false,
+      "tokens": 89,
+      "finished": true,
+      "completion": "21 * 60 = 1260\n21 * 2 = 42\n1260 + 42 = 1262\n1262 - 100 = 1162\n100 - 88 = 12\n1162 + 12 = 1174\nFINAL: 1174"
+    },
+    {
+      "id": "validation_0160",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "19 * 31 - 69",
+      "gold": 520,
+      "prediction": 510,
+      "invalid": false,
+      "tokens": 81,
+      "finished": true,
+      "completion": "19 * 30 = 570\n19 * 1 = 19\n570 + 19 = 589\n589 - 100 = 489\n100 - 69 = 31\n489 + 31 = 510\nFINAL: 510"
+    },
+    {
+      "id": "validation_0161",
+      "template": "DD * DD - DD",
+      "difficulty": "hard",
+      "expression": "59 * 80 - 82",
+      "gold": 4638,
+      "prediction": 490,
+      "invalid": false,
+      "tokens": 71,
+      "finished": true,
+      "completion": "59 * 8 = 472\n472 + 100 = 572\n572 - 100 = 472\n100 - 82 = 18\n472 + 18 = 490\nFINAL: 490"
+    },
+    {
+      "id": "validation_0191",
+      "template": "DD * D",
+      "difficulty": "medium",
+      "expression": "56 * 9",
+      "gold": 504,
+      "prediction": 464,
+      "invalid": false,
+      "tokens": 18,
+      "finished": true,
+      "completion": "56 * 9 = 464\nFINAL: 464"
+    }
+  ]
+}

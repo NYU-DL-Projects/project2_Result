@@ -1,0 +1,317 @@
+{
+  "run_id": "12-07-13-15_D_grpo-reward-sampling-T107-fromT106-greedy-decisions",
+  "parent": "12-07-13-06_D_grpo-reward-sampling-T106-fromT104-confirmed-forks",
+  "source": "diffuse/step-0003",
+  "source_hashes": {
+    "adapter_config.json": "afd922ffd314878e82bc87fc71cf5519ec287df38cff109608cc608bafc1650a",
+    "adapter_model.safetensors": "1cdb3949ea9baddfe035f01b08c7d194e6c6c2d6a6b55c98889d9333cd04c043"
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "parent_training_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "question_seed": 10701,
+  "train_seed": 10703,
+  "counts": {
+    "DD + DD": 250,
+    "DD - DD": 250,
+    "DD * D": 250,
+    "DD + D * D": 250,
+    "(DD - DD) * D": 250,
+    "DD * DD - DD": 234
+  },
+  "arms": [
+    "diffuse",
+    "focused"
+  ],
+  "steps": 3,
+  "group_size": 8,
+  "temperature": 1,
+  "beta": 0,
+  "learning_rate": 1e-05,
+  "max_prompt_length": 512,
+  "longest_prompt": 269,
+  "max_new_tokens": 128,
+  "train_guidance": "Native greedy training census; G8 on errors with up to two fresh retries",
+  "decoding": "unconstrained single-pass greedy",
+  "protocol": "Greedily answer all 1,484 eligible original training expressions, excluding the 16 retention questions and both evaluation splits. For each greedy miss, generate a group of eight on the original fixed prompt, up to three groups until a candidate appears. Require two naturally sampled result digits with an absolute terminal hit-rate gap of at least 0.5. Their entire preceding token prefix must match the greedy output, and the lower-return digit must be the one greedy actually selected. Four fresh continuations per digit must reproduce the preference with a gap of at least 0.5. Proceed with six distinct confirmed greedy mistakes, at least three multiply–subtract and one other two-operation expression. Train diffuse and focused GRPO for three full-batch updates on the same confirmed forks with equal signed reward mass. Compare unconstrained greedy accuracy on 300 development questions. Qualify for one official check above 293 overall with 50 hard splits linked and at least 45 correct linked. Break ties by overall, correct linked, then diffuse.",
+  "fit": {
+    "diffuse": {
+      "seconds": 53.93624175900186,
+      "parameters": 549888,
+      "updates": 3,
+      "active_questions": 15,
+      "hashes": {
+        "adapter_config.json": "67a7b9db8c036c90961aa90273e540e211e607c0cdaaf69ea3dc038ca1e45e0e",
+        "adapter_model.safetensors": "e86ed2d7e2770b972850e25f8f1bbf6caa0a659bbada1a820e670fa5b8d1f554"
+      },
+      "rollout_sha256": "b15f06030cbb633635858a8f2de742b9b1593bc799c7370822c881caf5af99e9"
+    },
+    "focused": {
+      "seconds": 54.20313936599996,
+      "parameters": 549888,
+      "updates": 3,
+      "active_questions": 15,
+      "hashes": {
+        "adapter_config.json": "67a7b9db8c036c90961aa90273e540e211e607c0cdaaf69ea3dc038ca1e45e0e",
+        "adapter_model.safetensors": "154f854a4c7fc56f11fbec597327d72650a4fe5b7ffa4f0853e4f54814183c00"
+      },
+      "rollout_sha256": "b15f06030cbb633635858a8f2de742b9b1593bc799c7370822c881caf5af99e9"
+    }
+  },
+  "metrics": {
+    "diffuse": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 49,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 46,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 46
+      }
+    },
+    "focused": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 49,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 46,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 46
+      }
+    }
+  },
+  "target": {
+    "diffuse": {
+      "questions": 50,
+      "correct": 46,
+      "correct_linked": 46,
+      "linked": 50,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 47,
+      "both": 47,
+      "summed": 47
+    },
+    "focused": {
+      "questions": 50,
+      "correct": 46,
+      "correct_linked": 46,
+      "linked": 50,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 47,
+      "both": 47,
+      "summed": 47
+    }
+  },
+  "retention_run": "12-07-02-26_D_grpo-reward-sampling-T85-fromT84-branch-odds",
+  "retention": {
+    "diffuse": {
+      "groups": 16,
+      "draws": 128,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "seed": 8513,
+      "branch_sampling": {
+        "zero": {
+          "events": 128,
+          "sum_native_probability": 127.99490118026733,
+          "sum_sampling_probability": 126.49659252166748
+        },
+        "equals": {
+          "events": 125,
+          "sum_native_probability": 124.999924659729,
+          "sum_sampling_probability": 123.36388182640076
+        },
+        "space": {
+          "events": 125,
+          "sum_native_probability": 122.011563965003,
+          "sum_sampling_probability": 123.80367505550385
+        }
+      }
+    },
+    "focused": {
+      "groups": 16,
+      "draws": 128,
+      "changed_draws": 0,
+      "changed_preference_groups": 0,
+      "meaningful_groups": 0,
+      "exact_priority_violations": 0,
+      "seed": 8513,
+      "branch_sampling": {
+        "zero": {
+          "events": 128,
+          "sum_native_probability": 127.99550199508667,
+          "sum_sampling_probability": 126.52026033401489
+        },
+        "equals": {
+          "events": 124,
+          "sum_native_probability": 123.99992394447327,
+          "sum_sampling_probability": 122.38144618272781
+        },
+        "space": {
+          "events": 124,
+          "sum_native_probability": 121.00459564160701,
+          "sum_sampling_probability": 122.71247953176498
+        }
+      }
+    }
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-07T18:36:37.839134+00:00",
+  "reward_screen": {
+    "passed": true,
+    "counts": {
+      "groups": 1484,
+      "greedy_misses": 22,
+      "draws": 384,
+      "rescued": 17,
+      "probed": 15,
+      "changed_groups": 15,
+      "positive": 108,
+      "negative": 101
+    },
+    "by_template": {
+      "DD + DD": {
+        "groups": 250,
+        "greedy_misses": 2,
+        "draws": 24,
+        "rescued": 2,
+        "probed": 2,
+        "changed_groups": 2,
+        "positive": 16,
+        "negative": 8
+      },
+      "DD - DD": {
+        "groups": 250,
+        "greedy_misses": 0,
+        "draws": 0,
+        "rescued": 0,
+        "probed": 0,
+        "changed_groups": 0,
+        "positive": 0,
+        "negative": 0
+      },
+      "DD * D": {
+        "groups": 250,
+        "greedy_misses": 1,
+        "draws": 24,
+        "rescued": 1,
+        "probed": 1,
+        "changed_groups": 1,
+        "positive": 22,
+        "negative": 2
+      },
+      "DD + D * D": {
+        "groups": 250,
+        "greedy_misses": 0,
+        "draws": 0,
+        "rescued": 0,
+        "probed": 0,
+        "changed_groups": 0,
+        "positive": 0,
+        "negative": 0
+      },
+      "(DD - DD) * D": {
+        "groups": 250,
+        "greedy_misses": 3,
+        "draws": 32,
+        "rescued": 3,
+        "probed": 3,
+        "changed_groups": 3,
+        "positive": 26,
+        "negative": 6
+      },
+      "DD * DD - DD": {
+        "groups": 234,
+        "greedy_misses": 16,
+        "draws": 304,
+        "rescued": 11,
+        "probed": 9,
+        "changed_groups": 9,
+        "positive": 44,
+        "negative": 85
+      }
+    },
+    "rollout_sha256": "b15f06030cbb633635858a8f2de742b9b1593bc799c7370822c881caf5af99e9"
+  },
+  "groups_generated": 0,
+  "optimizer_step": 3,
+  "active_questions": 15,
+  "gradient_norm": 1.4257265329360962
+}

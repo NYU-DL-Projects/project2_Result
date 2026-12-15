@@ -1,0 +1,188 @@
+{
+  "run_id": "12-05-16-51_F_prompt-generation-Q18-fromT48-equations-replace",
+  "stage": "verified",
+  "gpu": "NVIDIA L4",
+  "source": "12-04-23-31_C_sft-grpo-T48-fromT35-chain",
+  "checkpoint": "structure/step-0150",
+  "adapter_sha256": "78db1fc5b09926734375dcf9d23244ee92209da14414620843360730fede8723",
+  "metrics": {
+    "original": {
+      "all": {
+        "correct": 144,
+        "valid_final": 180,
+        "all_lines": 72,
+        "formatted_lines": 90,
+        "working_lines": 198,
+        "both": 0,
+        "rows": 180
+      },
+      "hard": {
+        "correct": 54,
+        "valid_final": 90,
+        "all_lines": 0,
+        "formatted_lines": 0,
+        "working_lines": 90,
+        "both": 0,
+        "rows": 90
+      }
+    },
+    "replace": {
+      "all": {
+        "correct": 26,
+        "valid_final": 40,
+        "all_lines": 34,
+        "formatted_lines": 46,
+        "working_lines": 125,
+        "both": 0,
+        "rows": 180
+      },
+      "hard": {
+        "correct": 4,
+        "valid_final": 14,
+        "all_lines": 5,
+        "formatted_lines": 5,
+        "working_lines": 65,
+        "both": 0,
+        "rows": 90
+      }
+    }
+  },
+  "paired": {
+    "all": {
+      "correct": {
+        "gains": 0,
+        "losses": 118
+      },
+      "all_lines": {
+        "gains": 5,
+        "losses": 43
+      },
+      "both": {
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "hard": {
+      "correct": {
+        "gains": 0,
+        "losses": 50
+      },
+      "all_lines": {
+        "gains": 5,
+        "losses": 0
+      },
+      "both": {
+        "gains": 0,
+        "losses": 0
+      }
+    }
+  },
+  "capped": {
+    "original": 0,
+    "replace": 0
+  },
+  "source_file_sha256": {
+    "configs/12-05-16-51_F_prompt-generation-Q18-fromT48-equations-replace/run.json": "a47121de91154f543fecced4f9d056185f8518faab823971a69e582d7905a96d",
+    "evaluations/train/12-05-16-51_F_prompt-generation-Q18-fromT48-equations-replace/original/predictions.csv": "26962ba84766f15fd1548f1ed8728d2d8f657115414d334d52410a2a6489f469",
+    "evaluations/train/12-05-16-51_F_prompt-generation-Q18-fromT48-equations-replace/original/predictions.jsonl": "255a73977b60d1087e43f47aff0baa3104b9c9684e391f6454bb64565e4bbc31",
+    "evaluations/train/12-05-16-51_F_prompt-generation-Q18-fromT48-equations-replace/replace/predictions.csv": "3c21827658dd924c7a3fb22102ec82ebefdc65e3f8dab89027e9db3a72ba444d",
+    "evaluations/train/12-05-16-51_F_prompt-generation-Q18-fromT48-equations-replace/replace/predictions.jsonl": "1110732c3799052c6dd14fc7b8b9f13c6849ee3c01377f7d4ad1c667cc1e002d"
+  },
+  "previous_run": "12-05-16-33_F_prompt-generation-Q18-fromT48-equations",
+  "first_template_to_replacement_accuracy": {
+    "gains": 18,
+    "losses": 68
+  },
+  "control_replay_identical_completions": 180,
+  "previous_final_line_run": "12-05-16-44_F_prompt-generation-Q18-fromT48-equations-final-line",
+  "final_line_to_replacement_accuracy": {
+    "gains": 25,
+    "losses": 13
+  },
+  "replacement_invalid_diagnostic": {
+    "invalid": 140,
+    "inline_final": {
+      "n": 2,
+      "value_correct": 1
+    },
+    "any_final_word": 140,
+    "integer_only": {}
+  },
+  "common_replacement_output_shapes": [
+    [
+      "FINAL:N",
+      25
+    ],
+    [
+      "FINAL:N-N=N",
+      25
+    ],
+    [
+      "FINAL:N-N=N\nN",
+      25
+    ],
+    [
+      "FINAL:N-N=N\nN*N-N=N",
+      19
+    ],
+    [
+      "FINAL:N+N*N=N+N=N",
+      12
+    ],
+    [
+      "FINAL:N\nN-N=N\nN*N=N",
+      11
+    ],
+    [
+      "FINAL:N-N=N\nN*N-N=N-N=N",
+      9
+    ],
+    [
+      "FINAL:N\nN+N=N",
+      7
+    ],
+    [
+      "N-N=N\nFINAL:N",
+      6
+    ],
+    [
+      "FINAL:N*N=N",
+      5
+    ]
+  ],
+  "markup_diagnostic": {
+    "original": {
+      "angle_bracket": 0,
+      "inline_formula_tag": 0,
+      "mathml_or_inline_formula": 0,
+      "mathml_url_or_math_tag": 0,
+      "both_terms_after_stripping_tags": 0
+    },
+    "first_template": {
+      "angle_bracket": 0,
+      "inline_formula_tag": 0,
+      "mathml_or_inline_formula": 0,
+      "mathml_url_or_math_tag": 0,
+      "both_terms_after_stripping_tags": 0
+    },
+    "final_line": {
+      "angle_bracket": 179,
+      "inline_formula_tag": 132,
+      "mathml_or_inline_formula": 132,
+      "mathml_url_or_math_tag": 96,
+      "both_terms_after_stripping_tags": 0
+    },
+    "replace": {
+      "angle_bracket": 2,
+      "inline_formula_tag": 0,
+      "mathml_or_inline_formula": 0,
+      "mathml_url_or_math_tag": 0,
+      "both_terms_after_stripping_tags": 0
+    }
+  },
+  "replacement_final_position": {
+    "first_line_starts_FINAL": 164,
+    "invalid_starting_FINAL": 139,
+    "integer_only_FINAL_without_work": 25
+  }
+}

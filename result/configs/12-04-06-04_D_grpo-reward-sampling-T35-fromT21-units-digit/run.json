@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "run_id": "12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit",
+  "kind": "training",
+  "group": "D",
+  "task": "T35",
+  "started_at": "2026-12-04T06:04:52.675582-05:00",
+  "from_task": "T21",
+  "seed": 42,
+  "source_run": null,
+  "controls": [
+    "12-04-04-16_D_grpo-reward-sampling-T35-fromT21-reference"
+  ],
+  "control_seeds": {
+    "12-04-04-16_D_grpo-reward-sampling-T35-fromT21-reference": 42
+  },
+  "pending_control_tasks": [],
+  "notebook_feature": "",
+  "change": "units-digit",
+  "parameter_overrides": {},
+  "settings": {
+    "sft_epochs": 1,
+    "steps": 374,
+    "rank": 1,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 3e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 16,
+    "accumulation": 4,
+    "group_size": 8,
+    "temperature": 1.0,
+    "beta": 0.0,
+    "training_tokens": 128,
+    "reward": "starter",
+    "sampling": "shuffled",
+    "prompt": "one_step_per_line",
+    "greedy_tokens": 128,
+    "max_prompt_length": 256,
+    "loss_type": "bnpo",
+    "epsilon_high": 0.28,
+    "scale_rewards": true,
+    "mask_truncated": false,
+    "pool": "outside_holdout",
+    "passes": 2,
+    "save_every": 25
+  },
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "reward_arm": "units-digit",
+  "recipe_reference_run": "12-04-01-47_G_research-main-line-T21-fromT20-one-step",
+  "holdout": {
+    "file": "holdout.json",
+    "seed": 2026,
+    "per_template": 50,
+    "size": 300
+  },
+  "stages": [
+    {
+      "stage": "grpo",
+      "pool": {
+        "pool": 1500
+      },
+      "planned_steps": 374,
+      "steps": 374,
+      "prompt_groups": 2992,
+      "mixed_reward_groups": 287,
+      "mixed_reward_fraction": 0.09592245989304812,
+      "groups_with_correct_answer": 2850
+    }
+  ],
+  "predict_scripts": {
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0025/predictions.csv": "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/group_model.py",
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0050/predictions.csv": "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/group_model.py",
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0075/predictions.csv": "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/group_model.py",
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0100/predictions.csv": "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/group_model.py",
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0125/predictions.csv": "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/group_model.py",
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0150/predictions.csv": "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/group_model.py",
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0175/predictions.csv": "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/group_model.py",
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0200/predictions.csv": "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/group_model.py",
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0225/predictions.csv": "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/group_model.py",
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0250/predictions.csv": "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/group_model.py",
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0275/predictions.csv": "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/group_model.py",
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0300/predictions.csv": "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/group_model.py",
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0325/predictions.csv": "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/group_model.py",
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0350/predictions.csv": "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/group_model.py",
+    "evaluations/holdout/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0374/predictions.csv": "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/group_model.py",
+    "evaluations/validation/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/predictions.csv": "configs/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/group_model.py"
+  },
+  "selected_checkpoint": {
+    "stage": "grpo",
+    "checkpoint": "step-0125",
+    "path": "/content/drive/MyDrive/DL_Project2/result/checkpoints/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/grpo/step-0125",
+    "all": 0.9366666666666666,
+    "easy": 1.0,
+    "medium": 0.99,
+    "hard": 0.82,
+    "correct": 281,
+    "invalid": 0
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-04-06-04_D_grpo-reward-sampling-T35-fromT21-units-digit/predictions.csv"
+}

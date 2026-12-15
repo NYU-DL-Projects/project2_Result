@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "run_id": "12-04-03-46_D_grpo-reward-sampling-T30-fromT03-provided-label",
+  "kind": "training",
+  "group": "D",
+  "task": "T30",
+  "started_at": "2026-12-04T03:46:44.732971-05:00",
+  "from_task": "T03",
+  "seed": 42,
+  "source_run": "12-03-23-22_C_sft-grpo-T03-fromT00-sft2-grpo150",
+  "controls": [
+    "12-04-03-31_D_grpo-reward-sampling-Q09-fromT03-step-pilot",
+    "12-04-03-36_D_grpo-reward-sampling-T30-fromT03-exact"
+  ],
+  "control_seeds": {
+    "12-04-03-31_D_grpo-reward-sampling-Q09-fromT03-step-pilot": 42,
+    "12-04-03-36_D_grpo-reward-sampling-T30-fromT03-exact": 42
+  },
+  "pending_control_tasks": [],
+  "notebook_feature": "",
+  "change": "provided-label",
+  "parameter_overrides": {},
+  "settings": {
+    "sft_epochs": 1,
+    "steps": 150,
+    "rank": 8,
+    "alpha": 16,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "lr": 2e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 2,
+    "accumulation": 4,
+    "group_size": 8,
+    "temperature": 0.9,
+    "beta": 0.02,
+    "training_tokens": 64,
+    "reward": "starter",
+    "sampling": "shuffled",
+    "prompt": "one_step_per_line",
+    "greedy_tokens": 64,
+    "max_prompt_length": 128,
+    "loss_type": "grpo",
+    "epsilon_high": null,
+    "scale_rewards": true,
+    "mask_truncated": false,
+    "pool": "all",
+    "passes": 0,
+    "save_every": 0
+  },
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 64,
+  "sft_run": "12-03-23-22_C_sft-grpo-T03-fromT00-sft2-grpo150",
+  "reward_arm": "provided-label",
+  "predict_scripts": {
+    "evaluations/validation/12-04-03-46_D_grpo-reward-sampling-T30-fromT03-provided-label/predictions.csv": "configs/12-04-03-46_D_grpo-reward-sampling-T30-fromT03-provided-label/group_model.py"
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-04-03-46_D_grpo-reward-sampling-T30-fromT03-provided-label/predictions.csv"
+}

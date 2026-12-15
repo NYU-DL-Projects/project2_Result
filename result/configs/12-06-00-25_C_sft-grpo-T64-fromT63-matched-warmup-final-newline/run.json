@@ -1,0 +1,84 @@
+{
+  "run_id": "12-06-00-25_C_sft-grpo-T64-fromT63-matched-warmup-final-newline",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "source_draws": "12-05-22-08_C_sft-grpo-T61-fromT58-fresh-hierarchy",
+  "source_sha256": "a86d8fd653d2fd972ad92607fceee98acacfee48039ce5b4e8aa673843e431b3",
+  "train_seed": 42,
+  "probe_seed": 6442,
+  "training_questions": 1500,
+  "structure_examples": 63,
+  "fit": {
+    "final-newline": {
+      "initial_sha256": "f5903836d3a33bb2bd4462dd1bb4efae2762dc3c719f1d269f8eaa95f34affe7",
+      "parameters": 549888,
+      "updates": 376,
+      "seconds": 148.3624,
+      "hashes": {
+        "adapter_config.json": "0cbbbc1b2b75f459b86d566f1a74e3da9ddbe14d82463ba052db324f27f6781a",
+        "adapter_model.safetensors": "3cbdb077cabadaf604d943386b2f7200dc54da90db2f600f0fe8ffe4fb8dd2c1"
+      },
+      "newline_penalty": {
+        "coefficient": 0.1,
+        "question_count": 1500,
+        "sites_per_epoch": {
+          "": 3000,
+          ":": 1500
+        },
+        "candidate_tokens": {
+          "": 200,
+          ":": 7
+        },
+        "normalize": "sum over boundary sites, mean over questions"
+      }
+    }
+  },
+  "probe": {
+    "final-newline": {
+      "draws": 400,
+      "questions": 50,
+      "per_draw": {
+        "parsed": 377,
+        "correct": 6,
+        "linked": 1,
+        "linked_correct": 1,
+        "linked_products": 0,
+        "linked_with_prose": 1,
+        "linked_correct_with_prose": 1
+      },
+      "any_of_eight": {
+        "parsed": 50,
+        "correct": 5,
+        "linked": 1,
+        "linked_correct": 1,
+        "linked_products": 0,
+        "linked_with_prose": 1,
+        "linked_correct_with_prose": 1
+      }
+    }
+  },
+  "comparison_run": "12-05-23-43_C_sft-grpo-T64-fromT63-matched-warmup-one-line",
+  "equals_examples": 61,
+  "stage": "complete",
+  "updated_at": "2026-12-06T05:28:56.012622+00:00",
+  "format": {
+    "final-newline": {
+      "work_and_final": 29,
+      "equals_and_final": 17,
+      "work_and_correct": 1,
+      "equals_and_correct": 1,
+      "completed": 397,
+      "median_text_tokens": 7.0,
+      "p90_text_tokens": 9
+    },
+    "one-line": {
+      "work_and_final": 21,
+      "equals_and_final": 13,
+      "work_and_correct": 1,
+      "equals_and_correct": 1,
+      "completed": 397,
+      "median_text_tokens": 7.0,
+      "p90_text_tokens": 8
+    }
+  }
+}

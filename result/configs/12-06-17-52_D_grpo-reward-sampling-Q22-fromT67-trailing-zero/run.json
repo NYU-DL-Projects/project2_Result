@@ -1,0 +1,60 @@
+{
+  "run_id": "12-06-17-52_D_grpo-reward-sampling-Q22-fromT67-trailing-zero",
+  "parent": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "prompt": "Calculate {expression}. Use equations only. For the tens multiplication, write the tens value with its trailing zero. Multiply by the ones digit separately. Add the two products, then subtract. End with FINAL: and your answer.",
+  "seed": 119,
+  "temperature": 1.0,
+  "draws": 8,
+  "max_new_tokens": 128,
+  "prior_expressions": [
+    "22 * 67 - 17",
+    "28 * 48 - 99",
+    "36 * 50 - 41",
+    "36 * 53 - 69",
+    "47 * 55 - 32",
+    "79 * 93 - 55"
+  ],
+  "threshold": 30,
+  "fit": {},
+  "selected": "parent",
+  "metrics": {
+    "validation": {},
+    "holdout": {}
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-06T22:55:54.297688+00:00",
+  "completed_expressions": 248,
+  "scoring": {
+    "counts": {
+      "draws": 1984,
+      "correct": 373,
+      "linked": 0,
+      "joint": 0,
+      "invalid": 386,
+      "capped": 25
+    },
+    "distinct": [],
+    "hits": []
+  },
+  "gate": {
+    "distinct": 6,
+    "expressions": [
+      "22 * 67 - 17",
+      "28 * 48 - 99",
+      "36 * 50 - 41",
+      "36 * 53 - 69",
+      "47 * 55 - 32",
+      "79 * 93 - 55"
+    ],
+    "new": 0,
+    "overlap": 0,
+    "passed": false
+  }
+}

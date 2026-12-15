@@ -1,0 +1,472 @@
+{
+  "run_id": "12-05-01-35_D_grpo-reward-sampling-T51-fromT48-mixed",
+  "verified_at": "2026-12-05T06:59:32.589349+00:00",
+  "source_run": "12-04-23-31_C_sft-grpo-T48-fromT35-chain",
+  "source_checkpoint": "structure/step-0150",
+  "source_hashes": {
+    "adapter_config.json": "52fcb6f0ebee4e3074d6c47375eec540d4e3342391bf5be6136c3222a8020f93",
+    "adapter_model.safetensors": "78db1fc5b09926734375dcf9d23244ee92209da14414620843360730fede8723"
+  },
+  "gpu": "NVIDIA L4",
+  "trainable_parameters": 549888,
+  "training_ids": 1500,
+  "holdout_ids_disjoint": true,
+  "training_schedule_verified": true,
+  "prompt": "Calculate {expression}. Use standard order of operations. Write one operation per line, with no other text. To multiply two two-digit numbers, split the second number into tens and ones, multiply by each part, then add the partial products. The last line must be FINAL: followed by the integer answer.",
+  "training": {
+    "step": 225,
+    "train_runtime": 1068.2544,
+    "train_samples_per_second": 13.48,
+    "train_steps_per_second": 0.211,
+    "total_flos": 0.0,
+    "train_loss": 0.00143770482391119,
+    "epoch": 1.2032085561497325
+  },
+  "groups": {
+    "groups": 1800,
+    "draws": 14400,
+    "unique_questions": 1150,
+    "correct_draws": 12091,
+    "invalid_draws": 9,
+    "mixed_final_groups": 265,
+    "format_counts": {
+      "1": 8607,
+      "3": 1433,
+      "2": 4351,
+      "0": 9
+    },
+    "four_line_correct": 0
+  },
+  "multiply_subtract_groups": {
+    "groups": 900,
+    "draws": 7200,
+    "unique_questions": 250,
+    "correct_draws": 4914,
+    "invalid_draws": 8,
+    "mixed_final_groups": 258,
+    "format_counts": {
+      "1": 7190,
+      "0": 8,
+      "3": 2
+    },
+    "four_line_correct": 0
+  },
+  "holdout_candidates": {
+    "75": {
+      "total": 276,
+      "multiply_subtract": 27
+    },
+    "150": {
+      "total": 276,
+      "multiply_subtract": 27
+    },
+    "225": {
+      "total": 278,
+      "multiply_subtract": 29
+    }
+  },
+  "selected_step": 225,
+  "sampling_source": {
+    "run": "12-05-01-01_D_grpo-reward-sampling-T50-fromT48-format",
+    "groups_sha256": "dea921085a6548f14c3b31155f1288efa122a73c7889bfe12970b659717767a5",
+    "mixed_ids": [
+      "train_0005",
+      "train_0023",
+      "train_0053",
+      "train_0086",
+      "train_0131",
+      "train_0142",
+      "train_0177",
+      "train_0181",
+      "train_0200",
+      "train_0204",
+      "train_0207",
+      "train_0233",
+      "train_0238",
+      "train_0253",
+      "train_0262",
+      "train_0299",
+      "train_0328",
+      "train_0353",
+      "train_0388",
+      "train_0396",
+      "train_0403",
+      "train_0404",
+      "train_0406",
+      "train_0414",
+      "train_0448",
+      "train_0468",
+      "train_0477",
+      "train_0482",
+      "train_0483",
+      "train_0527",
+      "train_0528",
+      "train_0535",
+      "train_0539",
+      "train_0558",
+      "train_0568",
+      "train_0569",
+      "train_0586",
+      "train_0591",
+      "train_0596",
+      "train_0609",
+      "train_0611",
+      "train_0629",
+      "train_0638",
+      "train_0641",
+      "train_0653",
+      "train_0671",
+      "train_0672",
+      "train_0684",
+      "train_0708",
+      "train_0711",
+      "train_0713",
+      "train_0738",
+      "train_0791",
+      "train_0833",
+      "train_0841",
+      "train_0847",
+      "train_0906",
+      "train_0914",
+      "train_0943",
+      "train_0951",
+      "train_0957",
+      "train_0970",
+      "train_0975",
+      "train_0987",
+      "train_1010",
+      "train_1038",
+      "train_1064",
+      "train_1079",
+      "train_1125",
+      "train_1175",
+      "train_1200",
+      "train_1210",
+      "train_1235",
+      "train_1248",
+      "train_1267",
+      "train_1293",
+      "train_1298",
+      "train_1311",
+      "train_1321",
+      "train_1349",
+      "train_1360",
+      "train_1370",
+      "train_1374",
+      "train_1389",
+      "train_1393",
+      "train_1415",
+      "train_1456",
+      "train_1457",
+      "train_1482",
+      "train_1489",
+      "train_1493",
+      "train_1496",
+      "train_1534",
+      "train_1547",
+      "train_1557",
+      "train_1562",
+      "train_1576",
+      "train_1632",
+      "train_1650",
+      "train_1653",
+      "train_1665",
+      "train_1673",
+      "train_1675",
+      "train_1680",
+      "train_1689",
+      "train_1691",
+      "train_1714",
+      "train_1719",
+      "train_1734",
+      "train_1737",
+      "train_1738",
+      "train_1745",
+      "train_1756",
+      "train_1763",
+      "train_1785",
+      "train_1789",
+      "train_1794"
+    ]
+  },
+  "holdout": {
+    "metrics": {
+      "all": {
+        "rows": 300,
+        "correct": 278,
+        "accuracy": 0.9266666666666666,
+        "invalid": 0,
+        "valid_wrong": 22,
+        "wrong_42": 0
+      },
+      "easy": {
+        "rows": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "medium": {
+        "rows": 100,
+        "correct": 99,
+        "accuracy": 0.99,
+        "invalid": 0,
+        "valid_wrong": 1,
+        "wrong_42": 0
+      },
+      "hard": {
+        "rows": 100,
+        "correct": 79,
+        "accuracy": 0.79,
+        "invalid": 0,
+        "valid_wrong": 21,
+        "wrong_42": 0
+      },
+      "templates": {
+        "DD + DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD - DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD + D * D": {
+          "rows": 50,
+          "correct": 49,
+          "accuracy": 0.98,
+          "invalid": 0,
+          "valid_wrong": 1,
+          "wrong_42": 0
+        },
+        "(DD - DD) * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * DD - DD": {
+          "rows": 50,
+          "correct": 29,
+          "accuracy": 0.58,
+          "invalid": 0,
+          "valid_wrong": 21,
+          "wrong_42": 0
+        }
+      }
+    },
+    "paired_T50": {
+      "corrected": 2,
+      "newly_missed": 2,
+      "corrected_ids": [
+        "train_0828",
+        "train_0930"
+      ],
+      "newly_missed_ids": [
+        "train_0385",
+        "train_1342"
+      ],
+      "delta_percentage_points": 0.0,
+      "mcnemar_p_value": 1.0
+    },
+    "paired": {
+      "corrected": 5,
+      "newly_missed": 2,
+      "corrected_ids": [
+        "train_0582",
+        "train_0828",
+        "train_0930",
+        "train_0974",
+        "train_1458"
+      ],
+      "newly_missed_ids": [
+        "train_0385",
+        "train_1708"
+      ],
+      "delta_percentage_points": 1.0,
+      "mcnemar_p_value": 0.453125
+    },
+    "format": {
+      "multiply_subtract_formats": {
+        "1": 50
+      },
+      "hard_unfinished": 0
+    },
+    "parent_format": {
+      "multiply_subtract_formats": {
+        "1": 50
+      },
+      "hard_unfinished": 0
+    }
+  },
+  "validation": {
+    "metrics": {
+      "all": {
+        "rows": 300,
+        "correct": 282,
+        "accuracy": 0.94,
+        "invalid": 0,
+        "valid_wrong": 18,
+        "wrong_42": 0
+      },
+      "easy": {
+        "rows": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "medium": {
+        "rows": 100,
+        "correct": 99,
+        "accuracy": 0.99,
+        "invalid": 0,
+        "valid_wrong": 1,
+        "wrong_42": 0
+      },
+      "hard": {
+        "rows": 100,
+        "correct": 83,
+        "accuracy": 0.83,
+        "invalid": 0,
+        "valid_wrong": 17,
+        "wrong_42": 0
+      },
+      "templates": {
+        "DD + DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD - DD": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * D": {
+          "rows": 50,
+          "correct": 49,
+          "accuracy": 0.98,
+          "invalid": 0,
+          "valid_wrong": 1,
+          "wrong_42": 0
+        },
+        "DD + D * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "(DD - DD) * D": {
+          "rows": 50,
+          "correct": 50,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "valid_wrong": 0,
+          "wrong_42": 0
+        },
+        "DD * DD - DD": {
+          "rows": 50,
+          "correct": 33,
+          "accuracy": 0.66,
+          "invalid": 0,
+          "valid_wrong": 17,
+          "wrong_42": 0
+        }
+      }
+    },
+    "paired_T50": {
+      "corrected": 5,
+      "newly_missed": 2,
+      "corrected_ids": [
+        "validation_0009",
+        "validation_0160",
+        "validation_0208",
+        "validation_0264",
+        "validation_0286"
+      ],
+      "newly_missed_ids": [
+        "validation_0248",
+        "validation_0263"
+      ],
+      "delta_percentage_points": 1.0,
+      "mcnemar_p_value": 0.453125
+    },
+    "paired": {
+      "corrected": 3,
+      "newly_missed": 4,
+      "corrected_ids": [
+        "validation_0003",
+        "validation_0208",
+        "validation_0268"
+      ],
+      "newly_missed_ids": [
+        "validation_0071",
+        "validation_0221",
+        "validation_0248",
+        "validation_0263"
+      ],
+      "delta_percentage_points": -0.3333333333333333,
+      "mcnemar_p_value": 1.0
+    },
+    "format": {
+      "multiply_subtract_formats": {
+        "1": 50
+      },
+      "hard_unfinished": 0
+    },
+    "parent_format": {
+      "multiply_subtract_formats": {
+        "1": 50
+      },
+      "hard_unfinished": 0
+    }
+  },
+  "artifact_sha256": {
+    "configs/12-05-01-35_D_grpo-reward-sampling-T51-fromT48-mixed/run.json": "75ebd5cf65b87bade31511849a38251f376bba7597e4061efaff39a0fd4aa7fa",
+    "configs/12-05-01-35_D_grpo-reward-sampling-T51-fromT48-mixed/schedule.json": "ebc8409871d98dac3c401aef325f079a3b8cc02f23532fb544ad7f0da6f34762",
+    "configs/12-05-01-35_D_grpo-reward-sampling-T51-fromT48-mixed/training_ids.json": "92bbf4ee9c7d9d25244faaa66736b13ef5ae4ca75ed1d79d22101e744e4ad791",
+    "evaluations/holdout/12-05-01-35_D_grpo-reward-sampling-T51-fromT48-mixed/step-0075/metrics.json": "0bc8da9440a97e1621b12648314e8205e4baebd284767703bad17fcfc9ce25d6",
+    "evaluations/holdout/12-05-01-35_D_grpo-reward-sampling-T51-fromT48-mixed/step-0075/predictions.csv": "73ad4d856c30084e157e52bfb100c4e9c1b761ac713956c880a76083f8a78cf9",
+    "evaluations/holdout/12-05-01-35_D_grpo-reward-sampling-T51-fromT48-mixed/step-0075/predictions.jsonl": "f6b232cd06cb87450a461843da285316bb9abd39407fc70b818ecf42bb6c292b",
+    "evaluations/holdout/12-05-01-35_D_grpo-reward-sampling-T51-fromT48-mixed/step-0150/metrics.json": "0bc8da9440a97e1621b12648314e8205e4baebd284767703bad17fcfc9ce25d6",
+    "evaluations/holdout/12-05-01-35_D_grpo-reward-sampling-T51-fromT48-mixed/step-0150/predictions.csv": "e432377a2af23b868d1351f57a547bedada64f4dbff0df2153ebe39747725980",
+    "evaluations/holdout/12-05-01-35_D_grpo-reward-sampling-T51-fromT48-mixed/step-0150/predictions.jsonl": "1e025a0f27768da5103a3c04690454bfda503d1301babe79a0ead94c9bd4cf33",
+    "evaluations/holdout/12-05-01-35_D_grpo-reward-sampling-T51-fromT48-mixed/step-0225/metrics.json": "ad470606f4e57d8b634c15aa6caf251daa1b7d79b061406ac12b40c69096a680",
+    "evaluations/holdout/12-05-01-35_D_grpo-reward-sampling-T51-fromT48-mixed/step-0225/predictions.csv": "fdb3adc7da90a0d916f06a377006120d1f5e9a9c2ffc6b47f85508b26c774c01",
+    "evaluations/holdout/12-05-01-35_D_grpo-reward-sampling-T51-fromT48-mixed/step-0225/predictions.jsonl": "f38843f1f9f463a58ca3e61b3208d1599405ced13969dc6f5bacaba757e97162",
+    "evaluations/validation/12-05-01-35_D_grpo-reward-sampling-T51-fromT48-mixed/step-0225/metrics.json": "f35624f28430e40dfc3d9a7759ae945e9e5ae543d177de2dc84a9509077a1bf5",
+    "evaluations/validation/12-05-01-35_D_grpo-reward-sampling-T51-fromT48-mixed/step-0225/predictions.csv": "c134eb91ab3414bfd220b2a405ade159ae086f42c811b15b7402eb14ebc92edb",
+    "evaluations/validation/12-05-01-35_D_grpo-reward-sampling-T51-fromT48-mixed/step-0225/predictions.jsonl": "0337742b7b1b2e6a46c6bf43c8dba4eb6a9ad319d7e88ba3e94d22ddb4dd1a6c",
+    "logs/12-05-01-35_D_grpo-reward-sampling-T51-fromT48-mixed/groups.json": "bed9a1a4846c42753b373754b4caed4ab7be1c19af45c5afb108de79816f8eca",
+    "logs/12-05-01-35_D_grpo-reward-sampling-T51-fromT48-mixed/history.jsonl": "83570d8b5cae534d341e1569b6438915f84884285431766da2d5546ef167abf5"
+  }
+}

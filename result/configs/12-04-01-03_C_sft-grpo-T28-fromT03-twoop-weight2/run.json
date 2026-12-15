@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "run_id": "12-04-01-03_C_sft-grpo-T28-fromT03-twoop-weight2",
+  "kind": "training",
+  "group": "C",
+  "task": "T28",
+  "started_at": "2026-12-04T01:03:32.185405-05:00",
+  "from_task": "T03",
+  "seed": 42,
+  "source_run": null,
+  "controls": [
+    "12-03-23-22_C_sft-grpo-T03-fromT00-sft2-grpo150"
+  ],
+  "control_seeds": {
+    "12-03-23-22_C_sft-grpo-T03-fromT00-sft2-grpo150": 42
+  },
+  "pending_control_tasks": [],
+  "notebook_feature": "",
+  "change": "twoop-weight2",
+  "parameter_overrides": {},
+  "settings": {
+    "sft_epochs": 2,
+    "steps": 150,
+    "rank": 8,
+    "alpha": 16,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "lr": 2e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 2,
+    "accumulation": 4,
+    "group_size": 4,
+    "temperature": 0.9,
+    "beta": 0.02,
+    "training_tokens": 64,
+    "reward": "starter",
+    "sampling": "shuffled",
+    "prompt": "starter",
+    "greedy_tokens": 64,
+    "max_prompt_length": 128,
+    "loss_type": "grpo",
+    "epsilon_high": null,
+    "scale_rewards": true,
+    "mask_truncated": false,
+    "pool": "all",
+    "passes": 0,
+    "save_every": 0
+  },
+  "status": "complete",
+  "prompt": "starter",
+  "greedy_max_new_tokens": 64,
+  "sft_run": "12-04-01-03_C_sft-grpo-T28-fromT03-twoop-weight2",
+  "sft_settings": {
+    "epochs": 2,
+    "optimizer": "adamw_torch",
+    "lr": 5e-05,
+    "scheduler": "linear",
+    "warmup_steps": 0,
+    "microbatch": 2,
+    "accumulation": 4,
+    "effective_batch": 8,
+    "updates": 450,
+    "targets": "FINAL: <provided answer> followed by EOS",
+    "two_operation_target_weight": 2
+  },
+  "sft_evaluation_run": "12-04-01-10_C_sft-grpo-Q02-fromT28-twoop-weight2",
+  "predict_scripts": {
+    "evaluations/validation/12-04-01-03_C_sft-grpo-T28-fromT03-twoop-weight2/predictions.csv": "configs/12-04-01-03_C_sft-grpo-T28-fromT03-twoop-weight2/group_model.py"
+  },
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-04-01-03_C_sft-grpo-T28-fromT03-twoop-weight2/predictions.csv"
+}

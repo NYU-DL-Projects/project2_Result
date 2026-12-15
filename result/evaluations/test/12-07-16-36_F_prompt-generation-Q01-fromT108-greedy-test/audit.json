@@ -1,0 +1,21 @@
+{
+  "rows": 600,
+  "id_order_and_parser_verified": true,
+  "source": "12-07-13-42_D_grpo-reward-sampling-T108-fromT106-challenger-digits",
+  "arm": "suffix",
+  "step": 3,
+  "hashes": {
+    "adapter_config.json": "da17a1a0245de19cd2a1d7200bc043a1fdf2cf98dd183d2f9a6ab1472ffc13a0",
+    "adapter_model.safetensors": "4a7e927b68da30e709aa683fc59197d5e88f354c9f2013e948fa166ff28309d6"
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "export": "12-07-16-36_F_prompt-generation-Q01-fromT108-greedy-test",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "max_new_tokens": 128,
+  "batch_size": 8,
+  "dtype": "bf16",
+  "decoding": "unconstrained greedy",
+  "csv_sha256": "8a5025a7ca02ca18d72bda9096209c7d4c17a9c35c2ccfc1fdb19aa338c2a0c2",
+  "traces_sha256": "f4d71f7dd6e3569911e06e39a794dce8132907282cab5d2267a303ef9730b512"
+}

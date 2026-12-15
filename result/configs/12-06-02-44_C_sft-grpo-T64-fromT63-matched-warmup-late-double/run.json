@@ -1,0 +1,110 @@
+{
+  "run_id": "12-06-02-44_C_sft-grpo-T64-fromT63-matched-warmup-late-double",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "source_draws": "12-05-22-08_C_sft-grpo-T61-fromT58-fresh-hierarchy",
+  "source_sha256": "a86d8fd653d2fd972ad92607fceee98acacfee48039ce5b4e8aa673843e431b3",
+  "train_seed": 42,
+  "probe_seed": 6442,
+  "training_questions": 1500,
+  "structure_examples": 63,
+  "fit": {
+    "late-double": {
+      "initial_sha256": "f5903836d3a33bb2bd4462dd1bb4efae2762dc3c719f1d269f8eaa95f34affe7",
+      "parameters": 549888,
+      "updates": 376,
+      "seconds": 283.2074,
+      "hashes": {
+        "adapter_config.json": "2ca4af116b49284343ab7e4a7a80a31fb548ed0eea798028c26a1fc07ad34228",
+        "adapter_model.safetensors": "7162ea90dc1019548e7d2b70026f72b8f1cb407b7a097f9478e7d5d7aa94b925"
+      },
+      "final_placement": {
+        "coefficient": 0.1,
+        "marker_ids": [
+          98848,
+          25
+        ],
+        "sites_per_epoch": {
+          "start": 1500,
+          "before-equation": 48,
+          "budget": 34
+        },
+        "max_steps": 4,
+        "max_work_tokens": 72,
+        "source_draws": 63,
+        "early_coefficient": 0.1,
+        "late_coefficient": 0.2,
+        "late_multiplier": 2.0
+      },
+      "newline_penalty": {
+        "coefficient": 0.1,
+        "question_count": 1500,
+        "sites_per_epoch": {
+          "": 3000,
+          ":": 1500
+        },
+        "candidate_tokens": {
+          "": 200,
+          ":": 7
+        },
+        "normalize": "sum over boundary sites, mean over questions"
+      }
+    }
+  },
+  "probe": {
+    "late-double": {
+      "draws": 400,
+      "questions": 50,
+      "per_draw": {
+        "parsed": 222,
+        "correct": 34,
+        "linked": 0,
+        "linked_correct": 0,
+        "linked_products": 0,
+        "linked_with_prose": 9,
+        "linked_correct_with_prose": 6
+      },
+      "any_of_eight": {
+        "parsed": 50,
+        "correct": 21,
+        "linked": 0,
+        "linked_correct": 0,
+        "linked_products": 0,
+        "linked_with_prose": 9,
+        "linked_correct_with_prose": 6
+      }
+    }
+  },
+  "comparison_run": "12-06-02-32_C_sft-grpo-T64-fromT63-matched-warmup-final-placement",
+  "equals_examples": 61,
+  "stage": "complete",
+  "updated_at": "2026-12-06T07:51:20.187818+00:00",
+  "format": {
+    "late-double": {
+      "work_and_final": 221,
+      "equals_and_final": 92,
+      "work_and_correct": 34,
+      "equals_and_correct": 30,
+      "completed": 363,
+      "below_band": 3,
+      "within_band": 263,
+      "above_band": 134,
+      "max_text_tokens": 128,
+      "median_text_tokens": 51.5,
+      "p90_text_tokens": 121
+    },
+    "final-placement": {
+      "work_and_final": 235,
+      "equals_and_final": 151,
+      "work_and_correct": 63,
+      "equals_and_correct": 61,
+      "completed": 381,
+      "below_band": 11,
+      "within_band": 230,
+      "above_band": 159,
+      "max_text_tokens": 128,
+      "median_text_tokens": 59.5,
+      "p90_text_tokens": 108
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "split": "train",
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/train/12-12-01-08_F_prompt-generation-Q25-fromT131-greedy-train/predictions.csv",
+  "total": 1800,
+  "errors": 3,
+  "by_template": {
+    "DD + DD": 0,
+    "DD - DD": 0,
+    "DD * D": 1,
+    "DD + D * D": 0,
+    "(DD - DD) * D": 2,
+    "DD * DD - DD": 0
+  },
+  "examples": [
+    {
+      "id": "train_0613",
+      "template": "(DD - DD) * D",
+      "difficulty": "hard",
+      "expression": "(59 - 30) * 7",
+      "gold": 203,
+      "prediction": 103,
+      "invalid": false,
+      "tokens": 38,
+      "finished": true,
+      "completion": "59 - 30 = 29\n29 * 7 = 140 + 63 = 103\nFINAL: 103"
+    },
+    {
+      "id": "train_0719",
+      "template": "(DD - DD) * D",
+      "difficulty": "hard",
+      "expression": "(29 - 22) * 6",
+      "gold": 42,
+      "prediction": -18,
+      "invalid": false,
+      "tokens": 26,
+      "finished": true,
+      "completion": "29 - 22 = -3\n-3 * 6 = -18\nFINAL: -18"
+    },
+    {
+      "id": "train_1484",
+      "template": "DD * D",
+      "difficulty": "medium",
+      "expression": "41 * 6",
+      "gold": 246,
+      "prediction": -999999,
+      "invalid": true,
+      "tokens": 49,
+      "finished": true,
+      "completion": "41 * 5 = 200 + 5 = 205\n41 * 6 = 240 + 6 = 246\nFINAL: 205 246"
+    }
+  ]
+}

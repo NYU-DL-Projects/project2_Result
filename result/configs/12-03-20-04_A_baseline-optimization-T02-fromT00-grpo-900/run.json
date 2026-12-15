@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "run_id": "12-03-20-04_A_baseline-optimization-T02-fromT00-grpo-900",
+  "kind": "training",
+  "group": "A",
+  "task": "T02",
+  "started_at": "2026-12-03T20:04:40.674077-05:00",
+  "from_task": "T00",
+  "seed": 42,
+  "source_run": null,
+  "controls": [
+    "12-03-19-48_A_baseline-optimization-T00-fromT00-grpo-r8"
+  ],
+  "control_seeds": {
+    "12-03-19-48_A_baseline-optimization-T00-fromT00-grpo-r8": 42
+  },
+  "pending_control_tasks": [],
+  "settings": {
+    "steps": 900,
+    "rank": 8,
+    "alpha": 16,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "lr": 2e-05,
+    "scheduler": "linear",
+    "optimizer": "adamw_torch",
+    "microbatch": 2,
+    "accumulation": 4,
+    "group_size": 4,
+    "temperature": 0.9,
+    "beta": 0.02,
+    "training_tokens": 64,
+    "reward": "starter",
+    "sampling": "shuffled",
+    "prompt": "starter"
+  },
+  "status": "complete",
+  "prompt": "starter",
+  "greedy_max_new_tokens": 64,
+  "predictions": "/content/drive/MyDrive/DL_Project2/result/evaluations/validation/12-03-20-04_A_baseline-optimization-T02-fromT00-grpo-900/predictions.csv"
+}

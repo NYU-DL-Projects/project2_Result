@@ -1,0 +1,49 @@
+{
+  "method": "Only saved training completions and their provided final answers. Opposite-outcome text pairs are clustered within prompts. Token positions are zero-based and obtained by re-encoding saved text.",
+  "tokenizer_sha256": "5eee858c5123a4279c3e1f7b81247343f356ac767940b2692a928ad929543214",
+  "tokenizer": "result/checkpoints/12-04-07-52_D_grpo-reward-sampling-T36-fromT21-provided-label/adapter/tokenizer.json",
+  "T35_step225": {
+    "source": "result/evaluations/train/12-04-23-31_C_sft-grpo-T48-fromT35-chain/completions.jsonl",
+    "source_sha256": "b4767c01c692f0d8b11e1a7c266d762d2d4b2e5ff6d1c7400bb231456f38a4a5",
+    "training_questions": 250,
+    "draws": 1000,
+    "all_correct_questions": 106,
+    "all_wrong_questions": 79,
+    "mixed_questions": 65,
+    "opposite_outcome_pairs": 210,
+    "first_text_divergence": {
+      "first_rhs_numeral": 123,
+      "before_equals": 64,
+      "later_working": 23
+    },
+    "nonzero_auxiliary_draws": 260,
+    "first_branch_token_positions": {
+      "0": 4,
+      "6": 120,
+      "12": 12,
+      "13": 76,
+      "14": 36,
+      "23": 8,
+      "27": 4
+    }
+  },
+  "T48_step150": {
+    "source": "result/evaluations/train/12-05-01-29_F_prompt-generation-Q15-fromT48-worksheet/original.jsonl",
+    "source_sha256": "9e4c73c291ddd49579a35b1006b305af22e7b90d5cce31cec94b537709c7b0fd",
+    "training_questions": 24,
+    "draws": 96,
+    "all_correct_questions": 13,
+    "all_wrong_questions": 8,
+    "mixed_questions": 3,
+    "opposite_outcome_pairs": 11,
+    "first_text_divergence": {
+      "first_rhs_numeral": 11
+    },
+    "nonzero_auxiliary_draws": 12,
+    "first_branch_token_positions": {
+      "12": 4,
+      "13": 4,
+      "14": 4
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "run_id": "12-05-20-06_C_sft-grpo-T59-fromT56-mixed",
+  "verified_at": "2026-12-05T20:09:24.414658-05:00",
+  "split": "300 held out from training",
+  "gpu": "NVIDIA L4",
+  "source": "12-05-17-30_C_sft-grpo-T56-fromT48-equations",
+  "checkpoint": "step-0100",
+  "source_folder_hashes": {
+    "adapter_config.json": "0da756273f6767829fd3b776a8071722eb6e0c11c758862269539c8e65bf0b25",
+    "adapter_model.safetensors": "7bed763c9bb06d2cdbbf7daa5986933be02c5c331636ab20e2757980fcbe227f"
+  },
+  "draws": "12-05-18-53_F_prompt-generation-Q19-fromT56-products-g32-hot",
+  "temperature": 1.0,
+  "correct_at_least_once": 205,
+  "mixed": 97,
+  "shared_between_hard_arms": 45,
+  "shared_rehearsal_examples": 97,
+  "source_manifest_rebuilt": true,
+  "overlap_with_holdout_expressions": 0,
+  "fit": {
+    "targeted": {
+      "steps": 25,
+      "seconds": 11.581670714998836,
+      "parameters": 549888,
+      "examples": 194,
+      "hashes": {
+        "adapter_config.json": "0c0ba4badbce3165c2a95694a6dea3ee831530d3451a9211623be44a28e687ed",
+        "adapter_model.safetensors": "f55a674c9fe4c05b86a92b78df9702937c2876dc454e3f3ddc84255f9d4cfb07"
+      }
+    },
+    "uniform": {
+      "steps": 25,
+      "seconds": 9.595769472000029,
+      "parameters": 549888,
+      "examples": 194,
+      "hashes": {
+        "adapter_config.json": "0c0ba4badbce3165c2a95694a6dea3ee831530d3451a9211623be44a28e687ed",
+        "adapter_model.safetensors": "8bee17ad88876373fbdb8dadf6c0943e3300a7d4cf140f4ea1f78082bfd23ed6"
+      }
+    }
+  },
+  "holdout": {
+    "parent": {
+      "total": 277,
+      "multiply_subtract": 30,
+      "invalid": 0,
+      "capped": 0,
+      "strict": 259,
+      "both_products_written": 0,
+      "templates": {
+        "DD + DD": 50,
+        "DD - DD": 50,
+        "DD * D": 50,
+        "DD + D * D": 47,
+        "(DD - DD) * D": 50,
+        "DD * DD - DD": 30
+      }
+    },
+    "targeted": {
+      "total": 280,
+      "multiply_subtract": 30,
+      "invalid": 0,
+      "capped": 0,
+      "strict": 252,
+      "both_products_written": 0,
+      "templates": {
+        "DD + DD": 50,
+        "DD - DD": 50,
+        "DD * D": 50,
+        "DD + D * D": 50,
+        "(DD - DD) * D": 50,
+        "DD * DD - DD": 30
+      }
+    },
+    "uniform": {
+      "total": 280,
+      "multiply_subtract": 30,
+      "invalid": 0,
+      "capped": 0,
+      "strict": 254,
+      "both_products_written": 0,
+      "templates": {
+        "DD + DD": 50,
+        "DD - DD": 50,
+        "DD * D": 50,
+        "DD + D * D": 50,
+        "(DD - DD) * D": 50,
+        "DD * DD - DD": 30
+      }
+    }
+  },
+  "paired": {
+    "targeted_vs_parent": {
+      "all": {
+        "gains": 3,
+        "losses": 0,
+        "p_exact": 0.25
+      },
+      "multiply_subtract": {
+        "gains": 0,
+        "losses": 0,
+        "p_exact": 1.0
+      }
+    },
+    "uniform_vs_parent": {
+      "all": {
+        "gains": 3,
+        "losses": 0,
+        "p_exact": 0.25
+      },
+      "multiply_subtract": {
+        "gains": 0,
+        "losses": 0,
+        "p_exact": 1.0
+      }
+    },
+    "targeted_vs_uniform": {
+      "all": {
+        "gains": 0,
+        "losses": 0,
+        "p_exact": 1.0
+      },
+      "multiply_subtract": {
+        "gains": 0,
+        "losses": 0,
+        "p_exact": 1.0
+      }
+    }
+  },
+  "advance_targeted": false,
+  "grpo_steps": 0,
+  "verified_payload_sha256": {
+    "configs/12-05-20-06_C_sft-grpo-T59-fromT56-mixed/examples.json": "9815c9a8b1f00fdd880c9f5f2299cd762fe87567c5500745f832f446866e3aec",
+    "configs/12-05-20-06_C_sft-grpo-T59-fromT56-mixed/run.json": "dfa732e8f20ab24da457a436a823cba776140bcbf97b0fe5edd68ef7ac83a1f1",
+    "logs/12-05-20-06_C_sft-grpo-T59-fromT56-mixed/targeted.json": "19d460a00d8ca7d5ce23a4101ccdf72fc293c04a1c7a76150244636d5f7d78e6",
+    "logs/12-05-20-06_C_sft-grpo-T59-fromT56-mixed/uniform.json": "abe47719a807fd4ce408cdbd4b1ac2693376dc987a19db8bb557023400db039e",
+    "evaluations/holdout/12-05-20-06_C_sft-grpo-T59-fromT56-mixed/targeted/metrics.json": "6d2b0e3f66572c8f3fbcffd9bd22ea9ad92155cf463243606957e44cca82424a",
+    "evaluations/holdout/12-05-20-06_C_sft-grpo-T59-fromT56-mixed/targeted/predictions.csv": "ae80590b768ec6c2d1e1fad671ea4dc5ecce28a3864b1752f9b85c91c8ffb26d",
+    "evaluations/holdout/12-05-20-06_C_sft-grpo-T59-fromT56-mixed/targeted/predictions.jsonl": "76cc5ea956ae8e824452d142053649e786c2db89e82cbe9316dfce92f959744a",
+    "evaluations/holdout/12-05-20-06_C_sft-grpo-T59-fromT56-mixed/uniform/metrics.json": "6d2b0e3f66572c8f3fbcffd9bd22ea9ad92155cf463243606957e44cca82424a",
+    "evaluations/holdout/12-05-20-06_C_sft-grpo-T59-fromT56-mixed/uniform/predictions.csv": "843c5ff2defbe0d8a7b74ac10da6e8354f19e4d335e02dddea647b171bb3c2ea",
+    "evaluations/holdout/12-05-20-06_C_sft-grpo-T59-fromT56-mixed/uniform/predictions.jsonl": "0ea9791187119a4872871bc9785079942acb031f3471c758084943707d321136"
+  },
+  "executed_notebook_sha256": "fb7f2720f8aa1eb6dea5e21814c55ad56da4a60b75224c597327ea15946ebc9a"
+}

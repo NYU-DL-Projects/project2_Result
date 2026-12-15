@@ -1,0 +1,464 @@
+{
+  "task": "T41",
+  "run_id": "12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43",
+  "source_run": "12-04-10-15_C_sft-grpo-T38-fromT36-uniform",
+  "seed": 43,
+  "change": "uniform-low43",
+  "learning_rate": 1e-05,
+  "validation": {
+    "all": {
+      "rows": 300,
+      "correct": 278,
+      "accuracy": 0.9266666666666666,
+      "invalid": 0,
+      "valid_wrong": 22,
+      "wrong_42": 0
+    },
+    "easy": {
+      "rows": 100,
+      "correct": 99,
+      "accuracy": 0.99,
+      "invalid": 0,
+      "valid_wrong": 1,
+      "wrong_42": 0
+    },
+    "medium": {
+      "rows": 100,
+      "correct": 98,
+      "accuracy": 0.98,
+      "invalid": 0,
+      "valid_wrong": 2,
+      "wrong_42": 0
+    },
+    "hard": {
+      "rows": 100,
+      "correct": 81,
+      "accuracy": 0.81,
+      "invalid": 0,
+      "valid_wrong": 19,
+      "wrong_42": 0
+    },
+    "templates": {
+      "DD + DD": {
+        "rows": 50,
+        "correct": 49,
+        "accuracy": 0.98,
+        "invalid": 0,
+        "valid_wrong": 1,
+        "wrong_42": 0
+      },
+      "DD - DD": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD * D": {
+        "rows": 50,
+        "correct": 48,
+        "accuracy": 0.96,
+        "invalid": 0,
+        "valid_wrong": 2,
+        "wrong_42": 0
+      },
+      "DD + D * D": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "(DD - DD) * D": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD * DD - DD": {
+        "rows": 50,
+        "correct": 31,
+        "accuracy": 0.62,
+        "invalid": 0,
+        "valid_wrong": 19,
+        "wrong_42": 0
+      }
+    }
+  },
+  "by_holdout_checkpoint": {
+    "step-0025": [
+      276,
+      28
+    ],
+    "step-0050": [
+      278,
+      31
+    ],
+    "step-0075": [
+      278,
+      30
+    ],
+    "step-0100": [
+      277,
+      29
+    ],
+    "step-0125": [
+      280,
+      31
+    ],
+    "step-0150": [
+      280,
+      31
+    ],
+    "step-0175": [
+      282,
+      33
+    ],
+    "step-0200": [
+      279,
+      30
+    ],
+    "step-0225": [
+      279,
+      30
+    ],
+    "step-0250": [
+      280,
+      31
+    ],
+    "step-0275": [
+      281,
+      32
+    ],
+    "step-0300": [
+      280,
+      31
+    ],
+    "step-0325": [
+      280,
+      32
+    ],
+    "step-0350": [
+      280,
+      32
+    ],
+    "step-0374": [
+      281,
+      32
+    ]
+  },
+  "selected": {
+    "stage": "grpo",
+    "checkpoint": "step-0175",
+    "path": "/content/drive/MyDrive/DL_Project2/result/checkpoints/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0175",
+    "all": 0.94,
+    "easy": 1.0,
+    "medium": 0.99,
+    "hard": 0.83,
+    "correct": 282,
+    "invalid": 0
+  },
+  "grpo_seconds": 1682.275383892993,
+  "checks": {
+    "hash_verified_history_completed_from_companion_json": [
+      "logs/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/history.jsonl"
+    ],
+    "sha_verified_payloads": 70,
+    "groups": 2992,
+    "draws": 23936,
+    "holdout_overlap": 0,
+    "matches_reference_prompt_order": true,
+    "matches_saved_sft_initialization": true,
+    "paired_against_12-04-10-15_C_sft-grpo-T38-fromT36-uniform": {
+      "corrected": 0,
+      "newly_missed": 7,
+      "mcnemar_p_value": 0.015625
+    }
+  },
+  "nonweight_sha256": {
+    "configs/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/A_baseline-optimization-T41-fromT39.ipynb": [
+      306620,
+      "37bcb71f215f4a06149ac9b51ea10d78619c8962b1cbded047ff54f8564beba2"
+    ],
+    "configs/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/baseline.py": [
+      5573,
+      "a2c29325d8790dc055e6b4c9f8eba487816b46cc3073794dec1ffdea1bcc1284"
+    ],
+    "configs/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/commands.jsonl": [
+      11232,
+      "4a8f02acd3d71756435c0f6e5ed94e12c3fd3f825aef441183605332d74bee7d"
+    ],
+    "configs/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/group_model.py": [
+      34332,
+      "bdaaf7834b8f9771fb01e0d38c16dcb9cc79c8af8706b11dd24c719276f69239"
+    ],
+    "configs/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/group_recipes.py": [
+      36821,
+      "65b95bee93c869cd68b17bba478fc50c21a35833d70987c245088c14d6836d5d"
+    ],
+    "configs/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/group_workflow.py": [
+      69318,
+      "3859a92eacb66c0375db7433625e5129ff4e9097af8542751cfe656a236575e7"
+    ],
+    "configs/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/holdout.json": [
+      5456,
+      "67d05bb936721d931bf1ccd5833d38904e742191253a83956c530a28f8f2fa0d"
+    ],
+    "configs/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/partial_product_traces.py": [
+      9706,
+      "aeb0857081d025588c5def9e048672ec5aac7647f4f1ff9f39a5084b4a13767e"
+    ],
+    "configs/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/pool-outside-holdout.json": [
+      24003,
+      "92bbf4ee9c7d9d25244faaa66736b13ef5ae4ca75ed1d79d22101e744e4ad791"
+    ],
+    "configs/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/requirements.txt": [
+      80,
+      "20d0643050fe6ed5b33c2bd7cc4187245ab1df8c3c05faacbac313843bd73df9"
+    ],
+    "configs/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/reward.py": [
+      1425,
+      "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db"
+    ],
+    "configs/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/run.json": [
+      6164,
+      "ece5cd0416a0a278861cc12568829de7c51df998adc08f11b2ce4260a2806f50"
+    ],
+    "logs/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/console.log": [
+      203018,
+      "bbd5fb7cb8a08b13b0175abedd8850ad5c25c1efd4421031dc455696f4147183"
+    ],
+    "logs/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/groups.jsonl": [
+      3973838,
+      "5ad0f7dbac516073a6b2b741badc416d2a331257da2132ba728c729c7e43422f"
+    ],
+    "logs/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/history.json": [
+      64557,
+      "c1e45d129b11644d56554ba05fec8991a723572c49080c969df2352d754a8c3e"
+    ],
+    "logs/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/history.jsonl": [
+      56821,
+      "f7494817267deb9ddc9acfc21d8854bc15fc0c43fb872eb547210579c4b700fd"
+    ],
+    "logs/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/stats.json": [
+      1026,
+      "de5345b5b010e2c37300cacf07bc6e37a6304f1db1aed6d4df283aa9f686d58a"
+    ],
+    "logs/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/reward.png": [
+      97824,
+      "1be378ff5a7b0722b9d82c70fcca3ff0e00b0f10dfb3711262f58bec546e70c7"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0025/predictions.csv": [
+      4695,
+      "71acd62c3efffc7ebe1dcd47c4611897a379a7f4a3068aa4e62eb10fa9c41d51"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0025/predictions.jsonl": [
+      36260,
+      "033d7ecaf96e7d32873e2965d7fa94528883ff0229037037b06d2d6bb124734d"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0025/predictions.metrics.json": [
+      1477,
+      "fe0c2c252f48312c28efacd8d37de83c3ac168b04e673e634888a15fefba4944"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0050/predictions.csv": [
+      4696,
+      "cd29945a3302725bbfd8a1ecdc623c1ba0ee299c00ea504c79b26f4f783e904d"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0050/predictions.jsonl": [
+      36263,
+      "573ad219722dcf13712ad19369b6e20b6cd1b22b7519a3384ef07fd6a9524178"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0050/predictions.metrics.json": [
+      1491,
+      "8000a86950111d32272c452f81198862802a1175749b0dbe32e6448be16d2322"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0075/predictions.csv": [
+      4695,
+      "96123618ac19bf659322217b52d5790c9cdb3efcb3a9dc5db92ac58130f68580"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0075/predictions.jsonl": [
+      36260,
+      "f52f17f21063b728bc35dfa4cdcfdcf484f8e22beef3198a0254ea2157e305ed"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0075/predictions.metrics.json": [
+      1490,
+      "16c3e5552d9eea6fdbea89cd602059b721c6dfca6e9f9f085ad9db869510a96f"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0100/predictions.csv": [
+      4695,
+      "e35e70f0ec342f85d82fc40b12fc0a3c7080f45d3603290b41590777667c9810"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0100/predictions.jsonl": [
+      36260,
+      "88a36206f12bd6316df87d4a730cd833883c943be21416cff7f86ecdbe52bc3b"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0100/predictions.metrics.json": [
+      1491,
+      "9c3056ffcda4e2ea49555147dbfd62bbcab269cad6f2aff5ff9323b0bc17e162"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0125/predictions.csv": [
+      4696,
+      "4d75558a6a5ff9d0a8cd93ccfc22142d8ddaf7118de582e0fc2d867ea28d3d81"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0125/predictions.jsonl": [
+      36263,
+      "077a92b3890067928ae7a8cbaa5c30ac1852168b807a5f3bedef3e6444c0f4be"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0125/predictions.metrics.json": [
+      1490,
+      "439e98e5aaf1a8a8e6ebd18f88edf9739e7bc6cdccc5bbdc760cccc3d16be9fc"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0150/predictions.csv": [
+      4696,
+      "95d99621115425f0d90786582e5b796999caeaa4a9553cd430c38fdeec8f97ef"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0150/predictions.jsonl": [
+      36263,
+      "c2900009790f88539dbbf800e0697c81b27ba0f29d83826d3ad5c17acf7b9048"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0150/predictions.metrics.json": [
+      1490,
+      "439e98e5aaf1a8a8e6ebd18f88edf9739e7bc6cdccc5bbdc760cccc3d16be9fc"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0175/predictions.csv": [
+      4696,
+      "a8a09adb5fe99101e10edc39168f5af1f198a7fc16194167ae89bf91eb122d55"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0175/predictions.jsonl": [
+      36263,
+      "a5db475f1147b60358c99fbc2af7c75f70ccba153bffd223a6386d69602f9a29"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0175/predictions.metrics.json": [
+      1476,
+      "53555d5bf27451f775cb3354bf3c055218e11bddfa2f9d4a4a3fb9c44e1272f8"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0200/predictions.csv": [
+      4696,
+      "2397bd8ddca5892140fe16c27c15bd4a8bfe848e923a427ea5d5c0ca4fec0361"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0200/predictions.jsonl": [
+      36263,
+      "f262e7926a73fb014d22ac6b88a0b6231466e73195ee4ac81644e8d41e3030d6"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0200/predictions.metrics.json": [
+      1474,
+      "4412be513f62edc4161e32d7ab6fe493cf3f3c1569cfe2245419ce4f548c9ad8"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0225/predictions.csv": [
+      4696,
+      "f130dbbb320bf623e93fca417bb23d037f7823ec73a562281430d3906c9d166d"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0225/predictions.jsonl": [
+      36263,
+      "e555c0fcf89f4d9ed6398c7a360a7cfc173ca89fbbc80bdab3e34ae60214981f"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0225/predictions.metrics.json": [
+      1474,
+      "4412be513f62edc4161e32d7ab6fe493cf3f3c1569cfe2245419ce4f548c9ad8"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0250/predictions.csv": [
+      4696,
+      "41ba52b34f086df7e4b9c3f865e3a7282245d88587dcc2fddb040a91f6345754"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0250/predictions.jsonl": [
+      36263,
+      "69341c22a9f08c40a05a910ebe3691f0b2a6252ec46baa267ecfa06f38ee1747"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0250/predictions.metrics.json": [
+      1490,
+      "439e98e5aaf1a8a8e6ebd18f88edf9739e7bc6cdccc5bbdc760cccc3d16be9fc"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0275/predictions.csv": [
+      4696,
+      "d593756d1c93c0ff156dca0273b87281bd0a24737ed42e7cf8c69e64519de836"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0275/predictions.jsonl": [
+      36263,
+      "1ac2915808f25ead2276838cb69076ecd8fadfb8e45e438c10751a96ac9783e4"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0275/predictions.metrics.json": [
+      1490,
+      "31e429d3c9c4336d114e726f2e13820698053531521641ca8c6c2a782173a443"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0300/predictions.csv": [
+      4696,
+      "a07520e4775943f9eeadf60dc792129e005c566c4612a24200e0b82d71e47fe2"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0300/predictions.jsonl": [
+      36263,
+      "36dac01d195738b8116463e682dea24df06f1ae66793e023da8f6fc88034d1eb"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0300/predictions.metrics.json": [
+      1490,
+      "439e98e5aaf1a8a8e6ebd18f88edf9739e7bc6cdccc5bbdc760cccc3d16be9fc"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0325/predictions.csv": [
+      4695,
+      "cfba7e14b08885499d200e0fd9f3a2c36f10187ef2acccdf41f0e34553ca3ac1"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0325/predictions.jsonl": [
+      36260,
+      "096c1f3487cda6498c3e4e1e4b90d96ced82c143e197ea95100b8f350e4c0c4d"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0325/predictions.metrics.json": [
+      1491,
+      "d1d252ecf8912964c56d33afcb646043dc74e00ffe0aabba428f120afc5d8016"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0350/predictions.csv": [
+      4695,
+      "f96305084ef5219fd3be3dda6043697c55207c8502ec7186c6a816d69bbda975"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0350/predictions.jsonl": [
+      36260,
+      "1dacd220305ddb905ae187afc7aa931584500f2c3a7886f8daa5e7ef1827437a"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0350/predictions.metrics.json": [
+      1491,
+      "d1d252ecf8912964c56d33afcb646043dc74e00ffe0aabba428f120afc5d8016"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0374/predictions.csv": [
+      4696,
+      "71cdb76b793114a6b374a936912664e6da7a0209195b586fa87a52f991c6ed77"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0374/predictions.jsonl": [
+      36263,
+      "82c14188b830c3ffe863abd2181657d99d14dc5bc6c180cd57a46663ffd621f2"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/grpo/step-0374/predictions.metrics.json": [
+      1490,
+      "31e429d3c9c4336d114e726f2e13820698053531521641ca8c6c2a782173a443"
+    ],
+    "evaluations/holdout/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/selection.json": [
+      5647,
+      "6e24931c9b3ceb13432b4ecd57a9e97931ae1b11c787f8a14e578848e723bd32"
+    ],
+    "evaluations/validation/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/controls/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/training-effect.json": [
+      638,
+      "717759c724d85ac622680015dff54051c2539d3b5b653ea0069b59b172054cca"
+    ],
+    "evaluations/validation/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/predictions.csv": [
+      6212,
+      "4c9c5609114450d5fcadb23d70e3ba622011335b0360b0a8b03771c38001e502"
+    ],
+    "evaluations/validation/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/predictions.errors.json": [
+      7411,
+      "dfc3f91622f1c19de71815aee97cd93c012fdfd1791f7cfb65ca629dca06b36d"
+    ],
+    "evaluations/validation/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/predictions.errors.jsonl": [
+      5461,
+      "05d3c9d46c7ab8199751467c884057831caead9038ad46e8e448e6a1a104b652"
+    ],
+    "evaluations/validation/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/predictions.jsonl": [
+      37820,
+      "fea242a6d45aa0eb3f2ea8c85b2173b0eb3c7f0908363aba3d7dd884b93af848"
+    ],
+    "evaluations/validation/12-04-15-45_A_baseline-optimization-T41-fromT39-uniform-low43/predictions.metrics.json": [
+      1491,
+      "d98f5576c2fffce16f8418d77ace42f9a689a23d7fc44e6e1e529b9626d37146"
+    ]
+  }
+}

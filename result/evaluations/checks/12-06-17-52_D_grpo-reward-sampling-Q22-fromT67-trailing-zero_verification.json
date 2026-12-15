@@ -1,0 +1,59 @@
+{
+  "run_id": "12-06-17-52_D_grpo-reward-sampling-Q22-fromT67-trailing-zero",
+  "source_run": "12-06-04-41_D_grpo-reward-sampling-T67-fromT66-error-groups",
+  "source": "distance/step-0060",
+  "source_hashes": {
+    "adapter_config.json": "b575b730c6318db7646970c043df8642ac930729392038f9f4b3cbf981ce839f",
+    "adapter_model.safetensors": "c5346ddc5b3f274c9e7cdbfece6fcf96ca13b9083a31e63a41f42fe5e12cd2ea"
+  },
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "gpu": "NVIDIA L4",
+  "questions": 248,
+  "draws_per_question": 8,
+  "prompt": "Calculate {expression}. Use equations only. For the tens multiplication, write the tens value with its trailing zero. Multiply by the ones digit separately. Add the two products, then subtract. End with FINAL: and your answer.",
+  "counts": {
+    "draws": 1984,
+    "correct": 373,
+    "linked": 0,
+    "joint": 0,
+    "invalid": 386,
+    "capped": 25
+  },
+  "qualifying_questions": [],
+  "correct_questions": 144,
+  "distinct_qualifying": 0,
+  "prior_distinct": 6,
+  "gate": {
+    "distinct": 6,
+    "expressions": [
+      "22 * 67 - 17",
+      "28 * 48 - 99",
+      "36 * 50 - 41",
+      "36 * 53 - 69",
+      "47 * 55 - 32",
+      "79 * 93 - 55"
+    ],
+    "new": 0,
+    "overlap": 0,
+    "passed": false
+  },
+  "threshold": 30,
+  "fit": {},
+  "metrics": {
+    "validation": {},
+    "holdout": {}
+  },
+  "optimizer_updates": 0,
+  "raw_notebook_sha256": "94ae92f1d5091c2cf50275a894ae3ef741d30cd69d068536da21501c3cb8cca0",
+  "unexecuted_editor_mount_helpers": 0,
+  "hashes": {
+    "configs/12-06-17-52_D_grpo-reward-sampling-Q22-fromT67-trailing-zero/questions.json": "d0f0860072365a8dcf70738cdcda957b7bad43d56e93dc9abb960e2ff27960a7",
+    "configs/12-06-17-52_D_grpo-reward-sampling-Q22-fromT67-trailing-zero/run.json": "307f1e54d21450c576c878f45585eb032e9cfda20bb9e7a99dac5fea2ea7d6ca",
+    "evaluations/train/12-06-17-52_D_grpo-reward-sampling-Q22-fromT67-trailing-zero/trailing-zero.jsonl": "287fedad0c38736cf65f99604f1e1272a20258ed015b91f559c14015c0bc8903"
+  },
+  "sizes": {
+    "configs/12-06-17-52_D_grpo-reward-sampling-Q22-fromT67-trailing-zero/questions.json": 5638,
+    "configs/12-06-17-52_D_grpo-reward-sampling-Q22-fromT67-trailing-zero/run.json": 1630,
+    "evaluations/train/12-06-17-52_D_grpo-reward-sampling-Q22-fromT67-trailing-zero/trailing-zero.jsonl": 275264
+  }
+}

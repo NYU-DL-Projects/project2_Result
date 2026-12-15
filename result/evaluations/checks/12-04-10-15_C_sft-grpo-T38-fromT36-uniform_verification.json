@@ -1,0 +1,800 @@
+{
+  "run_id": "12-04-10-15_C_sft-grpo-T38-fromT36-uniform",
+  "task": "T38",
+  "change": "uniform",
+  "helper_revision": "628a2837e85d121ca20eda9c3fdfcbeb28f0679e",
+  "verified_nonweight_files": {
+    "configs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/C_sft-grpo-T38-fromT36.ipynb": [
+      342347,
+      "ce54d2792188ff65c87fd152021b3d4aa20961667c5492e835b97f871e1f5f3a"
+    ],
+    "configs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/baseline.py": [
+      5573,
+      "a2c29325d8790dc055e6b4c9f8eba487816b46cc3073794dec1ffdea1bcc1284"
+    ],
+    "configs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/commands.jsonl": [
+      11988,
+      "28413ca5de6f096f54adcab07877fffbe8a543c8bfcbb954a0c1d3e21700e86c"
+    ],
+    "configs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/group_model.py": [
+      33335,
+      "792c89ac0a4412b24819ea2508afeaebbc25ed53ba2a6d4d804c3d61bf65ce4a"
+    ],
+    "configs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/group_recipes.py": [
+      34425,
+      "468ab06f39be1c5959d197f8d6f885170a39da6598fcaa624b4e3ae3f797db71"
+    ],
+    "configs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/group_workflow.py": [
+      63521,
+      "52757e60890c47b2c69f82e48db8b0e7bb675b5ae6fbaca6015b5972e2ff8f92"
+    ],
+    "configs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/holdout.json": [
+      5456,
+      "67d05bb936721d931bf1ccd5833d38904e742191253a83956c530a28f8f2fa0d"
+    ],
+    "configs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/pool-outside-holdout.json": [
+      24003,
+      "92bbf4ee9c7d9d25244faaa66736b13ef5ae4ca75ed1d79d22101e744e4ad791"
+    ],
+    "configs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/requirements.txt": [
+      80,
+      "20d0643050fe6ed5b33c2bd7cc4187245ab1df8c3c05faacbac313843bd73df9"
+    ],
+    "configs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/reward.py": [
+      1425,
+      "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db"
+    ],
+    "configs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/run.json": [
+      6357,
+      "aa5b0dd97a692b3fd4181e9cc57eec5d83b96286f7585e6993fdead2f7164e68"
+    ],
+    "configs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/sft-examples.jsonl": [
+      46595,
+      "4f1310ac8eba295c1cd59a235e34db173d69b26f11de68bad7c0a910430990a1"
+    ],
+    "logs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/console.log": [
+      225513,
+      "2a51448463fb01f5d901421c500454caf996f635b7a8c277ee35222a4cf95c08"
+    ],
+    "logs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/groups.jsonl": [
+      3974386,
+      "95681c156739f2fe4f917cd4e7f005090426adb74d48fcc173a77a224f007d07"
+    ],
+    "logs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/history.json": [
+      64703,
+      "c0947065a8fce973024c5d8c2a6fa17510ef96a6dc5fc613629ac10f05f016f8"
+    ],
+    "logs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/history.jsonl": [
+      56967,
+      "119d7ed7ccc3bf652e972c44ec3bb7b697c3c606321600a03aaeb553cef3bc18"
+    ],
+    "logs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/stats.json": [
+      1027,
+      "f16b6f9f84f78c8150a86a7e0765deb4b9adf40b808ecb41370f17ae07b52ebd"
+    ],
+    "logs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/reward.png": [
+      108084,
+      "413667b00fbc5d6c06ac95b1bb552bfca6a0477642c640c9b60d7578f489cee3"
+    ],
+    "logs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/sft/history.json": [
+      2016,
+      "c3aded9ec7bce4db0d7c29a99be6eb4363adec68f19982daffc1bfe4f12e7f0a"
+    ],
+    "logs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/sft/history.jsonl": [
+      1654,
+      "6b4fc1c5146422e74a54f09ea4d21c77aeea2512aad3d7117609cbf3929fda4b"
+    ],
+    "logs/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/sft/stats.json": [
+      420,
+      "736c62c3c83eadf86cf68a1ebc93ef1fdd3a6c8df8902f913c8f1391aa76a25a"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0025/predictions.csv": [
+      4695,
+      "bdf88e070ea0f5bc7c632cc0bfa475deefd137eae49a0c7db55dbd868261a26c"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0025/predictions.jsonl": [
+      36260,
+      "0054ca7ef7db654fdbf080007632fe09a08a3bff2508210390cf3dd835f5fcf5"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0025/predictions.metrics.json": [
+      1492,
+      "75d9c800350b90e3f9871b523d960aaa1f312dab3ccd3c493bc8991067b23c3d"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0050/predictions.csv": [
+      4695,
+      "8769075b7aa140aceb60cae2515f3b1588c9d1333794201975c8afc127798400"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0050/predictions.jsonl": [
+      36260,
+      "a9a44b0ba38ca26ead224d20f84917f0cf0b0a638dc621666458656279ec5e62"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0050/predictions.metrics.json": [
+      1491,
+      "804e147296899cf6d0fa13f306ee2e1270d55af035b21ae3d0b8704b22a82aef"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0075/predictions.csv": [
+      4696,
+      "863bc0a5393fb123bd40817c67886f697455cf862ff2ffbfafab3bc83481f4a3"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0075/predictions.jsonl": [
+      36263,
+      "c22017e9963bc5de466d9e1bac570041ee8a786b429e580b5ee2f2686cfd6b4c"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0075/predictions.metrics.json": [
+      1491,
+      "f3be87422aa0349d3bcc7f4fdad41abf58ab000785bfda2b638f1144c59aa3af"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0100/predictions.csv": [
+      4693,
+      "bde721bebff8bab8d88c8d0c73090f58d1b0056c005b4a7d9d08f74fc8923e52"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0100/predictions.jsonl": [
+      36252,
+      "5cae726da171b3409a69b8dc0fd424fe22eaa9b5f3d475888be9b0ed5ce95a3b"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0100/predictions.metrics.json": [
+      1491,
+      "a3117fafcb7508a29eb5c8a7446c050cc6560d1038fb77feff131cae98e6615d"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0125/predictions.csv": [
+      4699,
+      "8ccf898572ccf3e65de7a3e92349a960cd6aba5e0d3b5774dfb65ff95ad0f086"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0125/predictions.jsonl": [
+      36274,
+      "d1a37e90d0e90617cd89f2395a384546946f61d7bfc56c41c054f574bde19e81"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0125/predictions.metrics.json": [
+      1475,
+      "e80c1c455cc6ea5f90da138d13fdaac61b7dd5463a3634321eadca9549ea7512"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0150/predictions.csv": [
+      4696,
+      "9f434633bdcd14f288963a8dbfa0892b859abeb6e25ab37904e1c36723fe9fc7"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0150/predictions.jsonl": [
+      36263,
+      "d9d9c9401bfd8aff21b633a64c81ee55c658a8c0b10726a706141467c17ab75f"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0150/predictions.metrics.json": [
+      1490,
+      "bbb15b0ed39d7e328c8e90a26568a0ae3731933a9c4a0daf935c6d3c83d7890c"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0175/predictions.csv": [
+      4696,
+      "762e69db1511af6f0492085a9a6e5ba2e133e881accd616b8b227a3e900b5c64"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0175/predictions.jsonl": [
+      36272,
+      "d49ea93c4c41fba50022255eec56b892478fc7cef161f614747ca39ce343392a"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0175/predictions.metrics.json": [
+      1491,
+      "328db459eae0882a794cfd9c41c8e1920902fb84005efdec1a08d45a2990d139"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0200/predictions.csv": [
+      4696,
+      "1a4a7d29bee33f8e221d3c04c3e11ad23f047046acc2f0590abd6cf7aaf49b2c"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0200/predictions.jsonl": [
+      36292,
+      "97581b74426f378c8d227234e42e7c81ce6302e269c73f7fb291c7ce03b89bf7"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0200/predictions.metrics.json": [
+      1476,
+      "6be9ab56f046a3ad4edc44dc611f3c3990d63f01c7703cf76d214c03ea0d9ff9"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0225/predictions.csv": [
+      4696,
+      "10e8d6fc558ec6033b6a9d0d5a7648f58ea3b366acb6bab3eeacb979df04aff2"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0225/predictions.jsonl": [
+      36263,
+      "408cbe8df684923c79236bcb83a14e34fb82cb95a10b0326e692674cc15f55d2"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0225/predictions.metrics.json": [
+      1488,
+      "f3e63e044b59c5c688d5cf6b097e89f13b029013ab693cfa442ee276e71b52ee"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0250/predictions.csv": [
+      4696,
+      "005af7dbfe36a9485f7447e27658145589b43cc4096db6824dd3ec3ad2d46e69"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0250/predictions.jsonl": [
+      36297,
+      "a35d92eecde9433b6938d0302185b6381d76f81f5644feba051a95fed4ebf419"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0250/predictions.metrics.json": [
+      1489,
+      "854ce2a800957539e48a41a25fd3a061d053b9ca488cdf511f4e318863d4ebfb"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0275/predictions.csv": [
+      4697,
+      "4dfd2a6f9ab4ac9f0c7c48d25914c2f6a5a509f457802a353cd4509ffc4a4f27"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0275/predictions.jsonl": [
+      36266,
+      "93b0b12d340583e23b3850d53a443e9739c142344782c34f258137070f5cc578"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0275/predictions.metrics.json": [
+      1489,
+      "b527c1dd87a2c3ae2deb81913a4b013598952509df5e2308dc3761951530975e"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0300/predictions.csv": [
+      4697,
+      "b097493f3f5436070105e08794d3829bd478aa17fe996a9797f86bad42310240"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0300/predictions.jsonl": [
+      36266,
+      "60ad8631a506e3c7da7392c001426285b57abaf7da396ee87a2a7675cbd18538"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0300/predictions.metrics.json": [
+      1490,
+      "bbb15b0ed39d7e328c8e90a26568a0ae3731933a9c4a0daf935c6d3c83d7890c"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0325/predictions.csv": [
+      4696,
+      "28bf8d54a8d4b822243317fa404d408c1ab19ea265ca06f3090e25ad8363dc33"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0325/predictions.jsonl": [
+      36263,
+      "2ad6862fc309a1e2064f63749fbeb52300b5009f35dd3d888a213b7d3fca637f"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0325/predictions.metrics.json": [
+      1474,
+      "3c3c752c5df10753447ff0abd12445c8c135b5241ca95a7c49c1ddd0de4a7b4f"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0350/predictions.csv": [
+      4696,
+      "768607973f76ef727aaeb4215190dad97b6afeb795868d622eccb32ca7f6b7d2"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0350/predictions.jsonl": [
+      36263,
+      "b7e21fee81d5a7e2c1459a628965fb6fb95596ac2406011a5c5fbe9db416142b"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0350/predictions.metrics.json": [
+      1490,
+      "d7f6f69cd5c933cc6e7fc4e9fdbb5f45d59c7381ab3cbaf7563f4c578cd11eb2"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0374/predictions.csv": [
+      4696,
+      "daf586cd2928e8f82c495cbd547c68d415de2e10b06e5850a14734951e9dce1f"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0374/predictions.jsonl": [
+      36263,
+      "7c868f72afe29cf60702afd2a2edb4dde1b45ec8779ac413f7494ce98b80b787"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0374/predictions.metrics.json": [
+      1474,
+      "3c3c752c5df10753447ff0abd12445c8c135b5241ca95a7c49c1ddd0de4a7b4f"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/selection.json": [
+      5352,
+      "2a221d595f813edfcbffea0c79fb427a37a629838288bb018e7870eb6219c93a"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/sft/predictions.csv": [
+      4695,
+      "6f29ff03b649ef78a88a83b3be851950443c7d0cff86386fad6e1dde9eb14e21"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/sft/predictions.jsonl": [
+      36260,
+      "d2d1520f8526e96cac4f947cf51fc872b382ca6aebce6e03e3f41ae11e3dd6e5"
+    ],
+    "evaluations/holdout/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/sft/predictions.metrics.json": [
+      1492,
+      "6d26fc87899cefa6682fc1c1249b410c156671c7aafafbaadecf7253bc377a20"
+    ],
+    "evaluations/validation/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/compared-to-sft.json": [
+      696,
+      "364d5d0f481996047c8238f789e57ba8c46095767d2228b4f84ad66008730a63"
+    ],
+    "evaluations/validation/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/controls/12-04-04-16_D_grpo-reward-sampling-T35-fromT21-reference/training-effect.json": [
+      681,
+      "9bde9e62a15ded993148d27b74fc95c5e74c4eb4497c35d737762b1baabe557b"
+    ],
+    "evaluations/validation/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/predictions.csv": [
+      6211,
+      "a255228fd4f30fb807280e87650dcd965cee34dc83561a2e6940d54fdaf1d35b"
+    ],
+    "evaluations/validation/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/predictions.errors.json": [
+      5223,
+      "4ebf937272c207f5f23a5a2ba0bd32272cd56c4f09bc31ffe093a07158b9d334"
+    ],
+    "evaluations/validation/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/predictions.errors.jsonl": [
+      3789,
+      "6483c7a0d7b3bedfd4cf6efa78842d130c5dbfbcaa7f3d94a09e71b307130219"
+    ],
+    "evaluations/validation/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/predictions.jsonl": [
+      37817,
+      "7b5a9c2ae19405b328fbaab9efad44c4bd7a88ae259216233b1fd04a937eecb7"
+    ],
+    "evaluations/validation/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/predictions.metrics.json": [
+      1474,
+      "3d924ebff495d95f5e8862e04db6889b8493793b68b19180c664c94c44c7e897"
+    ],
+    "evaluations/validation/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/sft/predictions.csv": [
+      6212,
+      "4bbaabd3ca998d4ccd8cb3777b748237d6c338585473920ceb1c72d01ceaf81f"
+    ],
+    "evaluations/validation/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/sft/predictions.errors.json": [
+      7740,
+      "6c32044fee3a2ac2bfa518b552aed59bc885b144aaa7577dfd741cf2f4adb3d5"
+    ],
+    "evaluations/validation/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/sft/predictions.errors.jsonl": [
+      5734,
+      "a60949ad200b21aa95d0472b65e0163f5af0f8e862bba4f950f9a4ac158991d2"
+    ],
+    "evaluations/validation/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/sft/predictions.jsonl": [
+      37820,
+      "fa08d5b59b934c2cf6f99a973a0ccde4ea96810ac8ff2c7266f03ac5703da9b3"
+    ],
+    "evaluations/validation/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/sft/predictions.metrics.json": [
+      1491,
+      "f7509f008cf5eb550408038df7c498cfba0b25c02edca90ca2d13eec1a17b393"
+    ]
+  },
+  "comparisons": {
+    "12-04-04-16_D_grpo-reward-sampling-T35-fromT21-reference": {
+      "corrected": 7,
+      "newly_missed": 2,
+      "mcnemar_p_value": 0.1796875
+    }
+  },
+  "validation": {
+    "all": {
+      "rows": 300,
+      "correct": 285,
+      "accuracy": 0.95,
+      "invalid": 0,
+      "valid_wrong": 15,
+      "wrong_42": 0
+    },
+    "easy": {
+      "rows": 100,
+      "correct": 100,
+      "accuracy": 1.0,
+      "invalid": 0,
+      "valid_wrong": 0,
+      "wrong_42": 0
+    },
+    "medium": {
+      "rows": 100,
+      "correct": 100,
+      "accuracy": 1.0,
+      "invalid": 0,
+      "valid_wrong": 0,
+      "wrong_42": 0
+    },
+    "hard": {
+      "rows": 100,
+      "correct": 85,
+      "accuracy": 0.85,
+      "invalid": 0,
+      "valid_wrong": 15,
+      "wrong_42": 0
+    },
+    "templates": {
+      "DD + DD": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD - DD": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD * D": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD + D * D": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "(DD - DD) * D": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD * DD - DD": {
+        "rows": 50,
+        "correct": 35,
+        "accuracy": 0.7,
+        "invalid": 0,
+        "valid_wrong": 15,
+        "wrong_42": 0
+      }
+    }
+  },
+  "two_operation_correct": 135,
+  "grpo": {
+    "stage": "grpo",
+    "task": "T38",
+    "steps": 374,
+    "seed": 42,
+    "trainable_parameters": 549888,
+    "gpu": "NVIDIA L4",
+    "seconds": 1719.2761527569965,
+    "peak_allocated_gib": 4.572434902191162,
+    "prompt": "one_step_per_line",
+    "reward_arm": "reference",
+    "initial_adapter_sha256": "3faf305b2846991ced242e6f2ff3e48d3eff5b1242a19092cbe65f49d065bac9",
+    "precision": "bf16",
+    "pool_size": 1500,
+    "learning_rate": 3e-05,
+    "prompt_groups": 2992,
+    "distinct_training_ids": 1500,
+    "groups_by_difficulty": {
+      "medium": 996,
+      "hard": 998,
+      "easy": 998
+    },
+    "mixed_reward_groups": 203,
+    "mixed_reward_fraction": 0.0678475935828877,
+    "groups_with_correct_answer": 2854,
+    "sampled_completions": 23936,
+    "generated_tokens": 569703,
+    "checkpoints": [
+      "step-0025",
+      "step-0050",
+      "step-0075",
+      "step-0100",
+      "step-0125",
+      "step-0150",
+      "step-0175",
+      "step-0200",
+      "step-0225",
+      "step-0250",
+      "step-0275",
+      "step-0300",
+      "step-0325",
+      "step-0350",
+      "step-0374"
+    ]
+  },
+  "selected_checkpoint": {
+    "stage": "grpo",
+    "checkpoint": "step-0350",
+    "path": "/content/drive/MyDrive/DL_Project2/result/checkpoints/12-04-10-15_C_sft-grpo-T38-fromT36-uniform/grpo/step-0350",
+    "all": 0.9333333333333333,
+    "easy": 1.0,
+    "medium": 0.99,
+    "hard": 0.81,
+    "correct": 280,
+    "invalid": 0
+  },
+  "sft": {
+    "all": {
+      "rows": 300,
+      "correct": 277,
+      "accuracy": 0.9233333333333333,
+      "invalid": 0,
+      "valid_wrong": 23,
+      "wrong_42": 0
+    },
+    "easy": {
+      "rows": 100,
+      "correct": 100,
+      "accuracy": 1.0,
+      "invalid": 0,
+      "valid_wrong": 0,
+      "wrong_42": 0
+    },
+    "medium": {
+      "rows": 100,
+      "correct": 97,
+      "accuracy": 0.97,
+      "invalid": 0,
+      "valid_wrong": 3,
+      "wrong_42": 0
+    },
+    "hard": {
+      "rows": 100,
+      "correct": 80,
+      "accuracy": 0.8,
+      "invalid": 0,
+      "valid_wrong": 20,
+      "wrong_42": 0
+    },
+    "templates": {
+      "DD + DD": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD - DD": {
+        "rows": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "invalid": 0,
+        "valid_wrong": 0,
+        "wrong_42": 0
+      },
+      "DD * D": {
+        "rows": 50,
+        "correct": 48,
+        "accuracy": 0.96,
+        "invalid": 0,
+        "valid_wrong": 2,
+        "wrong_42": 0
+      },
+      "DD + D * D": {
+        "rows": 50,
+        "correct": 49,
+        "accuracy": 0.98,
+        "invalid": 0,
+        "valid_wrong": 1,
+        "wrong_42": 0
+      },
+      "(DD - DD) * D": {
+        "rows": 50,
+        "correct": 49,
+        "accuracy": 0.98,
+        "invalid": 0,
+        "valid_wrong": 1,
+        "wrong_42": 0
+      },
+      "DD * DD - DD": {
+        "rows": 50,
+        "correct": 31,
+        "accuracy": 0.62,
+        "invalid": 0,
+        "valid_wrong": 19,
+        "wrong_42": 0
+      }
+    }
+  },
+  "sft_stats": {
+    "stage": "sft",
+    "task": "T38",
+    "steps": 60,
+    "seed": 42,
+    "trainable_parameters": 549888,
+    "gpu": "NVIDIA L4",
+    "seconds": 24.289630936997128,
+    "peak_allocated_gib": 2.460545539855957,
+    "prompt": "one_step_per_line",
+    "reward_arm": null,
+    "initial_adapter_sha256": "f501eb3f5e631e4ab6dc3bd7b8e9eac1c0c55209441be1f0cbda2e07af4c0e7f",
+    "precision": "bf16",
+    "examples": 480,
+    "learning_rate": 2.5e-05
+  },
+  "selection": {
+    "arm": "uniform",
+    "eligible_rows": 1447,
+    "eligible_multiply_subtract": 197,
+    "unique_rows": 480,
+    "by_shape": {
+      "DD + D * D": 90,
+      "DD * D": 79,
+      "DD * DD - DD": 67,
+      "DD - DD": 90,
+      "(DD - DD) * D": 78,
+      "DD + DD": 76
+    },
+    "cap_per_question": 1,
+    "overlap_with_holdout": 0
+  },
+  "reference_match": {
+    "reference": "12-04-04-16_D_grpo-reward-sampling-T35-fromT21-reference",
+    "identical_ordered_groups": 2992,
+    "original_reward_verified_draws": 23936,
+    "holdout_ids_in_updates": 0,
+    "sft_initial_adapter_sha256": "f501eb3f5e631e4ab6dc3bd7b8e9eac1c0c55209441be1f0cbda2e07af4c0e7f"
+  },
+  "sft_to_grpo": {
+    "corrected": 9,
+    "newly_missed": 1,
+    "mcnemar_p_value": 0.021484375,
+    "by_template": {
+      "DD + DD": {
+        "corrected": 0,
+        "newly_missed": 0
+      },
+      "DD - DD": {
+        "corrected": 0,
+        "newly_missed": 0
+      },
+      "DD * D": {
+        "corrected": 2,
+        "newly_missed": 0
+      },
+      "DD + D * D": {
+        "corrected": 1,
+        "newly_missed": 0
+      },
+      "(DD - DD) * D": {
+        "corrected": 1,
+        "newly_missed": 0
+      },
+      "DD * DD - DD": {
+        "corrected": 5,
+        "newly_missed": 1
+      }
+    }
+  },
+  "compared_to_T36_selected": {
+    "corrected": 2,
+    "newly_missed": 2,
+    "mcnemar_p_value": 1.0,
+    "by_template": {
+      "DD + DD": {
+        "corrected": 0,
+        "newly_missed": 0
+      },
+      "DD - DD": {
+        "corrected": 0,
+        "newly_missed": 0
+      },
+      "DD * D": {
+        "corrected": 0,
+        "newly_missed": 0
+      },
+      "DD + D * D": {
+        "corrected": 0,
+        "newly_missed": 0
+      },
+      "(DD - DD) * D": {
+        "corrected": 0,
+        "newly_missed": 0
+      },
+      "DD * DD - DD": {
+        "corrected": 2,
+        "newly_missed": 2
+      }
+    }
+  },
+  "drive_adapter_metadata": {
+    "selected": "step-0350",
+    "parent_folder": "1f5t8vxIY2a2IrSfjJ6EuBsgcilzU1CeH",
+    "checkpoints": {
+      "step-0025": {
+        "folder_id": "1hfTz6EyR7mXHZcJhytQpiU5vYjtWgEFQ",
+        "url": "https://drive.google.com/drive/folders/1hfTz6EyR7mXHZcJhytQpiU5vYjtWgEFQ",
+        "weight_id": "1XUbW9GXMx--BsY3wlEzfcESEN7YJwtEp",
+        "bytes": 2242680,
+        "drive_sha256": "bbf387ec17ee3a10ab8c28ac9db281c4be09f27baa9b8593d25f55606fd5bed3"
+      },
+      "adapter": {
+        "folder_id": "1vjyBztgBgq8lgntu6_xZvbtKHZlb3dKE",
+        "url": "https://drive.google.com/drive/folders/1vjyBztgBgq8lgntu6_xZvbtKHZlb3dKE",
+        "weight_id": "1yZXNg63gZz22Z0-2wNV0yqb0aEvsHkAZ",
+        "bytes": 2242680,
+        "drive_sha256": "dbabee7256798545c426e8489d041790b2bc1fde5d1dc535dc896581562ca1f7"
+      },
+      "sft-adapter": {
+        "folder_id": "1mYcV6YqgcEXa3NXE3Rv36EdteOkPS2G9",
+        "url": "https://drive.google.com/drive/folders/1mYcV6YqgcEXa3NXE3Rv36EdteOkPS2G9",
+        "weight_id": "1VW50zkrpNFvBxzxnHITdYkwBGaSsapmk",
+        "bytes": 2242680,
+        "drive_sha256": "94e029aa571ddd6676fb76f43e6c031b9989a3120f17ceabed08de74313d4965"
+      },
+      "step-0100": {
+        "folder_id": "1g9Lf5nVHwxxVgrS7j0dF0aA5aET68nlU",
+        "url": "https://drive.google.com/drive/folders/1g9Lf5nVHwxxVgrS7j0dF0aA5aET68nlU",
+        "weight_id": "1dOw1vClb9vZSwzNgCxeF3rmlMNLkZDZY",
+        "bytes": 2242680,
+        "drive_sha256": "a91dd3a4a55507a9211973d889aa7d8147d9296ede340341127072e562d62386"
+      },
+      "step-0050": {
+        "folder_id": "1Pkw-QmPcjwYG2NJnw0bjZ8YSawfgir3P",
+        "url": "https://drive.google.com/drive/folders/1Pkw-QmPcjwYG2NJnw0bjZ8YSawfgir3P",
+        "weight_id": "1BBF7RBVExmLF94Roxl1ESqhPiKYgAYLs",
+        "bytes": 2242680,
+        "drive_sha256": "4407fa33e7d0b5a3bdae1728e46af3d1cd76e68f0c0845e1950b6e82fe0c919c"
+      },
+      "step-0075": {
+        "folder_id": "1wEiULx0N3voISsO85Ob8hzwM05bsV_nO",
+        "url": "https://drive.google.com/drive/folders/1wEiULx0N3voISsO85Ob8hzwM05bsV_nO",
+        "weight_id": "12Pj9UZimzUWUw_8QcKbBvy9ooZVdzyE5",
+        "bytes": 2242680,
+        "drive_sha256": "05c4465b31f2df4481bf8d819936c33e82d4be1ebae631b546d45cec870e7fcb"
+      },
+      "step-0150": {
+        "folder_id": "1Qs211NFFZ3oynhC_g1eEbQpsqxcwZF-t",
+        "url": "https://drive.google.com/drive/folders/1Qs211NFFZ3oynhC_g1eEbQpsqxcwZF-t",
+        "weight_id": "1XoHp4ZV9FidFdNRBniPELGVri03lRptA",
+        "bytes": 2242680,
+        "drive_sha256": "b70f659eefa2a64e98b2dbd7beeeff436833b77816ba4ca9410fc4a2efaa2ad1"
+      },
+      "step-0125": {
+        "folder_id": "1ioI7eE91_lMTuIlQZMnH9ypq37WjkpIs",
+        "url": "https://drive.google.com/drive/folders/1ioI7eE91_lMTuIlQZMnH9ypq37WjkpIs",
+        "weight_id": "1cTzQVOPOnOIyO5-XyJRYyLX6CIrKXOh0",
+        "bytes": 2242680,
+        "drive_sha256": "308a62c9f91fab99c42d7bdfff6ec3b00dc454ff5d710119dcfbcb8e33739c1e"
+      },
+      "step-0175": {
+        "folder_id": "1OkklLrXcFC3zXZ2XilVABkjna1O5ixze",
+        "url": "https://drive.google.com/drive/folders/1OkklLrXcFC3zXZ2XilVABkjna1O5ixze",
+        "weight_id": "18NszFGnpe2fu-xFeTGxjEYK7KQQ9dMPU",
+        "bytes": 2242680,
+        "drive_sha256": "44c4d1a1f7c292e3f56700aaf1ed9941ee920b4be089dd061df723a211bd48ae"
+      },
+      "step-0250": {
+        "folder_id": "1_X1FzqmecGKi_Qrr-X4wkLMXyQtj_-aF",
+        "url": "https://drive.google.com/drive/folders/1_X1FzqmecGKi_Qrr-X4wkLMXyQtj_-aF",
+        "weight_id": "1qDfv66tx81fcy0T2YfJPdLBFw_1eYPJD",
+        "bytes": 2242680,
+        "drive_sha256": "4cd5c434b0bd3cd9cf4fa2e4e88d5609d9fd67ce8f33e5fcbde6cfb6bf603229"
+      },
+      "step-0225": {
+        "folder_id": "1CnkklI15TEvLF9Bf3r0WtRYP6kfmBwIQ",
+        "url": "https://drive.google.com/drive/folders/1CnkklI15TEvLF9Bf3r0WtRYP6kfmBwIQ",
+        "weight_id": "1j3PEJc56V6VGz1U969pUza917BtAT44o",
+        "bytes": 2242680,
+        "drive_sha256": "5600bb81720e87e1b40cc98ee1778367cb908932aefc57c80cb260d0169eaa5b"
+      },
+      "step-0200": {
+        "folder_id": "16qUVsxRu2g2moA5ONB81GJwUa-zim6RU",
+        "url": "https://drive.google.com/drive/folders/16qUVsxRu2g2moA5ONB81GJwUa-zim6RU",
+        "weight_id": "1cmxEvHC0A5HzTCnMqoSUltAFZ2P-0hiD",
+        "bytes": 2242680,
+        "drive_sha256": "1f26e11f2f15688121301335cc1082285e3a58dddc83d077b03f3f94e4babda3"
+      },
+      "step-0275": {
+        "folder_id": "1vU45WnT8_VhmuC38plGsNntY7rNmgLKu",
+        "url": "https://drive.google.com/drive/folders/1vU45WnT8_VhmuC38plGsNntY7rNmgLKu",
+        "weight_id": "1xvaNyzig_UkDSGhxJkW1CLEj1XcHIAeU",
+        "bytes": 2242680,
+        "drive_sha256": "6589fa4147bb4017c390c04a3bafbe8e90fa6b97ecf5f56a050c593879355212"
+      },
+      "step-0300": {
+        "folder_id": "1NhNgkvgziNIccPxPOP657atE-01EP6HO",
+        "url": "https://drive.google.com/drive/folders/1NhNgkvgziNIccPxPOP657atE-01EP6HO",
+        "weight_id": "1GO8I_juxOiPHCR-i7G4IWwIe7X661F0N",
+        "bytes": 2242680,
+        "drive_sha256": "6436d15c764e46d47ce62a3608607e98c1ea3f5bc3ddc7f057e6719d49609baf"
+      },
+      "step-0325": {
+        "folder_id": "1rc3q-8mZ5nAxoBq8p6JtISzLe4H48JOA",
+        "url": "https://drive.google.com/drive/folders/1rc3q-8mZ5nAxoBq8p6JtISzLe4H48JOA",
+        "weight_id": "1eySJ4VSvO0PuTz-6DRtukgI44CuCteay",
+        "bytes": 2242680,
+        "drive_sha256": "e41eb0b41e36fd251482355d2955fa32d8e379d2798f75f0af45e7b760748780"
+      },
+      "step-0374": {
+        "folder_id": "1L6_KtAmfmkGyODDacD2XprJEuZOo0TS0",
+        "url": "https://drive.google.com/drive/folders/1L6_KtAmfmkGyODDacD2XprJEuZOo0TS0",
+        "weight_id": "13Z1XS1oVly3Z7LkojmH3BwDyiBDczJWA",
+        "bytes": 2242680,
+        "drive_sha256": "3aec54046c402ef67a2f60066cce8a408a74656aa1f1bac93d082757b527a823"
+      },
+      "step-0350": {
+        "folder_id": "1nVx_T8wK5y2tSQ3bgkb2VY6XF4OzFe2D",
+        "url": "https://drive.google.com/drive/folders/1nVx_T8wK5y2tSQ3bgkb2VY6XF4OzFe2D",
+        "weight_id": "1p0t2GSgiXBZUuo5q4eJ9iGsLaSbNbod3",
+        "bytes": 2242680,
+        "drive_sha256": "dbabee7256798545c426e8489d041790b2bc1fde5d1dc535dc896581562ca1f7"
+      }
+    },
+    "nonweight_manifest": {
+      "id": "19mTdbUnoTJJSelEGWnZI8btuu2f5JVLU",
+      "sha256": "a014ec486d466d89c6f619b0b5f282a19c343bfcff6658fe8b748d5c21b6bd5f",
+      "bytes": 14915
+    },
+    "verification": "Google Drive metadata only for adapter weights"
+  }
+}

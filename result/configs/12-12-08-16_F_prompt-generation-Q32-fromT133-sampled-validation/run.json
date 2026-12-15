@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "run_id": "12-12-08-16_F_prompt-generation-Q32-fromT133-sampled-validation",
+  "kind": "evaluation",
+  "group": "F",
+  "task": "Q32",
+  "started_at": "2026-12-12T08:16:09.209442-05:00",
+  "from_task": "T133",
+  "seed": 42,
+  "source_run": "12-12-06-13_C_sft-grpo-T133-fromT00-stable-grpo",
+  "controls": [],
+  "control_seeds": {},
+  "pending_control_tasks": [],
+  "notebook_feature": "",
+  "change": "sampled-validation",
+  "parameter_overrides": {},
+  "settings": null,
+  "status": "complete",
+  "prompt": "one_step_per_line",
+  "greedy_max_new_tokens": 128,
+  "sampled_validation": {
+    "samples": 16,
+    "temperature": 1.0,
+    "repetition_penalty": 1.0,
+    "sampling_seed": 42,
+    "max_new_tokens": 128,
+    "prompt": "one_step_per_line",
+    "gpu": "NVIDIA L4",
+    "precision": "bf16",
+    "adapters": {
+      "sft": {
+        "adapter": "checkpoints/12-12-06-13_C_sft-grpo-T133-fromT00-stable-grpo/sft-adapter",
+        "adapter_sha256": "1205627ba543b86ff2b9e2335c7153641c41f9a78c9beb321c3cd7e0904a8ae8",
+        "pass_rate": 0.9845833333333334,
+        "standard_error": 0.005050550392941964,
+        "all_correct": 284,
+        "below_half": 3,
+        "invalid": 2,
+        "finished": 0.9995833333333334,
+        "templates": {
+          "DD + DD": 0.98875,
+          "DD - DD": 1.0,
+          "DD * D": 0.98625,
+          "DD + D * D": 1.0,
+          "(DD - DD) * D": 0.99375,
+          "DD * DD - DD": 0.93875
+        }
+      },
+      "grpo-step-0060": {
+        "adapter": "checkpoints/12-12-06-13_C_sft-grpo-T133-fromT00-stable-grpo/grpo/step-0060",
+        "adapter_sha256": "a3408d4687bdf574e8294bbde458be4b28f5271694d81644705df8ae3d14a526",
+        "pass_rate": 0.9829166666666667,
+        "standard_error": 0.006396644550176336,
+        "all_correct": 285,
+        "below_half": 5,
+        "invalid": 1,
+        "finished": 1.0,
+        "templates": {
+          "DD + DD": 0.99625,
+          "DD - DD": 1.0,
+          "DD * D": 0.9775,
+          "DD + D * D": 0.99875,
+          "(DD - DD) * D": 0.98125,
+          "DD * DD - DD": 0.94375
+        }
+      },
+      "grpo-step-0120": {
+        "adapter": "checkpoints/12-12-06-13_C_sft-grpo-T133-fromT00-stable-grpo/grpo/step-0120",
+        "adapter_sha256": "a72e20c0fa6666ad2020148c148eacfe3fd1247bcbf01236ae31739ee6b10f95",
+        "pass_rate": 0.9866666666666667,
+        "standard_error": 0.0053462644588596064,
+        "all_correct": 289,
+        "below_half": 3,
+        "invalid": 2,
+        "finished": 0.9997916666666666,
+        "templates": {
+          "DD + DD": 0.99375,
+          "DD - DD": 1.0,
+          "DD * D": 0.97,
+          "DD + D * D": 1.0,
+          "(DD - DD) * D": 0.98875,
+          "DD * DD - DD": 0.9675
+        }
+      },
+      "grpo-step-0180": {
+        "adapter": "checkpoints/12-12-06-13_C_sft-grpo-T133-fromT00-stable-grpo/grpo/step-0180",
+        "adapter_sha256": "dba77804b054de8b5f6e61ecf30fecb7b3883222f39a9de4e8fe5fe33818b3a4",
+        "pass_rate": 0.9860416666666667,
+        "standard_error": 0.005828292036442469,
+        "all_correct": 291,
+        "below_half": 5,
+        "invalid": 5,
+        "finished": 0.99875,
+        "templates": {
+          "DD + DD": 0.99625,
+          "DD - DD": 1.0,
+          "DD * D": 0.9675,
+          "DD + D * D": 1.0,
+          "(DD - DD) * D": 0.98875,
+          "DD * DD - DD": 0.96375
+        }
+      },
+      "grpo-step-0240": {
+        "adapter": "checkpoints/12-12-06-13_C_sft-grpo-T133-fromT00-stable-grpo/grpo/step-0240",
+        "adapter_sha256": "ebbca0d1d484f5ee652071e24bfe5d7cb3c564137a8f68555cf96fb4c9ca786a",
+        "pass_rate": 0.9852083333333334,
+        "standard_error": 0.00601276580373406,
+        "all_correct": 291,
+        "below_half": 4,
+        "invalid": 8,
+        "finished": 0.9989583333333333,
+        "templates": {
+          "DD + DD": 1.0,
+          "DD - DD": 1.0,
+          "DD * D": 0.97375,
+          "DD + D * D": 1.0,
+          "(DD - DD) * D": 0.99375,
+          "DD * DD - DD": 0.94375
+        }
+      },
+      "grpo-step-0300": {
+        "adapter": "checkpoints/12-12-06-13_C_sft-grpo-T133-fromT00-stable-grpo/grpo/step-0300",
+        "adapter_sha256": "4127063004d019f252ee20599eac3bd1cadc36d1235cec86a2eaf960b744c942",
+        "pass_rate": 0.9872916666666667,
+        "standard_error": 0.005156571101056659,
+        "all_correct": 291,
+        "below_half": 2,
+        "invalid": 3,
+        "finished": 0.999375,
+        "templates": {
+          "DD + DD": 0.99875,
+          "DD - DD": 1.0,
+          "DD * D": 0.97375,
+          "DD + D * D": 1.0,
+          "(DD - DD) * D": 0.99125,
+          "DD * DD - DD": 0.96
+        }
+      },
+      "final": {
+        "same_as": "grpo-step-0300",
+        "adapter_sha256": "4127063004d019f252ee20599eac3bd1cadc36d1235cec86a2eaf960b744c942"
+      }
+    }
+  },
+  "predictions": null
+}

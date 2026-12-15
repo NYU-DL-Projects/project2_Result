@@ -1,0 +1,179 @@
+{
+  "run_id": "12-07-02-09_D_grpo-reward-sampling-T84-fromT83-first-branch",
+  "parent": "12-07-01-54_D_grpo-reward-sampling-T83-fromT82-stop",
+  "source": "stop/step-0030",
+  "source_hashes": {
+    "adapter_config.json": "43ea94bdefaebc497c1b31814f1b6095c2bb750bdf73ed48e56293ed82b7d5d4",
+    "adapter_model.safetensors": "0590986380f1950dba7d5bed93a05cf41805a010aac0e5360ca6fd466e312d5d"
+  },
+  "prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "parent_training_prompt": "Calculate {expression}. Use standard order of operations. Show your calculation. You may use separate equation lines or a chain of equal expressions on one line. Finish every operation in the original expression before writing FINAL: followed by the integer answer on a separate line.\nWhen doing mixed multiplication-then-subtraction calculation, return all of the requested steps in one answer.\nFirst, write a multiplication equation for the first factor times the tens part of the second factor.\nNext, write a multiplication equation for the same first factor times the ones part of the second factor.\nThen write the addition equation that combines the two partial products you wrote.\nAs a check, also write the direct multiplication of the two original factors and compare its result with your split-and-add result. If they agree, use the common product. If they disagree, recalculate both ways once and compare again. If they still disagree, or there is too little room to finish the retry, use your most recent completed split-and-add result.\nFinally, use the combined product to do the subtraction in the original expression. Write the subtraction equation and finish with FINAL: followed by your integer answer on a separate line.",
+  "gpu": "NVIDIA L4",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "question_seed": 8401,
+  "train_seed": 211,
+  "counts": {
+    "DD + DD": 12,
+    "DD - DD": 12,
+    "DD * D": 12,
+    "DD + D * D": 12,
+    "(DD - DD) * D": 12,
+    "DD * DD - DD": 60
+  },
+  "arms": [
+    "soft-control",
+    "first-branch"
+  ],
+  "steps": 30,
+  "group_size": 8,
+  "temperature": 1,
+  "beta": 0,
+  "learning_rate": 1e-05,
+  "max_prompt_length": 512,
+  "longest_prompt": 269,
+  "max_new_tokens": 128,
+  "train_guidance": "For multiply–subtract only, add 6 to the zero and following equals-delimiter logits after an independently written two-digit factor, multiplication sign and tens digit. Every vocabulary token remains available. Replay uses the same normalized probabilities.",
+  "decoding": "unconstrained single-pass greedy",
+  "protocol": "Both arms retain T83 stopping credit and the 1.40 correct linked split reward. Both use the same soft ending-zero bias only on multiply–subtract training draws. The treatment awards at least 0.22 for a wrong final after a standalone original-factor times literal tens equation, 0.28 when a separate literal ones product follows, and 1.20 for such a pair with the correct final. Written full-plus-part double-counts are excluded from the new credit. The second factor must have a nonzero ones digit to earn it. Greedy evaluation is unconstrained.",
+  "fit": {
+    "soft-control": {
+      "seconds": 160.43731068000125,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "49f372d442df3068f49813d1560125e4996e00b72bed52cc3cdec4c6a9c79d4d",
+        "adapter_model.safetensors": "585807a174d05fead2bcb4d0f710744b9bea5871621f93268a020083465e29fa"
+      }
+    },
+    "first-branch": {
+      "seconds": 154.52968244099975,
+      "parameters": 549888,
+      "updates": 30,
+      "hashes": {
+        "adapter_config.json": "49f372d442df3068f49813d1560125e4996e00b72bed52cc3cdec4c6a9c79d4d",
+        "adapter_model.safetensors": "a58f0491e6a6322f296d80eef1fa45eb037e6d2c517b933d669ead538ed350a6"
+      }
+    }
+  },
+  "metrics": {
+    "soft-control": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 48,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 29,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      }
+    },
+    "first-branch": {
+      "DD + DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD - DD": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD + D * D": {
+        "n": 50,
+        "exact": 50,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "(DD - DD) * D": {
+        "n": 50,
+        "exact": 49,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      },
+      "DD * DD - DD": {
+        "n": 50,
+        "exact": 26,
+        "invalid": 0,
+        "capped": 0,
+        "linked_correct": 0
+      }
+    }
+  },
+  "target": {
+    "soft-control": {
+      "questions": 50,
+      "correct": 29,
+      "correct_linked": 0,
+      "linked": 0,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 1,
+      "both": 0,
+      "summed": 0
+    },
+    "first-branch": {
+      "questions": 50,
+      "correct": 26,
+      "correct_linked": 0,
+      "linked": 0,
+      "capped": 0,
+      "reached_128": 0,
+      "invalid": 0,
+      "prose": 0,
+      "one_or_more": 0,
+      "both": 0,
+      "summed": 0
+    }
+  },
+  "stage": "complete",
+  "updated_at": "2026-12-07T07:17:50.709983+00:00",
+  "groups_generated": 120
+}
